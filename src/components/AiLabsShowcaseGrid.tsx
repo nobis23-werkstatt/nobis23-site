@@ -1,0 +1,207 @@
+import React from "react";
+import { LabLink } from "./LabLink";
+import { Check, Compass, Sparkles, Cpu, Send } from "lucide-react";
+import { HOLON_URL, KYBALION_URL, isExternalLabUrl } from "../config/labs.config";
+import { MICROFLOW_CONTACT } from "../config/monetization.config";
+
+interface LabCardItem {
+  id: string;
+  badge: string;
+  badgeTone: "acid" | "cyan" | "magenta";
+  title: string;
+  subtitle: string;
+  highlightBoxTitle: string;
+  highlightBoxMeta: string;
+  featured?: boolean;
+  bullets: string[];
+  ctaLabel: string;
+  href: string;
+}
+
+const LAB_CARDS: LabCardItem[] = [
+  {
+    id: "holon",
+    badge: "Lernreise",
+    badgeTone: "acid",
+    title: "HOLON",
+    subtitle:
+      "Eine Lernreise in sieben Stufen: von der einzelnen Zelle bis zum großen Ganzen.",
+    highlightBoxTitle: "Sieben Stufen, eine Idee",
+    highlightBoxMeta: "Zelle · Skala · Dichte · Organisation · 33. Impuls · Kohärenz · Prüfung",
+    featured: true,
+    bullets: [
+      "Zeigt Schritt für Schritt, wie aus kleinen Teilen ein Ganzes wird",
+      "Regler zum Selberdrehen statt starrer Schaubilder",
+      "Läuft im Browser, ohne Anmeldung und ohne Tracking, auch am Handy",
+    ],
+    ctaLabel: "LERNREISE STARTEN →",
+    href: HOLON_URL,
+  },
+  {
+    id: "kybalion",
+    badge: "Bewegung & Klang",
+    badgeTone: "cyan",
+    title: "KYBALION",
+    subtitle:
+      "Die sieben Gesetze aus dem Kybalion, einem Buch von 1908, zum Anschauen und Anhören.",
+    highlightBoxTitle: "Sieben Gesetze in Bewegung und Klang",
+    highlightBoxMeta: "Geist · Entsprechung · Schwingung · Polarität · Rhythmus · Kausalität · Geschlecht",
+    bullets: [
+      "Jedes Gesetz ist ein kleines Experiment zum Anfassen",
+      "Was sich bewegt, klingt auch: Bild und Ton hängen zusammen",
+      "Der Klang ist ausgeschaltet, bis du ihn einschaltest",
+    ],
+    ctaLabel: "EXPERIMENT ÖFFNEN →",
+    href: KYBALION_URL,
+  },
+  {
+    id: "agentic-systems",
+    badge: "KI-Werkbank",
+    badgeTone: "magenta",
+    title: "KI-WERKBANK",
+    subtitle:
+      "Wie ich mehrere KI-Agenten zusammenarbeiten lasse und was ich dabei gelernt habe.",
+    highlightBoxTitle: "Notizen aus der Praxis",
+    highlightBoxMeta: "Agenten · eigene Werkzeuge · Arbeiten am eigenen Rechner",
+    bullets: [
+      "Mehrere Agenten prüfen sich gegenseitig, bevor etwas rausgeht",
+      "Eigene Werkzeuge für die Agenten, die nur dürfen, was sie brauchen",
+      "Tricks, die Kosten sparen, und Abläufe auf der eigenen Grafikkarte",
+    ],
+    ctaLabel: "MEHR DAZU ↓",
+    href: "#architektur-log",
+  },
+];
+
+export const AiLabsShowcaseGrid: React.FC = () => {
+  const exchangeMailHref = `mailto:${MICROFLOW_CONTACT.inquiryEmail}?subject=${encodeURIComponent(
+    "[NOBIS23 Werkstatt] Fachlicher Austausch zu AI & Labs"
+  )}`;
+
+  return (
+    <div>
+      <div className="grid-3">
+        {LAB_CARDS.map((lab, idx) => {
+          const external = isExternalLabUrl(lab.href);
+          const icon =
+            idx === 0 ? (
+              <Compass size={15} color="var(--acid)" />
+            ) : idx === 1 ? (
+              <Sparkles size={15} color="var(--cyan)" />
+            ) : (
+              <Cpu size={15} color="var(--magenta)" />
+            );
+
+          return (
+            <article
+              key={lab.id}
+              className={`w-card ${lab.featured ? "featured" : ""}`}
+              style={{ justifyContent: "space-between" }}
+            >
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                  <span className={`badge-chip ${lab.badgeTone}`}>{lab.badge}</span>
+                  <span className="font-mono" style={{ fontSize: "0.66rem", color: "var(--muted)" }}>
+                    {external ? "Im Browser" : "Notizen"}
+                  </span>
+                </div>
+
+                <h3 className="font-display" style={{ fontSize: "2rem", marginTop: 12 }}>
+                  {lab.title}
+                </h3>
+                <p style={{ color: "var(--muted)", fontSize: "0.92rem", marginTop: 6 }}>
+                  {lab.subtitle}
+                </p>
+
+                <div
+                  style={{
+                    margin: "16px 0",
+                    padding: "12px 14px",
+                    background: "#07090d",
+                    border: "1px solid var(--line)",
+                    borderRadius: "var(--radius-sm)",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      fontWeight: 700,
+                      fontSize: "0.9rem",
+                      color: "var(--text)",
+                    }}
+                  >
+                    {icon}
+                    <span>{lab.highlightBoxTitle}</span>
+                  </div>
+                  <div className="font-mono" style={{ fontSize: "0.7rem", color: "var(--cyan)", marginTop: 5 }}>
+                    {lab.highlightBoxMeta}
+                  </div>
+                </div>
+
+                <ul className="check-list">
+                  {lab.bullets.map((item) => (
+                    <li key={item}>
+                      <Check size={15} color="var(--acid)" style={{ flexShrink: 0, marginTop: 3 }} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div style={{ marginTop: 20 }}>
+                <LabLink href={lab.href}
+                  className={idx === 0 ? "btn-acid" : idx === 1 ? "btn-cyan" : "btn-outline"}
+                  style={{ width: "100%" }}
+                >
+                  <span>{lab.ctaLabel}</span>
+                </LabLink>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {/* Neutraler Architektur-Log & Portfolio-Kontakt (Anker für Card 03 & Header-Kontakt) */}
+      <div
+        id="architektur-log"
+        className="w-card"
+        style={{
+          marginTop: 22,
+          background: "linear-gradient(180deg, #0b0e15 0%, #07090d 100%)",
+          borderColor: "var(--line-strong)",
+        }}
+      >
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
+          <div style={{ maxWidth: 760 }}>
+            <div className="kicker-line">Notizen aus der KI-Werkbank</div>
+            <h3 className="font-display" style={{ fontSize: "1.55rem", marginTop: 4 }}>
+              Wie ich mit KI-Agenten arbeite
+            </h3>
+            <p style={{ color: "var(--muted)", fontSize: "0.9rem", marginTop: 6 }}>
+              Ich probiere aus, wie man KI-Agenten so arbeiten lässt, dass das Ergebnis verlässlich ist:
+              mit Prüfschritten gegen erfundene Antworten, eigenen kleinen Werkzeugen und Abläufen,
+              die auf dem eigenen Rechner laufen.
+            </p>
+          </div>
+
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <a
+              href="https://wonder-engine.paul-live.workers.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline"
+            >
+              <span>Wonder Engine öffnen →</span>
+            </a>
+            <a href={exchangeMailHref} className="btn-acid">
+              <Send size={14} />
+              <span>Schreib mir</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
