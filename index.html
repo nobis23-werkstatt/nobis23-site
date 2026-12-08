@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-kaufen="aus">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NOBIS23 Werkstatt | Tekno-Plugins, KI-Tools &amp; Kitchen-Bücher</title>
-<meta name="description" content="VST3-Plugins SHIFT23 und SHIFT23 FX für Acid-Tekno, Releases auf Spotify und SoundCloud (Widerspruch23, MentalShift23, NOBIS23), Browser-Spiel Portal Gun, Open-Source-Tools und die 15 Kitchen-Bücher.">
+<meta name="description" content="VST3-Plugins SHIFT23 und SHIFT23 FX für Acid-Tekno, Releases auf Spotify und SoundCloud (Widerspruch23, MentalShift23, NOBIS23), Open-Source-Tools und die 15 Kitchen-Bücher.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://nobis23.com/">
 
@@ -41,7 +41,7 @@
    "url": "https://nobis23.com/",
    "name": "NOBIS23 Werkstatt",
    "alternateName": "NOBIS23",
-   "description": "VST3-Plugins SHIFT23 und SHIFT23 FX für Acid-Tekno, das Browser-Spiel Portal Gun, die Open-Source-Tools Triad Forge und Multie und die Kitchen-Bücher.",
+   "description": "VST3-Plugins SHIFT23 und SHIFT23 FX für Acid-Tekno, die Open-Source-Tools Triad Forge und Multie und die Kitchen-Bücher.",
    "inLanguage": "de",
    "publisher": {
     "@id": "https://nobis23.com/#organization"
@@ -79,7 +79,7 @@
   {
    "@type": "Person",
    "@id": "https://nobis23.com/#person",
-   "name": "Paul Christoph Nobis",
+   "name": "Paul Feichtinger",
    "alternateName": [
     "NOBIS23",
     "Widerspruch23",
@@ -213,17 +213,6 @@
     "contentUrl": "https://nobis23.com/audio/songs/die-stille-danach.mp3",
     "encodingFormat": "audio/mpeg"
    }
-  },
-  {
-   "@type": "VideoGame",
-   "@id": "https://nobis23.com/#portal-gun",
-   "name": "Portals mit Portal Gun",
-   "url": "https://paul1064.github.io/ai-portals/",
-   "gamePlatform": "Webbrowser",
-   "image": "https://nobis23.com/img/spiel/portal-gun.jpg",
-   "isBasedOn": "https://github.com/emollick/ai-portals",
-   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-   "description": "Ein endloser Flug durch 471 Welten im Browser. Mit der Portal Gun bestimmst du, wo das nächste Portal aufgeht. Kostenlos und ohne Anmeldung."
   },
   {
    "@type": "SoftwareApplication",
@@ -699,6 +688,13 @@ h2 .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip
 .sample-box .sbody blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--orange);background:#080808;color:#fff;font-size:.94rem}
 .book .pick{font-family:"Space Mono";font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;padding:5px 10px;background:var(--spectrum);color:#000;font-weight:700}
 @media (max-width:860px){.stream-grid{grid-template-columns:1fr}}
+/* Kauf-Schalter: Kauf-Knöpfe sind nur sichtbar bei <html data-kaufen="an">. Standard: aus. */
+html:not([data-kaufen="an"]) .nur-kaufen-an{display:none!important}
+html[data-kaufen="an"] .nur-kaufen-aus{display:none!important}
+html:not([data-kaufen="an"]) a[data-kauf]{pointer-events:none;cursor:default}
+.btn.bald{opacity:.75;cursor:default}
+.btn.bald:hover{background:transparent;color:inherit}
+.ust-hinweis{margin-top:22px;color:#9a9a9a;font-size:.92rem;max-width:760px}
 </style>
 </head>
 <body>
@@ -711,11 +707,11 @@ h2 .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip
       <li><a class="mono" href="#plugins">Plugins</a></li>
       <li><a class="mono" href="#songs">Songs</a></li>
       <li><a class="mono" href="#streaming">Spotify &amp; SC</a></li>
-      <li><a class="mono" href="#spiel">Spiel</a></li>
       <li><a class="mono" href="#wonder-engine">Wonder Engine</a></li>
       <li><a class="mono" href="#forge">Triad Forge</a></li>
       <li><a class="mono" href="#multie">Multie</a></li>
       <li><a class="mono" href="#anomalien">Anomalien</a></li>
+      <!-- META-CHART-AUS – zum Einschalten diese Kommentarzeichen entfernen: <li><a class="mono" href="/meta-chart">Meta-Chart</a></li> -->
       <li><a class="mono" href="#buecher">Kitchen-Bücher</a></li>
     </ul>
     <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menü ☰</button>
@@ -830,9 +826,9 @@ h2 .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip
         <h3>Widerspruch23 – Yuga I</h3>
         <div class="mono sub">Single · 165 BPM · h-Moll · 8:43 · 100 % eigene Synthese</div>
         <p style="color:#d6d6d6;font-size:.95rem">Keine Samples, kein Baukasten: langes Breakdown-Atemloch, die 3+1-Regel im Fundament und das Motiv im Finale eine Oktave höher.</p>
-        <div class="embed-wrap" data-spotify-src="https://open.spotify.com/embed/album/1dVxLuPm4smGnrjh8p4Tzv?utm_source=generator&amp;theme=0" data-spotify-title="Spotify Player: Widerspruch23 – Yuga I">
+        <div class="embed-wrap" data-spotify-src="https://open.spotify.com/embed/album/1dVxLuPm4smGnrjh8p4Tzv?theme=0" data-spotify-title="Spotify Player: Widerspruch23 – Yuga I">
           <button type="button" class="embed-gate"><b>▶ Spotify-Player hier laden</b></button>
-          <div class="embed-note mono">Kein Auto-Tracking · lädt erst beim Klick von open.spotify.com (<a href="/datenschutz">Datenschutz</a>)</div>
+          <div class="embed-note mono">Lädt erst beim Klick von open.spotify.com · dabei gehen deine IP-Adresse und Browser-Angaben an Spotify (<a href="/datenschutz">Datenschutz</a>)</div>
         </div>
         <div class="cta" style="margin-top:16px">
           <a class="btn solid" href="https://open.spotify.com/album/1dVxLuPm4smGnrjh8p4Tzv" target="_blank" rel="noopener">Auf Spotify hören →</a>
@@ -846,9 +842,9 @@ h2 .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip
         <h3>Frei wie das Morgenlicht</h3>
         <div class="mono sub">MentalShift23 · EP · 5 Tracks · 24:52 · Melodic Techno</div>
         <p style="color:#d6d6d6;font-size:.95rem">Fünf Tracks über Weite, Aufbruch und Vorwärtsdrang – inklusive „Glas und Himmel“, „Compression Breakthrough“ und „The Final Frontier 23“.</p>
-        <div class="embed-wrap" data-spotify-src="https://open.spotify.com/embed/album/29pcqq0WX0p4ekHx7AtFwo?utm_source=generator&amp;theme=0" data-spotify-title="Spotify Player: MentalShift23 – Frei wie das Morgenlicht">
+        <div class="embed-wrap" data-spotify-src="https://open.spotify.com/embed/album/29pcqq0WX0p4ekHx7AtFwo?theme=0" data-spotify-title="Spotify Player: MentalShift23 – Frei wie das Morgenlicht">
           <button type="button" class="embed-gate"><b>▶ Spotify-Player hier laden</b></button>
-          <div class="embed-note mono">Kein Auto-Tracking · lädt erst beim Klick von open.spotify.com (<a href="/datenschutz">Datenschutz</a>)</div>
+          <div class="embed-note mono">Lädt erst beim Klick von open.spotify.com · dabei gehen deine IP-Adresse und Browser-Angaben an Spotify (<a href="/datenschutz">Datenschutz</a>)</div>
         </div>
         <div class="cta" style="margin-top:16px">
           <a class="btn solid" href="https://open.spotify.com/album/29pcqq0WX0p4ekHx7AtFwo" target="_blank" rel="noopener">EP auf Spotify →</a>
@@ -906,57 +902,6 @@ h2 .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip
     <div class="cta" style="margin-top:24px">
       <a class="btn solid" href="https://soundcloud.com/nobis23" target="_blank" rel="noopener">NOBIS23 auf SoundCloud →</a>
       <a class="btn" href="https://soundcloud.com/mentalshift23" target="_blank" rel="noopener">MentalShift23 (1.650+ Follower) →</a>
-    </div>
-  </div>
-</section>
-
-<!-- SPIEL -->
-<section id="spiel">
-  <div class="wrap">
-    <div class="mono kicker">Spiel · im Browser · kostenlos</div>
-    <h2>Portals mit <span class="grad">Portal Gun</span></h2>
-    <p class="lead">Ein endloser Flug durch 471 Welten, die im Browser entstehen. Mit der Portal Gun in der Hand bestimmst du selbst, wo das nächste Portal aufgeht.</p>
-
-    <div class="plugin game">
-      <a class="shot" href="https://paul1064.github.io/ai-portals/" target="_blank" rel="noopener">
-        <img src="img/spiel/portal-gun.jpg" alt="Eine Hand im Handschuh hält die Portal Gun im hohen Gras, davor öffnet sich ein grünes Portal auf einen Fluss mit Laternen" width="1200" height="674" loading="lazy">
-      </a>
-      <div>
-        <h3>Portal Gun</h3>
-        <div class="mono sub">Zielen · Schießen · Durchfliegen</div>
-        <ul>
-          <li><b>Schießen:</b> Das Portal öffnet sich dort, wo du hinzielst, und der Flug dreht hinein. Am Handy tippst du einfach auf die Stelle</li>
-          <li><b>Sechs Stellungen am Rad:</b> Zufall, Irdisch, Fremd, Bizarr, Favorit und Zurück</li>
-          <li><b>Goldene Kerne</b> hängen neben der Route. In der Werkstatt gibst du sie aus, etwa für einen stärkeren Schuss</li>
-          <li><b>Das Rennen:</b> sechzig Sekunden, zehn Punkte pro Welt und fünf pro Kern</li>
-        </ul>
-        <a class="btn solid" href="https://paul1064.github.io/ai-portals/" target="_blank" rel="noopener">Jetzt spielen →</a>
-        <p class="credit">Eine veränderte Kopie von <a href="https://github.com/emollick/ai-portals" target="_blank" rel="noopener">Portals</a> von Ethan Mollick, Lizenz CC BY-NC-SA 4.0. Alle Welten sind das Original, dazugekommen sind die Portal Gun, die Kerne und die Werkstatt. Kostenlos und ohne Anmeldung.</p>
-      </div>
-    </div>
-
-    <div class="mono kicker" style="margin-top:56px">Aus dem Spiel</div>
-    <div class="shot clip">
-      <video controls playsinline preload="none" poster="img/spiel/portal-gun-video.jpg" width="1280" height="586">
-        <source src="video/portal-gun.mp4" type="video/mp4">
-      </video>
-      <div class="mono cap">13 Sekunden Flug · Sound: <a href="#songs">Fractals In The Sky</a></div>
-    </div>
-    <div class="shots">
-      <a href="img/spiel/spiel-1.jpg" target="_blank" rel="noopener"><img src="img/spiel/spiel-1.jpg" alt="Die Portal Gun auf Bizarr über Wasserbändern mit roten Segelbooten vor violettem Himmel" width="1280" height="586" loading="lazy" decoding="async"></a>
-      <a href="img/spiel/spiel-2.jpg" target="_blank" rel="noopener"><img src="img/spiel/spiel-2.jpg" alt="Die Portal Gun vor einem Papierberg mit Tannen unter einer Reihe von Monden" width="1280" height="586" loading="lazy" decoding="async"></a>
-      <a href="img/spiel/spiel-3.jpg" target="_blank" rel="noopener"><img src="img/spiel/spiel-3.jpg" alt="Ein weites magentafarbenes Portal öffnet sich auf ein Meer mit rot besegelten Booten" width="1280" height="570" loading="lazy" decoding="async"></a>
-      <a href="img/spiel/spiel-4.jpg" target="_blank" rel="noopener"><img src="img/spiel/spiel-4.jpg" alt="Ein grünes Portal über einer rot gezeichneten Küste, die Portal Gun steht auf Zufall" width="1280" height="447" loading="lazy" decoding="async"></a>
-      <a href="img/spiel/spiel-5.jpg" target="_blank" rel="noopener"><img src="img/spiel/spiel-5.jpg" alt="Glider Country: eine Stadt aus blauen und sandfarbenen Würfeltürmen über einem gekachelten Boden" width="1266" height="639" loading="lazy" decoding="async"></a>
-    </div>
-
-    <div class="mono kicker" style="margin-top:56px">Dimensions-Link · direkt in eine Welt</div>
-    <p class="lead" style="margin-top:0">Jede der 471 Welten hat einen eigenen Dimensions-Code. Im Spiel kopierst du unter „Share“ den Link zur Welt, die du gerade siehst. Wer ihn öffnet, startet genau dort. Drei Dimensionen zum Ausprobieren:</p>
-    <div class="cta">
-      <a class="btn solid" href="https://paul1064.github.io/ai-portals/?dim=RV-493" target="_blank" rel="noopener">RV-493 · Glider Country →</a>
-      <a class="btn" href="https://paul1064.github.io/ai-portals/?dim=AT-078" target="_blank" rel="noopener">AT-078 · Lantern Night →</a>
-      <a class="btn" href="https://paul1064.github.io/ai-portals/?dim=FF-175" target="_blank" rel="noopener">FF-175 · Volcano Plume →</a>
-      <a class="btn" href="/portal-gun">Mehr zum Spiel →</a>
     </div>
   </div>
 </section>
@@ -1163,10 +1108,23 @@ h2 .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip
   </div>
 </section>
 
+<!-- META-CHART-AUS – zum Einschalten diese Kommentarzeichen entfernen
+<section id="meta-chart">
+  <div class="wrap">
+    <div class="mono kicker">In Vorbereitung · Hörbuch + PDF · symbolische Deutung</div>
+    <h2>Dein <span class="grad">Meta-Chart</span></h2>
+    <p class="lead">Ein persönliches Hörbuch mit begleitendem PDF: alte Symbolsprachen, genau gerechnet und in eine ruhige Erzählung über dich übersetzt. Ein Spiegel, keine Vorhersage. Keine Beratung, keine Heilversprechen, keine Angst-Sprache.</p>
+    <div class="cta">
+      <a class="btn solid" href="/meta-chart">Mehr zum Meta-Chart →</a>
+    </div>
+  </div>
+</section>
+-->
+
 <!-- BÜCHER -->
 <section id="buecher">
   <div class="wrap">
-    <div class="mono kicker">PDF · Deutsch · sofort zum Download · 0 € Abo</div>
+    <div class="mono kicker">PDF · Deutsch · Download · kein Abo</div>
     <h2>Die Kitchen-Bücher</h2>
     <p class="lead" id="books-lead">Rezepte statt Theorie: Jedes Kapitel ist eine Seite, jedes Rezept in 10 bis 30 Minuten im Studio oder Terminal umgesetzt. Kein Abo.</p>
 
@@ -1187,42 +1145,44 @@ h2 .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip
         </ol>
         <blockquote>Mach den Rohmix einmal in Mono und mit geschlossenen Augen. Wenn er so funktioniert, funktioniert er überall – im Club wie im Auto.</blockquote>
         <div class="cta" style="margin-top:18px">
-          <a class="btn solid" href="https://nobis23.gumroad.com/l/mix-kitchen" target="_blank" rel="noopener">Ganze Mix Kitchen holen (19 €) →</a>
-          <a class="btn" href="https://nobis23.gumroad.com/l/producer-kitchen" target="_blank" rel="noopener">Einstieg: Producer Kitchen (9 €) →</a>
+          <a class="btn solid nur-kaufen-an" data-kauf href="https://nobis23.gumroad.com/l/mix-kitchen" target="_blank" rel="noopener">Ganze Mix Kitchen holen (19 €) →</a>
+          <a class="btn nur-kaufen-an" data-kauf href="https://nobis23.gumroad.com/l/producer-kitchen" target="_blank" rel="noopener">Einstieg: Producer Kitchen (9 €) →</a>
+          <span class="btn bald nur-kaufen-aus" aria-disabled="true">Bald erhältlich</span>
         </div>
       </div>
     </details>
 
     <div class="filters" id="book-filters" role="group" aria-label="Bücher nach Thema filtern">
       <button type="button" class="fbtn on" data-cat="all" aria-pressed="true">Alle (15)</button>
-      <button type="button" class="fbtn" data-cat="pick" aria-pressed="false">★ Einstieg &amp; Bestseller (4)</button>
+      <button type="button" class="fbtn" data-cat="pick" aria-pressed="false">★ Einstieg &amp; Empfehlungen (4)</button>
       <button type="button" class="fbtn" data-cat="mix" aria-pressed="false">Mix, Sound &amp; Arrangement (5)</button>
       <button type="button" class="fbtn" data-cat="ai" aria-pressed="false">KI, Prompts &amp; Code (6)</button>
       <button type="button" class="fbtn" data-cat="daw" aria-pressed="false">DAW, Linux &amp; Release (4)</button>
     </div>
 
     <p style="margin:0 0 18px"><a class="btn" href="/kitchen-buecher">Alle Bücher auf einer Seite →</a></p>
-    <h3 class="mono subhead">Jetzt erhältlich</h3>
+    <h3 class="mono subhead">Alle Bücher</h3>
     <div class="grid" id="books-live"></div>
     <noscript>
     <ul class="lead">
-      <li><a href="https://nobis23.gumroad.com/l/mother-of-god-kitchen" rel="noopener">The Mother of God Kitchen</a> – Hotkeys, Terminal &amp; KI-Agenten · 65 Seiten · Deutsch + Englisch</li>
-      <li><a href="https://nobis23.gumroad.com/l/god-mode-kitchen" rel="noopener">The God-Mode Kitchen</a> – Hotkeys, Terminal &amp; Multi-KI für Windows + Linux · 42 Seiten</li>
-      <li><a href="https://nobis23.gumroad.com/l/producer-kitchen" rel="noopener">The Producer Kitchen</a> – KI- &amp; Workflow-Rezepte für Musikproduzenten · 23 Seiten</li>
-      <li><a href="https://nobis23.gumroad.com/l/suno-kitchen" rel="noopener">The Suno Kitchen</a> – Prompt-, Struktur- &amp; Workflow-Rezepte für KI-Musik</li>
-      <li><a href="https://nobis23.gumroad.com/l/sound-design-kitchen" rel="noopener">The Sound Design Kitchen</a> – Synth-Rezepte für Kick, Bass, Pad, Stab &amp; Effekte</li>
-      <li><a href="https://nobis23.gumroad.com/l/arrangement-kitchen" rel="noopener">The Arrangement Kitchen</a> – Vom 8-Takt-Loop zum fertigen Track</li>
-      <li><a href="https://nobis23.gumroad.com/l/mix-kitchen" rel="noopener">The Mix Kitchen</a> – EQ-, Kompressor- &amp; Raum-Rezepte für klare, druckvolle Mixe</li>
-      <li><a href="https://nobis23.gumroad.com/l/mastering-kitchen" rel="noopener">The Mastering Kitchen</a> – Lautheit, LUFS &amp; release-fertige Master im Heimstudio</li>
-      <li><a href="https://nobis23.gumroad.com/l/release-kitchen" rel="noopener">The Release Kitchen</a> – Vom fertigen Master zum Release auf allen Plattformen</li>
-      <li><a href="https://nobis23.gumroad.com/l/reaper-kitchen" rel="noopener">The REAPER Kitchen</a> – Einrichten, Aktionen, Vorlagen &amp; Skripte</li>
-      <li><a href="https://nobis23.gumroad.com/l/ableton-kitchen" rel="noopener">The Ableton Kitchen</a> – Racks, Makros, Resampling &amp; Arbeitsweise für Live 12</li>
-      <li><a href="https://nobis23.gumroad.com/l/script-kitchen" rel="noopener">The Script Kitchen</a> – 8 fertige Python-Skripte fürs Studio</li>
-      <li><a href="https://nobis23.gumroad.com/l/prompt-kitchen" rel="noopener">The Prompt Kitchen</a> – 60 Prompt-Rezepte für Arbeit, Lernen &amp; kreative Projekte</li>
-      <li><a href="https://nobis23.gumroad.com/l/linux-studio-kitchen" rel="noopener">The Linux Studio Kitchen</a> – Musik produzieren unter Linux – von PipeWire bis Windows-Plugins</li>
-      <li><a href="https://nobis23.gumroad.com/l/finish-kitchen" rel="noopener">The Finish Kitchen</a> – Routinen gegen den Ordner voller Skizzen</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/mother-of-god-kitchen" rel="noopener">The Mother of God Kitchen</a> – Hotkeys, Terminal &amp; KI-Agenten · 65 Seiten · Deutsch + Englisch</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/god-mode-kitchen" rel="noopener">The God-Mode Kitchen</a> – Hotkeys, Terminal &amp; Multi-KI für Windows + Linux · 42 Seiten</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/producer-kitchen" rel="noopener">The Producer Kitchen</a> – KI- &amp; Workflow-Rezepte für Musikproduzenten · 23 Seiten</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/suno-kitchen" rel="noopener">The Suno Kitchen</a> – Prompt-, Struktur- &amp; Workflow-Rezepte für KI-Musik</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/sound-design-kitchen" rel="noopener">The Sound Design Kitchen</a> – Synth-Rezepte für Kick, Bass, Pad, Stab &amp; Effekte</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/arrangement-kitchen" rel="noopener">The Arrangement Kitchen</a> – Vom 8-Takt-Loop zum fertigen Track</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/mix-kitchen" rel="noopener">The Mix Kitchen</a> – EQ-, Kompressor- &amp; Raum-Rezepte für klare, druckvolle Mixe</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/mastering-kitchen" rel="noopener">The Mastering Kitchen</a> – Lautheit, LUFS &amp; release-fertige Master im Heimstudio</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/release-kitchen" rel="noopener">The Release Kitchen</a> – Vom fertigen Master zum Release auf allen Plattformen</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/reaper-kitchen" rel="noopener">The REAPER Kitchen</a> – Einrichten, Aktionen, Vorlagen &amp; Skripte</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/ableton-kitchen" rel="noopener">The Ableton Kitchen</a> – Racks, Makros, Resampling &amp; Arbeitsweise für Live 12</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/script-kitchen" rel="noopener">The Script Kitchen</a> – 8 fertige Python-Skripte fürs Studio</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/prompt-kitchen" rel="noopener">The Prompt Kitchen</a> – 60 Prompt-Rezepte für Arbeit, Lernen &amp; kreative Projekte</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/linux-studio-kitchen" rel="noopener">The Linux Studio Kitchen</a> – Musik produzieren unter Linux – von PipeWire bis Windows-Plugins</li>
+      <li><a data-kauf href="https://nobis23.gumroad.com/l/finish-kitchen" rel="noopener">The Finish Kitchen</a> – Routinen gegen den Ordner voller Skizzen</li>
     </ul>
     </noscript>
+    <p class="ust-hinweis" id="preis-hinweis">Hinweis zu den Preisen: Verkauft und bezahlt wird über Gumroad; laut den Gumroad-Bedingungen ist Gumroad dir gegenüber der Verkäufer („Merchant of Record“). Die hier genannten Preise verstehen sich ohne Umsatzsteuer. Laut den Gumroad-Bedingungen kommt die Umsatzsteuer deines Landes an der Kasse dazu und wird von Gumroad abgeführt. Es gilt der Endpreis an der Gumroad-Kasse. Die Preise sind vorläufig, bis der Verkauf startet.</p>
 
   </div>
 </section>
@@ -1240,7 +1200,6 @@ h2 .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip
       <a href="#buecher">Kitchen-Shop</a>
       <a href="/plugins">SHIFT23 im Detail</a>
       <a href="/kitchen-buecher">Alle Kitchen-Bücher</a>
-      <a href="/portal-gun">Portal Gun</a>
       <a href="https://open.spotify.com/album/1dVxLuPm4smGnrjh8p4Tzv" target="_blank" rel="noopener">Spotify (Widerspruch23)</a>
       <a href="https://open.spotify.com/album/29pcqq0WX0p4ekHx7AtFwo" target="_blank" rel="noopener">Spotify (MentalShift23)</a>
       <a href="https://soundcloud.com/nobis23" target="_blank" rel="noopener">SoundCloud (NOBIS23)</a>
@@ -1249,6 +1208,7 @@ h2 .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip
       <a href="#forge">Triad Forge</a>
       <a href="#multie">Multie</a>
       <a href="/anomalien">Anomalien</a>
+      <!-- META-CHART-AUS – zum Einschalten diese Kommentarzeichen entfernen: <a href="/meta-chart">Meta-Chart</a> -->
       <a href="https://mentalshift23.netlify.app/" target="_blank" rel="noopener">mentalshift23</a>
       <a href="/impressum">Impressum</a>
       <a href="/datenschutz">Datenschutz</a>
@@ -1258,6 +1218,14 @@ h2 .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip
 
 <audio id="player" preload="none"></audio>
 
+<script>
+// ---- Kauf-Schalter ----
+// Kauf-Links sind nur aktiv, wenn <html data-kaufen="an"> gesetzt ist. Standard: aus ("Bald erhältlich").
+const KAUFEN_AN = document.documentElement.dataset.kaufen === "an";
+if (!KAUFEN_AN) document.querySelectorAll("a[data-kauf]").forEach(a => {
+  a.removeAttribute("href"); a.removeAttribute("target"); a.setAttribute("aria-disabled", "true");
+});
+</script>
 <script>
 // ---- Daten ----
 const SHIFT23 = [
@@ -1321,6 +1289,7 @@ if (navToggle && navMenu) {
 // ---- Player ----
 const player = document.getElementById("player");
 let current = null;
+let playSeq = 0;
 function setPlayState(el, state) {
   const isPlaying = state === "playing";
   el.classList.toggle("playing", isPlaying);
@@ -1343,8 +1312,9 @@ function stopUI(){
 }
 function play(src, el){
   if(current && current.el===el){
+    const seq = ++playSeq;
     if(player.paused){
-      player.play().catch(()=>{});
+      player.play().catch(()=>{ if(playSeq===seq){ stopUI(); current=null; } });
       setPlayState(el, "playing");
     } else {
       player.pause();
@@ -1353,9 +1323,10 @@ function play(src, el){
     return;
   }
   stopUI();
+  const seq = ++playSeq;
   current={el};
   player.src=src;
-  player.play().catch(()=>{ stopUI(); current=null; });
+  player.play().catch(()=>{ if(playSeq===seq){ stopUI(); current=null; } });
   if("mediaSession" in navigator && window.MediaMetadata){
     const t=el.querySelector(".t")||el.querySelector("span:not(.ic)");
     navigator.mediaSession.metadata=new MediaMetadata({title:t?t.textContent:"NOBIS23 Werkstatt",artist:"NOBIS23 Werkstatt",
@@ -1367,7 +1338,7 @@ function play(src, el){
   }
   setPlayState(el, "playing");
 }
-player.addEventListener("ended",()=>{stopUI();current=null;});
+player.addEventListener("ended",()=>{++playSeq;stopUI();current=null;});
 // Spielvideo und Player spielen nie gleichzeitig
 const clip = document.querySelector(".clip video");
 if(clip){
@@ -1443,12 +1414,13 @@ function renderBooks(){
   liveBox.innerHTML="";
   BOOKS.forEach(b=>{
     const img = b.img || `img/covers/The_${b.c}_Kitchen_DE_Thumbnail_1000.png`;
-    const el=document.createElement(b.live?"a":"div"); el.className="book";
+    const kaufbar=b.live&&KAUFEN_AN;
+    const el=document.createElement(kaufbar?"a":"div"); el.className="book";
     el.dataset.cats=(b.cats||[]).join(",");
-    if(b.live){el.href=`https://nobis23.gumroad.com/l/${b.u}`;el.target="_blank";el.rel="noopener";}
+    if(kaufbar){el.href=`https://nobis23.gumroad.com/l/${b.u}`;el.target="_blank";el.rel="noopener";}
     el.innerHTML=`${b.pick?`<div class="pick">${b.pick}</div>`:""}<img src="/.netlify/images?url=/${img}&amp;w=480" alt="Cover ${b.n}" width="1000" height="1000" loading="lazy" decoding="async">
       <div class="b"><h4>${b.n}</h4><p>${b.s}</p>
-      <div class="row"><span class="price">${b.p}</span><span class="tag ${b.live?"live":""}">${b.live?"Kaufen →":"Demnächst"}</span></div></div>`;
+      <div class="row"><span class="price">${b.p}</span><span class="tag ${kaufbar?"live":""}">${kaufbar?"Kaufen →":(b.live?"Bald erhältlich":"Demnächst")}</span></div></div>`;
     liveBox.appendChild(el);
   });
   applyFilter(activeCat);

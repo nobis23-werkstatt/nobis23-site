@@ -1,3 +1,11 @@
+# Interne Arbeitsdateien nicht ausliefern (publish = "." veröffentlicht sonst den ganzen Ordner)
+/docs/*                 /404.html  404!
+/WERKSTATT-BERICHT.md   /404.html  404!
+
+# META-CHART-AUS: Seite nicht ausliefern, bis das Angebot startet (zum Einschalten diese zwei Zeilen löschen)
+/meta-chart             /404.html  404!
+/meta-chart.html        /404.html  404!
+
 # Alte Netlify-Adresse dauerhaft auf die eigene Domain umleiten
 https://nobis23-werkstatt.netlify.app/*  https://nobis23.com/:splat  301!
 

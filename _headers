@@ -34,3 +34,9 @@
 /anomalien.xml
   Cache-Control: public, max-age=3600
   Content-Type: application/rss+xml; charset=utf-8
+
+# Interne Dateien zusätzlich für Suchmaschinen sperren
+/docs/*
+  X-Robots-Tag: noindex, nofollow
+/*.md
+  X-Robots-Tag: noindex, nofollow

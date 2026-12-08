@@ -209,3 +209,11 @@ section h1 .grad{background:var(--spectrum);-webkit-background-clip:text;backgro
 .faq p{color:#d6d6d6;margin-top:8px}
 .book h3.bt{font-family:Anton;font-weight:400;font-size:1.35rem;line-height:1.1;text-transform:uppercase}
 .next-pages{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+/* Kauf-Schalter: Kauf-Knöpfe sind nur sichtbar bei <html data-kaufen="an">. Standard: aus. */
+html:not([data-kaufen="an"]) .nur-kaufen-an{display:none!important}
+html[data-kaufen="an"] .nur-kaufen-aus{display:none!important}
+html:not([data-kaufen="an"]) a[data-kauf]{pointer-events:none;cursor:default}
+.btn.bald{opacity:.75;cursor:default}
+.btn.bald:hover{background:transparent;color:inherit}
+.ust-hinweis{margin-top:22px;color:#9a9a9a;font-size:.92rem;max-width:760px}
