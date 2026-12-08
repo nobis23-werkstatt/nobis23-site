@@ -99,7 +99,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h1 id="hub-main-heading" className="hub-title">
                 NOBIS23 <span className="accent-acid">WERKSTATT</span> — CODE,{" "}
                 <span className="accent-cyan">CASHFLOW</span>{" "}
-                <span className="whitespace-nowrap">&amp;{"\u00A0"}170{"\u00A0"}BPM</span>
+                <span className="whitespace-nowrap">&amp;{"\u00A0"}TEKNO</span>
               </h1>
               <p className="hub-lead">
                 {SHOWCASE_MODE
