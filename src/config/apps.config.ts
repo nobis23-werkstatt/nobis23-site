@@ -35,7 +35,7 @@ function readAppBoolEnv(key: string, fallback: boolean): boolean {
 export const PLAY_STORE_LIVE: boolean = readAppBoolEnv("VITE_PLAY_STORE_LIVE", false);
 
 export interface PlayStoreAppItem {
-  id: "taktwerk" | "orbitpuls" | "kesselmass" | "wonder-engine" | "oracle2035" | "agyhq";
+  id: "aetherglas" | "taktwerk" | "orbitpuls" | "kesselmass" | "wonder-engine" | "oracle2035" | "agyhq";
   name: string;
   packageId: string;
   category: string;
@@ -53,6 +53,18 @@ function playUrl(packageId: string): string {
 }
 
 export const PLAY_STORE_APPS: PlayStoreAppItem[] = [
+  {
+    id: "aetherglas",
+    name: "AetherGlas",
+    packageId: "dev.paul1064.aetherglas",
+    category: "Kymatik & Klangkunst",
+    accentTone: "cyan",
+    tagline: "Echte 2D-Chladni-Wellenphysik, kosmische Sternenharfe, 4K-Kunst- & 24-Bit-WAV-Export.",
+    highlights: ["100 % offline · null Berechtigungen", "Kein Konto, keine Werbung, kein Tracking"],
+    privacyPath: "/privacy-aetherglas",
+    playStoreUrl: playUrl("dev.paul1064.aetherglas"),
+    live: readAppBoolEnv("VITE_APP_AETHERGLAS_LIVE", PLAY_STORE_LIVE),
+  },
   {
     id: "taktwerk",
     name: "TaktWerk",
