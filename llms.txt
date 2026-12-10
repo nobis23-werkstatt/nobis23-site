@@ -64,7 +64,10 @@ Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minut
 
 ## Android-Apps (Paul Solutions · Google Play)
 
-- TaktWerk (`dev.paul1064.taktwerk`), OrbitPuls (`dev.paul1064.orbitpuls`), KesselMaß (`dev.paul1064.kesselmass`), Wonder Engine (`dev.paul1064.wonderengine`), ORACLE 2035 (`dev.paul1064.oracle2035`), agyHQ (`dev.paul1064.agyhq`) — werbefrei und ohne Tracking, Rechtsseiten unter https://nobis23.com/datenschutz.
+- [Wonder Engine (Google Play)](https://play.google.com/store/apps/details?id=dev.paul1064.wonderengine): 6 Wissens-Säulen, Alchemie-Simulator, Fokus-Kompass & Psychoakustik-Labor (`dev.paul1064.wonderengine`).
+- [AetherGlas – Klang & Kunst (Google Play)](https://play.google.com/store/apps/details?id=dev.paul1064.aetherglas): 2D-Chladni-Kymatik, Sternenharfe, Kaleidoskop-Mandala, 4K-PNG- & 24-Bit-WAV-Export (`dev.paul1064.aetherglas`).
+- Weitere Apps in Freigabe: TaktWerk (`dev.paul1064.taktwerk`), OrbitPuls (`dev.paul1064.orbitpuls`), KesselMaß (`dev.paul1064.kesselmass`), ORACLE 2035 (`dev.paul1064.oracle2035`), agyHQ (`dev.paul1064.agyhq`) — alle werbefrei und ohne Tracking, Rechtsseiten unter https://nobis23.com/datenschutz.
+- Google Play Entwickler-Profil: https://play.google.com/store/apps/dev?id=6373276693450772912
 
 ## Links
 

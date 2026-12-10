@@ -1,8 +1,13 @@
 import React from "react";
 import { Smartphone, Check, ArrowUpRight, Clock } from "lucide-react";
-import { ANY_PLAY_STORE_APP_LIVE, PLAY_STORE_APPS } from "../config/apps.config";
+import {
+  ANY_PLAY_STORE_APP_LIVE,
+  PLAY_STORE_APPS,
+  PLAY_STORE_DEVELOPER_URL,
+} from "../config/apps.config";
 
 export const PlayStoreAppsSection: React.FC = () => {
+  const liveCount = PLAY_STORE_APPS.filter((a) => a.live).length;
   return (
     <div id="android-apps" style={{ marginTop: 28 }}>
       <div
@@ -24,21 +29,39 @@ export const PlayStoreAppsSection: React.FC = () => {
             Apps für Studio, Alltag &amp; KI-Werkbank
           </h3>
           <p style={{ color: "var(--muted)", fontSize: "0.92rem", maxWidth: 720, marginTop: 4 }}>
-            Alle sechs Android-Apps laufen ohne Benutzerkonto, ohne Werbung und ohne Tracking.{" "}
+            Alle {PLAY_STORE_APPS.length} Android-Apps laufen ohne Benutzerkonto, ohne Werbung und ohne Tracking.{" "}
             {ANY_PLAY_STORE_APP_LIVE
-              ? "Direkt über Google Play verfügbar."
+              ? `${liveCount} davon sind bereits direkt über Google Play verfügbar — die weiteren folgen laufend nach Freigabe.`
               : "Aktuell in der Google-Play-Prüfung — die Download-Links schalten wir direkt nach der Freigabe frei."}
           </p>
         </div>
 
-        <span className={`badge-chip ${ANY_PLAY_STORE_APP_LIVE ? "acid" : "cyan"}`}>
-          {ANY_PLAY_STORE_APP_LIVE ? "Google Play Live" : "Google Play · Freigabe läuft"}
-        </span>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          <span className={`badge-chip ${ANY_PLAY_STORE_APP_LIVE ? "acid" : "cyan"}`}>
+            {ANY_PLAY_STORE_APP_LIVE ? `${liveCount}× Google Play Live` : "Google Play · Freigabe läuft"}
+          </span>
+          {ANY_PLAY_STORE_APP_LIVE && (
+            <a
+              href={PLAY_STORE_DEVELOPER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline"
+              style={{ padding: "7px 12px", fontSize: "0.74rem" }}
+            >
+              <span>Entwickler-Profil</span>
+              <ArrowUpRight size={13} />
+            </a>
+          )}
+        </div>
       </div>
 
       <div className="grid-3">
         {PLAY_STORE_APPS.map((app) => (
-          <article key={app.id} className="w-card" style={{ justifyContent: "space-between", gap: 12 }}>
+          <article
+            key={app.id}
+            className={`w-card ${app.live ? "featured" : ""}`}
+            style={{ justifyContent: "space-between", gap: 12 }}
+          >
             <div>
               <div
                 style={{

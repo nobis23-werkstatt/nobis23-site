@@ -52,7 +52,22 @@ function playUrl(packageId: string): string {
   return `https://play.google.com/store/apps/details?id=${packageId}`;
 }
 
+export const PLAY_STORE_DEVELOPER_URL =
+  "https://play.google.com/store/apps/dev?id=6373276693450772912";
+
 export const PLAY_STORE_APPS: PlayStoreAppItem[] = [
+  {
+    id: "wonder-engine",
+    name: "Wonder Engine",
+    packageId: "dev.paul1064.wonderengine",
+    category: "Wissen & Audio-Lab",
+    accentTone: "acid",
+    tagline: "Sechs Wissens-Säulen, Alchemie-Simulator, Fokus-Kompass und Psychoakustik-Labor.",
+    highlights: ["Vollständig lokal auf dem Gerät", "Kein Konto, keine Werbung, kein Tracking"],
+    privacyPath: "/privacy-wonder-engine",
+    playStoreUrl: playUrl("dev.paul1064.wonderengine"),
+    live: readAppBoolEnv("VITE_APP_WONDERENGINE_LIVE", true),
+  },
   {
     id: "aetherglas",
     name: "AetherGlas",
@@ -63,7 +78,7 @@ export const PLAY_STORE_APPS: PlayStoreAppItem[] = [
     highlights: ["100 % offline · null Berechtigungen", "Kein Konto, keine Werbung, kein Tracking"],
     privacyPath: "/privacy-aetherglas",
     playStoreUrl: playUrl("dev.paul1064.aetherglas"),
-    live: readAppBoolEnv("VITE_APP_AETHERGLAS_LIVE", PLAY_STORE_LIVE),
+    live: readAppBoolEnv("VITE_APP_AETHERGLAS_LIVE", true),
   },
   {
     id: "taktwerk",
@@ -100,18 +115,6 @@ export const PLAY_STORE_APPS: PlayStoreAppItem[] = [
     privacyPath: "/privacy-kesselmass",
     playStoreUrl: playUrl("dev.paul1064.kesselmass"),
     live: readAppBoolEnv("VITE_APP_KESSELMASS_LIVE", PLAY_STORE_LIVE),
-  },
-  {
-    id: "wonder-engine",
-    name: "Wonder Engine",
-    packageId: "dev.paul1064.wonderengine",
-    category: "Wissen & Audio-Lab",
-    accentTone: "acid",
-    tagline: "Sechs Wissens-Säulen, Alchemie-Simulator, Fokus-Kompass und Psychoakustik-Labor.",
-    highlights: ["Vollständig lokal auf dem Gerät", "Kein Konto, keine Werbung, kein Tracking"],
-    privacyPath: "/privacy-wonder-engine",
-    playStoreUrl: playUrl("dev.paul1064.wonderengine"),
-    live: readAppBoolEnv("VITE_APP_WONDERENGINE_LIVE", true),
   },
   {
     id: "oracle2035",

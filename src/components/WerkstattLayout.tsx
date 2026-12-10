@@ -19,6 +19,12 @@ interface TickerEntry {
 
 const TICKER_ITEMS: TickerEntry[] = [
   {
+    tag: "PLAY STORE",
+    tone: "acid",
+    label: 'Wonder Engine & AetherGlas – Klang & Kunst jetzt live bei Google Play (werbefrei & offline)',
+    href: "/#android-apps",
+  },
+  {
     tag: "RELEASE",
     tone: "acid",
     label: 'NOBIS23 — "Die Rache der Fraktale" (170 BPM Acid / Offbeat Engine aktiv)',
