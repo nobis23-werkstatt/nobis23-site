@@ -27,8 +27,19 @@ export default defineConfig(({ isSsrBuild }) => ({
       name: "clean-mpa-routes",
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
-          if (req.url === "/abo-tilger") req.url = "/abo-tilger/index.html";
-          else if (req.url === "/offensiv-tilger") req.url = "/offensiv-tilger/index.html";
+          if (req.url === "/abo-tilger" || req.url?.startsWith("/abo-tilger?")) {
+            req.url = req.url.replace("/abo-tilger", "/abo-tilger/index.html");
+          } else if (req.url === "/offensiv-tilger" || req.url?.startsWith("/offensiv-tilger?")) {
+            req.url = req.url.replace("/offensiv-tilger", "/offensiv-tilger/index.html");
+          }
+          next();
+        });
+      },
+      configurePreviewServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          if (req.url && /^\/(abo-tilger|offensiv-tilger|plugins|kitchen-buecher|anomalien|impressum|datenschutz|(?:privacy|terms)-[a-z0-9-]+)(?:\?|$)/.test(req.url)) {
+            req.url = req.url.replace(/^\/([^?]+)/, "/$1.html");
+          }
           next();
         });
       },

@@ -41,6 +41,58 @@ function readBoolEnv(key: string, fallback: boolean): boolean {
  */
 export const SHOWCASE_MODE: boolean = readBoolEnv("VITE_SHOWCASE_MODE", true);
 
+/**
+ * GUMROAD-SHOP-SCHALTER (15 Kitchen-Bücher & freigegebene Gumroad-Downloads)
+ * - `true` (Default): Alle 15 Kitchen-Bücher und echte Gumroad-Produkte sind aktiv kaufbar.
+ * - `false` (`VITE_GUMROAD_LIVE=false`): Kauf-Verweise auf der Startseite ausgeblendet.
+ */
+export const GUMROAD_LIVE: boolean = readBoolEnv("VITE_GUMROAD_LIVE", true);
+
+export const GUMROAD_SHOP_URL = "https://nobis23.gumroad.com";
+
+export function isPlaceholderUrl(url: string): boolean {
+  return !url || /PLACEHOLDER_|partner\.example\.com/i.test(url);
+}
+
+export interface FeaturedKitchenBook {
+  id: string;
+  title: string;
+  badge: string;
+  price: string;
+  gumroadUrl: string;
+}
+
+export const FEATURED_KITCHEN_BOOKS: FeaturedKitchenBook[] = [
+  {
+    id: "producer-kitchen",
+    title: "The Producer Kitchen",
+    badge: "★ Einstieg · 23 S.",
+    price: "9 €",
+    gumroadUrl: "https://nobis23.gumroad.com/l/producer-kitchen",
+  },
+  {
+    id: "mix-kitchen",
+    title: "The Mix Kitchen",
+    badge: "★ Mix-Retter",
+    price: "19 €",
+    gumroadUrl: "https://nobis23.gumroad.com/l/mix-kitchen",
+  },
+  {
+    id: "ableton-kitchen",
+    title: "The Ableton Kitchen",
+    badge: "★ Live 12 Praxis",
+    price: "17 €",
+    gumroadUrl: "https://nobis23.gumroad.com/l/ableton-kitchen",
+  },
+  {
+    id: "mother-of-god-kitchen",
+    title: "The Mother of God Kitchen",
+    badge: "★ DE + EN · 65 S.",
+    price: "23 €",
+    gumroadUrl: "https://nobis23.gumroad.com/l/mother-of-god-kitchen",
+  },
+];
+
 export { HOLON_URL, KYBALION_URL, isExternalLabUrl } from "./labs.config";
 
 export interface TrackingParams {

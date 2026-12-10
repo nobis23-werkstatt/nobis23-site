@@ -17,7 +17,9 @@ import { MicroFlowOfferCard } from "../components/MicroFlowOfferCard";
 import { AiLabsShowcaseGrid } from "../components/AiLabsShowcaseGrid";
 import { FINANCIAL_FREEDOM_URL } from "../config/labs.config";
 import { DigitalVaultGrid } from "../components/DigitalVaultGrid";
+import { PlayStoreAppsSection } from "../components/PlayStoreAppsSection";
 import {
+  GUMROAD_LIVE,
   HOLON_URL,
   KYBALION_URL,
   PARTNER_OFFERS,
@@ -103,13 +105,22 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h1>
               <p className="hub-lead">
                 {SHOWCASE_MODE
-                  ? "Hier baue ich Dinge, die du direkt im Browser ausprobieren kannst: Rechner fürs eigene Geld, zwei Experimente zum Lernen und Hören (HOLON und KYBALION), dazu meine Musik und Bilder. Alles kostenlos und ohne Anmeldung."
+                  ? GUMROAD_LIVE
+                    ? "Hier baue ich Werkzeuge, Musik und Bücher aus einem Guss: kostenlose Rechner fürs eigene Geld, Android-Apps, 170-BPM-Acid/Tekno im Browser, meine 15 Kitchen-Rezeptbücher auf Gumroad und dunkle Anime-Artworks."
+                    : "Hier baue ich Dinge, die du direkt im Browser ausprobieren kannst: Rechner fürs eigene Geld, zwei Experimente zum Lernen und Hören (HOLON und KYBALION), dazu meine Musik und Bilder. Alles kostenlos und ohne Anmeldung."
                   : "Präzisions-Software gegen stille Fixkosten, schlüsselfertige B2B-KI-Automatisierung (MicroFlow Suite), kompromisslose 170-BPM-Acid-/DnB-Synthese und kuratierte Cyber-Visuals — gebaut unter einem Dach."}
               </p>
               <div className="hub-cta">
-                <a href="#fintech" className="btn-acid">Rechner öffnen <ArrowRight size={14} /></a>
-                <a href="#b2b-ai" className="btn-outline">Labs ansehen</a>
+                {GUMROAD_LIVE && (
+                  <a href="/kitchen-buecher" className="btn-acid">
+                    15 Kitchen-Bücher (ab 9 €) <ArrowRight size={14} />
+                  </a>
+                )}
+                <a href="#fintech" className={GUMROAD_LIVE ? "btn-cyan" : "btn-acid"}>
+                  Rechner &amp; Apps {!GUMROAD_LIVE && <ArrowRight size={14} />}
+                </a>
                 <a href="#sound-lab" className="btn-outline">Musik hören</a>
+                <a href="#b2b-ai" className="btn-outline">Labs ansehen</a>
               </div>
             </div>
 
@@ -381,14 +392,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <span>{SHOWCASE_MODE ? "Musik anhören" : "Player & Ableton Vault öffnen"}</span>
                   <ArrowRight size={14} />
                 </a>
-                <a href="/plugins" className="btn-outline">
-                  SHIFT23 VST3
-                </a>
-                {!SHOWCASE_MODE && (
-                  <a href="/kitchen-buecher" className="btn-ghost">
+                {(GUMROAD_LIVE || !SHOWCASE_MODE) && (
+                  <a href="/kitchen-buecher" className="btn-cyan">
                     15 Kitchen-Bücher
                   </a>
                 )}
+                <a href="/plugins" className="btn-outline">
+                  SHIFT23 VST3
+                </a>
               </div>
             </article>
 
@@ -556,6 +567,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               </LabLink>
             </div>
           </div>
+
+          <PlayStoreAppsSection />
         </div>
       </section>
 
@@ -595,17 +608,23 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="w-wrap">
           <div className="w-section-head">
             <div>
-              <div className="kicker-line">Musik</div>
-              <h2 className="w-section-title">Meine Musik zum Anhören</h2>
+              <div className="kicker-line">{GUMROAD_LIVE ? "Musik & Kitchen-Shop" : "Musik"}</div>
+              <h2 className="w-section-title">
+                {GUMROAD_LIVE ? "170 BPM Sound-Lab & Kitchen-Bücher" : "Meine Musik zum Anhören"}
+              </h2>
               <p className="w-section-sub">
                 {SHOWCASE_MODE
-                  ? "Aktuelle Tracks von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser anhören. Dazu Hörproben aus meinen Ableton-Racks."
+                  ? GUMROAD_LIVE
+                    ? "Aktuelle Tracks von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser anhören — daneben meine 15 PDF-Rezeptbücher auf Gumroad und Hörproben aus meinen Ableton-Racks."
+                    : "Aktuelle Tracks von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser anhören. Dazu Hörproben aus meinen Ableton-Racks."
                   : "Höre aktuelle Produktionen von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser vor und lade dir die produktionsfertigen Ableton-Racks und Entwickler-Blueprints ohne Umwege herunter."}
               </p>
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              {(GUMROAD_LIVE || !SHOWCASE_MODE) && (
+                <a href="/kitchen-buecher" className="btn-acid">Alle 15 Kitchen-Bücher (ab 9 €) →</a>
+              )}
               <a href="/plugins" className="btn-outline">SHIFT23 VST3 Details →</a>
-              {!SHOWCASE_MODE && <a href="/kitchen-buecher" className="btn-outline">Alle 15 Kitchen-Bücher →</a>}
             </div>
           </div>
 

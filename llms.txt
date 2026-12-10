@@ -1,6 +1,6 @@
 # NOBIS23 Werkstatt
 
-> VST3-Plugins SHIFT23 und SHIFT23 FX für Acid-Tekno, Releases auf Spotify und SoundCloud (Widerspruch23, MentalShift23, NOBIS23), die Open-Source-Tools Triad Forge und Multie und die 15 Kitchen-Bücher.
+> VST3-Plugins SHIFT23 und SHIFT23 FX für Acid-Tekno, Releases auf Spotify und SoundCloud (Widerspruch23, MentalShift23, NOBIS23), kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), die 15 Kitchen-Bücher auf Gumroad und Android-Apps von Paul Solutions.
 
 Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Österreich. Unter den Namen **NOBIS23**, **Widerspruch23** und **MentalShift23** produziert er Underground-, Acid-, Hybrid- und Melodic-Tekno. Die Seite ist auf Deutsch.
 
@@ -25,9 +25,10 @@ Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Österreich. Unte
 - [Enlightenment](https://nobis23.com/audio/songs/enlightenment.mp3): 163 BPM · h-Moll · Acid eine Oktave tiefer, 6:11
 - [Die Stille danach](https://nobis23.com/audio/songs/die-stille-danach.mp3): 162 BPM · d-Moll · ein Satz verhallt in den Drop, 6:25
 
-## Spiel
+## Kostenlose Finanz-Rechner im Browser
 
-- [Portals mit Portal Gun](https://paul1064.github.io/ai-portals/): endloser Flug durch 471 Welten im Browser, kostenlos und ohne Anmeldung. Nicht-kommerzielle Bearbeitung von emollick/ai-portals (Portals von Ethan Mollick, Lizenz CC BY-NC-SA 4.0). Kein Teil des Angebots der Werkstatt, nichts davon wird verkauft.
+- [Abo-Tilger](https://nobis23.com/abo-tilger): Interaktiver Rechner für laufende Abo- und Fixkosten (Streaming, Mobilfunk, Software, Strom/Internet) direkt im Browser ohne Anmeldung.
+- [Offensiv-Tilger](https://nobis23.com/offensiv-tilger): Visueller Tilgungs-Simulator für Schneeball- vs. Lawinen-Methode direkt im Browser.
 
 ## Open Source & Live-Web-Tools
 
@@ -41,29 +42,35 @@ Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Österreich. Unte
 
 - [Berichte über Anomalien](https://nobis23.com/anomalien): 6 Dossiers über Psychoakustik (41,2-Hz-Missing-Fundamental, Shepard-Risset-Glissando), reale Physik (Hessdalen-Tal-Plasma, 1420-MHz-Wasserstoff-Maser) sowie KI- und 3D-Gleitkomma-Anomalien, inklusive WebAudio-Hörtests und [RSS-Feed](https://nobis23.com/anomalien.xml).
 
-## Kitchen-Bücher (PDF, bald erhältlich)
+## Kitchen-Bücher (PDF, Gumroad)
 
-Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minuten umgesetzt. Kein Abo. Der Verkauf startet erst später; die Preise sind vorläufig.
+Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minuten umgesetzt. Kein Abo. Direktkauf und PDF-Download über Gumroad (Preise exkl. USt., Gumroad als Merchant of Record):
 
-- [The Producer Kitchen](https://nobis23.com/kitchen-buecher): KI- & Workflow-Rezepte für Musikproduzenten · 23 Seiten · 9 €
-- [The Mix Kitchen](https://nobis23.com/kitchen-buecher): EQ-, Kompressor- & Raum-Rezepte für klare, druckvolle Mixe · 15 Seiten · 19 €
-- [The Mother of God Kitchen](https://nobis23.com/kitchen-buecher): Hotkeys, Terminal & KI-Agenten · 65 Seiten · Deutsch + Englisch · 23 €
-- [The Ableton Kitchen](https://nobis23.com/kitchen-buecher): Racks, Makros, Resampling & Arbeitsweise für Live 12 · 21 Seiten · 17 €
-- [The God-Mode Kitchen](https://nobis23.com/kitchen-buecher): Hotkeys, Terminal & Multi-KI für Windows + Linux · 42 Seiten · 16,99 €
-- [The Suno Kitchen](https://nobis23.com/kitchen-buecher): Prompt-, Struktur- & Workflow-Rezepte für KI-Musik · 17 Seiten · 15 €
-- [The Sound Design Kitchen](https://nobis23.com/kitchen-buecher): Synth-Rezepte für Kick, Bass, Pad, Stab & Effekte · 17 Seiten · 19 €
-- [The Arrangement Kitchen](https://nobis23.com/kitchen-buecher): Vom 8-Takt-Loop zum fertigen Track · 16 Seiten · 17 €
-- [The Mastering Kitchen](https://nobis23.com/kitchen-buecher): Lautheit, LUFS & release-fertige Master im Heimstudio · 14 Seiten · 19 €
-- [The Release Kitchen](https://nobis23.com/kitchen-buecher): Vom fertigen Master zum Release auf allen Plattformen · 15 Seiten · 15 €
-- [The REAPER Kitchen](https://nobis23.com/kitchen-buecher): Einrichten, Aktionen, Vorlagen & Skripte · 19 Seiten · 17 €
-- [The Script Kitchen](https://nobis23.com/kitchen-buecher): 8 fertige Python-Skripte fürs Studio · 21 Seiten · 19 €
-- [The Prompt Kitchen](https://nobis23.com/kitchen-buecher): 60 Prompt-Rezepte für Arbeit, Lernen & kreative Projekte · 22 Seiten · 12 €
-- [The Linux Studio Kitchen](https://nobis23.com/kitchen-buecher): Musik produzieren unter Linux – von PipeWire bis Windows-Plugins · 23 Seiten · 15 €
-- [The Finish Kitchen](https://nobis23.com/kitchen-buecher): Routinen gegen den Ordner voller Skizzen · 17 Seiten · 10 €
+- [The Producer Kitchen](https://nobis23.gumroad.com/l/producer-kitchen): KI- & Workflow-Rezepte für Musikproduzenten · 23 Seiten · 9 €
+- [The Mix Kitchen](https://nobis23.gumroad.com/l/mix-kitchen): EQ-, Kompressor- & Raum-Rezepte für klare, druckvolle Mixe · 15 Seiten · 19 €
+- [The Mother of God Kitchen](https://nobis23.gumroad.com/l/mother-of-god-kitchen): Hotkeys, Terminal & KI-Agenten · 65 Seiten · Deutsch + Englisch · 23 €
+- [The Ableton Kitchen](https://nobis23.gumroad.com/l/ableton-kitchen): Racks, Makros, Resampling & Arbeitsweise für Live 12 · 21 Seiten · 17 €
+- [The God-Mode Kitchen](https://nobis23.gumroad.com/l/god-mode-kitchen): Hotkeys, Terminal & Multi-KI für Windows + Linux · 42 Seiten · 16,99 €
+- [The Suno Kitchen](https://nobis23.gumroad.com/l/suno-kitchen): Prompt-, Struktur- & Workflow-Rezepte für KI-Musik · 17 Seiten · 15 €
+- [The Sound Design Kitchen](https://nobis23.gumroad.com/l/sound-design-kitchen): Synth-Rezepte für Kick, Bass, Pad, Stab & Effekte · 17 Seiten · 19 €
+- [The Arrangement Kitchen](https://nobis23.gumroad.com/l/arrangement-kitchen): Vom 8-Takt-Loop zum fertigen Track · 16 Seiten · 17 €
+- [The Mastering Kitchen](https://nobis23.gumroad.com/l/mastering-kitchen): Lautheit, LUFS & release-fertige Master im Heimstudio · 14 Seiten · 19 €
+- [The Release Kitchen](https://nobis23.gumroad.com/l/release-kitchen): Vom fertigen Master zum Release auf allen Plattformen · 15 Seiten · 15 €
+- [The REAPER Kitchen](https://nobis23.gumroad.com/l/reaper-kitchen): Einrichten, Aktionen, Vorlagen & Skripte · 19 Seiten · 17 €
+- [The Script Kitchen](https://nobis23.gumroad.com/l/script-kitchen): 8 fertige Python-Skripte fürs Studio · 21 Seiten · 19 €
+- [The Prompt Kitchen](https://nobis23.gumroad.com/l/prompt-kitchen): 60 Prompt-Rezepte für Arbeit, Lernen & kreative Projekte · 22 Seiten · 12 €
+- [The Linux Studio Kitchen](https://nobis23.gumroad.com/l/linux-studio-kitchen): Musik produzieren unter Linux – von PipeWire bis Windows-Plugins · 23 Seiten · 15 €
+- [The Finish Kitchen](https://nobis23.gumroad.com/l/finish-kitchen): Routinen gegen den Ordner voller Skizzen · 17 Seiten · 10 €
+
+## Android-Apps (Paul Solutions · Google Play)
+
+- TaktWerk (`dev.paul1064.taktwerk`), OrbitPuls (`dev.paul1064.orbitpuls`), KesselMaß (`dev.paul1064.kesselmass`), Wonder Engine (`dev.paul1064.wonderengine`), ORACLE 2035 (`dev.paul1064.oracle2035`), agyHQ (`dev.paul1064.agyhq`) — werbefrei und ohne Tracking, Rechtsseiten unter https://nobis23.com/datenschutz.
 
 ## Links
 
 - Werkstatt & Katalog: https://nobis23.com/
+- Gumroad-Shop: https://nobis23.gumroad.com
+- Kitchen-Bücher Übersicht & Leseprobe: https://nobis23.com/kitchen-buecher
 - Spotify (Widerspruch23): https://open.spotify.com/artist/7at12xzRatvgeR29oi60it
 - Spotify (MentalShift23): https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3
 - SoundCloud (NOBIS23): https://soundcloud.com/nobis23
@@ -72,8 +79,9 @@ Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minut
 
 ## Seiten
 
-- [Startseite](https://nobis23.com/): Überblick über Musik, Plugins, Tools und Bücher
+- [Startseite](https://nobis23.com/): Überblick über Rechner, Musik, Plugins, Kitchen-Bücher und Bilder
+- [Abo-Tilger](https://nobis23.com/abo-tilger): Kostenloser Abo- & Fixkosten-Rechner im Browser
+- [Offensiv-Tilger](https://nobis23.com/offensiv-tilger): Visueller Schulden-Tilgungsrechner (Lawine vs. Schneeball)
 - [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Plugins mit allen Hörproben, Screenshots und vier Tracks
-- [Kitchen-Bücher](https://nobis23.com/kitchen-buecher): alle 15 PDF-Rezeptbücher mit Preisen, bald erhältlich
-- [Portal Gun](https://nobis23.com/portal-gun): kostenloses Browser-Spiel durch 471 Welten, nicht-kommerzielle Bearbeitung von emollick/ai-portals (CC BY-NC-SA 4.0)
+- [Kitchen-Bücher](https://nobis23.com/kitchen-buecher): alle 15 PDF-Rezeptbücher ab 9 € mit Leseprobe und Direktkauf über Gumroad
 - [Anomalien](https://nobis23.com/anomalien): Berichte über Grenzphänomene aus Akustik, Physik und KI

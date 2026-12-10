@@ -3,6 +3,8 @@ import { LabLink } from "./LabLink";
 import { Menu, X, Radio, ArrowUpRight } from "lucide-react";
 import type { RouteKey } from "../seo/meta";
 import {
+  GUMROAD_LIVE,
+  GUMROAD_SHOP_URL,
   HOLON_URL,
   KYBALION_URL,
   SHOWCASE_MODE,
@@ -37,10 +39,12 @@ const TICKER_ITEMS: TickerEntry[] = [
     href: "/#b2b-ai",
   },
   {
-    tag: "VAULT",
+    tag: GUMROAD_LIVE ? "SHOP LIVE" : "VAULT",
     tone: "magenta",
-    label: "170 BPM Acid & Offbeat Bassline Rack (Ableton Live 12) + Modular Agent Blueprint",
-    href: "/#digital-vault",
+    label: GUMROAD_LIVE
+      ? "Alle 15 Kitchen-Bücher (Mix, Mastering, Ableton, Suno & KI) ab 9 € als PDF auf Gumroad"
+      : "170 BPM Acid & Offbeat Bassline Rack (Ableton Live 12) + Modular Agent Blueprint",
+    href: GUMROAD_LIVE ? "/kitchen-buecher" : "/#digital-vault",
   },
   {
     tag: "CATALOG",
@@ -296,10 +300,11 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             </div>
 
             <div className="w-footer-col">
-              <h3>{SHOWCASE_MODE ? "Rechner & Labs" : "[01–02] FinTech & AI"}</h3>
+              <h3>{SHOWCASE_MODE ? "Rechner, Apps & Labs" : "[01–02] FinTech & AI"}</h3>
               <ul>
                 <li><a href="/abo-tilger">Abo-Tilger</a></li>
                 <li><a href="/offensiv-tilger">Offensiv-Tilger</a></li>
+                <li><a href="/#android-apps">Android-Apps (Paul Solutions)</a></li>
                 {SHOWCASE_MODE ? (
                   <>
                     <li>
@@ -327,11 +332,18 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             </div>
 
             <div className="w-footer-col">
-              <h3>Musik &amp; Bilder</h3>
+              <h3>{GUMROAD_LIVE ? "Musik, Bücher & Bilder" : "Musik & Bilder"}</h3>
               <ul>
+                <li><a href="/kitchen-buecher">Die 15 Kitchen-Bücher (Shop)</a></li>
+                {GUMROAD_LIVE && (
+                  <li>
+                    <a href={GUMROAD_SHOP_URL} target="_blank" rel="noopener noreferrer">
+                      Gumroad-Shop (Sofort-Downloads)
+                    </a>
+                  </li>
+                )}
                 <li><a href="/#sound-lab">170 BPM Acid &amp; Ableton Lab</a></li>
                 <li><a href="/plugins">SHIFT23 &amp; SHIFT23 FX (VST3)</a></li>
-                <li><a href="/kitchen-buecher">Die 15 Kitchen-Bücher</a></li>
                 <li><a href="/#visual-lab">Visual Lab Anime-Galerie</a></li>
                 <li><a href="/anomalien">Feldlabor Anomalien</a></li>
               </ul>
@@ -366,9 +378,11 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
           >
             <span>© 2026 NOBIS23 Werkstatt</span>
             <span>
-              {SHOWCASE_MODE
-                ? "Privates Portfolio · kein Verkaufsangebot"
-                : "OFFENLEGUNG: PARTNER- & CHECKOUT-LINKS SIND TRANSPARENT GEKENNZEICHNET"}
+              {!SHOWCASE_MODE
+                ? "OFFENLEGUNG: PARTNER- & CHECKOUT-LINKS SIND TRANSPARENT GEKENNZEICHNET"
+                : GUMROAD_LIVE
+                  ? "VERKAUF DER KITCHEN-BÜCHER ÜBER GUMROAD (MERCHANT OF RECORD)"
+                  : "Privates Portfolio · kein Verkaufsangebot"}
             </span>
           </div>
         </div>

@@ -2,8 +2,12 @@ import React, { useRef, useState } from "react";
 import { Play, Pause, ShoppingBag, Check, Terminal, Volume2, ArrowUpRight, Layers } from "lucide-react";
 import {
   DIGITAL_VAULT_PRODUCTS,
+  FEATURED_KITCHEN_BOOKS,
+  GUMROAD_LIVE,
+  GUMROAD_SHOP_URL,
   SHOWCASE_MODE,
   buildMonetizedUrl,
+  isPlaceholderUrl,
   type DigitalVaultProduct,
 } from "../config/monetization.config";
 
@@ -106,24 +110,121 @@ export const DigitalVaultGrid: React.FC = () => {
         onEnded={() => setPlayingSrc(null)}
       />
 
+      {GUMROAD_LIVE && (
+        <article className="w-card featured" style={{ gap: 13 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <span className="badge-chip acid">GUMROAD SHOP LIVE · 15 PDF-REZEPTBÜCHER</span>
+            <span
+              className="font-mono"
+              style={{
+                padding: "5px 11px",
+                borderRadius: 6,
+                background: "var(--acid)",
+                color: "#050608",
+                fontWeight: 700,
+                fontSize: "0.88rem",
+              }}
+            >
+              ab 9 €
+            </span>
+          </div>
+
+          <div>
+            <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--dim)" }}>
+              KITCHEN-SERIE // PDF · DEUTSCH · KEIN ABO
+            </div>
+            <h3 className="font-display" style={{ fontSize: "1.7rem", marginTop: 2 }}>
+              Die 15 Kitchen-Bücher: Mix, Mastering, Ableton, Suno &amp; KI
+            </h3>
+            <p style={{ color: "var(--muted)", fontSize: "0.89rem", marginTop: 5 }}>
+              Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minuten im Studio oder Terminal umgesetzt. Sofort-Download als PDF über Gumroad.
+            </p>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 8 }}>
+            {FEATURED_KITCHEN_BOOKS.map((book) => (
+              <a
+                key={book.id}
+                href={book.gumroadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "10px 12px",
+                  background: "#06080c",
+                  border: "1px solid var(--line-strong)",
+                  borderRadius: "var(--radius-sm)",
+                  textDecoration: "none",
+                  color: "var(--text)",
+                }}
+              >
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: "0.84rem" }}>{book.title}</div>
+                  <div className="font-mono" style={{ fontSize: "0.66rem", color: "var(--muted)", marginTop: 2 }}>
+                    {book.badge}
+                  </div>
+                </div>
+                <span className="font-mono" style={{ color: "var(--acid)", fontWeight: 700, fontSize: "0.82rem", whiteSpace: "nowrap" }}>
+                  {book.price} →
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <p className="font-mono" style={{ fontSize: "0.68rem", color: "var(--dim)", lineHeight: 1.5 }}>
+            Hinweis zu den Preisen: Verkauf und Bezahlung laufen über Gumroad („Merchant of Record“). Preise verstehen sich ohne USt.; die USt. deines Landes kommt an der Gumroad-Kasse dazu.
+          </p>
+
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 10,
+              flexWrap: "wrap",
+              paddingTop: 10,
+              borderTop: "1px solid var(--line)",
+            }}
+          >
+            <a href="/kitchen-buecher" className="btn-acid">
+              <ShoppingBag size={14} />
+              <span>Alle 15 Bücher &amp; Leseprobe →</span>
+            </a>
+            <a
+              href={GUMROAD_SHOP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline"
+            >
+              <span>Gumroad-Shop</span>
+              <ArrowUpRight size={14} />
+            </a>
+          </div>
+        </article>
+      )}
+
       {DIGITAL_VAULT_PRODUCTS.map((product, index) => {
+        const productBuyable = !SHOWCASE_MODE && !isPlaceholderUrl(product.checkoutUrl);
         const checkoutHref = buildMonetizedUrl(product.checkoutUrl, {
           campaign: "digital_vault",
           content: product.id,
         });
-        const featureItems = SHOWCASE_MODE ? product.showcaseFeatures : product.features;
+        const featureItems = productBuyable ? product.features : product.showcaseFeatures;
 
         return (
           <article
             key={product.id}
-            className={`w-card ${index === 0 ? "featured" : ""}`}
+            className={`w-card ${!GUMROAD_LIVE && index === 0 ? "featured" : ""}`}
             style={{ gap: 13 }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <span className={`badge-chip ${index === 0 ? "acid" : "cyan"}`}>
                 {product.categoryBadge}
               </span>
-              {SHOWCASE_MODE ? (
+              {!productBuyable ? (
                 <span className="badge-chip">
                   <Layers size={11} />
                   <span>{product.showcaseStatusBadge}</span>
@@ -147,7 +248,7 @@ export const DigitalVaultGrid: React.FC = () => {
 
             <div>
               <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--dim)" }}>
-                {SHOWCASE_MODE ? `Einblick ${index + 1}` : product.code}
+                {!productBuyable ? `Einblick ${index + 1}` : product.code}
               </div>
               <h3 className="font-display" style={{ fontSize: "1.6rem", marginTop: 2 }}>
                 {product.title}
@@ -180,9 +281,9 @@ export const DigitalVaultGrid: React.FC = () => {
               }}
             >
               <span className="font-mono" style={{ fontSize: "0.69rem", color: "var(--muted)" }}>
-                {SHOWCASE_MODE ? product.showcaseFooterNote : product.licenseNote}
+                {!productBuyable ? product.showcaseFooterNote : product.licenseNote}
               </span>
-              {!SHOWCASE_MODE && (
+              {productBuyable && (
                 <a
                   href={checkoutHref}
                   target="_blank"

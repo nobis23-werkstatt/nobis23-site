@@ -47,17 +47,26 @@ async function run() {
   const { renderRoute, ROUTES_TO_PRERENDER } = await import(ssrEntryUrl);
 
   for (const route of ROUTES_TO_PRERENDER) {
-    const relHtml = route === "/" ? "index.html" : `${route.replace(/^\//, "")}/index.html`;
-    const targetPath = join(distDir, relHtml);
-    if (!existsSync(targetPath)) continue;
+    const cleanSlug = route.replace(/^\//, "");
+    const relHtml = route === "/" ? "index.html" : `${cleanSlug}/index.html`;
+    const sourcePath = join(distDir, relHtml);
+    if (!existsSync(sourcePath)) continue;
 
-    let html = readFileSync(targetPath, "utf8");
+    let html = readFileSync(sourcePath, "utf8");
     const { appHtml, headHtml } = renderRoute(route);
 
     html = html.replace("<!--SEO_HEAD-->", headHtml);
     html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
-    mkdirSync(dirname(targetPath), { recursive: true });
-    writeFileSync(targetPath, html, "utf8");
+
+    if (route === "/") {
+      writeFileSync(sourcePath, html, "utf8");
+    } else {
+      // Write flat <slug>.html and remove <slug>/index.html directory so Netlify serves
+      // /<slug> directly with HTTP 200 OK (matching canonical & sitemap) instead of 301 -> /<slug>/
+      const flatTargetPath = join(distDir, `${cleanSlug}.html`);
+      writeFileSync(flatTargetPath, html, "utf8");
+      rmSync(join(distDir, cleanSlug), { recursive: true, force: true });
+    }
   }
 
   for (const dir of STATIC_DIRS) {

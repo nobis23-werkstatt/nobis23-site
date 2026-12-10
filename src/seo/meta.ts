@@ -1,4 +1,4 @@
-import { SHOWCASE_MODE } from "../config/monetization.config";
+import { GUMROAD_LIVE, SHOWCASE_MODE } from "../config/monetization.config";
 
 export type RouteKey = "/" | "/abo-tilger" | "/offensiv-tilger";
 
@@ -17,17 +17,25 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
   "/": {
     route: "/",
     title: SHOWCASE_MODE
-      ? "NOBIS23 Werkstatt | Rechner, Labs, Musik & Bilder"
+      ? GUMROAD_LIVE
+        ? "NOBIS23 Werkstatt | Kitchen-Bücher, Rechner, 170 BPM Tekno & Apps"
+        : "NOBIS23 Werkstatt | Rechner, Labs, Musik & Bilder"
       : "NOBIS23 Werkstatt | FinTech Apps, MicroFlow AI, 170 BPM Acid Lab & Visuals",
     description: SHOWCASE_MODE
-      ? "Die Werkstatt von NOBIS23: kostenlose Rechner fürs eigene Geld, zwei Experimente zum Ausprobieren (HOLON und KYBALION), Musik mit 170 BPM und Bilder. Alles direkt im Browser, ohne Anmeldung."
+      ? GUMROAD_LIVE
+        ? "Die Werkstatt von NOBIS23: 15 PDF-Rezeptbücher für Mix, Mastering, Ableton & KI auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), Android-Apps, 170-BPM-Acid-Tekno und Artworks."
+        : "Die Werkstatt von NOBIS23: kostenlose Rechner fürs eigene Geld, zwei Experimente zum Ausprobieren (HOLON und KYBALION), Musik mit 170 BPM und Bilder. Alles direkt im Browser, ohne Anmeldung."
       : "NOBIS23 Werkstatt — Digital-Atelier für FinTech-Tools (Abo-Tilger & Offensiv-Tilger), B2B KI-Automatisierung (MicroFlow Suite), 170 BPM Acid Techno / DnB & Ableton Racks sowie Anime-Visuals.",
     canonical: "https://nobis23.com/",
     ogTitle: SHOWCASE_MODE
-      ? "NOBIS23 Werkstatt | Rechner, Labs, Musik & Bilder"
+      ? GUMROAD_LIVE
+        ? "NOBIS23 Werkstatt | Kitchen-Bücher, Rechner, 170 BPM Tekno & Apps"
+        : "NOBIS23 Werkstatt | Rechner, Labs, Musik & Bilder"
       : "NOBIS23 Werkstatt | Digital-Atelier für FinTech, AI Workflows & 170 BPM Acid Lab",
     ogDescription: SHOWCASE_MODE
-      ? "Rechner fürs eigene Geld, zwei Experimente zum Ausprobieren, Musik mit 170 BPM und Bilder. Kostenlos und ohne Anmeldung."
+      ? GUMROAD_LIVE
+        ? "15 Kitchen-Bücher auf Gumroad, kostenlose Finanz-Rechner im Browser, Android-Apps, Musik mit 170 BPM und Bilder."
+        : "Rechner fürs eigene Geld, zwei Experimente zum Ausprobieren, Musik mit 170 BPM und Bilder. Kostenlos und ohne Anmeldung."
       : "Vier Werkstatt-Sektoren unter einem Dach: FinTech PWAs (/abo-tilger & /offensiv-tilger), MicroFlow B2B AI-Automation, Sound & Ableton Lab (NOBIS23 / Mind Shift / MentalShift23) und Visual Lab.",
     ogImage: "https://nobis23.com/og-image.png",
     jsonLd: {
