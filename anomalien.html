@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anomalien-Archiv: Psychoakustik, Physik &amp; KI-Dossiers | NOBIS23 Werkstatt</title>
-<meta name="description" content="6 dokumentierte Dossiers mit WebAudio-Hörlabor: 41,2-Hz-Missing-Fundamental, Hessdalen-Tal-Plasma, Shepard-Risset-Glissando, IEEE-754-Gleitkomma-Grenze und 6EQUJ5-Wasserstoff-Maser.">
+<title>Anomalien-Archiv: Akustik, Physik &amp; KI-Dossiers | NOBIS23</title>
+<meta name="description" content="6 Dossiers mit WebAudio-Hörlabor: 41,2-Hz-Geisterbass, Hessdalen-Tal-Plasma, Shepard-Risset-Glissando, Float32-Grenze &amp; 1420-MHz-Wasserstoff-Maser.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://nobis23.com/anomalien">
 <link rel="alternate" hreflang="de" href="https://nobis23.com/anomalien">
@@ -13,8 +13,10 @@
 
 <link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/SpaceMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#050608">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -68,7 +70,12 @@
       "@id": "https://nobis23.com/#organization",
       "name": "NOBIS23 Werkstatt",
       "url": "https://nobis23.com/",
-      "logo": "https://nobis23.com/apple-touch-icon.png"
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://nobis23.com/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      }
     },
     {
       "@type": "Blog",
@@ -146,33 +153,9 @@
 @font-face{font-family:"Space Mono";src:url(/fonts/SpaceMono-Regular.woff2) format("woff2"),url(/fonts/SpaceMono-Regular.ttf) format("truetype");font-display:swap}
 @font-face{font-family:"Space Mono";src:url(/fonts/SpaceMono-Bold.woff2) format("woff2"),url(/fonts/SpaceMono-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
 :root{
-  --bg:#050505;--panel:#0e0e0e;--panel2:#131313;--line:#262626;--text:#f4f4f4;--dim:#9a9a9a;
-  --spectrum:linear-gradient(90deg,#ff453a,#ff9f0a,#ffd60a,#a8e05f,#32d7c8,#0a84ff,#bf5af2);
-  --red:#ff3b30;--cyan:#32d7c8;--amber:#ffd60a;--violet:#bf5af2;
+  --panel2:#131822;
+  --red:#ff3b30;--violet:#bf5af2;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Archivo,system-ui,sans-serif;line-height:1.6;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-a{color:inherit}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;padding:12px 18px;background:#fff;color:#000;font-family:"Space Mono",monospace;font-weight:700;font-size:.78rem;text-transform:uppercase;text-decoration:none}
-.skip-link:focus{left:12px;top:12px}
-.mono{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-.stripes{height:12px;background:repeating-linear-gradient(-45deg,#fff 0 6px,transparent 6px 12px)}
-.spectrum{height:4px;background:var(--spectrum)}
-
-/* Nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{font-family:Anton;font-size:1.6rem;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.spiral{width:30px;height:30px;border-radius:50%;background:repeating-radial-gradient(circle,#fff 0 3px,#000 3px 6px)}
-nav ul{list-style:none;display:flex;gap:24px;align-items:center}
-nav a.mono{text-decoration:none;color:var(--dim)}
-nav a.mono:hover,nav a.mono.active{color:var(--text)}
-.nav-actions{display:flex;align-items:center;gap:12px}
-.nav-toggle{display:none;padding:8px 12px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-family:"Space Mono",monospace;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;user-select:none}
-.nav-toggle:hover{border-color:#fff}
 .dot-red{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;box-shadow:0 0 10px var(--red);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
@@ -195,7 +178,7 @@ nav a.mono:hover,nav a.mono.active{color:var(--text)}
 .telemetry .v.red{color:var(--red)}
 
 /* Controls */
-.controls{padding:28px 0;border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:15;background:rgba(5,5,5,.94);backdrop-filter:blur(8px)}
+.controls{padding:24px 0;border-bottom:1px solid var(--line);position:sticky;top:68px;z-index:15;background:rgba(5,6,8,.92);backdrop-filter:blur(10px)}
 .ctrl-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .fbtn{padding:9px 14px;border:1px solid var(--line);background:var(--panel);color:var(--dim);cursor:pointer;font-family:"Space Mono",monospace;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;transition:.15s;user-select:none}
@@ -265,17 +248,7 @@ canvas.scope{width:100%;height:54px;background:#030303;border:1px solid #1d1d1d;
 .out-pre{margin-top:18px;padding:16px;background:#030303;border:1px solid var(--line);font-family:"Space Mono",monospace;font-size:.76rem;color:#cfcfcf;overflow-x:auto;white-space:pre-wrap;display:none}
 .draft-status{margin-top:12px;color:var(--dim);font-size:.72rem}
 
-footer{border-top:1px solid var(--line);padding:52px 0 40px;color:var(--dim)}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer a{color:var(--text);text-decoration:none;margin-right:18px}
-footer a:hover{text-decoration:underline}
-
 @media (max-width:900px){
-  .nav-toggle{display:inline-flex;align-items:center}
-  nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(5,5,5,.98);border-bottom:1px solid var(--line);padding:8px 24px 16px}
-  nav ul.open{display:flex}
-  nav ul a.mono{display:block;padding:10px 0;border-bottom:1px solid #181818}
-  nav ul li:last-child a.mono{border-bottom:0}
   .telemetry{grid-template-columns:repeat(2,1fr)}
   .telemetry > div:nth-child(2){border-right:0}
   .telemetry > div:nth-child(1),.telemetry > div:nth-child(2){border-bottom:1px solid var(--line)}
@@ -289,21 +262,31 @@ footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
 
-<nav aria-label="Hauptnavigation">
-  <div class="wrap">
-    <a class="logo" href="/"><span class="spiral" aria-hidden="true"></span>NOBIS23</a>
-    <ul id="nav-menu">
-      <li><a class="mono" href="/abo-tilger">Rechner</a></li>
-      <li><a class="mono" href="/#android-apps">Apps</a></li>
-      <li><a class="mono" href="/plugins">Plugins</a></li>
-      <li><a class="mono active" href="/anomalien" aria-current="page"><span class="dot-red" aria-hidden="true"></span>Anomalien</a></li>
-      <li><a class="mono" href="/kitchen-buecher">Kitchen-Bücher</a></li>
+<nav class="w-nav" aria-label="Hauptnavigation">
+  <div class="w-wrap w-nav-bar">
+    <div class="w-nav-left">
+      <a class="w-brand" href="/" aria-label="NOBIS23 Werkstatt Startseite">
+        <span class="w-brand-mark" aria-hidden="true"></span>
+        <span>NOBIS23</span>
+        <span class="w-brand-sub">WERKSTATT</span>
+      </a>
+    </div>
+    <ul id="nav-menu" class="w-nav-dock">
+      <li><a class="w-nav-link" href="/#code">Portals &amp; Code</a></li>
+      <li><a class="w-nav-link" href="/abo-tilger">Rechner</a></li>
+      <li><a class="w-nav-link" href="/#android-apps">Apps</a></li>
+      <li><a class="w-nav-link" href="/#sound-lab">Musik</a></li>
+      <li><a class="w-nav-link" href="/plugins">Plugins</a></li>
+      <li><a class="w-nav-link active" href="/anomalien" aria-current="page"><span class="dot-red" aria-hidden="true"></span>Anomalien</a></li>
+      <li><a class="w-nav-link" href="/#visual-lab">Bilder &amp; Labs</a></li>
+      <li class="w-nav-mobile-cta"><a class="btn cyan" href="https://paul1064.github.io/ai-portals/" target="_blank" rel="noopener">AI-Portals (471 Welten) ↗</a></li>
+      <li class="w-nav-mobile-cta"><a class="w-nav-cta" href="/kitchen-buecher">15 Kitchen-Bücher (Shop) →</a></li>
     </ul>
-    <div class="nav-actions">
-      <a class="mono" href="/" style="text-decoration:none;color:#cfcfcf">← Werkstatt</a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menü ☰</button>
+    <div class="w-nav-right">
+      <a class="w-nav-cta w-nav-desktop-cta" href="/kitchen-buecher"><span>Kitchen-Bücher</span><span aria-hidden="true">→</span></a>
+      <button type="button" class="w-mobile-btn" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menü ☰</button>
     </div>
   </div>
 </nav>
@@ -649,22 +632,54 @@ footer a:hover{text-decoration:underline}
 </section>
 
 <div class="spectrum"></div>
-<footer>
-  <div class="wrap">
-    <div>
-      <div class="logo" style="margin-bottom:10px"><span class="spiral"></span>NOBIS23</div>
-      <div class="mono">Die Werkstatt · Anomalien-Archiv · Österreich</div>
+<footer class="w-footer">
+  <div class="w-wrap">
+    <div class="w-footer-grid">
+      <div>
+        <a href="/" class="w-brand" style="margin-bottom:10px">
+          <span class="w-brand-mark" aria-hidden="true"></span>
+          <span>NOBIS23</span>
+          <span class="w-brand-sub">WERKSTATT</span>
+        </a>
+        <p style="color:var(--muted);font-size:.88rem;max-width:320px">Werkstatt aus Tirol: spielbare 3D-Welten &amp; Open-Source-Code auf GitHub, kostenlose Finanz-Rechner, werbefreie Android-Apps, 170-BPM-Tekno und die 15 Kitchen-Bücher.</p>
+        <div class="mono" style="font-size:.72rem;color:var(--dim);margin-top:14px;text-transform:none;letter-spacing:0">Paul Feichtinger · Tirol, Österreich · <a href="mailto:mintpaul93@gmail.com" style="color:var(--muted)">mintpaul93@gmail.com</a></div>
+      </div>
+      <div class="w-footer-col">
+        <h3>Portals &amp; GitHub</h3>
+        <ul>
+          <li><a href="https://paul1064.github.io/ai-portals/" target="_blank" rel="noopener">AI-Portals (471 Welten 3D)</a></li>
+          <li><a href="https://paul1064.github.io/ai-portals/?pkm=1" target="_blank" rel="noopener">AI-Portals 2D (?pkm=1)</a></li>
+          <li><a href="/portal-gun">AI-Portals Details &amp; Video</a></li>
+          <li><a href="/#code">Alle Open-Source-Repos</a></li>
+          <li><a href="https://github.com/paul1064" target="_blank" rel="noopener">GitHub (@paul1064)</a></li>
+          <li><a href="https://nobis23-werkstatt.github.io/si-algo/" target="_blank" rel="noopener">5D Triad Forge v4.0</a></li>
+        </ul>
+      </div>
+      <div class="w-footer-col">
+        <h3>Shop, Rechner &amp; Apps</h3>
+        <ul>
+          <li><a href="/kitchen-buecher">Die 15 Kitchen-Bücher (ab 9 €)</a></li>
+          <li><a href="https://nobis23.gumroad.com" target="_blank" rel="noopener">Gumroad-Shop (PDF-Downloads)</a></li>
+          <li><a href="/abo-tilger">Abo-Tilger (Fixkosten-Rechner)</a></li>
+          <li><a href="/offensiv-tilger">Offensiv-Tilger (Schulden-Rechner)</a></li>
+          <li><a href="/#android-apps">Android-Apps (Google Play)</a></li>
+        </ul>
+      </div>
+      <div class="w-footer-col">
+        <h3>Musik, Wissen &amp; Recht</h3>
+        <ul>
+          <li><a href="/#sound-lab">170 BPM Acid &amp; Sound-Lab</a></li>
+          <li><a href="/plugins">SHIFT23 &amp; SHIFT23 FX (VST3)</a></li>
+          <li><a href="/anomalien.xml">Anomalien RSS-Feed (XML)</a></li>
+          <li><a href="https://soundcloud.com/nobis23" target="_blank" rel="noopener">SoundCloud (NOBIS23)</a></li>
+          <li><a href="https://open.spotify.com/artist/7at12xzRatvgeR29oi60it" target="_blank" rel="noopener">Spotify (Widerspruch23)</a></li>
+          <li><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <a href="/">Startseite</a>
-      <a href="/kitchen-buecher">Kitchen-Bücher</a>
-      <a href="/abo-tilger">Abo-Tilger</a>
-      <a href="/offensiv-tilger">Offensiv-Tilger</a>
-      <a href="/#android-apps">Android-Apps</a>
-      <a href="/plugins">SHIFT23 Plugins</a>
-      <a href="/anomalien.xml">RSS-Feed</a>
-      <a href="/impressum">Impressum</a>
-      <a href="/datenschutz">Datenschutz</a>
+    <div class="w-footer-bottom">
+      <span>© 2026 NOBIS23 Werkstatt · Paul Feichtinger</span>
+      <span>FELDLABOR ANOMALIEN · 6 DOSSIERS &amp; WEBAUDIO-HÖRLABOR</span>
     </div>
   </div>
 </footer>

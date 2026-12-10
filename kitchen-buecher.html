@@ -11,9 +11,10 @@
 <link rel="alternate" hreflang="x-default" href="https://nobis23.com/kitchen-buecher">
 <link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/SpaceMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#050608">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,6 +25,7 @@
 <meta property="og:title" content="Kitchen-Bücher: Mix, Mastering, Ableton &amp; KI als PDF | NOBIS23">
 <meta property="og:description" content="15 kompakte PDF-Rezeptbücher auf Deutsch: Mix, Mastering, Sound Design, Arrangement, Ableton, REAPER, Linux, Suno und KI-Prompts. Ab 9 €, als PDF-Download, kein Abo.">
 <meta property="og:image" content="https://nobis23.com/img/covers/The_Mother_of_God_Kitchen_DE_Thumbnail_1000.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1000">
 <meta property="og:image:height" content="1000">
 <meta property="og:image:alt" content="Cover von The Mother of God Kitchen">
@@ -78,7 +80,12 @@
    "name": "NOBIS23 Werkstatt",
    "alternateName": "NOBIS23",
    "url": "https://nobis23.com/",
-   "logo": "https://nobis23.com/apple-touch-icon.png",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://nobis23.com/apple-touch-icon.png",
+    "width": 180,
+    "height": 180
+   },
    "founder": {
     "@id": "https://nobis23.com/#person"
    }
@@ -699,20 +706,32 @@
 </script>
 </head>
 <body>
-<a class="skip-link" href="#main">Zum Inhalt springen</a>
-<nav aria-label="Hauptnavigation">
-<div class="wrap">
-<a class="logo" href="/"><span aria-hidden="true" class="spiral"></span>NOBIS23</a>
-<ul id="nav-menu">
-<li><a class="mono" href="/abo-tilger">Rechner</a></li>
-<li><a class="mono" href="/#android-apps">Apps</a></li>
-<li><a class="mono" href="/plugins">Plugins</a></li>
-<li><a class="mono" href="/#sound-lab">Songs</a></li>
-<li><a class="mono" href="/anomalien">Anomalien</a></li>
-<li><a class="mono" href="/kitchen-buecher" aria-current="page">Kitchen-Bücher</a></li>
-</ul>
-<button aria-controls="nav-menu" aria-expanded="false" class="nav-toggle" id="nav-toggle" type="button">Menü ☰</button>
-</div>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<nav class="w-nav" aria-label="Hauptnavigation">
+  <div class="w-wrap w-nav-bar">
+    <div class="w-nav-left">
+      <a class="w-brand" href="/" aria-label="NOBIS23 Werkstatt Startseite">
+        <span class="w-brand-mark" aria-hidden="true"></span>
+        <span>NOBIS23</span>
+        <span class="w-brand-sub">WERKSTATT</span>
+      </a>
+    </div>
+    <ul id="nav-menu" class="w-nav-dock">
+      <li><a class="w-nav-link" href="/#code">Portals &amp; Code</a></li>
+      <li><a class="w-nav-link" href="/abo-tilger">Rechner</a></li>
+      <li><a class="w-nav-link" href="/#android-apps">Apps</a></li>
+      <li><a class="w-nav-link" href="/#sound-lab">Musik</a></li>
+      <li><a class="w-nav-link" href="/plugins">Plugins</a></li>
+      <li><a class="w-nav-link" href="/anomalien">Anomalien</a></li>
+      <li><a class="w-nav-link" href="/#visual-lab">Bilder &amp; Labs</a></li>
+      <li class="w-nav-mobile-cta"><a class="btn cyan" href="https://paul1064.github.io/ai-portals/" target="_blank" rel="noopener">AI-Portals (471 Welten) ↗</a></li>
+      <li class="w-nav-mobile-cta"><a class="w-nav-cta active" href="/kitchen-buecher" aria-current="page">15 Kitchen-Bücher (Shop) →</a></li>
+    </ul>
+    <div class="w-nav-right">
+      <a class="w-nav-cta w-nav-desktop-cta active" href="/kitchen-buecher" aria-current="page"><span>Kitchen-Bücher</span><span aria-hidden="true">→</span></a>
+      <button aria-controls="nav-menu" aria-expanded="false" class="w-mobile-btn" id="nav-toggle" type="button">Menü ☰</button>
+    </div>
+  </div>
 </nav>
 <main id="main">
 <section id="buecher">
@@ -745,7 +764,14 @@
 </div>
 </div>
 </details>
-    <h2 class="mono subhead" style="margin-top:36px">Alle 15 Bücher</h2>
+    <div class="filters" id="book-filters" role="group" aria-label="Bücher nach Thema filtern">
+      <button type="button" class="fbtn on" data-cat="all" aria-pressed="true">Alle (15)</button>
+      <button type="button" class="fbtn" data-cat="pick" aria-pressed="false">★ Einstieg &amp; Empfehlungen (4)</button>
+      <button type="button" class="fbtn" data-cat="mix" aria-pressed="false">Mix, Sound &amp; Arrangement (5)</button>
+      <button type="button" class="fbtn" data-cat="ai" aria-pressed="false">KI, Prompts &amp; Code (6)</button>
+      <button type="button" class="fbtn" data-cat="daw" aria-pressed="false">DAW, Linux &amp; Release (4)</button>
+    </div>
+    <h2 class="mono subhead" style="margin-top:28px" id="book-count-head">Alle 15 Bücher</h2>
     <div class="grid"><a class="book" data-kauf href="https://nobis23.gumroad.com/l/producer-kitchen" target="_blank" rel="noopener" id="producer-kitchen"><div class="pick">★ Bester Einstieg</div><img src="/.netlify/images?url=/img/covers/The_Producer_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Producer Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Producer Kitchen</h3><p>KI- &amp; Workflow-Rezepte für Musikproduzenten · 23 Seiten</p><div class="row"><span class="price">9 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/mix-kitchen" target="_blank" rel="noopener" id="mix-kitchen"><div class="pick">★ Mix-Retter</div><img src="/.netlify/images?url=/img/covers/The_Mix_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Mix Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Mix Kitchen</h3><p>EQ-, Kompressor- &amp; Raum-Rezepte für klare, druckvolle Mixe</p><div class="row"><span class="price">19 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/mother-of-god-kitchen" target="_blank" rel="noopener" id="mother-of-god-kitchen"><div class="pick">★ Flaggschiff DE + EN</div><img src="/.netlify/images?url=/img/covers/The_Mother_of_God_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Mother of God Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Mother of God Kitchen</h3><p>Hotkeys, Terminal &amp; KI-Agenten · 65 Seiten · Deutsch + Englisch</p><div class="row"><span class="price">23 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/ableton-kitchen" target="_blank" rel="noopener" id="ableton-kitchen"><div class="pick">★ Live-12-Praxis</div><img src="/.netlify/images?url=/img/covers/The_Ableton_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Ableton Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Ableton Kitchen</h3><p>Racks, Makros, Resampling &amp; Arbeitsweise für Live 12</p><div class="row"><span class="price">17 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/god-mode-kitchen" target="_blank" rel="noopener" id="god-mode-kitchen"><img src="/.netlify/images?url=/img/covers/The_God_Mode_Kitchen_DE_Thumbnail_1000.jpg&amp;w=480" alt="Cover The God-Mode Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The God-Mode Kitchen</h3><p>Hotkeys, Terminal &amp; Multi-KI für Windows + Linux · 42 Seiten</p><div class="row"><span class="price">16,99 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/suno-kitchen" target="_blank" rel="noopener" id="suno-kitchen"><img src="/.netlify/images?url=/img/covers/The_Suno_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Suno Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Suno Kitchen</h3><p>Prompt-, Struktur- &amp; Workflow-Rezepte für KI-Musik</p><div class="row"><span class="price">15 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/sound-design-kitchen" target="_blank" rel="noopener" id="sound-design-kitchen"><img src="/.netlify/images?url=/img/covers/The_Sound_Design_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Sound Design Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Sound Design Kitchen</h3><p>Synth-Rezepte für Kick, Bass, Pad, Stab &amp; Effekte</p><div class="row"><span class="price">19 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/arrangement-kitchen" target="_blank" rel="noopener" id="arrangement-kitchen"><img src="/.netlify/images?url=/img/covers/The_Arrangement_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Arrangement Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Arrangement Kitchen</h3><p>Vom 8-Takt-Loop zum fertigen Track</p><div class="row"><span class="price">17 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/mastering-kitchen" target="_blank" rel="noopener" id="mastering-kitchen"><img src="/.netlify/images?url=/img/covers/The_Mastering_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Mastering Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Mastering Kitchen</h3><p>Lautheit, LUFS &amp; release-fertige Master im Heimstudio</p><div class="row"><span class="price">19 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/finish-kitchen" target="_blank" rel="noopener" id="finish-kitchen"><img src="/.netlify/images?url=/img/covers/The_Finish_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Finish Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Finish Kitchen</h3><p>Routinen gegen den Ordner voller Skizzen</p><div class="row"><span class="price">10 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/release-kitchen" target="_blank" rel="noopener" id="release-kitchen"><img src="/.netlify/images?url=/img/covers/The_Release_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Release Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Release Kitchen</h3><p>Vom fertigen Master zum Release auf allen Plattformen</p><div class="row"><span class="price">15 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/script-kitchen" target="_blank" rel="noopener" id="script-kitchen"><img src="/.netlify/images?url=/img/covers/The_Script_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Script Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Script Kitchen</h3><p>8 fertige Python-Skripte fürs Studio</p><div class="row"><span class="price">19 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/prompt-kitchen" target="_blank" rel="noopener" id="prompt-kitchen"><img src="/.netlify/images?url=/img/covers/The_Prompt_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Prompt Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Prompt Kitchen</h3><p>60 Prompt-Rezepte für Arbeit, Lernen &amp; kreative Projekte</p><div class="row"><span class="price">12 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/linux-studio-kitchen" target="_blank" rel="noopener" id="linux-studio-kitchen"><img src="/.netlify/images?url=/img/covers/The_Linux_Studio_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The Linux Studio Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The Linux Studio Kitchen</h3><p>Musik produzieren unter Linux – von PipeWire bis Windows-Plugins</p><div class="row"><span class="price">15 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a><a class="book" data-kauf href="https://nobis23.gumroad.com/l/reaper-kitchen" target="_blank" rel="noopener" id="reaper-kitchen"><img src="/.netlify/images?url=/img/covers/The_REAPER_Kitchen_DE_Thumbnail_1000.png&amp;w=480" alt="Cover The REAPER Kitchen" width="1000" height="1000" loading="lazy" decoding="async"><div class="b"><h3 class="bt">The REAPER Kitchen</h3><p>Einrichten, Aktionen, Vorlagen &amp; Skripte</p><div class="row"><span class="price">17 €</span><span class="tag live nur-kaufen-an">Kaufen →</span><span class="tag nur-kaufen-aus">Bald erhältlich</span></div></div></a></div>
     <p class="ust-hinweis" id="preis-hinweis">Hinweis zu den Preisen: Verkauft und bezahlt wird über Gumroad; laut den Gumroad-Bedingungen ist Gumroad dir gegenüber der Verkäufer („Merchant of Record“). Die hier genannten Preise verstehen sich ohne Umsatzsteuer. Laut den Gumroad-Bedingungen kommt die Umsatzsteuer deines Landes an der Kasse dazu und wird von Gumroad abgeführt. Es gilt der Endpreis an der Gumroad-Kasse.</p>
     <div class="faq"><h2>Häufige Fragen</h2><details><summary>Was sind die Kitchen-Bücher?</summary><p>Kompakte PDF-Rezeptbücher auf Deutsch für Musikproduktion, Mix, Mastering, DAWs und KI-Workflows. Jedes Kapitel ist eine Seite, jedes Rezept lässt sich in 10 bis 30 Minuten im Studio oder Terminal umsetzen.</p></details><details><summary>Welches Buch passt für den Einstieg?</summary><p>The Producer Kitchen (9 €) ist der günstigste Einstieg. Wer schon Tracks fertig hat und sie klarer klingen lassen will, nimmt The Mix Kitchen; für Ableton Live 12 gibt es The Ableton Kitchen.</p></details><details><summary>Wie bekomme ich das Buch?</summary><p>Verkauf und Bezahlung laufen über Gumroad; direkt nach dem Kauf bekommst du das Buch als PDF zum Download. Es gibt kein Abo.</p></details><details><summary>In welcher Sprache sind die Bücher?</summary><p>Alle Bücher sind auf Deutsch. The Mother of God Kitchen gibt es zusätzlich auf Englisch.</p></details></div>
@@ -754,29 +780,100 @@
 </section>
 </main>
 <div class="spectrum"></div>
-<footer>
-<div class="wrap">
-<div>
-<div class="logo" style="margin-bottom:10px"><span aria-hidden="true" class="spiral"></span>NOBIS23</div>
-<div class="mono">Die Werkstatt · Österreich</div>
-</div>
-<div>
-<a href="/">Startseite</a>
-<a href="/abo-tilger">Abo-Tilger</a>
-<a href="/offensiv-tilger">Offensiv-Tilger</a>
-<a href="/#android-apps">Android-Apps</a>
-<a href="/plugins">SHIFT23 Plugins</a>
-<a href="https://nobis23.gumroad.com" rel="noopener" target="_blank">Gumroad-Shop</a>
-<a href="https://play.google.com/store/apps/dev?id=6373276693450772912" rel="noopener" target="_blank">Google Play</a>
-<a href="https://open.spotify.com/album/1dVxLuPm4smGnrjh8p4Tzv" rel="noopener" target="_blank">Spotify (Widerspruch23)</a>
-<a href="https://open.spotify.com/album/29pcqq0WX0p4ekHx7AtFwo" rel="noopener" target="_blank">Spotify (MentalShift23)</a>
-<a href="https://soundcloud.com/nobis23" rel="noopener" target="_blank">SoundCloud (NOBIS23)</a>
-<a href="/anomalien">Anomalien</a>
-<a href="/impressum">Impressum</a>
-<a href="/datenschutz">Datenschutz</a>
-</div>
-</div>
+<footer class="w-footer">
+  <div class="w-wrap">
+    <div class="w-footer-grid">
+      <div>
+        <a href="/" class="w-brand" style="margin-bottom:10px">
+          <span class="w-brand-mark" aria-hidden="true"></span>
+          <span>NOBIS23</span>
+          <span class="w-brand-sub">WERKSTATT</span>
+        </a>
+        <p style="color:var(--muted);font-size:.88rem;max-width:320px">Werkstatt aus Tirol: spielbare 3D-Welten &amp; Open-Source-Code auf GitHub, kostenlose Finanz-Rechner, werbefreie Android-Apps, 170-BPM-Tekno und die 15 Kitchen-Bücher.</p>
+        <div class="mono" style="font-size:.72rem;color:var(--dim);margin-top:14px;text-transform:none;letter-spacing:0">Paul Feichtinger · Tirol, Österreich · <a href="mailto:mintpaul93@gmail.com" style="color:var(--muted)">mintpaul93@gmail.com</a></div>
+      </div>
+      <div class="w-footer-col">
+        <h3>Portals &amp; GitHub</h3>
+        <ul>
+          <li><a href="https://paul1064.github.io/ai-portals/" target="_blank" rel="noopener">AI-Portals (471 Welten 3D)</a></li>
+          <li><a href="https://paul1064.github.io/ai-portals/?pkm=1" target="_blank" rel="noopener">AI-Portals 2D (?pkm=1)</a></li>
+          <li><a href="/portal-gun">AI-Portals Details &amp; Video</a></li>
+          <li><a href="/#code">Alle Open-Source-Repos</a></li>
+          <li><a href="https://github.com/paul1064" target="_blank" rel="noopener">GitHub (@paul1064)</a></li>
+          <li><a href="https://nobis23-werkstatt.github.io/si-algo/" target="_blank" rel="noopener">5D Triad Forge v4.0</a></li>
+        </ul>
+      </div>
+      <div class="w-footer-col">
+        <h3>Shop, Rechner &amp; Apps</h3>
+        <ul>
+          <li><a href="/kitchen-buecher">Die 15 Kitchen-Bücher (ab 9 €)</a></li>
+          <li><a href="https://nobis23.gumroad.com" target="_blank" rel="noopener">Gumroad-Shop (PDF-Downloads)</a></li>
+          <li><a href="/abo-tilger">Abo-Tilger (Fixkosten-Rechner)</a></li>
+          <li><a href="/offensiv-tilger">Offensiv-Tilger (Schulden-Rechner)</a></li>
+          <li><a href="/#android-apps">Android-Apps (Google Play)</a></li>
+        </ul>
+      </div>
+      <div class="w-footer-col">
+        <h3>Musik, Wissen &amp; Recht</h3>
+        <ul>
+          <li><a href="/#sound-lab">170 BPM Acid &amp; Sound-Lab</a></li>
+          <li><a href="/plugins">SHIFT23 &amp; SHIFT23 FX (VST3)</a></li>
+          <li><a href="/anomalien">Feldlabor Anomalien (6 Akten)</a></li>
+          <li><a href="https://soundcloud.com/nobis23" target="_blank" rel="noopener">SoundCloud (NOBIS23)</a></li>
+          <li><a href="https://open.spotify.com/artist/7at12xzRatvgeR29oi60it" target="_blank" rel="noopener">Spotify (Widerspruch23)</a></li>
+          <li><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="w-footer-bottom">
+      <span>© 2026 NOBIS23 Werkstatt · Paul Feichtinger</span>
+      <span>VERKAUF DER KITCHEN-BÜCHER ÜBER GUMROAD (MERCHANT OF RECORD)</span>
+    </div>
+  </div>
 </footer>
+<script>
+// ---- Bücher nach Thema filtern ----
+const BOOK_CATS = {
+  "producer-kitchen": ["pick","ai"],
+  "mix-kitchen": ["pick","mix"],
+  "mother-of-god-kitchen": ["pick","ai"],
+  "ableton-kitchen": ["pick","daw"],
+  "god-mode-kitchen": ["ai"],
+  "suno-kitchen": ["ai"],
+  "sound-design-kitchen": ["mix"],
+  "arrangement-kitchen": ["mix"],
+  "mastering-kitchen": ["mix"],
+  "finish-kitchen": ["mix"],
+  "release-kitchen": ["daw"],
+  "script-kitchen": ["ai"],
+  "prompt-kitchen": ["ai"],
+  "linux-studio-kitchen": ["daw"],
+  "reaper-kitchen": ["daw"]
+};
+const fbtns = document.querySelectorAll("#book-filters .fbtn");
+const bookCards = document.querySelectorAll(".grid .book");
+const countHead = document.getElementById("book-count-head");
+fbtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const cat = btn.dataset.cat;
+    fbtns.forEach(b => {
+      const active = b === btn;
+      b.classList.toggle("on", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    let shown = 0;
+    bookCards.forEach(card => {
+      const cats = BOOK_CATS[card.id] || [];
+      const vis = cat === "all" || cats.includes(cat);
+      card.style.display = vis ? "" : "none";
+      if (vis) shown++;
+    });
+    if (countHead) {
+      countHead.textContent = cat === "all" ? "Alle 15 Bücher" : `${shown} passende Bücher`;
+    }
+  });
+});
+</script>
 <script>
 // ---- Kauf-Schalter ----
 // Kauf-Links sind nur aktiv, wenn <html data-kaufen="an"> gesetzt ist. Standard: aus ("Bald erhältlich").

@@ -112,7 +112,7 @@ export const VisualLabGallery: React.FC = () => {
             aria-label={`Artwork ${art.title} vergrößern`}
           >
             <div className="visual-frame">
-              <img src={art.image} alt={`${art.title} – ${art.subtitle}`} loading="lazy" />
+              <img src={art.image} alt={`${art.title} – ${art.subtitle}`} width={400} height={500} loading="lazy" decoding="async" />
               <span
                 className="badge-chip cyan"
                 style={{

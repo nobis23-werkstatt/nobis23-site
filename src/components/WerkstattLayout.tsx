@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { LabLink } from "./LabLink";
 import { Menu, X, Radio, ArrowUpRight } from "lucide-react";
 import type { RouteKey } from "../seo/meta";
 import {
   GUMROAD_LIVE,
   GUMROAD_SHOP_URL,
-  HOLON_URL,
-  KYBALION_URL,
+  MICROFLOW_CONTACT,
   SHOWCASE_MODE,
 } from "../config/monetization.config";
+import {
+  AI_PORTALS_FEATURE,
+  GITHUB_PROFILE_PAUL_URL,
+} from "../config/repos.config";
 
 interface TickerEntry {
   tag: string;
@@ -19,30 +21,16 @@ interface TickerEntry {
 
 const TICKER_ITEMS: TickerEntry[] = [
   {
+    tag: "AI-PORTALS",
+    tone: "acid",
+    label: "471 prozedurale 3D-Welten + 2D-Modus (?pkm=1) kostenlos direkt im Browser spielen",
+    href: AI_PORTALS_FEATURE.liveUrl,
+  },
+  {
     tag: "PLAY STORE",
-    tone: "acid",
-    label: 'Wonder Engine & AetherGlas – Klang & Kunst jetzt live bei Google Play (werbefrei & offline)',
-    href: "/#android-apps",
-  },
-  {
-    tag: "RELEASE",
-    tone: "acid",
-    label: 'NOBIS23 — "Die Rache der Fraktale" (170 BPM Acid / Offbeat Engine aktiv)',
-    href: "/#sound-lab",
-  },
-  {
-    tag: "RECHNER",
     tone: "cyan",
-    label: "Abo-Tilger & Offensiv-Tilger: zwei Rechner fürs eigene Geld",
-    href: "/abo-tilger",
-  },
-  {
-    tag: SHOWCASE_MODE ? "LABS" : "B2B AI",
-    tone: "acid",
-    label: SHOWCASE_MODE
-      ? "HOLON und KYBALION: zwei Experimente zum Ausprobieren"
-      : "MicroFlow Suite: Freie Implementierungs-Slots für Agenten- & Daten-Pipelines",
-    href: "/#b2b-ai",
+    label: "Wonder Engine & AetherGlas – Klang & Kunst jetzt live bei Google Play (werbefrei & offline)",
+    href: "/#android-apps",
   },
   {
     tag: GUMROAD_LIVE ? "SHOP LIVE" : "VAULT",
@@ -53,10 +41,22 @@ const TICKER_ITEMS: TickerEntry[] = [
     href: GUMROAD_LIVE ? "/kitchen-buecher" : "/#digital-vault",
   },
   {
-    tag: "CATALOG",
+    tag: "RECHNER",
     tone: "cyan",
-    label: "MentalShift23 & Widerspruch23 — auf SoundCloud und Spotify",
-    href: "https://soundcloud.com/nobis23",
+    label: "Abo-Tilger & Offensiv-Tilger: jährliche Fixkosten & Schulden-Tilgung im Browser prüfen",
+    href: "/abo-tilger",
+  },
+  {
+    tag: "170 BPM",
+    tone: "acid",
+    label: 'NOBIS23 — "Die Rache der Fraktale" & SHIFT23 VST3 Synthesizer im Sound-Lab anhören',
+    href: "/#sound-lab",
+  },
+  {
+    tag: "OPEN SOURCE",
+    tone: "cyan",
+    label: "5D Triad Forge, Multie CLI, Ableton 303 Studio & weitere GitHub-Repos quelloffen",
+    href: "/#code",
   },
 ];
 
@@ -65,93 +65,121 @@ interface WerkstattLayoutProps {
   children: React.ReactNode;
 }
 
-type SectionId = "fintech" | "b2b-ai" | "sound-lab" | "visual-lab";
+type NavId =
+  | "code"
+  | "fintech"
+  | "android-apps"
+  | "sound-lab"
+  | "plugins"
+  | "anomalien"
+  | "visual-lab";
 
 export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, children }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const isFintechSubroute = activeRoute === "/abo-tilger" || activeRoute === "/offensiv-tilger";
-  const [activeSection, setActiveSection] = useState<SectionId | null>(
+  const [activeNav, setActiveNav] = useState<NavId | null>(
     isFintechSubroute ? "fintech" : null
   );
 
   useEffect(() => {
     if (isFintechSubroute) {
-      setActiveSection("fintech");
+      setActiveNav("fintech");
       return;
     }
     if (typeof window === "undefined") return;
 
-    const sectionIds: SectionId[] = ["fintech", "b2b-ai", "sound-lab", "visual-lab"];
+    const trackedIds: NavId[] = [
+      "code",
+      "fintech",
+      "android-apps",
+      "sound-lab",
+      "visual-lab",
+    ];
 
     const syncFromHash = () => {
       const raw = window.location.hash.replace(/^#/, "");
-      if (raw === "digital-vault") {
-        setActiveSection("sound-lab");
-      } else if ((sectionIds as string[]).includes(raw)) {
-        setActiveSection(raw as SectionId);
+      if (raw === "github") {
+        setActiveNav("code");
+      } else if (raw === "digital-vault") {
+        setActiveNav("sound-lab");
+      } else if (raw === "b2b-ai" || raw === "architektur-log") {
+        setActiveNav("visual-lab");
+      } else if ((trackedIds as string[]).includes(raw)) {
+        setActiveNav(raw as NavId);
       }
     };
 
     const onScroll = () => {
-      const triggerY = window.scrollY + 180;
-      let current: SectionId | null = null;
-      for (const id of sectionIds) {
+      const triggerY = window.scrollY + 190;
+      let current: NavId | null = null;
+      for (const id of trackedIds) {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= triggerY) {
           current = id;
         }
       }
       if (current) {
-        setActiveSection(current);
+        setActiveNav(current);
       } else if (window.scrollY < 160 && !window.location.hash) {
-        setActiveSection(null);
+        setActiveNav(null);
       }
     };
 
     syncFromHash();
     onScroll();
 
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+
     window.addEventListener("hashchange", syncFromHash);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("hashchange", syncFromHash);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [activeRoute, isFintechSubroute]);
 
   const navItems: {
-    id: SectionId;
-    num: string;
+    id: NavId;
     title: string;
-    numTone: "acid" | "cyan";
     href: string;
   }[] = [
     {
-      id: "fintech",
-      num: "01",
-      title: "RECHNER",
-      numTone: "acid",
-      href: activeRoute === "/" ? "#fintech" : "/#fintech",
+      id: "code",
+      title: "Portals & Code",
+      href: activeRoute === "/" ? "#code" : "/#code",
     },
     {
-      id: "b2b-ai",
-      num: "02",
-      title: SHOWCASE_MODE ? "LABS" : "B2B AI",
-      numTone: "cyan",
-      href: activeRoute === "/" ? "#b2b-ai" : "/#b2b-ai",
+      id: "fintech",
+      title: "Rechner",
+      href: activeRoute === "/" ? "#fintech" : "/abo-tilger",
+    },
+    {
+      id: "android-apps",
+      title: "Apps",
+      href: activeRoute === "/" ? "#android-apps" : "/#android-apps",
     },
     {
       id: "sound-lab",
-      num: "03",
-      title: "MUSIK",
-      numTone: "acid",
+      title: "Musik",
       href: activeRoute === "/" ? "#sound-lab" : "/#sound-lab",
     },
     {
+      id: "plugins",
+      title: "Plugins",
+      href: "/plugins",
+    },
+    {
+      id: "anomalien",
+      title: "Anomalien",
+      href: "/anomalien",
+    },
+    {
       id: "visual-lab",
-      num: "04",
-      title: "BILDER",
-      numTone: "cyan",
+      title: "Bilder & Labs",
       href: activeRoute === "/" ? "#visual-lab" : "/#visual-lab",
     },
   ];
@@ -174,14 +202,16 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
       );
     });
 
+  const contactHref = `mailto:${MICROFLOW_CONTACT.inquiryEmail}`;
+
   return (
     <>
       <a className="skip-link" href="#main">
         Zum Hauptinhalt springen
       </a>
 
-      {/* Globaler Werkstatt-Status / Aktuelle Releases Ticker */}
-      <div className="status-ticker" role="region" aria-label="Werkstatt-Status und aktuelle Releases">
+      {/* Globaler Werkstatt-Status / Aktuelle Highlights Ticker */}
+      <div className="status-ticker" role="region" aria-label="Werkstatt-Status und Direktlinks">
         <div className="status-ticker-inner">
           <div className="status-pill">
             <span className="pulse-dot" aria-hidden="true" />
@@ -197,7 +227,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
         </div>
       </div>
 
-      {/* Hauptnavigation */}
+      {/* Einheitliche Hauptnavigation: Alle Bereiche direkt erreichbar */}
       <nav className="w-nav" aria-label="Hauptnavigation">
         <div className="w-wrap w-nav-bar">
           <div className="w-nav-left">
@@ -210,7 +240,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
 
           <ul id="w-nav-menu" className={`w-nav-dock ${mobileOpen ? "open" : ""}`}>
             {navItems.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = activeNav === item.id;
               return (
                 <li key={item.id} className="shrink-0">
                   <a
@@ -218,11 +248,10 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                     aria-current={isActive ? "true" : undefined}
                     className={`w-nav-link whitespace-nowrap shrink-0 ${isActive ? "active" : ""}`}
                     onClick={() => {
-                      setActiveSection(item.id);
+                      setActiveNav(item.id);
                       setMobileOpen(false);
                     }}
                   >
-                    <span className={`w-nav-num ${item.numTone}`}>{item.num}</span>
                     <span className="w-nav-label">{item.title}</span>
                   </a>
                 </li>
@@ -230,22 +259,24 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             })}
             <li className="w-nav-mobile-cta shrink-0">
               <a
-                href={
-                  SHOWCASE_MODE
-                    ? activeRoute === "/"
-                      ? "#architektur-log"
-                      : "/#architektur-log"
-                    : activeRoute === "/"
-                      ? "#b2b-ai"
-                      : "/#b2b-ai"
-                }
-                className="w-nav-cta whitespace-nowrap shrink-0"
-                onClick={() => {
-                  setActiveSection("b2b-ai");
-                  setMobileOpen(false);
-                }}
+                href={AI_PORTALS_FEATURE.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-cyan"
+                style={{ width: "100%" }}
+                onClick={() => setMobileOpen(false)}
               >
-                <span>{SHOWCASE_MODE ? "Kontakt" : "Projekt anfragen"}</span>
+                <span>AI-Portals (471 Welten)</span>
+                <ArrowUpRight size={14} />
+              </a>
+            </li>
+            <li className="w-nav-mobile-cta shrink-0">
+              <a
+                href="/kitchen-buecher"
+                className="w-nav-cta whitespace-nowrap shrink-0"
+                onClick={() => setMobileOpen(false)}
+              >
+                <span>15 Kitchen-Bücher (Shop)</span>
                 <span aria-hidden="true">→</span>
               </a>
             </li>
@@ -253,19 +284,10 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
 
           <div className="w-nav-right">
             <a
-              href={
-                SHOWCASE_MODE
-                  ? activeRoute === "/"
-                    ? "#architektur-log"
-                    : "/#architektur-log"
-                  : activeRoute === "/"
-                    ? "#b2b-ai"
-                    : "/#b2b-ai"
-              }
+              href="/kitchen-buecher"
               className="w-nav-cta w-nav-desktop-cta whitespace-nowrap shrink-0"
-              onClick={() => setActiveSection("b2b-ai")}
             >
-              <span>{SHOWCASE_MODE ? "Kontakt" : "Projekt anfragen"}</span>
+              <span>Kitchen-Bücher</span>
               <span aria-hidden="true">→</span>
             </a>
 
@@ -285,85 +307,95 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
 
       <main id="main">{children}</main>
 
-      {/* Footer */}
+      {/* Einheitlicher Werkstatt-Footer */}
       <footer className="w-footer">
         <div className="w-wrap">
           <div className="w-footer-grid">
             <div>
-              <div className="w-brand" style={{ marginBottom: 10 }}>
+              <a href="/" className="w-brand" style={{ marginBottom: 10 }}>
                 <span className="w-brand-mark" aria-hidden="true" />
                 <span>NOBIS23</span>
                 <span className="w-brand-sub">WERKSTATT</span>
-              </div>
+              </a>
               <p style={{ color: "var(--muted)", fontSize: "0.88rem", maxWidth: 320 }}>
-                {SHOWCASE_MODE
-                  ? "Werkstatt aus Tirol: Rechner fürs eigene Geld, zwei Experimente zum Ausprobieren, Musik mit 170 BPM und Bilder."
-                  : "Digital-Atelier aus Tirol für präzise FinTech-Werkzeuge, autonome B2B-KI-Pipelines, 170-BPM-Synthese (NOBIS23 / MentalShift23 / Widerspruch23) und Cyber-Visuals."}
+                Werkstatt aus Tirol: spielbare 3D-Welten &amp; Open-Source-Code auf GitHub,
+                kostenlose Finanz-Rechner, werbefreie Android-Apps, 170-BPM-Tekno und die 15
+                Kitchen-Bücher.
               </p>
               <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--dim)", marginTop: 14 }}>
-                Gemacht in Tirol
+                Paul Feichtinger · Tirol, Österreich ·{" "}
+                <a href={contactHref} style={{ color: "var(--muted)" }}>
+                  {MICROFLOW_CONTACT.inquiryEmail}
+                </a>
               </div>
             </div>
 
             <div className="w-footer-col">
-              <h3>{SHOWCASE_MODE ? "Rechner, Apps & Labs" : "[01–02] FinTech & AI"}</h3>
+              <h3>Portals &amp; GitHub</h3>
               <ul>
-                <li><a href="/abo-tilger">Abo-Tilger</a></li>
-                <li><a href="/offensiv-tilger">Offensiv-Tilger</a></li>
-                <li><a href="/#android-apps">Android-Apps (Paul Solutions)</a></li>
-                {SHOWCASE_MODE ? (
-                  <>
-                    <li>
-                      <LabLink soonLabel="HOLON · kommt bald" href={HOLON_URL}
-                      >
-                        HOLON Lernreise
-                      </LabLink>
-                    </li>
-                    <li>
-                      <LabLink soonLabel="KYBALION · kommt bald" href={KYBALION_URL}
-                      >
-                        KYBALION
-                      </LabLink>
-                    </li>
-                    <li><a href="/#architektur-log">KI-Werkbank</a></li>
-                  </>
-                ) : (
-                  <>
-                    <li><a href="/#b2b-ai">MicroFlow B2B Suite</a></li>
-                    <li><a href="/#digital-vault">Digital Vault Blueprints</a></li>
-                    <li><a href="https://wonder-engine.paul-live.workers.dev/" target="_blank" rel="noopener noreferrer">Wonder Engine</a></li>
-                  </>
-                )}
+                <li>
+                  <a href={AI_PORTALS_FEATURE.liveUrl} target="_blank" rel="noopener noreferrer">
+                    AI-Portals (471 Welten 3D)
+                  </a>
+                </li>
+                <li>
+                  <a href={AI_PORTALS_FEATURE.mode2dUrl} target="_blank" rel="noopener noreferrer">
+                    AI-Portals 2D (?pkm=1)
+                  </a>
+                </li>
+                <li><a href="/portal-gun">AI-Portals Details &amp; Video</a></li>
+                <li><a href="/#code">Alle Open-Source-Repos</a></li>
+                <li>
+                  <a href={GITHUB_PROFILE_PAUL_URL} target="_blank" rel="noopener noreferrer">
+                    GitHub (@paul1064)
+                  </a>
+                </li>
+                <li>
+                  <a href="https://nobis23-werkstatt.github.io/si-algo/" target="_blank" rel="noopener noreferrer">
+                    5D Triad Forge v4.0
+                  </a>
+                </li>
+                <li>
+                  <a href="https://nobis23-werkstatt.github.io/multie/" target="_blank" rel="noopener noreferrer">
+                    Multie CLI-Orchester
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div className="w-footer-col">
-              <h3>{GUMROAD_LIVE ? "Musik, Bücher & Bilder" : "Musik & Bilder"}</h3>
+              <h3>Shop, Rechner &amp; Apps</h3>
               <ul>
-                <li><a href="/kitchen-buecher">Die 15 Kitchen-Bücher (Shop)</a></li>
+                <li><a href="/kitchen-buecher">Die 15 Kitchen-Bücher (ab 9 €)</a></li>
                 {GUMROAD_LIVE && (
                   <li>
                     <a href={GUMROAD_SHOP_URL} target="_blank" rel="noopener noreferrer">
-                      Gumroad-Shop (Sofort-Downloads)
+                      Gumroad-Shop (PDF-Downloads)
                     </a>
                   </li>
                 )}
-                <li><a href="/#sound-lab">170 BPM Acid &amp; Ableton Lab</a></li>
-                <li><a href="/plugins">SHIFT23 &amp; SHIFT23 FX (VST3)</a></li>
-                <li><a href="/#visual-lab">Visual Lab Anime-Galerie</a></li>
-                <li><a href="/anomalien">Feldlabor Anomalien</a></li>
+                <li><a href="/abo-tilger">Abo-Tilger (Fixkosten-Rechner)</a></li>
+                <li><a href="/offensiv-tilger">Offensiv-Tilger (Schulden-Rechner)</a></li>
+                <li><a href="/#android-apps">Android-Apps (Google Play)</a></li>
+                <li>
+                  <a href="https://wonder-engine.paul-live.workers.dev/" target="_blank" rel="noopener noreferrer">
+                    Wonder Engine Web-PWA
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div className="w-footer-col">
-              <h3>Kanäle &amp; Rechtliches</h3>
+              <h3>Musik, Wissen &amp; Recht</h3>
               <ul>
+                <li><a href="/#sound-lab">170 BPM Acid &amp; Sound-Lab</a></li>
+                <li><a href="/plugins">SHIFT23 &amp; SHIFT23 FX (VST3)</a></li>
+                <li><a href="/anomalien">Feldlabor Anomalien (6 Akten)</a></li>
+                <li><a href="/#visual-lab">Anime-Bilder &amp; Labs</a></li>
                 <li><a href="https://soundcloud.com/nobis23" target="_blank" rel="noopener noreferrer">SoundCloud (NOBIS23)</a></li>
-                <li><a href="https://soundcloud.com/mentalshift23" target="_blank" rel="noopener noreferrer">SoundCloud (MentalShift23)</a></li>
-                <li><a href="https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3" target="_blank" rel="noopener noreferrer">Spotify (MentalShift23)</a></li>
                 <li><a href="https://open.spotify.com/artist/7at12xzRatvgeR29oi60it" target="_blank" rel="noopener noreferrer">Spotify (Widerspruch23)</a></li>
-                <li><a href="/impressum">Impressum</a></li>
-                <li><a href="/datenschutz">Datenschutz</a></li>
+                <li><a href="https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3" target="_blank" rel="noopener noreferrer">Spotify (MentalShift23)</a></li>
+                <li><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></li>
               </ul>
             </div>
           </div>
@@ -382,7 +414,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
               color: "var(--dim)",
             }}
           >
-            <span>© 2026 NOBIS23 Werkstatt</span>
+            <span>© 2026 NOBIS23 Werkstatt · Paul Feichtinger</span>
             <span>
               {!SHOWCASE_MODE
                 ? "OFFENLEGUNG: PARTNER- & CHECKOUT-LINKS SIND TRANSPARENT GEKENNZEICHNET"

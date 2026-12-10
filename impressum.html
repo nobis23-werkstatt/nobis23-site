@@ -2,36 +2,49 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Impressum | NOBIS23 Werkstatt</title>
-<meta name="description" content="Impressum und Offenlegung der NOBIS23 Werkstatt.">
+<meta name="description" content="Impressum und Offenlegung der NOBIS23 Werkstatt (Paul Feichtinger, Tirol, Österreich).">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://nobis23.com/impressum">
-<meta name="theme-color" content="#050505">
+<link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<meta name="theme-color" content="#050608">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-@font-face{font-family:Anton;src:url(/fonts/Anton-Regular.woff2) format("woff2"),url(/fonts/Anton-Regular.ttf) format("truetype");font-display:swap}
-@font-face{font-family:Archivo;src:url(/fonts/Archivo-Bold.woff2) format("woff2"),url(/fonts/Archivo-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:"Space Mono";src:url(/fonts/SpaceMono-Bold.woff2) format("woff2"),url(/fonts/SpaceMono-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#050505;color:#f4f4f4;font-family:Archivo,system-ui,sans-serif;line-height:1.6;padding:56px 24px 80px}
-:focus-visible{outline:2px solid #fff;outline-offset:3px}
-main{max-width:720px;margin:0 auto}
-.mono{font-family:"Space Mono",monospace;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:#9a9a9a}
-.mono a{color:#9a9a9a;text-decoration:none}
-.mono a:hover{color:#f4f4f4}
-h1{font-family:Anton;font-weight:400;font-size:clamp(2.8rem,10vw,5rem);line-height:.95;text-transform:uppercase;margin:18px 0 36px}
-h2{font-family:Anton;font-weight:400;font-size:1.6rem;text-transform:uppercase;margin:40px 0 10px}
-p,address{color:#cfcfcf;font-size:1.05rem;font-style:normal;margin-bottom:12px}
-a{color:#f4f4f4}
-.bar{height:4px;margin-top:56px;background:linear-gradient(90deg,#ff453a,#ff9f0a,#ffd60a,#a8e05f,#32d7c8,#0a84ff,#bf5af2)}
-</style>
 </head>
 <body>
-<main>
-  <div class="mono"><a href="/">← NOBIS23 Werkstatt</a></div>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<nav class="w-nav" aria-label="Hauptnavigation">
+  <div class="w-wrap w-nav-bar">
+    <div class="w-nav-left">
+      <a class="w-brand" href="/" aria-label="NOBIS23 Werkstatt Startseite">
+        <span class="w-brand-mark" aria-hidden="true"></span>
+        <span>NOBIS23</span>
+        <span class="w-brand-sub">WERKSTATT</span>
+      </a>
+    </div>
+    <ul id="nav-menu" class="w-nav-dock">
+      <li><a class="w-nav-link" href="/#code">Portals &amp; Code</a></li>
+      <li><a class="w-nav-link" href="/abo-tilger">Rechner</a></li>
+      <li><a class="w-nav-link" href="/#android-apps">Apps</a></li>
+      <li><a class="w-nav-link" href="/#sound-lab">Musik</a></li>
+      <li><a class="w-nav-link" href="/plugins">Plugins</a></li>
+      <li><a class="w-nav-link" href="/anomalien">Anomalien</a></li>
+      <li><a class="w-nav-link" href="/#visual-lab">Bilder &amp; Labs</a></li>
+      <li class="w-nav-mobile-cta"><a class="w-nav-cta" href="/kitchen-buecher">15 Kitchen-Bücher (Shop) →</a></li>
+    </ul>
+    <div class="w-nav-right">
+      <a class="w-nav-cta w-nav-desktop-cta" href="/kitchen-buecher"><span>Kitchen-Bücher</span><span aria-hidden="true">→</span></a>
+      <button aria-controls="nav-menu" aria-expanded="false" class="w-mobile-btn" id="nav-toggle" type="button">Menü ☰</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="legal-main">
+  <p class="crumbs"><a href="/">← NOBIS23 Werkstatt</a> / Impressum</p>
   <h1>Impressum</h1>
 
   <h2>Medieninhaber und Herausgeber</h2>
@@ -44,16 +57,39 @@ a{color:#f4f4f4}
   <p>E-Mail: <a href="mailto:mintpaul93@gmail.com">mintpaul93@gmail.com</a></p>
 
   <h2>Inhalt der Seite</h2>
-  <p>Die NOBIS23 Werkstatt stellt eigene Projekte und digitale Produkte vor: die 15 Kitchen-Bücher (PDF-Verkauf über den externen Shop Gumroad), kostenlose Finanz-Rechner im Browser, werbefreie Android-Apps im Google Play Store (Paul Solutions), die Tekno-Plugins SHIFT23 und SHIFT23 FX, eigene Musik und Open-Source-Werkzeuge.</p>
+  <p>Die NOBIS23 Werkstatt stellt eigene Projekte und digitale Produkte vor: die 15 Kitchen-Bücher (PDF-Verkauf über den externen Shop Gumroad), quelloffene Web-Welten und GitHub-Repositories (u. a. AI-Portals, 5D Triad Forge und Multie), kostenlose Finanz-Rechner im Browser, werbefreie Android-Apps im Google Play Store (Paul Solutions), die Tekno-Plugins SHIFT23 und SHIFT23 FX sowie eigene Musik.</p>
 
   <h2>Grundlegende Richtung</h2>
-  <p>Information über die eigenen Projekte und Produkte der NOBIS23 Werkstatt.</p>
+  <p>Information über die eigenen Projekte, Werkzeuge und Publikationen der NOBIS23 Werkstatt.</p>
 
   <h2>Links zu anderen Seiten</h2>
   <p>Diese Seite verlinkt auf fremde Plattformen wie Gumroad, Google Play, Spotify, SoundCloud und GitHub. Für deren Inhalte sind die jeweiligen Betreiber verantwortlich.</p>
 
-  <p style="margin-top:40px"><a href="/datenschutz">Zur Datenschutzerklärung</a></p>
-  <div class="bar"></div>
+  <div class="next-pages" style="margin-top:36px">
+    <a class="btn" href="/datenschutz">Zur Datenschutzerklärung →</a>
+    <a class="btn" href="/">Zur Startseite →</a>
+  </div>
 </main>
+
+<script>
+const navToggle = document.getElementById("nav-toggle");
+const navMenu = document.getElementById("nav-menu");
+if (navToggle && navMenu) {
+  const closeNav = () => {
+    navMenu.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.textContent = "Menü ☰";
+  };
+  navToggle.addEventListener("click", () => {
+    const open = navMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Schließen ✕" : "Menü ☰";
+  });
+  navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && navMenu.classList.contains("open")) { closeNav(); navToggle.focus(); }
+  });
+}
+</script>
 </body>
 </html>

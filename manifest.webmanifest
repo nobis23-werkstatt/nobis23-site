@@ -1,14 +1,14 @@
 {
   "name": "NOBIS23 Werkstatt",
   "short_name": "NOBIS23",
-  "description": "15 Kitchen-Bücher auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), werbefreie Android-Apps bei Google Play und 170-BPM-Tekno / SHIFT23 VST3.",
+  "description": "AI-Portals (471 Welten) & Open-Source-Repos, 15 Kitchen-Bücher auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), Google-Play-Apps und 170-BPM-Tekno.",
   "lang": "de",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#050608",
   "theme_color": "#050608",
-  "categories": ["finance", "music", "productivity", "books"],
+  "categories": ["games", "finance", "music", "productivity", "books"],
   "icons": [
     {
       "src": "/icon-192.png",
@@ -25,6 +25,28 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "AI-Portals & GitHub",
+      "short_name": "Portals",
+      "url": "/#code"
+    },
+    {
+      "name": "15 Kitchen-Bücher",
+      "short_name": "Bücher",
+      "url": "/kitchen-buecher"
+    },
+    {
+      "name": "Abo-Tilger Rechner",
+      "short_name": "Abo-Tilger",
+      "url": "/abo-tilger"
+    },
+    {
+      "name": "Offensiv-Tilger Rechner",
+      "short_name": "Tilger",
+      "url": "/offensiv-tilger"
     }
   ]
 }

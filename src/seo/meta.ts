@@ -1,5 +1,11 @@
 import { PLAY_STORE_APPS, PLAY_STORE_DEVELOPER_URL } from "../config/apps.config";
 import { GUMROAD_LIVE, SHOWCASE_MODE } from "../config/monetization.config";
+import {
+  AI_PORTALS_FEATURE,
+  GITHUB_PROFILE_PAUL_URL,
+  GITHUB_PROFILE_WERKSTATT_URL,
+  GITHUB_REPOS,
+} from "../config/repos.config";
 
 export type RouteKey = "/" | "/abo-tilger" | "/offensiv-tilger";
 
@@ -77,32 +83,92 @@ const livePlayAppsSchema = PLAY_STORE_APPS.filter((app) => app.live).map((app) =
   },
 }));
 
+const githubReposSchema = GITHUB_REPOS.map((repo) => ({
+  "@type": "SoftwareSourceCode",
+  "@id": `https://nobis23.com/#repo-${repo.id}`,
+  name: repo.name,
+  codeRepository: repo.repoUrl,
+  url: repo.liveUrl || repo.repoUrl,
+  programmingLanguage: repo.language,
+  inLanguage: "de",
+  description: repo.summary,
+  author: { "@id": "https://nobis23.com/#person" },
+}));
+
+const organizationNode = {
+  "@type": "Organization",
+  "@id": "https://nobis23.com/#organization",
+  name: "NOBIS23 Werkstatt",
+  alternateName: ["NOBIS23", "Paul Solutions"],
+  url: "https://nobis23.com/",
+  email: "mintpaul93@gmail.com",
+  logo: {
+    "@type": "ImageObject",
+    url: "https://nobis23.com/apple-touch-icon.png",
+    width: 180,
+    height: 180,
+  },
+  image: "https://nobis23.com/og-image.png",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Schwaz",
+    addressRegion: "Tirol",
+    postalCode: "6130",
+    addressCountry: "AT",
+  },
+  founder: { "@id": "https://nobis23.com/#person" },
+  sameAs: [
+    AI_PORTALS_FEATURE.liveUrl,
+    GITHUB_PROFILE_PAUL_URL,
+    GITHUB_PROFILE_WERKSTATT_URL,
+    PLAY_STORE_DEVELOPER_URL,
+    "https://nobis23.gumroad.com",
+    "https://open.spotify.com/artist/7at12xzRatvgeR29oi60it",
+    "https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3",
+    "https://soundcloud.com/nobis23",
+    "https://soundcloud.com/mentalshift23",
+    "https://wonder-engine.paul-live.workers.dev/",
+  ],
+};
+
+const personNode = {
+  "@type": "Person",
+  "@id": "https://nobis23.com/#person",
+  name: "Paul Feichtinger",
+  alternateName: ["NOBIS23", "Widerspruch23", "mentalshift23"],
+  jobTitle: "Indie-Entwickler und Musikproduzent",
+  url: "https://nobis23.com/",
+  worksFor: { "@id": "https://nobis23.com/#organization" },
+  sameAs: [
+    GITHUB_PROFILE_PAUL_URL,
+    PLAY_STORE_DEVELOPER_URL,
+    "https://nobis23.gumroad.com",
+    "https://open.spotify.com/artist/7at12xzRatvgeR29oi60it",
+    "https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3",
+    "https://soundcloud.com/nobis23",
+    "https://soundcloud.com/mentalshift23",
+  ],
+};
+
 export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
   "/": {
     route: "/",
     title: SHOWCASE_MODE
       ? GUMROAD_LIVE
-        ? "NOBIS23 Werkstatt | Kitchen-Bücher, Finanz-Rechner, 170 BPM Tekno & Apps"
-        : "NOBIS23 Werkstatt | Rechner, Labs, Musik & Bilder"
-      : "NOBIS23 Werkstatt | FinTech Apps, MicroFlow AI, 170 BPM Acid Lab & Visuals",
+        ? "NOBIS23 Werkstatt | AI-Portals, Kitchen-Bücher, Rechner & Tekno"
+        : "NOBIS23 Werkstatt | AI-Portals, GitHub-Tools, Rechner & Tekno"
+      : "NOBIS23 Werkstatt | FinTech Apps, AI-Portals, 170 BPM Acid & Bücher",
     description: SHOWCASE_MODE
       ? GUMROAD_LIVE
-        ? "Die Werkstatt von NOBIS23: 15 PDF-Rezeptbücher für Mix, Mastering, Ableton & KI auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), Android-Apps bei Google Play und 170-BPM-Acid-Tekno."
-        : "Die Werkstatt von NOBIS23: kostenlose Rechner fürs eigene Geld, zwei Experimente zum Ausprobieren (HOLON und KYBALION), Musik mit 170 BPM und Bilder. Alles direkt im Browser, ohne Anmeldung."
-      : "NOBIS23 Werkstatt — Digital-Atelier für FinTech-Tools (Abo-Tilger & Offensiv-Tilger), B2B KI-Automatisierung (MicroFlow Suite), 170 BPM Acid Techno / DnB & Ableton Racks sowie Anime-Visuals.",
+        ? "Die Werkstatt von NOBIS23: AI-Portals (471 Welten) & GitHub-Tools, 15 PDF-Kitchen-Bücher ab 9 €, kostenlose Finanz-Rechner, Android-Apps & 170-BPM-Tekno."
+        : "Die Werkstatt von NOBIS23: AI-Portals (471 Welten im Browser), Open-Source-Tools auf GitHub, kostenlose Finanz-Rechner, Android-Apps und 170-BPM-Tekno."
+      : "NOBIS23 Werkstatt — AI-Portals & GitHub-Tools, FinTech-Rechner (Abo-Tilger & Offensiv-Tilger), 15 Kitchen-Bücher, Android-Apps und 170 BPM Acid Tekno.",
     canonical: "https://nobis23.com/",
-    ogTitle: SHOWCASE_MODE
-      ? GUMROAD_LIVE
-        ? "NOBIS23 Werkstatt | Kitchen-Bücher, Finanz-Rechner, 170 BPM Tekno & Apps"
-        : "NOBIS23 Werkstatt | Rechner, Labs, Musik & Bilder"
-      : "NOBIS23 Werkstatt | Digital-Atelier für FinTech, AI Workflows & 170 BPM Acid Lab",
-    ogDescription: SHOWCASE_MODE
-      ? GUMROAD_LIVE
-        ? "15 Kitchen-Bücher auf Gumroad, kostenlose Finanz-Rechner im Browser, werbefreie Android-Apps bei Google Play, 170-BPM-Tekno und Artworks."
-        : "Rechner fürs eigene Geld, zwei Experimente zum Ausprobieren, Musik mit 170 BPM und Bilder. Kostenlos und ohne Anmeldung."
-      : "Vier Werkstatt-Sektoren unter einem Dach: FinTech PWAs (/abo-tilger & /offensiv-tilger), MicroFlow B2B AI-Automation, Sound & Ableton Lab (NOBIS23 / Mind Shift / MentalShift23) und Visual Lab.",
+    ogTitle: "NOBIS23 Werkstatt | AI-Portals, Kitchen-Bücher, Finanz-Rechner & 170 BPM Tekno",
+    ogDescription:
+      "AI-Portals (471 3D-Welten & 2D-Modus), Open-Source-Repos auf GitHub, 15 PDF-Kitchen-Bücher auf Gumroad, Finanz-Rechner, Google-Play-Apps und 170-BPM-Tekno.",
     ogImage: "https://nobis23.com/og-image.png",
-    ogImageAlt: "NOBIS23 Werkstatt — Code, Cashflow & 170 BPM Tekno aus Tirol",
+    ogImageAlt: "NOBIS23 Werkstatt — AI-Portals, Code, Cashflow & 170 BPM Tekno aus Tirol",
     jsonLd: {
       "@context": "https://schema.org",
       "@graph": [
@@ -111,13 +177,11 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
           "@id": "https://nobis23.com/#website",
           url: "https://nobis23.com/",
           name: "NOBIS23 Werkstatt",
+          alternateName: "NOBIS23",
           inLanguage: "de",
           publisher: { "@id": "https://nobis23.com/#organization" },
-          description: SHOWCASE_MODE
-            ? GUMROAD_LIVE
-              ? "Werkstatt aus Tirol: 15 PDF-Rezeptbücher auf Gumroad, kostenlose Finanz-Rechner, werbefreie Android-Apps, 170-BPM-Tekno und Bilder."
-              : "Werkstatt aus Tirol: Rechner fürs eigene Geld, zwei Experimente zum Ausprobieren, Musik mit 170 BPM und Bilder."
-            : "Digital-Atelier für FinTech PWAs, MicroFlow B2B AI-Workflows, 170 BPM Acid Techno / DnB, Ableton Racks und Cyber-Anime Visuals.",
+          description:
+            "Werkstatt aus Tirol: AI-Portals (471 Welten im Browser) & Open-Source-Repos auf GitHub, 15 PDF-Rezeptbücher auf Gumroad, kostenlose Finanz-Rechner, werbefreie Android-Apps und 170-BPM-Tekno.",
         },
         {
           "@type": "WebPage",
@@ -129,35 +193,68 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
           isPartOf: { "@id": "https://nobis23.com/#website" },
           about: { "@id": "https://nobis23.com/#organization" },
         },
+        organizationNode,
+        personNode,
         {
-          "@type": "Organization",
-          "@id": "https://nobis23.com/#organization",
-          name: "NOBIS23 Werkstatt",
-          alternateName: ["NOBIS23", "Paul Solutions"],
-          url: "https://nobis23.com/",
-          logo: "https://nobis23.com/apple-touch-icon.png",
-          founder: { "@id": "https://nobis23.com/#person" },
-          sameAs: [
-            "https://open.spotify.com/artist/7at12xzRatvgeR29oi60it",
-            "https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3",
-            "https://soundcloud.com/nobis23",
-            "https://soundcloud.com/mentalshift23",
-            "https://nobis23.gumroad.com",
-            PLAY_STORE_DEVELOPER_URL,
-            "https://github.com/paul1064",
-            "https://github.com/nobis23-werkstatt",
-          ],
+          "@type": "VideoGame",
+          "@id": "https://nobis23.com/#ai-portals",
+          name: "AI-Portals — 471 Welten im Browser (3D & 2D)",
+          url: AI_PORTALS_FEATURE.liveUrl,
+          codeRepository: AI_PORTALS_FEATURE.repoUrl,
+          image: "https://nobis23.com/img/spiel/ai-portals-lantern.jpg",
+          gamePlatform: "Webbrowser",
+          playMode: "SinglePlayer",
+          inLanguage: "de",
+          isAccessibleForFree: true,
+          license: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          isBasedOn: "https://github.com/emollick/ai-portals",
+          description: AI_PORTALS_FEATURE.subtitle,
+          author: { "@id": "https://nobis23.com/#person" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "EUR",
+            availability: "https://schema.org/InStock",
+            url: AI_PORTALS_FEATURE.liveUrl,
+          },
         },
-        {
-          "@type": "Person",
-          "@id": "https://nobis23.com/#person",
-          name: "Paul Feichtinger",
-          alternateName: ["NOBIS23", "Widerspruch23", "mentalshift23"],
-          url: "https://nobis23.com/",
-        },
+        ...githubReposSchema,
         ...livePlayAppsSchema,
         {
+          "@type": "MusicAlbum",
+          "@id": "https://nobis23.com/#release-yuga-i",
+          name: "Yuga I",
+          albumProductionType: "https://schema.org/StudioAlbum",
+          albumReleaseType: "https://schema.org/SingleRelease",
+          datePublished: "2026-11-21",
+          numTracks: 1,
+          genre: "Underground Tekno",
+          byArtist: {
+            "@type": "MusicGroup",
+            name: "Widerspruch23",
+            url: "https://open.spotify.com/artist/7at12xzRatvgeR29oi60it",
+          },
+          url: "https://open.spotify.com/album/1dVxLuPm4smGnrjh8p4Tzv",
+        },
+        {
+          "@type": "MusicAlbum",
+          "@id": "https://nobis23.com/#release-morgenlicht",
+          name: "Frei wie das Morgenlicht",
+          albumProductionType: "https://schema.org/StudioAlbum",
+          albumReleaseType: "https://schema.org/EPRelease",
+          datePublished: "2026-11-21",
+          numTracks: 5,
+          genre: "Melodic Techno",
+          byArtist: {
+            "@type": "MusicGroup",
+            name: "MentalShift23",
+            url: "https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3",
+          },
+          url: "https://open.spotify.com/album/29pcqq0WX0p4ekHx7AtFwo",
+        },
+        {
           "@type": "MusicRecording",
+          "@id": "https://nobis23.com/#track-fraktalrache",
           name: "Die Rache der Fraktale",
           byArtist: { "@type": "MusicGroup", name: "NOBIS23" },
           genre: "Acid Techno / 170 BPM",
@@ -168,9 +265,9 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
   },
   "/abo-tilger": {
     route: "/abo-tilger",
-    title: "Abo-Tilger: Jährliche Abo-Kosten & Fixkosten berechnen | NOBIS23 Werkstatt",
+    title: "Abo-Tilger: Jährliche Abo- & Fixkosten berechnen | NOBIS23",
     description:
-      "Kostenloser Abo-Kosten-Rechner im Browser: Berechne deine jährlichen Fixkosten für Streaming, Mobilfunk, Software sowie Strom & Internet ohne Anmeldung und sieh dein Einsparpotenzial sofort.",
+      "Kostenloser Abo-Kosten-Rechner im Browser: Berechne deine jährlichen Fixkosten für Streaming, Mobilfunk, Software sowie Strom & Internet ohne Anmeldung.",
     canonical: "https://nobis23.com/abo-tilger",
     ogTitle: "Abo-Tilger | Kostenloser Rechner für jährliche Abo- & Fixkosten",
     ogDescription:
@@ -184,7 +281,7 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
           "@type": "WebPage",
           "@id": "https://nobis23.com/abo-tilger#webpage",
           url: "https://nobis23.com/abo-tilger",
-          name: "Abo-Tilger: Jährliche Abo-Kosten & Fixkosten berechnen | NOBIS23 Werkstatt",
+          name: "Abo-Tilger: Jährliche Abo- & Fixkosten berechnen | NOBIS23",
           inLanguage: "de",
           dateModified: "2026-12-10",
           isPartOf: { "@id": "https://nobis23.com/#website" },
@@ -198,6 +295,8 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
             { "@type": "ListItem", position: 2, name: "Abo-Tilger", item: "https://nobis23.com/abo-tilger" },
           ],
         },
+        organizationNode,
+        personNode,
         {
           "@type": "SoftwareApplication",
           "@id": "https://nobis23.com/abo-tilger#app",
@@ -230,9 +329,9 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
   },
   "/offensiv-tilger": {
     route: "/offensiv-tilger",
-    title: "Offensiv-Tilger: Schulden-Tilgungsrechner (Lawine vs. Schneeball) | NOBIS23",
+    title: "Offensiv-Tilger: Schulden-Rechner (Lawine & Schneeball) | NOBIS23",
     description:
-      "Kostenloser Tilgungsrechner im Browser: Vergleiche Lawinen- und Schneeball-Methode visuell als Kurve, simuliere monatliche Sondertilgungen und sieh gesparte Zinsen & Monate bis zur Schuldenfreiheit.",
+      "Kostenloser Tilgungsrechner im Browser: Vergleiche Lawinen- und Schneeball-Methode visuell als Kurve, simuliere Sondertilgungen und sieh gesparte Zinsen & Monate.",
     canonical: "https://nobis23.com/offensiv-tilger",
     ogTitle: "Offensiv-Tilger | Schulden-Tilgungsrechner (Lawine vs. Schneeball)",
     ogDescription:
@@ -246,7 +345,7 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
           "@type": "WebPage",
           "@id": "https://nobis23.com/offensiv-tilger#webpage",
           url: "https://nobis23.com/offensiv-tilger",
-          name: "Offensiv-Tilger: Schulden-Tilgungsrechner (Lawine vs. Schneeball) | NOBIS23",
+          name: "Offensiv-Tilger: Schulden-Rechner (Lawine & Schneeball) | NOBIS23",
           inLanguage: "de",
           dateModified: "2026-12-10",
           isPartOf: { "@id": "https://nobis23.com/#website" },
@@ -260,6 +359,8 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
             { "@type": "ListItem", position: 2, name: "Offensiv-Tilger", item: "https://nobis23.com/offensiv-tilger" },
           ],
         },
+        organizationNode,
+        personNode,
         {
           "@type": "SoftwareApplication",
           "@id": "https://nobis23.com/offensiv-tilger#app",

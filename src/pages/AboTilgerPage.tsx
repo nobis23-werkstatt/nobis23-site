@@ -141,8 +141,27 @@ export const AboTilgerPage: React.FC = () => {
     <WerkstattLayout activeRoute="/abo-tilger">
       <section className="w-section" style={{ borderTop: 0, paddingTop: 42 }}>
         <div className="w-wrap">
-          <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--muted)", marginBottom: 12 }}>
-            <a href="/" style={{ color: "var(--acid)" }}>← NOBIS23 Werkstatt</a> / Rechner / Abo-Tilger
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: 10,
+              marginBottom: 14,
+            }}
+          >
+            <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--muted)" }}>
+              <a href="/" style={{ color: "var(--acid)" }}>← NOBIS23 Werkstatt</a> / Rechner / Abo-Tilger
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} role="navigation" aria-label="Rechner wechseln">
+              <a href="/abo-tilger" aria-current="page" className="btn-acid" style={{ padding: "6px 12px", fontSize: "0.72rem" }}>
+                1 · Abo-Tilger (Fixkosten)
+              </a>
+              <a href="/offensiv-tilger" className="btn-outline" style={{ padding: "6px 12px", fontSize: "0.72rem" }}>
+                2 · Offensiv-Tilger (Schulden) →
+              </a>
+            </div>
           </div>
 
           <div className="w-section-head">

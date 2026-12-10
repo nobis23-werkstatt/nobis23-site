@@ -3,8 +3,16 @@
   <url>
     <loc>https://nobis23.com/</loc>
     <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://nobis23.com/og-image.png</image:loc></image:image>
+    <image:image><image:loc>https://nobis23.com/img/spiel/ai-portals-lantern.jpg</image:loc></image:image>
     <image:image><image:loc>https://nobis23.com/img/plugins/shift23_ui_m4_wavetable.png</image:loc></image:image>
     <image:image><image:loc>https://nobis23.com/img/plugins/shift23fx_ui_fahrt.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nobis23.com/portal-gun</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://nobis23.com/img/spiel/ai-portals-lantern.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nobis23.com/img/spiel/spiel-5.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://nobis23.com/abo-tilger</loc>

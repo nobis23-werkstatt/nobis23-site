@@ -1,50 +1,50 @@
 # NOBIS23 Werkstatt
 
-> VST3-Plugins SHIFT23 und SHIFT23 FX für Acid-Tekno, Releases auf Spotify und SoundCloud (Widerspruch23, MentalShift23, NOBIS23), kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), die 15 Kitchen-Bücher auf Gumroad und Android-Apps von Paul Solutions.
+> Spielbare 3D- und 2D-Welten im Browser (AI-Portals & 5D Triad Forge), Open-Source-Repositories auf GitHub, die 15 Kitchen-Bücher auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), werbefreie Android-Apps von Paul Solutions bei Google Play sowie VST3-Plugins (SHIFT23 & SHIFT23 FX) und 170-BPM-Acid/Tekno-Releases.
 
-Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Österreich. Unter den Namen **NOBIS23**, **Widerspruch23** und **MentalShift23** produziert er Underground-, Acid-, Hybrid- und Melodic-Tekno. Die Seite ist auf Deutsch.
+Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreich. Unter den Namen **NOBIS23**, **Widerspruch23** und **MentalShift23** produziert er Underground-, Acid-, Hybrid- und Melodic-Tekno. Die Website ist auf Deutsch.
 
-## Musik-Releases auf Spotify, Apple Music & SoundCloud
+## AI-Portals & Open-Source-Projekte auf GitHub
 
-- [Widerspruch23 – Yuga I (Spotify)](https://open.spotify.com/album/1dVxLuPm4smGnrjh8p4Tzv): Single · 165 BPM · h-Moll · 8:43 · Underground Tekno aus 100 % eigener Synthese ohne Fremd-Samples. Auch auf [Apple Music](https://music.apple.com/us/album/yuga-i-single/6837671918). Artist-Profil: https://open.spotify.com/artist/7at12xzRatvgeR29oi60it
-- [MentalShift23 – Frei wie das Morgenlicht (Spotify)](https://open.spotify.com/album/29pcqq0WX0p4ekHx7AtFwo): EP · 5 Tracks · 24:52 · Melodic Techno / Trance auf Deutsch (u. a. „Glas und Himmel /Freedom/IBK/2k26“, „Compression Breakthrough“, „The Final Frontier 23“). Artist-Profil: https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3
-- [NOBIS23 – Für Uns [162] (SoundCloud)](https://soundcloud.com/nobis23/wir): 162 BPM · Hybrid Tekno · über 20.400 Plays
-- [NOBIS23 – Die Rache der Fraktale (SoundCloud)](https://soundcloud.com/nobis23/fraktalrache): 162 BPM · h-Moll · 8:01 · Mastered
-- [NOBIS23 – Kleine Seele (SoundCloud)](https://soundcloud.com/nobis23/kleine-seele): 161,5 BPM · h-Moll · 6:06
-- [MentalShift23 – Spartas Order [180] (SoundCloud)](https://soundcloud.com/mentalshift23/spartas-order-180-new-mastered-version-flac): 180 BPM · über 3.000 Plays
-
-## Plugins (VST3, Windows)
-
-- [SHIFT23](https://nobis23.com/plugins): Synth für Acid- und Hybrid-Tekno mit vier Makros (WALZE, ACID, ROAR, NACHT), zwei Filtern, 7 Wavetables und 108 Presets in neun Kategorien. Demnächst erhältlich.
-- [SHIFT23 FX](https://nobis23.com/plugins): Instrument für Riser, Downlifter und Impacts mit 9 Presets. Eine Note ist eine Fahrt über 1 bis 16 Takte im Tempo des Hosts. Demnächst erhältlich.
-
-## Songs, gebaut mit SHIFT23 und SHIFT23 FX
-
-- [Humanoids Next LvL](https://nobis23.com/audio/songs/humanoids-next-lvl.mp3): 164 BPM · h-Moll · mit Herzschlag statt Drop, 6:09
-- [Fractals In The Sky](https://nobis23.com/audio/songs/fractals-in-the-sky.mp3): 165 BPM · d-Moll · Stimme erzählt von Fraktalen, 6:18
-- [Enlightenment](https://nobis23.com/audio/songs/enlightenment.mp3): 163 BPM · h-Moll · Acid eine Oktave tiefer, 6:11
-- [Die Stille danach](https://nobis23.com/audio/songs/die-stille-danach.mp3): 162 BPM · d-Moll · ein Satz verhallt in den Drop, 6:25
+- [AI-Portals – 471 Welten im Browser (3D & 2D)](https://paul1064.github.io/ai-portals/): Endloser Echtzeit-Flug durch 471 prozedural im Browser generierte 3D-Welten ohne Anmeldung und ohne Tracking, inklusive steuerbaren Portalen, Dimensions-Links (`?dim=AT-078`, `?dim=RV-493`, `?dim=FF-175`) und eigenständigem [2D-Kreaturen-Modus (?pkm=1)](https://paul1064.github.io/ai-portals/?pkm=1). Detailseite: https://nobis23.com/portal-gun · Code: https://github.com/paul1064/ai-portals (CC BY-NC-SA 4.0, basierend auf `emollick/ai-portals`).
+- [5D Triad Forge v4.0 Ultra](https://nobis23-werkstatt.github.io/si-algo/): Studio im Browser mit 16 spielbaren 3D-Welten synchronisiert auf 180 BPM h-Moll, WebAudio Acid-303-Synth mit 4-Spur-Ableton-MIDI-Export und A* Infinite Escape Room. Code: https://github.com/nobis23-werkstatt/si-algo
+- [Multie v1.0](https://nobis23-werkstatt.github.io/multie/): Lokales Zero-Dependency CLI-Orchester für Claude, Grok und Antigravity mit 4-Stufen-Debatte und `si-algo` Kollusions-Gate. Code: https://github.com/nobis23-werkstatt/multie
+- [Ableton 303 MIDI & -9 LUFS Studio](https://paul1064.github.io/ableton-release-studio/): Zero-Dep SMF0 480-TPB MIDI-Generator & Prüfer, 13-Punkt-ppalPos-Kurve, Headroom-Rechner und 24-Bit WAV Lab. Code: https://github.com/paul1064/ableton-release-studio
+- [Creator Growth & Shop CSV Studio](https://paul1064.github.io/creator-growth-mcp/): 0–100 Post/Thread-Auditor, PII-freier Multi-Währungs-CSV-Analyzer für Gumroad/Stripe und Gebühren-Rechner. Code: https://github.com/paul1064/creator-growth-mcp
+- [Personal Cashflow Engine (PCE)](https://paul1064.github.io/pce-neon/): Lokale Offline-PWA für persönliche Cashflow-Steuerung im Browser. Code: https://github.com/paul1064/pce-neon
+- [Wasserhärte Österreich (°dH-Atlas)](https://paul1064.github.io/wasserhaerte-oesterreich/): Offizielle °dH-Werte der österreichischen Wasserversorger nach Gemeinde und Bezirk. Code: https://github.com/paul1064/wasserhaerte-oesterreich
+- [THE WONDER ENGINE v1.0](https://wonder-engine.paul-live.workers.dev/): Interaktive Offline-PWA & [61-KB Android APK](https://wonder-engine.paul-live.workers.dev/wonder-engine-pixel-10a.apk) mit 6 Wissens-Säulen, 15-fach Alchemie-Reaktor, si-algo/FinOps-Simulator und WebAudio-Psychoakustik-Labor.
+- Weitere öffentliche GitHub-Repos: [Oracle Playtest Gate](https://github.com/paul1064/oracle-playtest-gate), [Agent Cache Guard](https://github.com/paul1064/agent-cache-guard), [Agent Workflow Skills](https://github.com/paul1064/agent-workflow-skills), [AetherOS](https://github.com/paul1064/AetherOS), [Focus Flow](https://paul1064.github.io/focus-flow/). Profile: https://github.com/paul1064 & https://github.com/nobis23-werkstatt
 
 ## Kostenlose Finanz-Rechner im Browser
 
 - [Abo-Tilger](https://nobis23.com/abo-tilger): Interaktiver Rechner für laufende Abo- und Fixkosten (Streaming, Mobilfunk, Software, Strom/Internet) direkt im Browser ohne Anmeldung.
 - [Offensiv-Tilger](https://nobis23.com/offensiv-tilger): Visueller Tilgungs-Simulator für Schneeball- vs. Lawinen-Methode direkt im Browser.
 
-## Open Source & Live-Web-Tools
+## Android-Apps (Paul Solutions · Google Play)
 
-- [THE WONDER ENGINE v1.0](https://wonder-engine.paul-live.workers.dev/): Interaktive Offline-PWA & [61-KB Android APK](https://wonder-engine.paul-live.workers.dev/wonder-engine-pixel-10a.apk) mit 6 Wissens-Säulen, 15-fach Alchemie-Reaktor, si-algo/FinOps-Simulator, Live Web-Audio Psychoakustik-Labor & Fokus-Kompass.
-- [Ableton 303 MIDI & -9 LUFS Calculator](https://paul1064.github.io/ableton-release-studio/): Zero-Dep SMF0 480-TPB MIDI-Generator, 13-Punkt-ppalPos-Kurve & Headroom-Rechner. Code: https://github.com/paul1064/ableton-release-studio
-- [X Heavy-Ranker & Creator Fee Studio](https://paul1064.github.io/creator-growth-mcp/): 0–100 Post/Thread-Auditor, $0 Web-Intent-Builder & PII-freier Multi-Währungs-CSV-Analyzer. Code: https://github.com/paul1064/creator-growth-mcp
-- [5D Triad Forge v4.0 Ultra](https://nobis23-werkstatt.github.io/si-algo/): Studio im Browser mit 16 spielbaren 3D-Welten, 180-BPM-Sync und Acid-303-Synth. Code: https://github.com/nobis23-werkstatt/si-algo
-- [Multie v1.0](https://nobis23-werkstatt.github.io/multie/): CLI-Orchester für Claude, Grok und Antigravity, ohne Abhängigkeiten. Code: https://github.com/nobis23-werkstatt/multie
+- [Wonder Engine (Google Play)](https://play.google.com/store/apps/details?id=dev.paul1064.wonderengine): 6 Wissens-Säulen, Alchemie-Simulator, Fokus-Kompass & Psychoakustik-Labor (`dev.paul1064.wonderengine`).
+- [AetherGlas – Klang & Kunst (Google Play)](https://play.google.com/store/apps/details?id=dev.paul1064.aetherglas): 2D-Chladni-Kymatik, Sternenharfe, Kaleidoskop-Mandala, 4K-PNG- & 24-Bit-WAV-Export (`dev.paul1064.aetherglas`).
+- Weitere Apps in Freigabe: TaktWerk (`dev.paul1064.taktwerk`), OrbitPuls (`dev.paul1064.orbitpuls`), KesselMaß (`dev.paul1064.kesselmass`), ORACLE 2035 (`dev.paul1064.oracle2035`), agyHQ (`dev.paul1064.agyhq`) — alle werbefrei und ohne Tracking, Rechtsseiten unter https://nobis23.com/datenschutz.
+- Google Play Entwickler-Profil: https://play.google.com/store/apps/dev?id=6373276693450772912
 
-## Anomalien-Archiv (Blog & Hörlabor)
+## Musik-Releases auf Spotify, Apple Music & SoundCloud
 
-- [Berichte über Anomalien](https://nobis23.com/anomalien): 6 Dossiers über Psychoakustik (41,2-Hz-Missing-Fundamental, Shepard-Risset-Glissando), reale Physik (Hessdalen-Tal-Plasma, 1420-MHz-Wasserstoff-Maser) sowie KI- und 3D-Gleitkomma-Anomalien, inklusive WebAudio-Hörtests und [RSS-Feed](https://nobis23.com/anomalien.xml).
+- [Widerspruch23 – Yuga I (Spotify)](https://open.spotify.com/album/1dVxLuPm4smGnrjh8p4Tzv): Single · 165 BPM · h-Moll · 8:43 · Underground Tekno aus 100 % eigener Synthese ohne Fremd-Samples. Auch auf [Apple Music](https://music.apple.com/us/album/yuga-i-single/6837671918). Artist-Profil: https://open.spotify.com/artist/7at12xzRatvgeR29oi60it
+- [MentalShift23 – Frei wie das Morgenlicht (Spotify)](https://open.spotify.com/album/29pcqq0WX0p4ekHx7AtFwo): EP · 5 Tracks · 24:52 · Melodic Techno / Trance auf Deutsch. Artist-Profil: https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3
+- [NOBIS23 – Für Uns [162] (SoundCloud)](https://soundcloud.com/nobis23/wir): 162 BPM · Hybrid Tekno · über 20.400 Plays
+- [NOBIS23 – Die Rache der Fraktale (SoundCloud)](https://soundcloud.com/nobis23/fraktalrache): 162/170 BPM · h-Moll · Mastered
+- [NOBIS23 – Kleine Seele (SoundCloud)](https://soundcloud.com/nobis23/kleine-seele): 161,5 BPM · h-Moll · 6:06
+- [MentalShift23 – Spartas Order [180] (SoundCloud)](https://soundcloud.com/mentalshift23/spartas-order-180-new-mastered-version-flac): 180 BPM · über 3.000 Plays
 
-## Kitchen-Bücher (PDF, Gumroad)
+## Plugins (VST3, Windows) & Demo-Songs
 
-Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minuten umgesetzt. Kein Abo. Direktkauf und PDF-Download über Gumroad (Preise exkl. USt., Gumroad als Merchant of Record):
+- [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Synth für Acid- und Hybrid-Tekno mit vier Makros (WALZE, ACID, ROAR, NACHT), 7 Wavetables und 108 Presets, dazu SHIFT23 FX für Riser, Downlifter und Impacts. Demnächst erhältlich.
+- Demo-Tracks direkt auf `nobis23.com`: [Humanoids Next LvL](https://nobis23.com/audio/songs/humanoids-next-lvl.mp3), [Fractals In The Sky](https://nobis23.com/audio/songs/fractals-in-the-sky.mp3), [Enlightenment](https://nobis23.com/audio/songs/enlightenment.mp3), [Die Stille danach](https://nobis23.com/audio/songs/die-stille-danach.mp3).
+
+## Kitchen-Bücher (15 PDFs auf Gumroad)
+
+Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minuten umgesetzt. Kein Abo. Übersicht & Leseprobe unter https://nobis23.com/kitchen-buecher, Direktkauf über Gumroad (Preise exkl. USt., Gumroad als Merchant of Record):
 
 - [The Producer Kitchen](https://nobis23.gumroad.com/l/producer-kitchen): KI- & Workflow-Rezepte für Musikproduzenten · 23 Seiten · 9 €
 - [The Mix Kitchen](https://nobis23.gumroad.com/l/mix-kitchen): EQ-, Kompressor- & Raum-Rezepte für klare, druckvolle Mixe · 15 Seiten · 19 €
@@ -62,29 +62,16 @@ Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minut
 - [The Linux Studio Kitchen](https://nobis23.gumroad.com/l/linux-studio-kitchen): Musik produzieren unter Linux – von PipeWire bis Windows-Plugins · 23 Seiten · 15 €
 - [The Finish Kitchen](https://nobis23.gumroad.com/l/finish-kitchen): Routinen gegen den Ordner voller Skizzen · 17 Seiten · 10 €
 
-## Android-Apps (Paul Solutions · Google Play)
+## Anomalien-Archiv (Blog & Hörlabor)
 
-- [Wonder Engine (Google Play)](https://play.google.com/store/apps/details?id=dev.paul1064.wonderengine): 6 Wissens-Säulen, Alchemie-Simulator, Fokus-Kompass & Psychoakustik-Labor (`dev.paul1064.wonderengine`).
-- [AetherGlas – Klang & Kunst (Google Play)](https://play.google.com/store/apps/details?id=dev.paul1064.aetherglas): 2D-Chladni-Kymatik, Sternenharfe, Kaleidoskop-Mandala, 4K-PNG- & 24-Bit-WAV-Export (`dev.paul1064.aetherglas`).
-- Weitere Apps in Freigabe: TaktWerk (`dev.paul1064.taktwerk`), OrbitPuls (`dev.paul1064.orbitpuls`), KesselMaß (`dev.paul1064.kesselmass`), ORACLE 2035 (`dev.paul1064.oracle2035`), agyHQ (`dev.paul1064.agyhq`) — alle werbefrei und ohne Tracking, Rechtsseiten unter https://nobis23.com/datenschutz.
-- Google Play Entwickler-Profil: https://play.google.com/store/apps/dev?id=6373276693450772912
+- [Berichte über Anomalien](https://nobis23.com/anomalien): 6 Dossiers über Psychoakustik (41,2-Hz-Missing-Fundamental, Shepard-Risset-Glissando), reale Physik (Hessdalen-Tal-Plasma, 1420-MHz-Wasserstoff-Maser) sowie KI- und 3D-Gleitkomma-Anomalien, inklusive WebAudio-Hörtests und [RSS-Feed](https://nobis23.com/anomalien.xml).
 
-## Links
+## Seiten auf nobis23.com
 
-- Werkstatt & Katalog: https://nobis23.com/
-- Gumroad-Shop: https://nobis23.gumroad.com
-- Kitchen-Bücher Übersicht & Leseprobe: https://nobis23.com/kitchen-buecher
-- Spotify (Widerspruch23): https://open.spotify.com/artist/7at12xzRatvgeR29oi60it
-- Spotify (MentalShift23): https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3
-- SoundCloud (NOBIS23): https://soundcloud.com/nobis23
-- SoundCloud (MentalShift23): https://soundcloud.com/mentalshift23
-- mentalshift23: https://mentalshift23.netlify.app/
-
-## Seiten
-
-- [Startseite](https://nobis23.com/): Überblick über Rechner, Musik, Plugins, Kitchen-Bücher und Bilder
+- [Startseite](https://nobis23.com/): Überblick über AI-Portals, GitHub-Repos, Finanz-Rechner, Android-Apps, Musik, Plugins, Kitchen-Bücher und Artworks
+- [AI-Portals](https://nobis23.com/portal-gun): 471 prozedurale 3D-Welten & 2D-Modus kostenlos im Browser
 - [Abo-Tilger](https://nobis23.com/abo-tilger): Kostenloser Abo- & Fixkosten-Rechner im Browser
 - [Offensiv-Tilger](https://nobis23.com/offensiv-tilger): Visueller Schulden-Tilgungsrechner (Lawine vs. Schneeball)
 - [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Plugins mit allen Hörproben, Screenshots und vier Tracks
-- [Kitchen-Bücher](https://nobis23.com/kitchen-buecher): alle 15 PDF-Rezeptbücher ab 9 € mit Leseprobe und Direktkauf über Gumroad
-- [Anomalien](https://nobis23.com/anomalien): Berichte über Grenzphänomene aus Akustik, Physik und KI
+- [Kitchen-Bücher](https://nobis23.com/kitchen-buecher): alle 15 PDF-Rezeptbücher ab 9 € mit Themenfilter, Leseprobe und Direktkauf über Gumroad
+- [Anomalien](https://nobis23.com/anomalien): 6 Berichte über Grenzphänomene aus Akustik, Physik und KI mit WebAudio-Hörlabor
