@@ -1,13 +1,14 @@
 {
   "name": "NOBIS23 Werkstatt",
   "short_name": "NOBIS23",
-  "description": "VST3-Plugins SHIFT23 und SHIFT23 FX für Acid-Tekno, die Open-Source-Tools Triad Forge und Multie und die Kitchen-Bücher.",
+  "description": "15 Kitchen-Bücher auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), werbefreie Android-Apps bei Google Play und 170-BPM-Tekno / SHIFT23 VST3.",
   "lang": "de",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#050505",
-  "theme_color": "#050505",
+  "background_color": "#050608",
+  "theme_color": "#050608",
+  "categories": ["finance", "music", "productivity", "books"],
   "icons": [
     {
       "src": "/icon-192.png",

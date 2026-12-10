@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anomalien-Archiv | NOBIS23 Werkstatt</title>
-<meta name="description" content="Feldberichte und Dossiers der NOBIS23 Werkstatt über akustische Täuschungen, Frequenz-Paradoxa, KI-Glitches im Vektorraum und reale physikalische Anomalien.">
+<title>Anomalien-Archiv: Psychoakustik, Physik &amp; KI-Dossiers | NOBIS23 Werkstatt</title>
+<meta name="description" content="6 dokumentierte Dossiers mit WebAudio-Hörlabor: 41,2-Hz-Missing-Fundamental, Hessdalen-Tal-Plasma, Shepard-Risset-Glissando, IEEE-754-Gleitkomma-Grenze und 6EQUJ5-Wasserstoff-Maser.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://nobis23.com/anomalien">
+<link rel="alternate" hreflang="de" href="https://nobis23.com/anomalien">
+<link rel="alternate" hreflang="x-default" href="https://nobis23.com/anomalien">
 <link rel="alternate" type="application/rss+xml" title="NOBIS23 Anomalien-Archiv (RSS)" href="https://nobis23.com/anomalien.xml">
 
 <link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,17 +39,104 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Blog",
-  "@id": "https://nobis23.com/anomalien#blog",
-  "url": "https://nobis23.com/anomalien",
-  "name": "NOBIS23 Anomalien-Archiv",
-  "description": "Feldberichte und Dossiers über akustische Phänomene, KI- und Simulations-Glitches sowie reale physikalische Anomalien.",
-  "inLanguage": "de",
-  "publisher": {
-    "@type": "Organization",
-    "name": "NOBIS23 Werkstatt",
-    "url": "https://nobis23.com/"
-  }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nobis23.com/anomalien#webpage",
+      "url": "https://nobis23.com/anomalien",
+      "name": "Anomalien-Archiv: Psychoakustik, Physik & KI-Dossiers | NOBIS23 Werkstatt",
+      "inLanguage": "de",
+      "isPartOf": { "@id": "https://nobis23.com/#website" },
+      "breadcrumb": { "@id": "https://nobis23.com/anomalien#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://nobis23.com/anomalien#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "NOBIS23 Werkstatt", "item": "https://nobis23.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Anomalien-Archiv", "item": "https://nobis23.com/anomalien" }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://nobis23.com/#person",
+      "name": "Paul Feichtinger",
+      "url": "https://nobis23.com/"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://nobis23.com/#organization",
+      "name": "NOBIS23 Werkstatt",
+      "url": "https://nobis23.com/",
+      "logo": "https://nobis23.com/apple-touch-icon.png"
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://nobis23.com/anomalien#blog",
+      "url": "https://nobis23.com/anomalien",
+      "name": "NOBIS23 Anomalien-Archiv",
+      "description": "Feldberichte und Dossiers über akustische Phänomene, KI- und Simulations-Glitches sowie reale physikalische Anomalien.",
+      "inLanguage": "de",
+      "author": { "@id": "https://nobis23.com/#person" },
+      "publisher": { "@id": "https://nobis23.com/#organization" },
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "AKTE #001 · Der 41-Hz-Geisterbass, den kein Lautsprecher spielt",
+          "url": "https://nobis23.com/anomalien#akte-001",
+          "datePublished": "2026-11-28",
+          "inLanguage": "de",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "Missing Fundamental & Tartini-Töne: Warum man auf kleinen Lautsprechern eine 41,2-Hz-Subwelle wahrnimmt, obwohl unter 120 Hz kein Signal anliegt."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "AKTE #002 · Die schwebende Tal-Batterie von Hessdalen",
+          "url": "https://nobis23.com/anomalien#akte-002",
+          "datePublished": "2026-11-27",
+          "inLanguage": "de",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "Dokumentierte Plasmakugeln mit Radar-Echo über einem norwegischen Tal aus Kupfer, Zink und schwefelhaltigem Flusswasser."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "AKTE #003 · Tote Koordinaten im Vektorraum (Anomalie am Ursprung)",
+          "url": "https://nobis23.com/anomalien#akte-003",
+          "datePublished": "2026-11-26",
+          "inLanguage": "de",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "Untrainierte Schwerpunkt-Tokens in Sprachmodellen und warum Multi-KI-Systeme ohne Syzygos-Gegenpol in Echo-Kammern driften."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "AKTE #004 · Die endlose Fahrt: Ein Riser, der 10 Minuten steigt, ohne höher zu werden",
+          "url": "https://nobis23.com/anomalien#akte-004",
+          "datePublished": "2026-11-24",
+          "inLanguage": "de",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "Das Shepard-Risset-Glissando als akustische Penrose-Treppe bei 164 BPM inklusive interaktivem WebAudio-Generator."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "AKTE #005 · Das Zittern jenseits von Koordinate 16.777.216",
+          "url": "https://nobis23.com/anomalien#akte-005",
+          "datePublished": "2026-11-21",
+          "inLanguage": "de",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "Warum 3D-Welten ab 2^24 Einheiten an der IEEE-754-Float32-Grenze zittern und wie Floating-Origin-Resets Abhilfe schaffen."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "AKTE #006 · 6EQUJ5: 72 Sekunden auf der verbotenen Frequenz – und die kosmische Laser-Spur",
+          "url": "https://nobis23.com/anomalien#akte-006",
+          "datePublished": "2026-11-18",
+          "inLanguage": "de",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "Wie Arecibo-Archivdaten das 1420-MHz-Signal von 1977 als seltenen interstellaren Wasserstoff-Maser erklären."
+        }
+      ]
+    }
+  ]
 }
 </script>
 
@@ -206,8 +295,9 @@ footer a:hover{text-decoration:underline}
   <div class="wrap">
     <a class="logo" href="/"><span class="spiral" aria-hidden="true"></span>NOBIS23</a>
     <ul id="nav-menu">
+      <li><a class="mono" href="/abo-tilger">Rechner</a></li>
+      <li><a class="mono" href="/#android-apps">Apps</a></li>
       <li><a class="mono" href="/plugins">Plugins</a></li>
-      <li><a class="mono" href="/#sound-lab">Songs</a></li>
       <li><a class="mono active" href="/anomalien" aria-current="page"><span class="dot-red" aria-hidden="true"></span>Anomalien</a></li>
       <li><a class="mono" href="/kitchen-buecher">Kitchen-Bücher</a></li>
     </ul>
@@ -567,6 +657,10 @@ footer a:hover{text-decoration:underline}
     </div>
     <div>
       <a href="/">Startseite</a>
+      <a href="/kitchen-buecher">Kitchen-Bücher</a>
+      <a href="/abo-tilger">Abo-Tilger</a>
+      <a href="/offensiv-tilger">Offensiv-Tilger</a>
+      <a href="/#android-apps">Android-Apps</a>
       <a href="/plugins">SHIFT23 Plugins</a>
       <a href="/anomalien.xml">RSS-Feed</a>
       <a href="/impressum">Impressum</a>

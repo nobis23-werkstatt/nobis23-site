@@ -3,6 +3,7 @@ import { LabLink } from "../components/LabLink";
 import { ArrowUpRight, Flame, Snowflake, TrendingDown, PlusCircle, RotateCcw } from "lucide-react";
 import { WerkstattLayout } from "../components/WerkstattLayout";
 import { PartnerOfferSlot } from "../components/PartnerOfferSlot";
+import { OFFENSIV_TILGER_FAQS } from "../seo/meta";
 import { FINTECH_PWA_LINKS, buildMonetizedUrl } from "../config/monetization.config";
 
 interface DebtItem {
@@ -534,6 +535,34 @@ export const OffensivTilgerPage: React.FC = () => {
               title="Umschuldungs- & Zins-Hebel zur Beschleunigung"
               subtitle="Senke zweistellige Dispo- oder Altkredit-Zinsen per Umschuldung und automatisiere deinen monatlichen Tilgungs-Turbo über ein separates Unterkonto."
             />
+          </div>
+
+          {/* Sichtbare FAQ passend zum FAQPage JSON-LD */}
+          <div className="w-card" style={{ marginTop: 28, gap: 12 }}>
+            <div className="kicker-line">Häufige Fragen zum Offensiv-Tilger</div>
+            <h2 className="font-display" style={{ fontSize: "1.65rem" }}>
+              Lawinen- vs. Schneeball-Methode kurz erklärt
+            </h2>
+            <div style={{ display: "grid", gap: 10 }}>
+              {OFFENSIV_TILGER_FAQS.map((faq) => (
+                <details
+                  key={faq.question}
+                  style={{
+                    background: "#07090d",
+                    border: "1px solid var(--line)",
+                    borderRadius: "var(--radius-sm)",
+                    padding: "12px 14px",
+                  }}
+                >
+                  <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: "0.92rem", color: "var(--text)" }}>
+                    {faq.question}
+                  </summary>
+                  <p style={{ color: "var(--muted)", fontSize: "0.88rem", marginTop: 8, lineHeight: 1.6 }}>
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>

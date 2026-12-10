@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { WerkstattLayout } from "../components/WerkstattLayout";
 import { PartnerOfferSlot } from "../components/PartnerOfferSlot";
+import { ABO_TILGER_FAQS } from "../seo/meta";
 import { FINTECH_PWA_LINKS, SHOWCASE_MODE, buildMonetizedUrl } from "../config/monetization.config";
 
 interface LeakPreset {
@@ -351,6 +352,34 @@ export const AboTilgerPage: React.FC = () => {
             title="Direkte Wechsel-Slots mit Sofortbonus & Cashback"
             subtitle="Setze die größten Hebel (Strom/Internet & Mobilfunk) in wenigen Minuten um und parke die Differenz auf einem dedizierten Rücklagen-/Tilgungskonto."
           />
+
+          {/* Sichtbare FAQ passend zum FAQPage JSON-LD */}
+          <div className="w-card" style={{ marginTop: 28, gap: 12 }}>
+            <div className="kicker-line">Häufige Fragen zum Abo-Tilger</div>
+            <h2 className="font-display" style={{ fontSize: "1.65rem" }}>
+              Fixkosten &amp; Abo-Lecks verstehen
+            </h2>
+            <div style={{ display: "grid", gap: 10 }}>
+              {ABO_TILGER_FAQS.map((faq) => (
+                <details
+                  key={faq.question}
+                  style={{
+                    background: "#07090d",
+                    border: "1px solid var(--line)",
+                    borderRadius: "var(--radius-sm)",
+                    padding: "12px 14px",
+                  }}
+                >
+                  <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: "0.92rem", color: "var(--text)" }}>
+                    {faq.question}
+                  </summary>
+                  <p style={{ color: "var(--muted)", fontSize: "0.88rem", marginTop: 8, lineHeight: 1.6 }}>
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </WerkstattLayout>
