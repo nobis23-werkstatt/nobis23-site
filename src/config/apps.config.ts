@@ -111,7 +111,7 @@ export const PLAY_STORE_APPS: PlayStoreAppItem[] = [
     highlights: ["Vollständig lokal auf dem Gerät", "Kein Konto, keine Werbung, kein Tracking"],
     privacyPath: "/privacy-wonder-engine",
     playStoreUrl: playUrl("dev.paul1064.wonderengine"),
-    live: readAppBoolEnv("VITE_APP_WONDERENGINE_LIVE", PLAY_STORE_LIVE),
+    live: readAppBoolEnv("VITE_APP_WONDERENGINE_LIVE", true),
   },
   {
     id: "oracle2035",
