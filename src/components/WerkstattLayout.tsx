@@ -328,6 +328,33 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                   {MICROFLOW_CONTACT.inquiryEmail}
                 </a>
               </div>
+              <div
+                className="font-mono"
+                style={{
+                  fontSize: "0.72rem",
+                  color: "var(--dim)",
+                  marginTop: 8,
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "6px 10px",
+                }}
+              >
+                <a href="https://www.instagram.com/nob_is23/" target="_blank" rel="me noopener noreferrer" style={{ color: "var(--muted)" }}>
+                  Instagram (@nob_is23)
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href="https://x.com/nob_is23" target="_blank" rel="me noopener noreferrer" style={{ color: "var(--muted)" }}>
+                  X (@nob_is23)
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.youtube.com/@nobis23" target="_blank" rel="me noopener noreferrer" style={{ color: "var(--muted)" }}>
+                  YouTube
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href="https://bsky.app/profile/nobis23.bsky.social" target="_blank" rel="me noopener noreferrer" style={{ color: "var(--muted)" }}>
+                  Bluesky
+                </a>
+              </div>
             </div>
 
             <div className="w-footer-col">
@@ -346,7 +373,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                 <li><a href="/portal-gun">AI-Portals Details &amp; Video</a></li>
                 <li><a href="/#code">Alle Open-Source-Repos</a></li>
                 <li>
-                  <a href={GITHUB_PROFILE_PAUL_URL} target="_blank" rel="noopener noreferrer">
+                  <a href={GITHUB_PROFILE_PAUL_URL} target="_blank" rel="me noopener noreferrer">
                     GitHub (@paul1064)
                   </a>
                 </li>
@@ -392,9 +419,10 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                 <li><a href="/plugins">SHIFT23 &amp; SHIFT23 FX (VST3)</a></li>
                 <li><a href="/anomalien">Feldlabor Anomalien (6 Akten)</a></li>
                 <li><a href="/#visual-lab">Anime-Bilder &amp; Labs</a></li>
-                <li><a href="https://soundcloud.com/nobis23" target="_blank" rel="noopener noreferrer">SoundCloud (NOBIS23)</a></li>
-                <li><a href="https://open.spotify.com/artist/7at12xzRatvgeR29oi60it" target="_blank" rel="noopener noreferrer">Spotify (Widerspruch23)</a></li>
-                <li><a href="https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3" target="_blank" rel="noopener noreferrer">Spotify (MentalShift23)</a></li>
+                <li><a href="https://soundcloud.com/nobis23" target="_blank" rel="me noopener noreferrer">SoundCloud (NOBIS23)</a></li>
+                <li><a href="https://www.youtube.com/@nobis23" target="_blank" rel="me noopener noreferrer">YouTube (@nobis23)</a></li>
+                <li><a href="https://open.spotify.com/artist/7at12xzRatvgeR29oi60it" target="_blank" rel="me noopener noreferrer">Spotify (Widerspruch23)</a></li>
+                <li><a href="https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3" target="_blank" rel="me noopener noreferrer">Spotify (MentalShift23)</a></li>
                 <li><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></li>
               </ul>
             </div>
