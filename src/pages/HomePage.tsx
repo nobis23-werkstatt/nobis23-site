@@ -226,7 +226,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
                 <h2 className="mod-heading">NOBIS23 · MentalShift23 · SHIFT23</h2>
                 <p className="mod-desc">
-                  170-BPM-Acid- und Hybrid-Tekno direkt im Browser vorhören, Releases auf Spotify &amp;
+                  170-BPM-Acid- und Hybrid-Tekno direkt im Browser vorhören, das neue 12-Zoll-Vinyl
+                  Silent Rave (5 Tracks · 37:20 · VÖ 21.12.2026), Releases auf Spotify &amp;
                   SoundCloud sowie meine eigenen VST3-Plugins SHIFT23 und SHIFT23 FX mit 108 Presets.
                 </p>
 
@@ -234,13 +235,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
                     <div>
                       <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--magenta)" }}>
-                        LIVE 303-FILTER IM BROWSER
+                        12-ZOLL-VINYL · LIVE 303-FILTER IM BROWSER
                       </div>
                       <div style={{ fontWeight: 700, fontSize: "0.94rem" }}>
-                        NOBIS23 — „Die Rache der Fraktale“ · 170 BPM h-Moll
+                        NOBIS23 — Silent Rave (5 Tracks · 37:20 · VÖ 21.12.2026)
+                      </div>
+                      <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--muted)", marginTop: 2 }}>
+                        inkl. „Die Rache der Fraktale“ · 162/170 BPM h-Moll
                       </div>
                     </div>
-                    <span className="badge-chip magenta">303 LIVE</span>
+                    <span className="badge-chip magenta">12&quot; VINYL</span>
                   </div>
                 </div>
               </div>

@@ -297,6 +297,90 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
             </span>
           </div>
 
+          {/* 12-Zoll-Vinyl Meilenstein: Silent Rave */}
+          <div
+            style={{
+              background: "var(--panel)",
+              border: "1px solid var(--magenta)",
+              borderRadius: "var(--radius-sm)",
+              padding: "14px",
+              marginBottom: 14,
+              display: "flex",
+              alignItems: "flex-start",
+              gap: 14,
+              flexWrap: "wrap",
+            }}
+          >
+            <img
+              src="/img/covers/silent-rave-vinyl-cover.jpg"
+              alt="NOBIS23 - Silent Rave 12-Zoll-Vinyl Cover"
+              width={84}
+              height={84}
+              loading="lazy"
+              decoding="async"
+              style={{
+                width: 84,
+                height: 84,
+                borderRadius: 8,
+                objectFit: "cover",
+                flexShrink: 0,
+                border: "1px solid var(--line)",
+              }}
+            />
+            <div style={{ flex: "1 1 240px", minWidth: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
+                <span className="badge-chip magenta">
+                  12-ZOLL-VINYL MEILENSTEIN (VÖ 21.12.2026)
+                </span>
+              </div>
+              <div style={{ fontWeight: 700, fontSize: "0.98rem", color: "var(--text)" }}>
+                NOBIS23 — Silent Rave
+              </div>
+              <div className="font-mono" style={{ fontSize: "0.71rem", color: "var(--muted)", marginTop: 2 }}>
+                5 Tracks · 37:20 Min · 162 BPM · eingereicht am 12.12.2026 via SoundCloud × elasticStage
+              </div>
+              <div
+                className="font-mono"
+                style={{
+                  fontSize: "0.7rem",
+                  color: "var(--text)",
+                  marginTop: 8,
+                  display: "grid",
+                  gap: 3,
+                }}
+              >
+                <div>
+                  <span style={{ color: "var(--magenta)", fontWeight: 700 }}>Seite A:</span>{" "}
+                  Die Rache der Fraktale (8:01) · Für Uns (8:01) · Die Stille davor (6:48)
+                </div>
+                <div>
+                  <span style={{ color: "var(--cyan)", fontWeight: 700 }}>Seite B:</span>{" "}
+                  Silent Crying Angels (8:47) · Kleine Seele (5:42)
+                </div>
+              </div>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 14, flexWrap: "wrap", marginTop: 10 }}>
+                <a
+                  href="https://soundcloud.com/nobis23/silent-crying-angels"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono"
+                  style={{ fontSize: "0.72rem", color: "var(--magenta)", display: "inline-flex", alignItems: "center", gap: 4 }}
+                >
+                  Silent Crying Angels (SoundCloud) <ExternalLink size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://soundcloud.com/nobis23/fraktalrache"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono"
+                  style={{ fontSize: "0.72rem", color: "var(--cyan)", display: "inline-flex", alignItems: "center", gap: 4 }}
+                >
+                  Die Rache der Fraktale (SoundCloud) <ExternalLink size={11} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </div>
+
           {/* New Release Highlight: Fragile Giants */}
           <div
             style={{
