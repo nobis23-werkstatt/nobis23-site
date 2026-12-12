@@ -297,7 +297,7 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
             </span>
           </div>
 
-          {/* 12-Zoll-Vinyl Meilenstein: Silent Rave */}
+          {/* 12-Zoll-Vinyl & Digital Meilenstein: Silent Rave */}
           <div
             style={{
               background: "var(--panel)",
@@ -330,14 +330,14 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
             <div style={{ flex: "1 1 240px", minWidth: 0 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
                 <span className="badge-chip magenta">
-                  12-ZOLL-VINYL MEILENSTEIN (VÖ 21.12.2026)
+                  12-ZOLL-VINYL (21.12.2026) · DIGITAL (07.01.2027)
                 </span>
               </div>
               <div style={{ fontWeight: 700, fontSize: "0.98rem", color: "var(--text)" }}>
                 NOBIS23 — Silent Rave
               </div>
               <div className="font-mono" style={{ fontSize: "0.71rem", color: "var(--muted)", marginTop: 2 }}>
-                5 Tracks · 37:20 Min · 162 BPM · eingereicht am 12.12.2026 via SoundCloud × elasticStage
+                5 Tracks · 37:20 Min · 162 BPM · Vinyl via SoundCloud × elasticStage (21.12.) · Digital auf Spotify, Apple Music &amp; Co. (07.01.2027)
               </div>
               <div
                 className="font-mono"

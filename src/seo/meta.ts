@@ -242,7 +242,7 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
           genre: "Techno",
           image: "https://nobis23.com/img/covers/silent-rave-vinyl-cover.jpg",
           description:
-            "12-Zoll-Vinyl-Album von NOBIS23 (5 Tracks, 37:20 Min, 162 BPM, eingereicht am 12.12.2026 via SoundCloud × elasticStage).",
+            "12-Zoll-Vinyl- & Digital-Album von NOBIS23 (5 Tracks, 37:20 Min, 162 BPM): Vinyl ab 21.12.2026 via SoundCloud × elasticStage, Digital-Release ab 07.01.2027 auf Spotify, Apple Music & Co.",
           byArtist: {
             "@type": "MusicGroup",
             name: "NOBIS23",

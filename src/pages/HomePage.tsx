@@ -226,8 +226,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
                 <h2 className="mod-heading">NOBIS23 · MentalShift23 · SHIFT23</h2>
                 <p className="mod-desc">
-                  170-BPM-Acid- und Hybrid-Tekno direkt im Browser vorhören, das neue 12-Zoll-Vinyl
-                  Silent Rave (5 Tracks · 37:20 · VÖ 21.12.2026), Releases auf Spotify &amp;
+                  170-BPM-Acid- und Hybrid-Tekno direkt im Browser vorhören, das neue Album
+                  Silent Rave (5 Tracks · 37:20 · 12&quot;-Vinyl 21.12.2026 · Digital 07.01.2027), Releases auf Spotify &amp;
                   SoundCloud sowie meine eigenen VST3-Plugins SHIFT23 und SHIFT23 FX mit 108 Presets.
                 </p>
 
@@ -235,13 +235,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
                     <div>
                       <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--magenta)" }}>
-                        12-ZOLL-VINYL · LIVE 303-FILTER IM BROWSER
+                        12-ZOLL-VINYL &amp; DIGITAL · LIVE 303-FILTER IM BROWSER
                       </div>
                       <div style={{ fontWeight: 700, fontSize: "0.94rem" }}>
-                        NOBIS23 — Silent Rave (5 Tracks · 37:20 · VÖ 21.12.2026)
+                        NOBIS23 — Silent Rave (Vinyl 21.12. · Digital 07.01.2027)
                       </div>
                       <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--muted)", marginTop: 2 }}>
-                        inkl. „Die Rache der Fraktale“ · 162/170 BPM h-Moll
+                        5 Tracks · 37:20 · inkl. „Die Rache der Fraktale“ · 162/170 BPM h-Moll
                       </div>
                     </div>
                     <span className="badge-chip magenta">12&quot; VINYL</span>
