@@ -164,18 +164,18 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
     route: "/",
     title: SHOWCASE_MODE
       ? GUMROAD_LIVE
-        ? "NOBIS23 Werkstatt | AI-Portals, Kitchen-Bücher, Rechner & Tekno"
-        : "NOBIS23 Werkstatt | AI-Portals, GitHub-Tools, Rechner & Tekno"
-      : "NOBIS23 Werkstatt | FinTech Apps, AI-Portals, 170 BPM Acid & Bücher",
+        ? "NOBIS23 Werkstatt | AI-Portals, Bücher, Rechner & Tekno"
+        : "NOBIS23 Werkstatt | AI-Portals, GitHub, Rechner & Tekno"
+      : "NOBIS23 Werkstatt | FinTech-Apps, AI-Portals, Acid & Bücher",
     description: SHOWCASE_MODE
       ? GUMROAD_LIVE
         ? "Die Werkstatt von NOBIS23: AI-Portals (471 Welten) & GitHub-Tools, 15 PDF-Kitchen-Bücher ab 9 €, kostenlose Finanz-Rechner, Android-Apps & 170-BPM-Tekno."
         : "Die Werkstatt von NOBIS23: AI-Portals (471 Welten im Browser), Open-Source-Tools auf GitHub, kostenlose Finanz-Rechner, Android-Apps und 170-BPM-Tekno."
       : "NOBIS23 Werkstatt — AI-Portals & GitHub-Tools, FinTech-Rechner (Abo-Tilger & Offensiv-Tilger), 15 Kitchen-Bücher, Android-Apps und 170 BPM Acid Tekno.",
     canonical: "https://nobis23.com/",
-    ogTitle: "NOBIS23 Werkstatt | AI-Portals, Kitchen-Bücher, Finanz-Rechner & 170 BPM Tekno",
+    ogTitle: "NOBIS23 Werkstatt | AI-Portals, Bücher, Rechner & Tekno",
     ogDescription:
-      "AI-Portals (471 3D-Welten & 2D-Modus), Open-Source-Repos auf GitHub, 15 PDF-Kitchen-Bücher auf Gumroad, Finanz-Rechner, Google-Play-Apps und 170-BPM-Tekno.",
+      "AI-Portals (471 Welten in 3D & 2D), Open-Source-Repos auf GitHub, 15 PDF-Kitchen-Bücher auf Gumroad, Finanz-Rechner, Android-Apps & 170-BPM-Tekno.",
     ogImage: "https://nobis23.com/og-image.png",
     ogImageAlt: "NOBIS23 Werkstatt — AI-Portals, Code, Cashflow & 170 BPM Tekno aus Tirol",
     jsonLd: {
@@ -338,11 +338,11 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
   },
   "/offensiv-tilger": {
     route: "/offensiv-tilger",
-    title: "Offensiv-Tilger: Schulden-Rechner (Lawine & Schneeball) | NOBIS23",
+    title: "Offensiv-Tilger: Lawinen- & Schneeball-Rechner | NOBIS23",
     description:
-      "Kostenloser Tilgungsrechner im Browser: Vergleiche Lawinen- und Schneeball-Methode visuell als Kurve, simuliere Sondertilgungen und sieh gesparte Zinsen & Monate.",
+      "Kostenloser Tilgungsrechner im Browser: Vergleiche Lawinen- & Schneeball-Methode als Kurve, simuliere Sondertilgungen und sieh gesparte Zinsen & Monate.",
     canonical: "https://nobis23.com/offensiv-tilger",
-    ogTitle: "Offensiv-Tilger | Schulden-Tilgungsrechner (Lawine vs. Schneeball)",
+    ogTitle: "Offensiv-Tilger | Schulden-Rechner (Lawine vs. Schneeball)",
     ogDescription:
       "Simuliere Sondertilgungen, Zinsersparnis und Monate bis zur Schuldenfreiheit im direkten Vergleich zwischen Lawinen- und Schneeball-Prinzip.",
     ogImage: "https://nobis23.com/og-image.png",
@@ -354,7 +354,7 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
           "@type": "WebPage",
           "@id": "https://nobis23.com/offensiv-tilger#webpage",
           url: "https://nobis23.com/offensiv-tilger",
-          name: "Offensiv-Tilger: Schulden-Rechner (Lawine & Schneeball) | NOBIS23",
+          name: "Offensiv-Tilger: Lawinen- & Schneeball-Rechner | NOBIS23",
           inLanguage: "de",
           dateModified: "2026-12-11",
           isPartOf: { "@id": "https://nobis23.com/#website" },
