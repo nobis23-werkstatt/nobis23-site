@@ -1,7 +1,7 @@
 {
   "name": "NOBIS23 Werkstatt",
   "short_name": "NOBIS23",
-  "description": "AI-Portals (471 Welten) & Open-Source-Repos, 15 Kitchen-Bücher auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), Google-Play-Apps und 170-BPM-Tekno.",
+  "description": "AI-Portals (471 Welten) & Open-Source-Repos, 10 Kitchen-Bücher auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), Google-Play-Apps und 170-BPM-Tekno.",
   "lang": "de",
   "start_url": "/",
   "scope": "/",
@@ -34,7 +34,7 @@
       "url": "/#code"
     },
     {
-      "name": "15 Kitchen-Bücher",
+      "name": "10 Kitchen-Bücher",
       "short_name": "Bücher",
       "url": "/kitchen-buecher"
     },

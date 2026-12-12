@@ -421,6 +421,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                 <li><a href="/#visual-lab">Anime-Bilder &amp; Labs</a></li>
                 <li><a href="https://soundcloud.com/nobis23" target="_blank" rel="me noopener noreferrer">SoundCloud (NOBIS23)</a></li>
                 <li><a href="https://www.youtube.com/@nobis23" target="_blank" rel="me noopener noreferrer">YouTube (@nobis23)</a></li>
+                <li><a href="https://open.spotify.com/artist/1O2GqCYVKuo2aYQOqmaZ01" target="_blank" rel="me noopener noreferrer">Spotify (NOBIS23)</a></li>
                 <li><a href="https://open.spotify.com/artist/7at12xzRatvgeR29oi60it" target="_blank" rel="me noopener noreferrer">Spotify (Widerspruch23)</a></li>
                 <li><a href="https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3" target="_blank" rel="me noopener noreferrer">Spotify (MentalShift23)</a></li>
                 <li><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></li>

@@ -297,6 +297,48 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
             </span>
           </div>
 
+          {/* New Release Highlight: Fragile Giants */}
+          <div
+            style={{
+              background: "var(--panel)",
+              border: "1px solid var(--acid)",
+              borderRadius: "var(--radius-sm)",
+              padding: "10px 14px",
+              marginBottom: 14,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 10,
+              flexWrap: "wrap",
+            }}
+          >
+            <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--text)" }}>
+              <span style={{ color: "var(--acid)", fontWeight: 700 }}>NEU (11.12.2026):</span>{" "}
+              NOBIS23 — Fragile Giants{" "}
+              <span style={{ color: "var(--muted)" }}>(Single · 6:50 · Techno)</span>
+            </div>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: 12 }}>
+              <a
+                href="https://open.spotify.com/track/6isShqL93rLVC0LOSAoqJN"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono"
+                style={{ fontSize: "0.72rem", color: "var(--acid)", display: "inline-flex", alignItems: "center", gap: 4 }}
+              >
+                Spotify <ExternalLink size={11} aria-hidden="true" />
+              </a>
+              <a
+                href="https://music.apple.com/at/album/fragile-giants/6834343172"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono"
+                style={{ fontSize: "0.72rem", color: "var(--cyan)", display: "inline-flex", alignItems: "center", gap: 4 }}
+              >
+                Apple Music <ExternalLink size={11} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
           {/* Live 303 Macro Strip for "Die Rache der Fraktale" */}
           <div
             style={{

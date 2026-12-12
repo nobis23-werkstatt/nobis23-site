@@ -1,6 +1,6 @@
 # NOBIS23 Werkstatt
 
-> Spielbare 3D- und 2D-Welten im Browser (AI-Portals & 5D Triad Forge), Open-Source-Repositories auf GitHub, die 15 Kitchen-Bücher auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), werbefreie Android-Apps von Paul Solutions bei Google Play sowie VST3-Plugins (SHIFT23 & SHIFT23 FX) und 170-BPM-Acid/Tekno-Releases.
+> Spielbare 3D- und 2D-Welten im Browser (AI-Portals & 5D Triad Forge), Open-Source-Repositories auf GitHub, die 10 Kitchen-Bücher auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), werbefreie Android-Apps von Paul Solutions bei Google Play sowie VST3-Plugins (SHIFT23 & SHIFT23 FX) und 170-BPM-Acid/Tekno-Releases.
 
 Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreich. Unter den Namen **NOBIS23**, **Widerspruch23** und **MentalShift23** produziert er Underground-, Acid-, Hybrid- und Melodic-Tekno. Die Website ist auf Deutsch.
 
@@ -30,6 +30,7 @@ Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreic
 
 ## Musik-Releases auf Spotify, Apple Music & SoundCloud
 
+- [NOBIS23 – Fragile Giants (Spotify)](https://open.spotify.com/track/6isShqL93rLVC0LOSAoqJN): Single · 11.12.2026 · 6:50 · Techno · ℗ 2026 NOBIS23. Auch auf [Apple Music](https://music.apple.com/at/album/fragile-giants/6834343172). Artist-Profil: https://open.spotify.com/artist/1O2GqCYVKuo2aYQOqmaZ01
 - [Widerspruch23 – Yuga I (Spotify)](https://open.spotify.com/album/1dVxLuPm4smGnrjh8p4Tzv): Single · 165 BPM · h-Moll · 8:43 · Underground Tekno aus 100 % eigener Synthese ohne Fremd-Samples. Auch auf [Apple Music](https://music.apple.com/us/album/yuga-i-single/6837671918). Artist-Profil: https://open.spotify.com/artist/7at12xzRatvgeR29oi60it
 - [MentalShift23 – Frei wie das Morgenlicht (Spotify)](https://open.spotify.com/album/29pcqq0WX0p4ekHx7AtFwo): EP · 5 Tracks · 24:52 · Melodic Techno / Trance auf Deutsch. Artist-Profil: https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3
 - [NOBIS23 – Für Uns [162] (SoundCloud)](https://soundcloud.com/nobis23/wir): 162 BPM · Hybrid Tekno · über 20.400 Plays
@@ -42,25 +43,20 @@ Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreic
 - [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Synth für Acid- und Hybrid-Tekno mit vier Makros (WALZE, ACID, ROAR, NACHT), 7 Wavetables und 108 Presets, dazu SHIFT23 FX für Riser, Downlifter und Impacts. Demnächst erhältlich.
 - Demo-Tracks direkt auf `nobis23.com`: [Humanoids Next LvL](https://nobis23.com/audio/songs/humanoids-next-lvl.mp3), [Fractals In The Sky](https://nobis23.com/audio/songs/fractals-in-the-sky.mp3), [Enlightenment](https://nobis23.com/audio/songs/enlightenment.mp3), [Die Stille danach](https://nobis23.com/audio/songs/die-stille-danach.mp3).
 
-## Kitchen-Bücher (15 PDFs auf Gumroad)
+## Kitchen-Bücher (10 PDFs auf Gumroad)
 
 Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minuten umgesetzt. Kein Abo. Übersicht & Leseprobe unter https://nobis23.com/kitchen-buecher, Direktkauf über Gumroad (Preise exkl. USt., Gumroad als Merchant of Record):
 
-- [The Producer Kitchen](https://nobis23.gumroad.com/l/producer-kitchen): KI- & Workflow-Rezepte für Musikproduzenten · 23 Seiten · 9 €
-- [The Mix Kitchen](https://nobis23.gumroad.com/l/mix-kitchen): EQ-, Kompressor- & Raum-Rezepte für klare, druckvolle Mixe · 15 Seiten · 19 €
-- [The Mother of God Kitchen](https://nobis23.gumroad.com/l/mother-of-god-kitchen): Hotkeys, Terminal & KI-Agenten · 65 Seiten · Deutsch + Englisch · 23 €
-- [The Ableton Kitchen](https://nobis23.gumroad.com/l/ableton-kitchen): Racks, Makros, Resampling & Arbeitsweise für Live 12 · 21 Seiten · 17 €
-- [The God-Mode Kitchen](https://nobis23.gumroad.com/l/god-mode-kitchen): Hotkeys, Terminal & Multi-KI für Windows + Linux · 42 Seiten · 16,99 €
-- [The Suno Kitchen](https://nobis23.gumroad.com/l/suno-kitchen): Prompt-, Struktur- & Workflow-Rezepte für KI-Musik · 17 Seiten · 15 €
-- [The Sound Design Kitchen](https://nobis23.gumroad.com/l/sound-design-kitchen): Synth-Rezepte für Kick, Bass, Pad, Stab & Effekte · 17 Seiten · 19 €
-- [The Arrangement Kitchen](https://nobis23.gumroad.com/l/arrangement-kitchen): Vom 8-Takt-Loop zum fertigen Track · 16 Seiten · 17 €
-- [The Mastering Kitchen](https://nobis23.gumroad.com/l/mastering-kitchen): Lautheit, LUFS & release-fertige Master im Heimstudio · 14 Seiten · 19 €
-- [The Release Kitchen](https://nobis23.gumroad.com/l/release-kitchen): Vom fertigen Master zum Release auf allen Plattformen · 15 Seiten · 15 €
-- [The REAPER Kitchen](https://nobis23.gumroad.com/l/reaper-kitchen): Einrichten, Aktionen, Vorlagen & Skripte · 19 Seiten · 17 €
-- [The Script Kitchen](https://nobis23.gumroad.com/l/script-kitchen): 8 fertige Python-Skripte fürs Studio · 21 Seiten · 19 €
+- [The Finish Kitchen](https://nobis23.gumroad.com/l/finish-kitchen): Routinen gegen den Ordner voller Skizzen · 17 Seiten · 10 €
 - [The Prompt Kitchen](https://nobis23.gumroad.com/l/prompt-kitchen): 60 Prompt-Rezepte für Arbeit, Lernen & kreative Projekte · 22 Seiten · 12 €
 - [The Linux Studio Kitchen](https://nobis23.gumroad.com/l/linux-studio-kitchen): Musik produzieren unter Linux – von PipeWire bis Windows-Plugins · 23 Seiten · 15 €
-- [The Finish Kitchen](https://nobis23.gumroad.com/l/finish-kitchen): Routinen gegen den Ordner voller Skizzen · 17 Seiten · 10 €
+- [The Release Kitchen](https://nobis23.gumroad.com/l/release-kitchen): Vom fertigen Master zum Release auf allen Plattformen · 15 Seiten · 15 €
+- [The Ableton Kitchen](https://nobis23.gumroad.com/l/ableton-kitchen): Racks, Makros, Resampling & Arbeitsweise für Live 12 · 21 Seiten · 17 €
+- [The REAPER Kitchen](https://nobis23.gumroad.com/l/reaper-kitchen): Einrichten, Aktionen, Vorlagen & Skripte · 19 Seiten · 17 €
+- [The Arrangement Kitchen](https://nobis23.gumroad.com/l/arrangement-kitchen): Vom 8-Takt-Loop zum fertigen Track · 16 Seiten · 17 €
+- [The Mix Kitchen](https://nobis23.gumroad.com/l/mix-kitchen): EQ-, Kompressor- & Raum-Rezepte für klare, druckvolle Mixe · 15 Seiten · 19 €
+- [The Mastering Kitchen](https://nobis23.gumroad.com/l/mastering-kitchen): Lautheit, LUFS & release-fertige Master im Heimstudio · 14 Seiten · 19 €
+- [The Script Kitchen](https://nobis23.gumroad.com/l/script-kitchen): 8 fertige Python-Skripte fürs Studio · 21 Seiten · 19 €
 
 ## Anomalien-Archiv (Blog & Hörlabor)
 
@@ -73,7 +69,7 @@ Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minut
 - [Abo-Tilger](https://nobis23.com/abo-tilger): Kostenloser Abo- & Fixkosten-Rechner im Browser
 - [Offensiv-Tilger](https://nobis23.com/offensiv-tilger): Visueller Schulden-Tilgungsrechner (Lawine vs. Schneeball)
 - [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Plugins mit allen Hörproben, Screenshots und vier Tracks
-- [Kitchen-Bücher](https://nobis23.com/kitchen-buecher): alle 15 PDF-Rezeptbücher ab 9 € mit Themenfilter, Leseprobe und Direktkauf über Gumroad
+- [Kitchen-Bücher](https://nobis23.com/kitchen-buecher): alle 10 PDF-Rezeptbücher ab 10 € mit Themenfilter, Leseprobe und Direktkauf über Gumroad
 - [Anomalien](https://nobis23.com/anomalien): 6 Berichte über Grenzphänomene aus Akustik, Physik und KI mit WebAudio-Hörlabor
 
 ## Offizielle Kanäle & Social-Profile (NOBIS23)
@@ -84,7 +80,7 @@ Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minut
 - YouTube: https://www.youtube.com/@nobis23
 - Bluesky: https://bsky.app/profile/nobis23.bsky.social
 - SoundCloud: https://soundcloud.com/nobis23 & https://soundcloud.com/mentalshift23
-- Spotify: https://open.spotify.com/artist/7at12xzRatvgeR29oi60it (Widerspruch23) & https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3 (MentalShift23)
+- Spotify: https://open.spotify.com/artist/1O2GqCYVKuo2aYQOqmaZ01 (NOBIS23), https://open.spotify.com/artist/7at12xzRatvgeR29oi60it (Widerspruch23) & https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3 (MentalShift23)
 - GitHub: https://github.com/nobis23-werkstatt & https://github.com/paul1064
 - Gumroad: https://nobis23.gumroad.com
 - Google Play: https://play.google.com/store/apps/dev?id=6373276693450772912
