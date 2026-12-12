@@ -42,8 +42,8 @@ function readBoolEnv(key: string, fallback: boolean): boolean {
 export const SHOWCASE_MODE: boolean = readBoolEnv("VITE_SHOWCASE_MODE", true);
 
 /**
- * GUMROAD-SHOP-SCHALTER (15 Kitchen-Bücher & freigegebene Gumroad-Downloads)
- * - `true` (Default): Alle 15 Kitchen-Bücher und echte Gumroad-Produkte sind aktiv kaufbar.
+ * GUMROAD-SHOP-SCHALTER (10 Kitchen-Bücher & freigegebene Gumroad-Downloads)
+ * - `true` (Default): Alle 10 Kitchen-Bücher und echte Gumroad-Produkte sind aktiv kaufbar.
  * - `false` (`VITE_GUMROAD_LIVE=false`): Kauf-Verweise auf der Startseite ausgeblendet.
  */
 export const GUMROAD_LIVE: boolean = readBoolEnv("VITE_GUMROAD_LIVE", true);
@@ -64,11 +64,11 @@ export interface FeaturedKitchenBook {
 
 export const FEATURED_KITCHEN_BOOKS: FeaturedKitchenBook[] = [
   {
-    id: "producer-kitchen",
-    title: "The Producer Kitchen",
-    badge: "★ Einstieg · 23 S.",
-    price: "9 €",
-    gumroadUrl: "https://nobis23.gumroad.com/l/producer-kitchen",
+    id: "finish-kitchen",
+    title: "The Finish Kitchen",
+    badge: "★ Einstieg · 17 S.",
+    price: "10 €",
+    gumroadUrl: "https://nobis23.gumroad.com/l/finish-kitchen",
   },
   {
     id: "mix-kitchen",
@@ -85,11 +85,11 @@ export const FEATURED_KITCHEN_BOOKS: FeaturedKitchenBook[] = [
     gumroadUrl: "https://nobis23.gumroad.com/l/ableton-kitchen",
   },
   {
-    id: "mother-of-god-kitchen",
-    title: "The Mother of God Kitchen",
-    badge: "★ DE + EN · 65 S.",
-    price: "23 €",
-    gumroadUrl: "https://nobis23.gumroad.com/l/mother-of-god-kitchen",
+    id: "mastering-kitchen",
+    title: "The Mastering Kitchen",
+    badge: "★ LUFS & Master",
+    price: "19 €",
+    gumroadUrl: "https://nobis23.gumroad.com/l/mastering-kitchen",
   },
 ];
 

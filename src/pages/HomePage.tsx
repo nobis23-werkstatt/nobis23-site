@@ -71,7 +71,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Spielbare 3D- und 2D-Welten im Browser (<strong>AI-Portals</strong> &amp;{" "}
                 <strong>5D Triad Forge</strong>), meine Open-Source-Repos auf GitHub, kostenlose
                 Finanz-Rechner, werbefreie Android-Apps bei Google Play, 170-BPM-Acid-Tekno und alle{" "}
-                <strong>15 Kitchen-Rezeptbücher</strong> als PDF.
+                <strong>10 Kitchen-Rezeptbücher</strong> als PDF.
               </p>
               <div className="hub-cta">
                 <a
@@ -85,7 +85,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </a>
                 {GUMROAD_LIVE && (
                   <a href="/kitchen-buecher" className="btn-cyan">
-                    <span>15 Kitchen-Bücher (ab 9 €)</span>
+                    <span>10 Kitchen-Bücher (ab 10 €)</span>
                     <ArrowRight size={14} />
                   </a>
                 )}
@@ -270,13 +270,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="mod-top">
                   <span className="mod-index">Bücher &amp; Wissen</span>
                   <span className="mod-status">
-                    <BookOpen size={13} style={{ verticalAlign: "-2px" }} /> 15 PDFs · 6 Dossiers
+                    <BookOpen size={13} style={{ verticalAlign: "-2px" }} /> 10 PDFs · 6 Dossiers
                   </span>
                 </div>
-                <h2 className="mod-heading">15 Kitchen-Bücher, Anomalien &amp; Bilder</h2>
+                <h2 className="mod-heading">10 Kitchen-Bücher, Anomalien &amp; Bilder</h2>
                 <p className="mod-desc">
-                  15 kompakte PDF-Rezeptbücher auf Deutsch für Mix, Mastering, Ableton, Suno &amp;
-                  KI-Workflows (ab 9 € auf Gumroad), 6 Anomalien-Dossiers mit Hörlabor und
+                  10 kompakte PDF-Rezeptbücher auf Deutsch für Mix, Mastering, Ableton, Prompts &amp;
+                  KI-Workflows (ab 10 € auf Gumroad), 6 Anomalien-Dossiers mit Hörlabor und
                   Cyber-Anime-Artworks.
                 </p>
 
@@ -322,7 +322,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="mod-actions">
                 <a href="/kitchen-buecher" className="btn-acid">
-                  <span>15 Kitchen-Bücher →</span>
+                  <span>10 Kitchen-Bücher →</span>
                 </a>
                 <a href="/anomalien" className="btn-cyan">
                   Anomalien-Archiv
@@ -475,14 +475,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               <p className="w-section-sub">
                 {SHOWCASE_MODE
                   ? GUMROAD_LIVE
-                    ? "Aktuelle Tracks von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser anhören — daneben meine 15 PDF-Rezeptbücher auf Gumroad und Hörproben aus SHIFT23 & meinen Ableton-Racks."
+                    ? "Aktuelle Tracks von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser anhören — daneben meine 10 PDF-Rezeptbücher auf Gumroad und Hörproben aus SHIFT23 & meinen Ableton-Racks."
                     : "Aktuelle Tracks von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser anhören. Dazu Hörproben aus meinen Ableton-Racks."
                   : "Höre aktuelle Produktionen von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser vor und lade dir die produktionsfertigen Ableton-Racks und Entwickler-Blueprints ohne Umwege herunter."}
               </p>
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               {(GUMROAD_LIVE || !SHOWCASE_MODE) && (
-                <a href="/kitchen-buecher" className="btn-acid">Alle 15 Kitchen-Bücher (ab 9 €) →</a>
+                <a href="/kitchen-buecher" className="btn-acid">Alle 10 Kitchen-Bücher (ab 10 €) →</a>
               )}
               <a href="/plugins" className="btn-cyan">SHIFT23 &amp; SHIFT23 FX VST3 →</a>
             </div>

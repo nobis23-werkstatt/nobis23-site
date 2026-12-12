@@ -113,7 +113,7 @@ export const DigitalVaultGrid: React.FC = () => {
       {GUMROAD_LIVE && (
         <article className="w-card featured" style={{ gap: 13 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <span className="badge-chip acid">GUMROAD SHOP LIVE · 15 PDF-REZEPTBÜCHER</span>
+            <span className="badge-chip acid">GUMROAD SHOP LIVE · 10 PDF-REZEPTBÜCHER</span>
             <span
               className="font-mono"
               style={{
@@ -125,7 +125,7 @@ export const DigitalVaultGrid: React.FC = () => {
                 fontSize: "0.88rem",
               }}
             >
-              ab 9 €
+              ab 10 €
             </span>
           </div>
 
@@ -134,7 +134,7 @@ export const DigitalVaultGrid: React.FC = () => {
               KITCHEN-SERIE // PDF · DEUTSCH · KEIN ABO
             </div>
             <h3 className="font-display" style={{ fontSize: "1.7rem", marginTop: 2 }}>
-              Die 15 Kitchen-Bücher: Mix, Mastering, Ableton, Suno &amp; KI
+              Die 10 Kitchen-Bücher: Mix, Mastering, Ableton &amp; KI
             </h3>
             <p style={{ color: "var(--muted)", fontSize: "0.89rem", marginTop: 5 }}>
               Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minuten im Studio oder Terminal umgesetzt. Sofort-Download als PDF über Gumroad.
@@ -191,7 +191,7 @@ export const DigitalVaultGrid: React.FC = () => {
           >
             <a href="/kitchen-buecher" className="btn-acid">
               <ShoppingBag size={14} />
-              <span>Alle 15 Bücher &amp; Leseprobe →</span>
+              <span>Alle 10 Bücher &amp; Leseprobe →</span>
             </a>
             <a
               href={GUMROAD_SHOP_URL}

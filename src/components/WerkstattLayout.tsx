@@ -36,7 +36,7 @@ const TICKER_ITEMS: TickerEntry[] = [
     tag: GUMROAD_LIVE ? "SHOP LIVE" : "VAULT",
     tone: "magenta",
     label: GUMROAD_LIVE
-      ? "Alle 15 Kitchen-Bücher (Mix, Mastering, Ableton, Suno & KI) ab 9 € als PDF auf Gumroad"
+      ? "Alle 10 Kitchen-Bücher (Mix, Mastering, Ableton, Prompts & KI) ab 10 € als PDF auf Gumroad"
       : "170 BPM Acid & Offbeat Bassline Rack (Ableton Live 12) + Modular Agent Blueprint",
     href: GUMROAD_LIVE ? "/kitchen-buecher" : "/#digital-vault",
   },
@@ -276,7 +276,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                 className="w-nav-cta whitespace-nowrap shrink-0"
                 onClick={() => setMobileOpen(false)}
               >
-                <span>15 Kitchen-Bücher (Shop)</span>
+                <span>10 Kitchen-Bücher (Shop)</span>
                 <span aria-hidden="true">→</span>
               </a>
             </li>
@@ -319,7 +319,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
               </a>
               <p style={{ color: "var(--muted)", fontSize: "0.88rem", maxWidth: 320 }}>
                 Werkstatt aus Tirol: spielbare 3D-Welten &amp; Open-Source-Code auf GitHub,
-                kostenlose Finanz-Rechner, werbefreie Android-Apps, 170-BPM-Tekno und die 15
+                kostenlose Finanz-Rechner, werbefreie Android-Apps, 170-BPM-Tekno und die 10
                 Kitchen-Bücher.
               </p>
               <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--dim)", marginTop: 14 }}>
@@ -393,7 +393,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             <div className="w-footer-col">
               <h3>Shop, Rechner &amp; Apps</h3>
               <ul>
-                <li><a href="/kitchen-buecher">Die 15 Kitchen-Bücher (ab 9 €)</a></li>
+                <li><a href="/kitchen-buecher">Die 10 Kitchen-Bücher (ab 10 €)</a></li>
                 {GUMROAD_LIVE && (
                   <li>
                     <a href={GUMROAD_SHOP_URL} target="_blank" rel="noopener noreferrer">
