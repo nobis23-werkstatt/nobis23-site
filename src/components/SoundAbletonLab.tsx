@@ -297,7 +297,7 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
             </span>
           </div>
 
-          {/* 12-Zoll-Vinyl & Digital Meilenstein: Silent Rave */}
+          {/* 12-Zoll-Vinyl & Digital Meilenstein: OMEGA // ALPHA */}
           <div
             style={{
               background: "var(--panel)",
@@ -312,8 +312,8 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
             }}
           >
             <img
-              src="/img/covers/silent-rave-vinyl-cover.jpg"
-              alt="NOBIS23 - Silent Rave 12-Zoll-Vinyl Cover"
+              src="/img/covers/omega-alpha-vinyl-cover.jpg"
+              alt="NOBIS23 - OMEGA // ALPHA 12-Zoll-Vinyl Cover"
               width={84}
               height={84}
               loading="lazy"
@@ -334,10 +334,10 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
                 </span>
               </div>
               <div style={{ fontWeight: 700, fontSize: "0.98rem", color: "var(--text)" }}>
-                NOBIS23 — Silent Rave
+                NOBIS23 — OMEGA // ALPHA
               </div>
               <div className="font-mono" style={{ fontSize: "0.71rem", color: "var(--muted)", marginTop: 2 }}>
-                5 Tracks · 37:20 Min · 162 BPM · Vinyl via SoundCloud × elasticStage (21.12.) · Digital auf Spotify, Apple Music &amp; Co. (07.01.2027)
+                4 Tracks · 30:04 Min · 162 BPM · Vinyl via SoundCloud × elasticStage (21.12.) · Digital auf Spotify, Apple Music &amp; Co. (07.01.2027)
               </div>
               <div
                 className="font-mono"
@@ -350,32 +350,32 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
                 }}
               >
                 <div>
-                  <span style={{ color: "var(--magenta)", fontWeight: 700 }}>Seite A:</span>{" "}
-                  Die Rache der Fraktale (8:01) · Für Uns (8:01) · Die Stille davor (6:48)
+                  <span style={{ color: "var(--magenta)", fontWeight: 700 }}>Seite A (15:35):</span>{" "}
+                  Birth (8:47) · Die Stille davor (6:48)
                 </div>
                 <div>
-                  <span style={{ color: "var(--cyan)", fontWeight: 700 }}>Seite B:</span>{" "}
+                  <span style={{ color: "var(--cyan)", fontWeight: 700 }}>Seite B (14:29):</span>{" "}
                   Silent Crying Angels (8:47) · Kleine Seele (5:42)
                 </div>
               </div>
               <div style={{ display: "inline-flex", alignItems: "center", gap: 14, flexWrap: "wrap", marginTop: 10 }}>
                 <a
-                  href="https://soundcloud.com/nobis23/silent-crying-angels"
+                  href="https://soundcloud.com/nobis23/birth-melancholic-mental-tekno"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-mono"
                   style={{ fontSize: "0.72rem", color: "var(--magenta)", display: "inline-flex", alignItems: "center", gap: 4 }}
                 >
-                  Silent Crying Angels (SoundCloud) <ExternalLink size={11} aria-hidden="true" />
+                  Birth (SoundCloud) <ExternalLink size={11} aria-hidden="true" />
                 </a>
                 <a
-                  href="https://soundcloud.com/nobis23/fraktalrache"
+                  href="https://soundcloud.com/nobis23/silent-crying-angels"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-mono"
                   style={{ fontSize: "0.72rem", color: "var(--cyan)", display: "inline-flex", alignItems: "center", gap: 4 }}
                 >
-                  Die Rache der Fraktale (SoundCloud) <ExternalLink size={11} aria-hidden="true" />
+                  Silent Crying Angels (SoundCloud) <ExternalLink size={11} aria-hidden="true" />
                 </a>
               </div>
             </div>

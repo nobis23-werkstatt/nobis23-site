@@ -272,23 +272,26 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
         ...livePlayAppsSchema,
         {
           "@type": "MusicAlbum",
-          "@id": "https://nobis23.com/#release-silent-rave",
-          name: "Silent Rave",
+          "@id": "https://nobis23.com/#release-omega-alpha",
+          name: "OMEGA // ALPHA",
           albumProductionType: "https://schema.org/StudioAlbum",
           albumReleaseType: "https://schema.org/AlbumRelease",
           datePublished: "2026-12-21",
-          numTracks: 5,
+          numTracks: 4,
           genre: "Techno",
-          image: "https://nobis23.com/img/covers/silent-rave-vinyl-cover.jpg",
+          image: "https://nobis23.com/img/covers/omega-alpha-vinyl-cover.jpg",
           description:
-            "12-Zoll-Vinyl- & Digital-Album von NOBIS23 (5 Tracks, 37:20 Min, 162 BPM): Vinyl ab 21.12.2026 via SoundCloud × elasticStage, Digital-Release ab 07.01.2027 auf Spotify, Apple Music & Co.",
+            "12-Zoll-Vinyl- & Digital-Album von NOBIS23 (4 Tracks, 30:04 Min, 162 BPM): Vinyl ab 21.12.2026 via SoundCloud × elasticStage, Digital-Release ab 07.01.2027 auf Spotify, Apple Music & Co.",
           byArtist: {
             "@type": "MusicGroup",
             name: "NOBIS23",
             url: "https://open.spotify.com/artist/1O2GqCYVKuo2aYQOqmaZ01",
           },
-          url: "https://soundcloud.com/nobis23/silent-crying-angels",
-          sameAs: ["https://soundcloud.com/nobis23/fraktalrache"],
+          url: "https://soundcloud.com/nobis23/birth-melancholic-mental-tekno",
+          sameAs: [
+            "https://soundcloud.com/nobis23/silent-crying-angels",
+            "https://soundcloud.com/nobis23/kleine-seele",
+          ],
         },
         {
           "@type": "MusicAlbum",

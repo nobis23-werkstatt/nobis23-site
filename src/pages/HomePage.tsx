@@ -166,7 +166,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               >
                 <span className="studio-index-num">03</span>
                 <span className="studio-index-title">170 BPM Sound &amp; VST3</span>
-                <span className="studio-index-meta">Silent Rave · SHIFT23</span>
+                <span className="studio-index-meta">OMEGA // ALPHA · SHIFT23</span>
               </button>
               <button
                 type="button"
@@ -343,14 +343,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
                 <h2 className="mod-heading">170 BPM Acid-Tekno &amp; SHIFT23</h2>
                 <p className="mod-desc">
-                  Tracks aus dem neuen Vinyl-Album <em>Silent Rave</em> direkt im Browser vorhören,
+                  Tracks aus dem neuen Vinyl-Album <em>OMEGA // ALPHA</em> direkt im Browser vorhören,
                   dazu meine eigenen VST3-Plugins SHIFT23 &amp; SHIFT23 FX.
                 </p>
 
                 <ul className="mod-link-list">
                   <li>
                     <a href="#sound-lab" className="mod-link-row">
-                      <span>NOBIS23 — Silent Rave (5 Tracks · 12&quot;-Vinyl)</span>
+                      <span>NOBIS23 — OMEGA // ALPHA (4 Tracks · 12&quot;-Vinyl)</span>
                       <span className="mod-link-tag">WEB-PLAYER ↓</span>
                     </a>
                   </li>
