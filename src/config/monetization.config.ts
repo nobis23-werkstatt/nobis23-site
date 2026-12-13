@@ -42,17 +42,74 @@ function readBoolEnv(key: string, fallback: boolean): boolean {
 export const SHOWCASE_MODE: boolean = readBoolEnv("VITE_SHOWCASE_MODE", true);
 
 /**
- * GUMROAD-SHOP-SCHALTER (10 Kitchen-Bücher & freigegebene Gumroad-Downloads)
- * - `true` (Default): Alle 10 Kitchen-Bücher und echte Gumroad-Produkte sind aktiv kaufbar.
+ * GUMROAD-SHOP-SCHALTER (15 Kitchen-Bücher, 4 Spar-Bundles & freigegebene Gumroad-Downloads)
+ * - `true` (Default): Alle 15 Kitchen-Bücher, 4 Bundles und echte Gumroad-Produkte sind aktiv kaufbar.
  * - `false` (`VITE_GUMROAD_LIVE=false`): Kauf-Verweise auf der Startseite ausgeblendet.
  */
 export const GUMROAD_LIVE: boolean = readBoolEnv("VITE_GUMROAD_LIVE", true);
 
 export const GUMROAD_SHOP_URL = "https://nobis23.gumroad.com";
+export const GUMROAD_SUBSCRIBE_URL = "https://nobis23.gumroad.com/subscribe";
 
 export function isPlaceholderUrl(url: string): boolean {
   return !url || /PLACEHOLDER_|partner\.example\.com/i.test(url);
 }
+
+export interface KitchenBookBundle {
+  id: string;
+  title: string;
+  subtitle: string;
+  booksCountLabel: string;
+  savingsBadge: string;
+  price: string;
+  listValue: string;
+  featured?: boolean;
+  gumroadUrl: string;
+}
+
+export const KITCHEN_BOOK_BUNDLES: KitchenBookBundle[] = [
+  {
+    id: "complete-kitchen-vault",
+    title: "The Complete Kitchen Vault",
+    subtitle: "Alle 15 PDF-Rezeptbücher (Studio, Mix, Master, DAW, Python & KI)",
+    booksCountLabel: "15 PDFs",
+    savingsBadge: "−59 % · Komplett",
+    price: "99 €",
+    listValue: "242,99 €",
+    featured: true,
+    gumroadUrl: "https://nobis23.gumroad.com/l/complete-kitchen-vault",
+  },
+  {
+    id: "mix-master-kitchen-bundle",
+    title: "Finish, Mix & Master Bundle",
+    subtitle: "Finish, Arrangement, Mix, Mastering & Release",
+    booksCountLabel: "5 PDFs",
+    savingsBadge: "−39 %",
+    price: "49 €",
+    listValue: "80 €",
+    gumroadUrl: "https://nobis23.gumroad.com/l/mix-master-kitchen-bundle",
+  },
+  {
+    id: "synth-daw-kitchen-bundle",
+    title: "Synth & DAW Studio Bundle",
+    subtitle: "Sound Design, Ableton Live 12, REAPER, Linux & Producer",
+    booksCountLabel: "5 PDFs",
+    savingsBadge: "−42 %",
+    price: "45 €",
+    listValue: "77 €",
+    gumroadUrl: "https://nobis23.gumroad.com/l/synth-daw-kitchen-bundle",
+  },
+  {
+    id: "ai-script-kitchen-bundle",
+    title: "AI, Script & Terminal Bundle",
+    subtitle: "Mother of God, Python-Skripte, 60 Prompts & Suno",
+    booksCountLabel: "4 PDFs",
+    savingsBadge: "−43 %",
+    price: "39 €",
+    listValue: "69 €",
+    gumroadUrl: "https://nobis23.gumroad.com/l/ai-script-kitchen-bundle",
+  },
+];
 
 export interface FeaturedKitchenBook {
   id: string;

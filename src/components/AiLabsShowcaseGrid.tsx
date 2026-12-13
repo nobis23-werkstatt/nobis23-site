@@ -68,8 +68,8 @@ const LAB_CARDS: LabCardItem[] = [
       "Eigene Werkzeuge für die Agenten, die nur dürfen, was sie brauchen",
       "Tricks, die Kosten sparen, und Abläufe auf der eigenen Grafikkarte",
     ],
-    ctaLabel: "MEHR DAZU ↓",
-    href: "#architektur-log",
+    ctaLabel: "AI-STUDIO ÖFFNEN →",
+    href: "/ai-studio",
   },
 ];
 
@@ -187,6 +187,9 @@ export const AiLabsShowcaseGrid: React.FC = () => {
           </div>
 
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <a href="/ai-studio" className="btn-cyan">
+              <span>AI-Studio (llms.txt &amp; Agents) →</span>
+            </a>
             <a
               href="https://wonder-engine.paul-live.workers.dev/"
               target="_blank"

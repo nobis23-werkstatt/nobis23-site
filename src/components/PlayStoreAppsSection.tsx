@@ -1,5 +1,5 @@
-import React from "react";
-import { Smartphone, Check, ArrowUpRight, Clock } from "lucide-react";
+import React, { useState } from "react";
+import { Smartphone, Check, ArrowUpRight, Clock, ChevronDown, ChevronUp } from "lucide-react";
 import {
   ANY_PLAY_STORE_APP_LIVE,
   PLAY_STORE_APPS,
@@ -7,9 +7,12 @@ import {
 } from "../config/apps.config";
 
 export const PlayStoreAppsSection: React.FC = () => {
-  const liveCount = PLAY_STORE_APPS.filter((a) => a.live).length;
+  const liveApps = PLAY_STORE_APPS.filter((a) => a.live);
+  const upcomingCount = PLAY_STORE_APPS.length - liveApps.length;
+  const [showUpcoming, setShowUpcoming] = useState(liveApps.length === 0);
+
   return (
-    <div id="android-apps" style={{ marginTop: 28 }}>
+    <div id="android-apps" style={{ marginTop: 32 }}>
       <div
         style={{
           display: "flex",
@@ -22,126 +25,147 @@ export const PlayStoreAppsSection: React.FC = () => {
       >
         <div>
           <div className="kicker-line">
-            <Smartphone size={14} />
-            <span>Android-Apps · Paul Solutions</span>
+            <Smartphone size={13} />
+            <span>02C · Android-Apps · Werbefrei &amp; Offline</span>
           </div>
-          <h3 className="font-display" style={{ fontSize: "clamp(1.6rem, 3.2vw, 2.2rem)", marginTop: 4 }}>
-            Apps für Studio, Alltag &amp; KI-Werkbank
+          <h3 className="font-display" style={{ fontSize: "1.45rem", marginTop: 6 }}>
+            Android-Apps bei Google Play
           </h3>
-          <p style={{ color: "var(--muted)", fontSize: "0.92rem", maxWidth: 720, marginTop: 4 }}>
-            Alle {PLAY_STORE_APPS.length} Android-Apps laufen ohne Benutzerkonto, ohne Werbung und ohne Tracking.{" "}
+          <p style={{ color: "var(--muted)", fontSize: "0.9rem", maxWidth: 680, marginTop: 4 }}>
+            Ohne Benutzerkonto, ohne Werbung und ohne Tracking.{" "}
             {ANY_PLAY_STORE_APP_LIVE
-              ? `${liveCount} davon sind bereits direkt über Google Play verfügbar — die weiteren folgen laufend nach Freigabe.`
-              : "Aktuell in der Google-Play-Prüfung — die Download-Links schalten wir direkt nach der Freigabe frei."}
+              ? `${liveApps.length} Apps sind direkt bei Google Play live verfügbar.`
+              : "Aktuell in der Google-Play-Freigabe."}
           </p>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <span className={`badge-chip ${ANY_PLAY_STORE_APP_LIVE ? "acid" : "cyan"}`}>
-            {ANY_PLAY_STORE_APP_LIVE ? `${liveCount}× Google Play Live` : "Google Play · Freigabe läuft"}
-          </span>
+          {upcomingCount > 0 && liveApps.length > 0 && (
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => setShowUpcoming((prev) => !prev)}
+            >
+              {showUpcoming ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+              <span>
+                {showUpcoming
+                  ? "Geplante Apps ausblenden"
+                  : `In Prüfung (${upcomingCount}) einblenden`}
+              </span>
+            </button>
+          )}
           {ANY_PLAY_STORE_APP_LIVE && (
             <a
               href={PLAY_STORE_DEVELOPER_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-outline"
-              style={{ padding: "7px 12px", fontSize: "0.74rem" }}
+              style={{ padding: "7px 12px", fontSize: "0.76rem" }}
             >
-              <span>Entwickler-Profil</span>
+              <span>Google Play Profil</span>
               <ArrowUpRight size={13} />
             </a>
           )}
         </div>
       </div>
 
+      {/* Alle App-Karten bleiben für Google-Play-Privacy-Crawler im SSR-DOM */}
       <div className="grid-3">
-        {PLAY_STORE_APPS.map((app) => (
-          <article
-            key={app.id}
-            className={`w-card ${app.live ? "featured" : ""}`}
-            style={{ justifyContent: "space-between", gap: 12 }}
-          >
-            <div>
+        {PLAY_STORE_APPS.map((app) => {
+          const visible = app.live || showUpcoming;
+          return (
+            <article
+              key={app.id}
+              className={`w-card ${app.live ? "featured" : ""}`}
+              style={{
+                justifyContent: "space-between",
+                gap: 12,
+                display: visible ? undefined : "none",
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 8,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <span className={`badge-chip ${app.live ? "acid" : ""}`}>{app.category}</span>
+                  <span className="font-mono" style={{ fontSize: "0.65rem", color: "var(--dim)" }}>
+                    {app.live ? "PLAY STORE LIVE" : "IN PRÜFUNG"}
+                  </span>
+                </div>
+
+                <h4 className="font-display" style={{ fontSize: "1.25rem", marginTop: 10 }}>
+                  {app.name}
+                </h4>
+                <p style={{ color: "var(--muted)", fontSize: "0.87rem", marginTop: 4 }}>
+                  {app.tagline}
+                </p>
+
+                <ul className="check-list" style={{ marginTop: 10, fontSize: "0.82rem" }}>
+                  {app.highlights.slice(0, 2).map((item) => (
+                    <li key={item}>
+                      <Check size={13} color="var(--acid)" style={{ flexShrink: 0, marginTop: 4 }} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
               <div
                 style={{
+                  paddingTop: 10,
+                  borderTop: "1px solid var(--line)",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  gap: 8,
+                  gap: 10,
                   flexWrap: "wrap",
                 }}
               >
-                <span className={`badge-chip ${app.accentTone}`}>{app.category}</span>
-                <span className="font-mono" style={{ fontSize: "0.66rem", color: "var(--dim)" }}>
-                  ANDROID
-                </span>
-              </div>
+                <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--dim)" }}>
+                  <a href={app.privacyPath} style={{ color: "var(--muted)" }}>
+                    Datenschutz
+                  </a>
+                  {app.termsPath && (
+                    <>
+                      {" · "}
+                      <a href={app.termsPath} style={{ color: "var(--muted)" }}>
+                        AGB
+                      </a>
+                    </>
+                  )}
+                </div>
 
-              <h4 className="font-display" style={{ fontSize: "1.65rem", marginTop: 10 }}>
-                {app.name}
-              </h4>
-              <p style={{ color: "var(--muted)", fontSize: "0.88rem", marginTop: 4 }}>{app.tagline}</p>
-
-              <ul className="check-list" style={{ marginTop: 12, fontSize: "0.83rem" }}>
-                {app.highlights.map((item) => (
-                  <li key={item}>
-                    <Check size={14} color="var(--acid)" style={{ flexShrink: 0, marginTop: 3 }} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div
-              style={{
-                paddingTop: 10,
-                borderTop: "1px solid var(--line)",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: 10,
-                flexWrap: "wrap",
-              }}
-            >
-              <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--dim)" }}>
-                <a href={app.privacyPath} style={{ color: "var(--muted)" }}>
-                  Datenschutz
-                </a>
-                {app.termsPath && (
-                  <>
-                    {" · "}
-                    <a href={app.termsPath} style={{ color: "var(--muted)" }}>
-                      AGB
-                    </a>
-                  </>
+                {app.live ? (
+                  <a
+                    href={app.playStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-outline"
+                    style={{ padding: "7px 12px", fontSize: "0.76rem" }}
+                  >
+                    <span>Google Play</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                ) : (
+                  <span
+                    className="btn-ghost"
+                    aria-disabled="true"
+                    style={{ padding: "6px 10px", fontSize: "0.72rem", cursor: "default" }}
+                  >
+                    <Clock size={12} />
+                    <span>Bald verfügbar</span>
+                  </span>
                 )}
               </div>
-
-              {app.live ? (
-                <a
-                  href={app.playStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-acid"
-                  style={{ padding: "8px 12px", fontSize: "0.75rem" }}
-                >
-                  <span>Google Play</span>
-                  <ArrowUpRight size={13} />
-                </a>
-              ) : (
-                <span
-                  className="btn-outline is-soon"
-                  aria-disabled="true"
-                  style={{ padding: "7px 11px", fontSize: "0.72rem", display: "inline-flex", alignItems: "center", gap: 5 }}
-                >
-                  <Clock size={12} />
-                  <span>Bald im Play Store</span>
-                </span>
-              )}
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </div>
   );

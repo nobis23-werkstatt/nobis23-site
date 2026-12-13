@@ -7,7 +7,7 @@ import {
   GITHUB_REPOS,
 } from "../config/repos.config";
 
-export type RouteKey = "/" | "/abo-tilger" | "/offensiv-tilger";
+export type RouteKey = "/" | "/abo-tilger" | "/offensiv-tilger" | "/ai-studio";
 
 export interface FaqEntry {
   question: string;
@@ -47,6 +47,24 @@ export const OFFENSIV_TILGER_FAQS: FaqEntry[] = [
     question: "Wie wirkt sich eine monatliche Sondertilgung auf die Restlaufzeit aus?",
     answer:
       "Schon 50 bis 150 Euro zusätzliche Tilgung pro Monat — etwa aus eingesparten Abo-Fixkosten — verkürzen die Gesamtlaufzeit oft um viele Monate bis Jahre und senken die Zinslast deutlich, wie die Echtzeit-Kurve im Offensiv-Tilger zeigt.",
+  },
+];
+
+export const AI_STUDIO_FAQS: FaqEntry[] = [
+  {
+    question: "Was bringt eine llms.txt-Datei auf meiner Website?",
+    answer:
+      "Eine llms.txt im Web-Root liefert KI-Suchsystemen wie ChatGPT Search, Claude, Perplexity und Gemini eine strukturierte, werbefreie Markdown-Übersicht deiner wichtigsten Seiten, Fakten und Zitier-Richtlinien — ohne dass Crawler erst verschachteltes HTML raten müssen.",
+  },
+  {
+    question: "Warum kombiniert das AI-Studio llms.txt mit AGENTS.md und Allowlists?",
+    answer:
+      "Moderne Software-Projekte haben zwei KI-Schnittstellen: Nach außen bestimmen llms.txt, Schema.org JSON-LD und robots.txt, wie KI-Assistenten deine Marke zitieren. Nach innen steuern AGENTS.md, Prompt-Cache-Hygiene und Read-Only-Allowlists (.claude/settings.json), dass Coding-Agenten sicher, günstig und fehlerfrei im Repository arbeiten.",
+  },
+  {
+    question: "Werden meine Projektdaten oder eingefügten Quelltexte gespeichert?",
+    answer:
+      "Nein. Sowohl der Konfigurator als auch das Schnell-Röntgen und der ZIP-Archiv-Generator laufen zu 100 % lokal in deinem Browser. Es findet keine Übertragung an einen Server statt.",
   },
 ];
 
@@ -171,13 +189,13 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
       : "NOBIS23 Werkstatt | FinTech-Apps, AI-Portals, Acid & Bücher",
     description: SHOWCASE_MODE
       ? GUMROAD_LIVE
-        ? "Die Werkstatt von NOBIS23: AI-Portals (471 Welten) & GitHub-Tools, 10 PDF-Kitchen-Bücher ab 10 €, kostenlose Finanz-Rechner, Android-Apps & 170-BPM-Tekno."
+        ? "Die Werkstatt von NOBIS23: AI-Portals (471 Welten), AI-Studio, 15 PDF-Kitchen-Bücher & Bundles, kostenlose Finanz-Rechner, Android-Apps & 170-BPM-Tekno."
         : "Die Werkstatt von NOBIS23: AI-Portals (471 Welten im Browser), Open-Source-Tools auf GitHub, kostenlose Finanz-Rechner, Android-Apps und 170-BPM-Tekno."
-      : "NOBIS23 Werkstatt — AI-Portals & GitHub-Tools, FinTech-Rechner (Abo-Tilger & Offensiv-Tilger), 10 Kitchen-Bücher, Android-Apps und 170 BPM Acid Tekno.",
+      : "NOBIS23 Werkstatt — AI-Portals & GitHub-Tools, FinTech-Rechner (Abo-Tilger & Offensiv-Tilger), 15 Kitchen-Bücher & Bundles, Android-Apps & 170 BPM Tekno.",
     canonical: "https://nobis23.com/",
     ogTitle: "NOBIS23 Werkstatt | AI-Portals, Bücher, Rechner & Tekno",
     ogDescription:
-      "AI-Portals (471 Welten in 3D & 2D), Open-Source-Repos auf GitHub, 10 PDF-Kitchen-Bücher auf Gumroad, Finanz-Rechner, Android-Apps & 170-BPM-Tekno.",
+      "AI-Portals (471 Welten in 3D & 2D), AI-Studio, Open-Source-Repos, 15 PDF-Kitchen-Bücher & 4 Spar-Bundles auf Gumroad, Finanz-Rechner & 170-BPM-Tekno.",
     ogImage: "https://nobis23.com/og-image.png",
     ogImageAlt: "NOBIS23 Werkstatt — AI-Portals, Code, Cashflow & 170 BPM Tekno aus Tirol",
     jsonLd: {
@@ -192,7 +210,7 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
           inLanguage: "de",
           publisher: { "@id": "https://nobis23.com/#organization" },
           description:
-            "Werkstatt aus Tirol: AI-Portals (471 Welten im Browser) & Open-Source-Repos auf GitHub, 10 PDF-Rezeptbücher auf Gumroad, kostenlose Finanz-Rechner, werbefreie Android-Apps und 170-BPM-Tekno.",
+            "Werkstatt aus Tirol: AI-Portals (471 Welten im Browser), AI-Studio & Open-Source-Repos auf GitHub, 15 PDF-Rezeptbücher & 4 Spar-Bundles auf Gumroad, kostenlose Finanz-Rechner, werbefreie Android-Apps und 170-BPM-Tekno.",
         },
         {
           "@type": "WebPage",
@@ -200,12 +218,33 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
           url: "https://nobis23.com/",
           name: "NOBIS23 Werkstatt — Code, Cashflow & Tekno",
           inLanguage: "de",
-          dateModified: "2026-12-12",
+          dateModified: "2026-12-13",
           isPartOf: { "@id": "https://nobis23.com/#website" },
           about: { "@id": "https://nobis23.com/#organization" },
         },
         organizationNode,
         personNode,
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://nobis23.com/ai-studio#app",
+          name: "NOBIS23 AI-Visibility & Agent-Stack Studio",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Web",
+          inLanguage: "de",
+          isAccessibleForFree: true,
+          url: "https://nobis23.com/ai-studio",
+          author: { "@id": "https://nobis23.com/#person" },
+          publisher: { "@id": "https://nobis23.com/#organization" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "EUR",
+            availability: "https://schema.org/InStock",
+            url: "https://nobis23.com/ai-studio",
+          },
+          description:
+            "Kostenloser Browser-Generator für llms.txt, llms-full.txt, Schema.org JSON-LD, KI-Crawler robots.txt sowie AGENTS.md, CLAUDE.md, GEMINI.md und Read-Only-Allowlists.",
+        },
         {
           "@type": "VideoGame",
           "@id": "https://nobis23.com/#ai-portals",
@@ -443,6 +482,71 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
       ],
     },
   },
+  "/ai-studio": {
+    route: "/ai-studio",
+    title: "AI-Studio: llms.txt & AGENTS.md Generator | NOBIS23",
+    description:
+      "Kostenloser llms.txt-, Schema.org- & AGENTS.md-Generator im Browser: Mach Website und Git-Repo in 3 Minuten KI-zitierbar & sicher als 1-Klick-ZIP.",
+    canonical: "https://nobis23.com/ai-studio",
+    ogTitle: "AI-Visibility & Agent-Stack Studio | llms.txt & AGENTS.md Generator",
+    ogDescription:
+      "Generiere llms.txt, Schema.org @graph, robots.txt, AGENTS.md, CLAUDE.md und Read-Only-Allowlists kostenlos lokal im Browser als ZIP-Paket.",
+    ogImage: "https://nobis23.com/og-image.png",
+    ogImageAlt: "NOBIS23 AI-Visibility & Agent-Stack Studio — llms.txt und Coding-Agent-Konfigurator",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://nobis23.com/ai-studio#webpage",
+          url: "https://nobis23.com/ai-studio",
+          name: "AI-Studio: llms.txt & AGENTS.md Generator | NOBIS23",
+          inLanguage: "de",
+          dateModified: "2026-12-13",
+          isPartOf: { "@id": "https://nobis23.com/#website" },
+          breadcrumb: { "@id": "https://nobis23.com/ai-studio#breadcrumb" },
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nobis23.com/ai-studio#breadcrumb",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "NOBIS23 Werkstatt", item: "https://nobis23.com/" },
+            { "@type": "ListItem", position: 2, name: "AI-Studio", item: "https://nobis23.com/ai-studio" },
+          ],
+        },
+        organizationNode,
+        personNode,
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://nobis23.com/ai-studio#app",
+          name: "NOBIS23 AI-Visibility & Agent-Stack Studio",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Web",
+          inLanguage: "de",
+          url: "https://nobis23.com/ai-studio",
+          author: { "@id": "https://nobis23.com/#person" },
+          publisher: { "@id": "https://nobis23.com/#organization" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "EUR",
+            availability: "https://schema.org/InStock",
+          },
+          description:
+            "Kostenloser Browser-Generator für llms.txt, llms-full.txt, Schema.org JSON-LD, KI-Crawler robots.txt sowie AGENTS.md, CLAUDE.md, GEMINI.md und Read-Only-Allowlists.",
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://nobis23.com/ai-studio#faq",
+          mainEntity: AI_STUDIO_FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        },
+      ],
+    },
+  },
 };
 
 function escapeAttr(val: string): string {
@@ -462,6 +566,8 @@ export function renderSeoHeadHtml(route: RouteKey): string {
     `<link rel="canonical" href="${escapeAttr(meta.canonical)}">`,
     `<link rel="alternate" hreflang="de" href="${escapeAttr(meta.canonical)}">`,
     `<link rel="alternate" hreflang="x-default" href="${escapeAttr(meta.canonical)}">`,
+    `<link rel="alternate" type="text/markdown" title="NOBIS23 Werkstatt — LLM Context (llms.txt)" href="https://nobis23.com/llms.txt">`,
+    `<link rel="alternate" type="text/markdown" title="NOBIS23 Werkstatt — Full LLM Reference (llms-full.txt)" href="https://nobis23.com/llms-full.txt">`,
     `<link rel="alternate" type="application/rss+xml" title="NOBIS23 Anomalien-Archiv (RSS)" href="https://nobis23.com/anomalien.xml">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="NOBIS23 Werkstatt">`,

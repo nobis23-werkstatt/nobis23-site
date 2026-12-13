@@ -5,6 +5,7 @@ import {
   FEATURED_KITCHEN_BOOKS,
   GUMROAD_LIVE,
   GUMROAD_SHOP_URL,
+  GUMROAD_SUBSCRIBE_URL,
   SHOWCASE_MODE,
   buildMonetizedUrl,
   isPlaceholderUrl,
@@ -113,7 +114,7 @@ export const DigitalVaultGrid: React.FC = () => {
       {GUMROAD_LIVE && (
         <article className="w-card featured" style={{ gap: 13 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <span className="badge-chip acid">GUMROAD SHOP LIVE · 10 PDF-REZEPTBÜCHER</span>
+            <span className="badge-chip acid">GUMROAD SHOP LIVE · 15 PDF-BÜCHER &amp; 4 BUNDLES</span>
             <span
               className="font-mono"
               style={{
@@ -125,16 +126,16 @@ export const DigitalVaultGrid: React.FC = () => {
                 fontSize: "0.88rem",
               }}
             >
-              ab 10 €
+              ab 9 € · Bundles −59 %
             </span>
           </div>
 
           <div>
             <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--dim)" }}>
-              KITCHEN-SERIE // PDF · DEUTSCH · KEIN ABO
+              KITCHEN-SERIE // 15 PDFS · 4 SPAR-BUNDLES · DEUTSCH · KEIN ABO
             </div>
             <h3 className="font-display" style={{ fontSize: "1.7rem", marginTop: 2 }}>
-              Die 10 Kitchen-Bücher: Mix, Mastering, Ableton &amp; KI
+              Die 15 Kitchen-Bücher &amp; 4 Bundles: Mix, Mastering, Ableton &amp; KI
             </h3>
             <p style={{ color: "var(--muted)", fontSize: "0.89rem", marginTop: 5 }}>
               Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minuten im Studio oder Terminal umgesetzt. Sofort-Download als PDF über Gumroad.
@@ -191,17 +192,28 @@ export const DigitalVaultGrid: React.FC = () => {
           >
             <a href="/kitchen-buecher" className="btn-acid">
               <ShoppingBag size={14} />
-              <span>Alle 10 Bücher &amp; Leseprobe →</span>
+              <span>Alle 15 Bücher &amp; 4 Bundles →</span>
             </a>
-            <a
-              href={GUMROAD_SHOP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline"
-            >
-              <span>Gumroad-Shop</span>
-              <ArrowUpRight size={14} />
-            </a>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <a
+                href={GUMROAD_SUBSCRIBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline"
+              >
+                <span>Updates abonnieren</span>
+                <ArrowUpRight size={14} />
+              </a>
+              <a
+                href={GUMROAD_SHOP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline"
+              >
+                <span>Gumroad-Shop</span>
+                <ArrowUpRight size={14} />
+              </a>
+            </div>
           </div>
         </article>
       )}
@@ -283,18 +295,26 @@ export const DigitalVaultGrid: React.FC = () => {
               <span className="font-mono" style={{ fontSize: "0.69rem", color: "var(--muted)" }}>
                 {!productBuyable ? product.showcaseFooterNote : product.licenseNote}
               </span>
-              {productBuyable && (
-                <a
-                  href={checkoutHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-acid"
-                >
-                  <ShoppingBag size={14} />
-                  <span>{product.ctaLabel}</span>
-                  <ArrowUpRight size={14} />
-                </a>
-              )}
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                {product.id === "modular-agent-blueprint" && (
+                  <a href="/ai-studio" className="btn-cyan">
+                    <Terminal size={13} />
+                    <span>Kostenloses AI-Studio öffnen →</span>
+                  </a>
+                )}
+                {productBuyable && (
+                  <a
+                    href={checkoutHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-acid"
+                  >
+                    <ShoppingBag size={14} />
+                    <span>{product.ctaLabel}</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                )}
+              </div>
             </div>
           </article>
         );

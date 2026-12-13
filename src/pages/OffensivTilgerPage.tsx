@@ -209,7 +209,7 @@ export const OffensivTilgerPage: React.FC = () => {
 
   return (
     <WerkstattLayout activeRoute="/offensiv-tilger">
-      <section className="w-section" style={{ borderTop: 0, paddingTop: 42 }}>
+      <section className="w-section" style={{ borderTop: 0, paddingTop: 26 }}>
         <div className="w-wrap">
           <div
             style={{
@@ -221,35 +221,37 @@ export const OffensivTilgerPage: React.FC = () => {
               marginBottom: 14,
             }}
           >
-            <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--muted)" }}>
-              <a href="/" style={{ color: "var(--acid)" }}>← NOBIS23 Werkstatt</a> / Rechner / Offensiv-Tilger
+            <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--dim)" }}>
+              <a href="/" style={{ color: "var(--muted)" }}>← NOBIS23 Werkstatt</a> / 02 · Browser-Tools / <span style={{ color: "var(--text)" }}>Offensiv-Tilger</span>
             </div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} role="navigation" aria-label="Rechner wechseln">
-              <a href="/abo-tilger" className="btn-outline" style={{ padding: "6px 12px", fontSize: "0.72rem" }}>
-                ← 1 · Abo-Tilger (Fixkosten)
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }} role="navigation" aria-label="Rechner wechseln">
+              <a href="/ai-studio" className="btn-ghost">
+                AI-Studio
               </a>
-              <a href="/offensiv-tilger" aria-current="page" className="btn-cyan" style={{ padding: "6px 12px", fontSize: "0.72rem" }}>
-                2 · Offensiv-Tilger (Schulden)
+              <a href="/abo-tilger" className="btn-ghost">
+                Abo-Tilger
+              </a>
+              <a href="/offensiv-tilger" aria-current="page" className="btn-ghost active">
+                Offensiv-Tilger
               </a>
             </div>
           </div>
 
-          <div className="w-section-head">
+          <div className="w-section-head" style={{ marginBottom: 20 }}>
             <div>
-              <div className="kicker-line">Rechner 2 · Schulden</div>
-              <h1 className="w-section-title">
-                Offensiv-Tilger: Schulden schneller loswerden
+              <h1 className="w-section-title" style={{ marginTop: 0 }}>
+                Offensiv-Tilger: Schneeball vs. Zins-Lawine
               </h1>
-              <p className="w-section-sub">
-                Vergleiche zwei Wege, Schulden abzuzahlen: Lawine (höchster Zins zuerst, spart am meisten)
-                oder Schneeball (kleinster Kredit zuerst, der erste Erfolg kommt schneller).
+              <p className="w-section-sub" style={{ marginTop: 6 }}>
+                Vergleiche zwei Tilgungswege live als Restschuld-Kurve: Lawine (höchster Zinssatz
+                zuerst) oder Schneeball (kleinster Kredit zuerst).
               </p>
             </div>
             <LabLink soonLabel="Financial Freedom Cockpit · kommt bald" href={pwaHref}
-              className="btn-acid"
+              className="btn-outline"
             >
-              <span>Financial Freedom Cockpit öffnen</span>
-              <ArrowUpRight size={15} />
+              <span>Financial Freedom Cockpit</span>
+              <ArrowUpRight size={14} />
             </LabLink>
           </div>
 

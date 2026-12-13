@@ -1,17 +1,16 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { LabLink } from "../components/LabLink";
 import {
-  TrendingDown,
-  Headphones,
-  BookOpen,
   ArrowRight,
   ArrowUpRight,
   ShieldCheck,
   Zap,
   Layers,
-  Gamepad2,
+  Sparkles,
+  BookOpen,
+  Compass,
 } from "lucide-react";
-import { WerkstattLayout } from "../components/WerkstattLayout";
+import { WerkstattLayout, type SectorNavId } from "../components/WerkstattLayout";
 import { GitHubReposSection } from "../components/GitHubReposSection";
 import { SoundAbletonLab } from "../components/SoundAbletonLab";
 import { VisualLabGallery } from "../components/VisualLabGallery";
@@ -23,10 +22,11 @@ import { PlayStoreAppsSection } from "../components/PlayStoreAppsSection";
 import { AI_PORTALS_FEATURE, GITHUB_REPOS } from "../config/repos.config";
 import { PLAY_STORE_APPS } from "../config/apps.config";
 import {
+  FEATURED_KITCHEN_BOOKS,
   GUMROAD_LIVE,
-  PARTNER_OFFERS,
+  GUMROAD_SUBSCRIBE_URL,
+  KITCHEN_BOOK_BUNDLES,
   SHOWCASE_MODE,
-  buildMonetizedUrl,
 } from "../config/monetization.config";
 
 interface HomePageProps {
@@ -35,520 +35,745 @@ interface HomePageProps {
   refinanceHref?: string;
 }
 
+type SectorFilter = "all" | SectorNavId;
+
 export const HomePage: React.FC<HomePageProps> = ({
   b2bSectionSlot,
   digitalVaultSlot,
-  refinanceHref,
 }) => {
-  const defaultRefinanceSlot = PARTNER_OFFERS.find((o) => o.category === "refinance-credit");
-  const resolvedRefinanceHref =
-    refinanceHref ||
-    (defaultRefinanceSlot
-      ? buildMonetizedUrl(defaultRefinanceSlot.affiliateUrl, {
-          campaign: "home_fintech_module",
-          content: "refinance_cta",
-        })
-      : "/abo-tilger#wechsel-slots");
-
+  const [activeSector, setActiveSector] = useState<SectorFilter>("all");
   const liveAppsCount = PLAY_STORE_APPS.filter((a) => a.live).length;
+
+  // Sync URL hash & sticky-navbar sector clicks (#code, #fintech, #sound-lab, #visual-lab)
+  // even when a single-sector filter has hidden the target section via display:none
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const mapHashToSector = (raw: string): SectorNavId | null => {
+      if (raw === "code" || raw === "github" || raw === "b2b-ai" || raw === "architektur-log") return "ai-code";
+      if (raw === "fintech" || raw === "android-apps") return "tools";
+      if (raw === "sound-lab" || raw === "digital-vault") return "sound";
+      if (raw === "visual-lab" || raw === "archiv") return "books";
+      return null;
+    };
+
+    const scrollToAnchorAfterCommit = (hash: string) => {
+      if (!hash) return;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    };
+
+    const ensureSectorVisibleForHash = () => {
+      const raw = window.location.hash.replace(/^#/, "");
+      const targetSector = mapHashToSector(raw);
+      if (!targetSector) return;
+      setActiveSector((prev) => (prev === "all" || prev === targetSector ? prev : targetSector));
+      scrollToAnchorAfterCommit(raw);
+    };
+
+    const onNavSectorEvent = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ sector: SectorNavId; hash: string }>).detail;
+      if (!detail) return;
+      setActiveSector((prev) => (prev === "all" || prev === detail.sector ? prev : detail.sector));
+      scrollToAnchorAfterCommit(detail.hash);
+    };
+
+    ensureSectorVisibleForHash();
+    window.addEventListener("hashchange", ensureSectorVisibleForHash);
+    window.addEventListener("n23:navigate-sector", onNavSectorEvent);
+    return () => {
+      window.removeEventListener("hashchange", ensureSectorVisibleForHash);
+      window.removeEventListener("n23:navigate-sector", onNavSectorEvent);
+    };
+  }, []);
+
+  const showAiCode = activeSector === "all" || activeSector === "ai-code";
+  const showTools = activeSector === "all" || activeSector === "tools";
+  const showSound = activeSector === "all" || activeSector === "sound";
+  const showBooks = activeSector === "all" || activeSector === "books";
+
+  const selectSector = (sector: SectorFilter) => {
+    setActiveSector((prev) => (prev === sector && sector !== "all" ? "all" : sector));
+  };
 
   return (
     <WerkstattLayout activeRoute="/">
-      {/* HAUPT-VIEWPORT: KLARER ÜBERBLICK & 4 SÄULEN DER WERKSTATT */}
+      {/* STUDIO HERO & 4-SEKTOREN-KOMMANDOZENTRALE */}
       <section className="hub-viewport" aria-labelledby="hub-main-heading">
         <div className="w-wrap">
           <div className="hub-header">
             <div>
               <div className="kicker-line">
-                <span>Die Werkstatt von NOBIS23 · Paul Feichtinger · Tirol</span>
+                <span>00 // NOBIS23 Werkstatt · Paul Feichtinger · Tirol</span>
               </div>
               <h1 id="hub-main-heading" className="hub-title">
-                NOBIS23 <span className="accent-acid">WERKSTATT</span> — CODE,{" "}
-                <span className="accent-cyan">CASHFLOW</span>{" "}
-                <span className="whitespace-nowrap">&amp;{"\u00A0"}TEKNO</span>
+                Software, <span className="accent-acid">KI-Werkzeuge</span> &amp; 170-BPM-Sound aus
+                einer Werkstatt.
               </h1>
               <p className="hub-lead">
-                Spielbare 3D- und 2D-Welten im Browser (<strong>AI-Portals</strong> &amp;{" "}
-                <strong>5D Triad Forge</strong>), meine Open-Source-Repos auf GitHub, kostenlose
-                Finanz-Rechner, werbefreie Android-Apps bei Google Play, 170-BPM-Acid-Tekno und alle{" "}
-                <strong>10 Kitchen-Rezeptbücher</strong> als PDF.
+                Kostenlose Browser-Tools ohne Tracking, spielbare 3D-Welten &amp; Open-Source-Code,
+                werbefreie Android-Apps, eigene VST3-Synthesizer und 15 kompakte Praxis-Bücher.
               </p>
               <div className="hub-cta">
+                <a href="/ai-studio" className="btn-acid">
+                  <Sparkles size={15} />
+                  <span>AI-Studio öffnen (llms.txt &amp; Agents)</span>
+                  <ArrowRight size={14} />
+                </a>
                 <a
                   href={AI_PORTALS_FEATURE.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-acid"
-                >
-                  <span>AI-Portals spielen (471 Welten)</span>
-                  <ArrowUpRight size={15} />
-                </a>
-                {GUMROAD_LIVE && (
-                  <a href="/kitchen-buecher" className="btn-cyan">
-                    <span>10 Kitchen-Bücher (ab 10 €)</span>
-                    <ArrowRight size={14} />
-                  </a>
-                )}
-                <a href="#code" className="btn-outline">
-                  GitHub-Repos ({GITHUB_REPOS.length + 1})
-                </a>
-                <a href="#fintech" className="btn-outline">
-                  Rechner &amp; Apps
-                </a>
-                <a href="#sound-lab" className="btn-outline">
-                  170 BPM Musik
-                </a>
-              </div>
-            </div>
-
-            <div className="hub-rings" aria-hidden="true" />
-          </div>
-
-          {/* 4 KLARE, VEREINFACHTE WERKSTATT-KARTEN OHNE TOTE PLATZHALTER */}
-          <div className="module-matrix">
-            {/* [01] PORTALS & GITHUB REPOS */}
-            <article
-              className="w-module-card"
-              style={{ "--module-accent": "var(--acid)" } as React.CSSProperties}
-            >
-              <div>
-                <div className="mod-top">
-                  <span className="mod-index">Portals &amp; GitHub</span>
-                  <span className="mod-status">
-                    <Gamepad2 size={13} style={{ verticalAlign: "-2px" }} /> {GITHUB_REPOS.length + 1} Open-Source-Projekte
-                  </span>
-                </div>
-                <h2 className="mod-heading">AI-Portals (471 Welten) &amp; Code</h2>
-                <p className="mod-desc">
-                  Endloser Flug durch 471 prozedurale 3D-Welten im Browser samt neuem 2D-Modus
-                  (?pkm=1) — dazu 5D Triad Forge, Multie CLI, Ableton 303 Studio und weitere
-                  quelloffene GitHub-Repos.
-                </p>
-
-                <div className="mod-console" style={{ marginTop: 14 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-                    <div>
-                      <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--acid)" }}>
-                        HAUPTPROJEKT · PAUL1064.GITHUB.IO/AI-PORTALS
-                      </div>
-                      <div style={{ fontWeight: 700, fontSize: "0.94rem" }}>
-                        471 3D-Dimensionen + 2D-Kreaturen-Welt direkt im Browser
-                      </div>
-                    </div>
-                    <span className="badge-chip acid">LIVE</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mod-actions">
-                <a
-                  href={AI_PORTALS_FEATURE.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-acid"
-                >
-                  <span>AI-Portals starten</span>
-                  <ArrowUpRight size={14} />
-                </a>
-                <a href="#code" className="btn-cyan">
-                  Alle GitHub-Repos ↓
-                </a>
-                <a
-                  href={AI_PORTALS_FEATURE.mode2dUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-outline"
                 >
-                  2D-Modus
+                  <span>AI-Portals 3D spielen (471 Welten)</span>
+                  <ArrowUpRight size={14} />
                 </a>
+              </div>
+            </div>
+
+            {/* Rechts: Teenage-Engineering-inspiriertes Sektor-Verzeichnis (klickbar) */}
+            <div className="studio-index-card" role="navigation" aria-label="Sektoren-Direktwahl">
+              <div className="studio-index-head">
+                <span>Werkstatt-Index</span>
+                <span>4 Sektoren · 0 Tracking</span>
+              </div>
+              <button
+                type="button"
+                className={`studio-index-row ${activeSector === "ai-code" ? "active" : ""}`}
+                onClick={() => selectSector("ai-code")}
+              >
+                <span className="studio-index-num">01</span>
+                <span className="studio-index-title">AI &amp; Open-Source Code</span>
+                <span className="studio-index-meta">AI-Studio · {GITHUB_REPOS.length + 1} Repos</span>
+              </button>
+              <button
+                type="button"
+                className={`studio-index-row ${activeSector === "tools" ? "active" : ""}`}
+                onClick={() => selectSector("tools")}
+              >
+                <span className="studio-index-num">02</span>
+                <span className="studio-index-title">Browser-Rechner &amp; Apps</span>
+                <span className="studio-index-meta">2 Rechner · {liveAppsCount}× Play</span>
+              </button>
+              <button
+                type="button"
+                className={`studio-index-row ${activeSector === "sound" ? "active" : ""}`}
+                onClick={() => selectSector("sound")}
+              >
+                <span className="studio-index-num">03</span>
+                <span className="studio-index-title">170 BPM Sound &amp; VST3</span>
+                <span className="studio-index-meta">Silent Rave · SHIFT23</span>
+              </button>
+              <button
+                type="button"
+                className={`studio-index-row ${activeSector === "books" ? "active" : ""}`}
+                onClick={() => selectSector("books")}
+              >
+                <span className="studio-index-num">04</span>
+                <span className="studio-index-title">Kitchen-Bücher &amp; Archiv</span>
+                <span className="studio-index-meta">15 PDFs · 4 Bundles</span>
+              </button>
+            </div>
+          </div>
+
+          {/* INTERAKTIVER 4-SEKTOREN-FILTER GEGEN DIE ENDLOS-SCROLLWAND */}
+          <div className="sector-switcher-bar" role="region" aria-label="Ansicht nach Bereich filtern">
+            <div className="sector-tabs" role="tablist" aria-label="Werkstatt-Sektoren">
+              {(
+                [
+                  ["all", "00", "Alle Highlights"],
+                  ["ai-code", "01", "AI & Code"],
+                  ["tools", "02", "Browser-Tools & Apps"],
+                  ["sound", "03", "Sound & VST3"],
+                  ["books", "04", "Bücher & Archiv"],
+                ] as const
+              ).map(([id, num, label]) => {
+                const selected = activeSector === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    className={`sector-tab-btn ${selected ? "active" : ""}`}
+                    onClick={() => setActiveSector(id)}
+                  >
+                    <span className="sector-tab-num">{num}</span>
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <span className="font-mono" style={{ fontSize: "0.7rem", color: "var(--dim)", paddingRight: 6 }}>
+              {activeSector === "all"
+                ? "Übersicht aller 4 Bereiche"
+                : "Fokus-Ansicht aktiv · Klick auf 00 zeigt wieder alles"}
+            </span>
+          </div>
+
+          {/* 4 RUHIGE, ÜBERSICHTLICHE BENTO-KARTEN (in der Gesamtübersicht sichtbar) */}
+          <div
+            className="module-matrix"
+            style={{ display: activeSector === "all" ? undefined : "none" }}
+          >
+            {/* [01] AI & CODE */}
+            <article className="w-module-card">
+              <div>
+                <div className="mod-top">
+                  <span className="mod-index">
+                    <span className="mod-index-dot" aria-hidden="true" />
+                    01 · AI &amp; CODE
+                  </span>
+                  <span className="mod-status">{GITHUB_REPOS.length + 1} Open-Source-Projekte</span>
+                </div>
+                <h2 className="mod-heading">AI-Studio, AI-Portals &amp; GitHub</h2>
+                <p className="mod-desc">
+                  Generator für <code>llms.txt</code> &amp; <code>AGENTS.md</code>, 471 prozedurale
+                  3D-Welten direkt im Browser und quelloffene Agenten- &amp; Audio-Tools.
+                </p>
+
+                <ul className="mod-link-list">
+                  <li>
+                    <a href="/ai-studio" className="mod-link-row">
+                      <span>AI-Visibility &amp; Agent-Stack Studio</span>
+                      <span className="mod-link-tag">NEU · ZIP-GENERATOR →</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={AI_PORTALS_FEATURE.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mod-link-row"
+                    >
+                      <span>AI-Portals (471 3D-Welten + 2D-Modus)</span>
+                      <span className="mod-link-tag">BROWSER 3D ↗</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#code" className="mod-link-row">
+                      <span>5D Triad Forge, Multie CLI &amp; weitere Repos</span>
+                      <span className="mod-link-tag">GITHUB ↓</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mod-actions">
+                <a href="/ai-studio" className="btn-outline">
+                  <span>AI-Studio starten</span>
+                  <ArrowRight size={14} />
+                </a>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => setActiveSector("ai-code")}
+                >
+                  Nur AI &amp; Code filtern
+                </button>
               </div>
             </article>
 
-            {/* [02] RECHNER & ANDROID APPS */}
-            <article
-              className="w-module-card"
-              style={{ "--module-accent": "var(--cyan)" } as React.CSSProperties}
-            >
+            {/* [02] BROWSER-TOOLS & APPS */}
+            <article className="w-module-card">
               <div>
                 <div className="mod-top">
-                  <span className="mod-index">Rechner &amp; Apps</span>
-                  <span className="mod-status">
-                    <TrendingDown size={13} style={{ verticalAlign: "-2px" }} /> {liveAppsCount}× Google Play Live
+                  <span className="mod-index">
+                    <span className="mod-index-dot" aria-hidden="true" />
+                    02 · BROWSER-TOOLS &amp; APPS
                   </span>
+                  <span className="mod-status">0 € · {liveAppsCount}× Google Play</span>
                 </div>
                 <h2 className="mod-heading">Finanz-Rechner &amp; Android-Apps</h2>
                 <p className="mod-desc">
-                  Zwei kostenlose Browser-Rechner gegen stille Abo-Kosten und teure Kreditzinsen —
-                  plus werbefreie Offline-Apps wie Wonder Engine und AetherGlas direkt bei Google
-                  Play.
+                  Lokale Browser-Rechner gegen stille Fixkosten und teure Kreditzinsen — plus
+                  werbefreie Offline-Apps ohne Benutzerkonto.
                 </p>
 
-                <div className="mod-console" style={{ marginTop: 14 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-                    <div>
-                      <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--cyan)" }}>
-                        OHNE LOGIN · 0 TRACKING
-                      </div>
-                      <div style={{ fontWeight: 700, fontSize: "0.94rem" }}>
-                        Abo-Tilger · Offensiv-Tilger · Wonder Engine · AetherGlas
-                      </div>
-                    </div>
-                    <span className="badge-chip cyan">0 €</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mod-actions">
-                <a href="/abo-tilger" className="btn-acid">
-                  <span>Abo-Tilger</span>
-                  <ArrowRight size={14} />
-                </a>
-                <a href="/offensiv-tilger" className="btn-cyan">
-                  Offensiv-Tilger
-                </a>
-                <a href="#android-apps" className="btn-outline">
-                  Android-Apps ↓
-                </a>
-              </div>
-            </article>
-
-            {/* [03] MUSIK & VST3 PLUGINS */}
-            <article
-              className="w-module-card"
-              style={{ "--module-accent": "var(--magenta)" } as React.CSSProperties}
-            >
-              <div>
-                <div className="mod-top">
-                  <span className="mod-index">Musik &amp; VST3</span>
-                  <span className="mod-status">
-                    <Headphones size={13} style={{ verticalAlign: "-2px" }} /> 170 BPM ACID / TEKNO
-                  </span>
-                </div>
-                <h2 className="mod-heading">NOBIS23 · MentalShift23 · SHIFT23</h2>
-                <p className="mod-desc">
-                  170-BPM-Acid- und Hybrid-Tekno direkt im Browser vorhören, das neue Album
-                  Silent Rave (5 Tracks · 37:20 · 12&quot;-Vinyl 21.12.2026 · Digital 07.01.2027), Releases auf Spotify &amp;
-                  SoundCloud sowie meine eigenen VST3-Plugins SHIFT23 und SHIFT23 FX mit 108 Presets.
-                </p>
-
-                <div className="mod-console" style={{ marginTop: 14 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-                    <div>
-                      <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--magenta)" }}>
-                        12-ZOLL-VINYL &amp; DIGITAL · LIVE 303-FILTER IM BROWSER
-                      </div>
-                      <div style={{ fontWeight: 700, fontSize: "0.94rem" }}>
-                        NOBIS23 — Silent Rave (Vinyl 21.12. · Digital 07.01.2027)
-                      </div>
-                      <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--muted)", marginTop: 2 }}>
-                        5 Tracks · 37:20 · inkl. „Die Rache der Fraktale“ · 162/170 BPM h-Moll
-                      </div>
-                    </div>
-                    <span className="badge-chip magenta">12&quot; VINYL</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mod-actions">
-                <a href="#sound-lab" className="btn-acid">
-                  <span>Player starten</span>
-                  <ArrowRight size={14} />
-                </a>
-                <a href="/plugins" className="btn-cyan">
-                  SHIFT23 VST3
-                </a>
-                {!SHOWCASE_MODE && (
-                  <a href={resolvedRefinanceHref} className="btn-ghost">
-                    Vault
-                  </a>
-                )}
-              </div>
-            </article>
-
-            {/* [04] KITCHEN-BÜCHER, ANOMALIEN & ARTWORKS */}
-            <article
-              className="w-module-card"
-              style={{ "--module-accent": "var(--amber)" } as React.CSSProperties}
-            >
-              <div>
-                <div className="mod-top">
-                  <span className="mod-index">Bücher &amp; Wissen</span>
-                  <span className="mod-status">
-                    <BookOpen size={13} style={{ verticalAlign: "-2px" }} /> 10 PDFs · 6 Dossiers
-                  </span>
-                </div>
-                <h2 className="mod-heading">10 Kitchen-Bücher, Anomalien &amp; Bilder</h2>
-                <p className="mod-desc">
-                  10 kompakte PDF-Rezeptbücher auf Deutsch für Mix, Mastering, Ableton, Prompts &amp;
-                  KI-Workflows (ab 10 € auf Gumroad), 6 Anomalien-Dossiers mit Hörlabor und
-                  Cyber-Anime-Artworks.
-                </p>
-
-                <div
-                  className="mod-console"
-                  style={{
-                    marginTop: 14,
-                    display: "grid",
-                    gridTemplateColumns: "repeat(4, 1fr)",
-                    gap: 8,
-                  }}
-                >
-                  {[
-                    "/img/visual-lab/anime-fractal-revenge.svg",
-                    "/img/visual-lab/anime-tokyo-subbass.svg",
-                    "/img/visual-lab/anime-neural-operator.svg",
-                    "/img/visual-lab/anime-shrine-170bpm.svg",
-                  ].map((src, i) => (
-                    <a
-                      key={src}
-                      href="#visual-lab"
-                      style={{
-                        display: "block",
-                        borderRadius: 4,
-                        overflow: "hidden",
-                        border: "1px solid var(--line-strong)",
-                        aspectRatio: "1 / 1",
-                      }}
-                    >
-                      <img
-                        src={src}
-                        alt={`Visual Lab Artwork Vorschau 0${i + 1}`}
-                        width={160}
-                        height={160}
-                        loading="lazy"
-                        decoding="async"
-                        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                      />
+                <ul className="mod-link-list">
+                  <li>
+                    <a href="/abo-tilger" className="mod-link-row">
+                      <span>Abo-Tilger: Jährliche Fixkosten-Lecks finden</span>
+                      <span className="mod-link-tag">RECHNER →</span>
                     </a>
-                  ))}
-                </div>
+                  </li>
+                  <li>
+                    <a href="/offensiv-tilger" className="mod-link-row">
+                      <span>Offensiv-Tilger: Schneeball vs. Zins-Lawine</span>
+                      <span className="mod-link-tag">SIMULATION →</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#android-apps" className="mod-link-row">
+                      <span>Wonder Engine &amp; AetherGlas bei Google Play</span>
+                      <span className="mod-link-tag">ANDROID ↓</span>
+                    </a>
+                  </li>
+                </ul>
               </div>
 
               <div className="mod-actions">
-                <a href="/kitchen-buecher" className="btn-acid">
-                  <span>10 Kitchen-Bücher →</span>
+                <a href="/abo-tilger" className="btn-outline">
+                  <span>Zum Abo-Tilger</span>
+                  <ArrowRight size={14} />
                 </a>
-                <a href="/anomalien" className="btn-cyan">
-                  Anomalien-Archiv
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => setActiveSector("tools")}
+                >
+                  Nur Tools &amp; Apps filtern
+                </button>
+              </div>
+            </article>
+
+            {/* [03] SOUND & VST3 */}
+            <article className="w-module-card">
+              <div>
+                <div className="mod-top">
+                  <span className="mod-index">
+                    <span className="mod-index-dot" aria-hidden="true" />
+                    03 · SOUND &amp; VST3
+                  </span>
+                  <span className="mod-status">170 BPM · 12&quot; VINYL</span>
+                </div>
+                <h2 className="mod-heading">170 BPM Acid-Tekno &amp; SHIFT23</h2>
+                <p className="mod-desc">
+                  Tracks aus dem neuen Vinyl-Album <em>Silent Rave</em> direkt im Browser vorhören,
+                  dazu meine eigenen VST3-Plugins SHIFT23 &amp; SHIFT23 FX.
+                </p>
+
+                <ul className="mod-link-list">
+                  <li>
+                    <a href="#sound-lab" className="mod-link-row">
+                      <span>NOBIS23 — Silent Rave (5 Tracks · 12&quot;-Vinyl)</span>
+                      <span className="mod-link-tag">WEB-PLAYER ↓</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/plugins" className="mod-link-row">
+                      <span>SHIFT23 &amp; SHIFT23 FX Synthesizer (108 Presets)</span>
+                      <span className="mod-link-tag">VST3 →</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#digital-vault" className="mod-link-row">
+                      <span>Ableton Live 12 Racks &amp; 303-Hörproben</span>
+                      <span className="mod-link-tag">STUDIO ↓</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mod-actions">
+                <a href="#sound-lab" className="btn-outline">
+                  <span>Sound-Lab öffnen</span>
+                  <ArrowRight size={14} />
                 </a>
-                <a href="#visual-lab" className="btn-outline">
-                  Artworks ↓
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => setActiveSector("sound")}
+                >
+                  Nur Sound &amp; VST3 filtern
+                </button>
+              </div>
+            </article>
+
+            {/* [04] BÜCHER & ARCHIV */}
+            <article className="w-module-card">
+              <div>
+                <div className="mod-top">
+                  <span className="mod-index">
+                    <span className="mod-index-dot" aria-hidden="true" />
+                    04 · BÜCHER &amp; ARCHIV
+                  </span>
+                  <span className="mod-status">15 PDFs · 4 Bundles</span>
+                </div>
+                <h2 className="mod-heading">15 Kitchen-Bücher &amp; Feldlabor</h2>
+                <p className="mod-desc">
+                  Kompakte deutschsprachige PDF-Rezeptbücher &amp; Spar-Bundles für Mix, Mastering,
+                  Ableton &amp; KI-Workflows sowie 6 Anomalien-Dossiers mit Hörlabor.
+                </p>
+
+                <ul className="mod-link-list">
+                  <li>
+                    <a href="/kitchen-buecher" className="mod-link-row">
+                      <span>Alle 15 Kitchen-Bücher &amp; 4 Spar-Bundles</span>
+                      <span className="mod-link-tag">BIS −59 % →</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={GUMROAD_SUBSCRIBE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mod-link-row"
+                    >
+                      <span>Werkstatt-Updates &amp; neue Releases per E-Mail</span>
+                      <span className="mod-link-tag">SUBSCRIBE ↗</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/anomalien" className="mod-link-row">
+                      <span>Feldlabor Anomalien (6 Akten + WebAudio)</span>
+                      <span className="mod-link-tag">DOSSIERS →</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="mod-actions">
+                <a href="/kitchen-buecher" className="btn-outline">
+                  <span>Bücher &amp; Bundles</span>
+                  <ArrowRight size={14} />
                 </a>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => setActiveSector("books")}
+                >
+                  Nur Bücher &amp; Archiv filtern
+                </button>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      {/* SEKTOR [CODE]: AI-PORTALS & GITHUB REPOSITORIES (#code / #github) */}
-      <GitHubReposSection />
+      {/* ========================================================================
+       * SEKTOR 01: AI & OPEN-SOURCE CODE
+       * ======================================================================== */}
+      <div style={{ display: showAiCode ? undefined : "none" }}>
+        <GitHubReposSection />
 
-      {/* SEKTOR [RECHNER & APPS]: FINTECH & GOOGLE PLAY APPS */}
-      <section id="fintech" className="w-section">
-        <div className="w-wrap">
-          <div className="w-section-head">
-            <div>
-              <div className="kicker-line">Rechner fürs eigene Geld &amp; Android-Apps</div>
-              <h2 className="w-section-title">Mehr Geld übrig am Monatsende</h2>
-              <p className="w-section-sub">
-                Zwei kostenlose Rechner ohne Anmeldung: Im Abo-Tilger siehst du sofort, was laufende
-                Verträge im Jahr kosten. Im Offensiv-Tilger simulierst du, wie du Schulden schneller
-                abbaust.
-              </p>
-            </div>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <a href="/abo-tilger" className="btn-acid">
-                Zum Abo-Tilger →
-              </a>
-              <a href="/offensiv-tilger" className="btn-cyan">
-                Zum Offensiv-Tilger →
-              </a>
-            </div>
-          </div>
-
-          <div className="grid-2">
-            <div className="w-card featured">
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span className="badge-chip acid">Abo-Tilger</span>
-                <ShieldCheck size={18} color="var(--acid)" />
+        <section id="b2b-ai" className="w-section">
+          <div className="w-wrap">
+            <div className="w-section-head">
+              <div>
+                <div className="kicker-line">
+                  <Compass size={13} />
+                  <span>
+                    {SHOWCASE_MODE
+                      ? "01B · Experimente & KI-Werkbank"
+                      : "01B · Automation & KI-Systeme"}
+                  </span>
+                </div>
+                <h2 className="w-section-title">
+                  {SHOWCASE_MODE
+                    ? "HOLON, KYBALION & KI-Werkbank"
+                    : "Autonome Workflows & KI-Systeme"}
+                </h2>
+                <p className="w-section-sub">
+                  {SHOWCASE_MODE
+                    ? "Interaktive Lern- und Klang-Experimente im Browser sowie Praxis-Notizen aus meiner Arbeit mit lokalen KI-Agenten."
+                    : "Deterministische Daten-Pipelines, Prompt-Cache-gehärtete KI-Agenten und saubere API-Brücken."}
+                </p>
               </div>
-              <h3 className="font-display" style={{ fontSize: "1.9rem" }}>
-                Abo-Tilger: Was kosten deine Abos im Jahr?
-              </h3>
-              <p style={{ color: "var(--muted)", fontSize: "0.94rem" }}>
-                Wähle deine Verträge aus Streaming, Handy, Software und Strom/Internet. Der Rechner
-                zählt zusammen, was das im Jahr und über fünf Jahre ausmacht.
-              </p>
-              <ul className="check-list">
-                <li><span className="check-bullet">[+]</span><span>Zeigt Ersparnis pro Monat, pro Jahr und auf 5 Jahre</span></li>
-                <li><span className="check-bullet">[+]</span><span>Rechnet 100 % lokal in deinem Browser ohne Konto</span></li>
-                <li><span className="check-bullet">[+]</span><span>1-Klick-Übergabe des Sparbetrags in den Offensiv-Tilger</span></li>
-              </ul>
-              <div style={{ marginTop: "auto", paddingTop: 10, display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <span className="badge-chip">
+                <Layers size={12} />{" "}
+                {SHOWCASE_MODE ? "Im Browser · 0 Tracking" : "Festpreis-Stufen"}
+              </span>
+            </div>
+
+            {b2bSectionSlot ?? (SHOWCASE_MODE ? <AiLabsShowcaseGrid /> : <MicroFlowOfferCard />)}
+          </div>
+        </section>
+      </div>
+
+      {/* ========================================================================
+       * SEKTOR 02: BROWSER-TOOLS & ANDROID-APPS
+       * ======================================================================== */}
+      <div style={{ display: showTools ? undefined : "none" }}>
+        <section id="fintech" className="w-section">
+          <div className="w-wrap">
+            <div className="w-section-head">
+              <div>
+                <div className="kicker-line">02 · Kostenlose Browser-Rechner &amp; Android-Apps</div>
+                <h2 className="w-section-title">Fixkosten senken &amp; Tilgung planen</h2>
+                <p className="w-section-sub">
+                  Zwei lokale Rechner ohne Anmeldung: Im Abo-Tilger deckst du jährliche Fixkosten
+                  auf, im Offensiv-Tilger vergleichst du Schneeball- und Zins-Lawinen-Tilgung.
+                </p>
+              </div>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 <a href="/abo-tilger" className="btn-acid">
-                  Abo-Leck jetzt berechnen <ArrowRight size={14} />
+                  <span>Abo-Tilger öffnen</span>
+                  <ArrowRight size={14} />
                 </a>
-                {!SHOWCASE_MODE && (
-                  <a href="/abo-tilger#wechsel-slots" className="btn-outline">
-                    Tarif- &amp; Wechsel-Check
-                  </a>
-                )}
+                <a href="/offensiv-tilger" className="btn-outline">
+                  <span>Offensiv-Tilger →</span>
+                </a>
               </div>
             </div>
 
-            <div className="w-card">
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span className="badge-chip cyan">Offensiv-Tilger</span>
-                <Zap size={18} color="var(--cyan)" />
-              </div>
-              <h3 className="font-display" style={{ fontSize: "1.9rem" }}>
-                Offensiv-Tilger: Schulden schneller loswerden
-              </h3>
-              <p style={{ color: "var(--muted)", fontSize: "0.94rem" }}>
-                Zuerst den kleinsten Kredit abzahlen (Schneeball) oder den mit dem höchsten Zins
-                (Lawine)? Vergleiche beide Wege live als Restschuld-Kurve.
-              </p>
-              <ul className="check-list">
-                <li><span className="check-bullet">[+]</span><span>Zeigt Restschuld, gesparte Zinsen und Monate als Kurve</span></li>
-                <li><span className="check-bullet">[+]</span><span>Übernimmt auf Wunsch direkt die Ersparnis aus dem Abo-Tilger</span></li>
-                <li><span className="check-bullet">[+]</span><span>Eigene Kredite, Zinssätze und Sondertilgung frei einstellbar</span></li>
-              </ul>
-              <div style={{ marginTop: "auto", paddingTop: 10, display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a href="/offensiv-tilger" className="btn-cyan">
-                  Tilgungs-Simulation öffnen <ArrowRight size={14} />
-                </a>
-                {!SHOWCASE_MODE && (
-                  <a href="/offensiv-tilger#umschuldung" className="btn-outline">
-                    Refinanzierungs-Hebel prüfen
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="w-card" style={{ marginTop: 22 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
-              <div style={{ maxWidth: 760 }}>
-                <span className="badge-chip acid">Financial Freedom</span>
-                <h3 className="font-display" style={{ fontSize: "1.55rem", marginTop: 8 }}>
-                  Financial Freedom Cockpit &amp; Personal Cashflow Engine
+            <div className="grid-2">
+              <div className="w-card featured">
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span className="badge-chip acid">02A · Abo-Tilger</span>
+                  <ShieldCheck size={17} color="var(--acid)" />
+                </div>
+                <h3 className="font-display" style={{ fontSize: "1.35rem" }}>
+                  Abo-Tilger: Was kosten laufende Verträge auf 5 Jahre?
                 </h3>
-                <p style={{ color: "var(--muted)", fontSize: "0.9rem", marginTop: 6 }}>
-                  Für die laufende Monatsplanung gibt es zusätzlich meine quelloffene{" "}
+                <p style={{ color: "var(--muted)", fontSize: "0.91rem" }}>
+                  Wähle Streaming, Mobilfunk, SaaS-Abos und Strom/Internet. Der Rechner summiert das
+                  Einsparpotenzial pro Monat, Jahr und über 5 Jahre.
+                </p>
+                <ul className="check-list">
+                  <li><span className="check-bullet">+</span><span>Monats-, Jahres- und 5-Jahres-Hochrechnung in Echtzeit</span></li>
+                  <li><span className="check-bullet">+</span><span>100 % lokal im Browser ohne Konto oder Tracking</span></li>
+                  <li><span className="check-bullet">+</span><span>1-Klick-Übergabe des Sparbetrags in den Offensiv-Tilger</span></li>
+                </ul>
+                <div style={{ marginTop: "auto", paddingTop: 8 }}>
+                  <a href="/abo-tilger" className="btn-outline">
+                    <span>Abo-Leck berechnen</span>
+                    <ArrowRight size={14} />
+                  </a>
+                </div>
+              </div>
+
+              <div className="w-card">
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span className="badge-chip">02B · Offensiv-Tilger</span>
+                  <Zap size={17} color="var(--muted)" />
+                </div>
+                <h3 className="font-display" style={{ fontSize: "1.35rem" }}>
+                  Offensiv-Tilger: Schneeball vs. Zins-Lawine
+                </h3>
+                <p style={{ color: "var(--muted)", fontSize: "0.91rem" }}>
+                  Zuerst den kleinsten Kredit tilgen oder den höchsten Zinssatz? Vergleiche beide
+                  Strategien live als Restschuld-Kurve inklusive Sondertilgung.
+                </p>
+                <ul className="check-list">
+                  <li><span className="check-bullet">+</span><span>Restschuld, gesparte Zinsen und Monate als Vergleichskurve</span></li>
+                  <li><span className="check-bullet">+</span><span>Übernimmt optional direkt die Ersparnis aus dem Abo-Tilger</span></li>
+                  <li><span className="check-bullet">+</span><span>Beliebige Kredite, Zinssätze und Zusatzraten kombinierbar</span></li>
+                </ul>
+                <div style={{ marginTop: "auto", paddingTop: 8 }}>
+                  <a href="/offensiv-tilger" className="btn-outline">
+                    <span>Tilgungs-Simulation öffnen</span>
+                    <ArrowRight size={14} />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="w-card" style={{ marginTop: 18, padding: "18px 22px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
+                <div style={{ maxWidth: 720 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <span className="badge-chip">Offline-PWA</span>
+                    <span className="font-display" style={{ fontSize: "1.05rem" }}>
+                      Personal Cashflow Engine &amp; Financial Freedom Cockpit
+                    </span>
+                  </div>
+                  <p style={{ color: "var(--muted)", fontSize: "0.88rem", marginTop: 6 }}>
+                    Für die laufende Monatsplanung steht meine quelloffene{" "}
+                    <a
+                      href="https://paul1064.github.io/pce-neon/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "var(--text)", textDecoration: "underline" }}
+                    >
+                      Personal Cashflow Engine
+                    </a>{" "}
+                    bereit; das kombinierte Cockpit folgt auf eigener Subdomain.
+                  </p>
+                </div>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   <a
                     href="https://paul1064.github.io/pce-neon/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: "var(--acid)", textDecoration: "underline" }}
+                    className="btn-outline"
                   >
-                    Personal Cashflow Engine (Offline-PWA)
+                    <span>Cashflow-PWA</span>
+                    <ArrowUpRight size={13} />
                   </a>
-                  ; das kombinierte Financial Freedom Cockpit folgt auf eigener Subdomain.
+                  <LabLink soonLabel="Cockpit · bald" href={FINANCIAL_FREEDOM_URL} className="btn-ghost">
+                    Cockpit
+                  </LabLink>
+                </div>
+              </div>
+            </div>
+
+            <PlayStoreAppsSection />
+          </div>
+        </section>
+      </div>
+
+      {/* ========================================================================
+       * SEKTOR 03: 170 BPM SOUND & VST3
+       * ======================================================================== */}
+      <div style={{ display: showSound ? undefined : "none" }}>
+        <section id="sound-lab" className="w-section">
+          <div className="w-wrap">
+            <div className="w-section-head">
+              <div>
+                <div className="kicker-line">03 · 170 BPM Acid-Tekno, Vinyl &amp; Ableton-Racks</div>
+                <h2 className="w-section-title">Sound-Lab &amp; SHIFT23 Synthesizer</h2>
+                <p className="w-section-sub">
+                  Produktionen von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser
+                  vorhören — samt Live-303-Synthesizer, VST3-Plugins und Studio-Blueprints.
                 </p>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                <a href="/plugins" className="btn-outline">
+                  <span>SHIFT23 &amp; SHIFT23 FX (VST3) →</span>
+                </a>
+                {(GUMROAD_LIVE || !SHOWCASE_MODE) && (
+                  <a href="/kitchen-buecher" className="btn-ghost">
+                    <span>15 Kitchen-Bücher &amp; Bundles →</span>
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div id="digital-vault">
+              <SoundAbletonLab vaultSlot={digitalVaultSlot ?? <DigitalVaultGrid />} />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* ========================================================================
+       * SEKTOR 04: KITCHEN-BÜCHER, ANOMALIEN & ARTWORKS
+       * ======================================================================== */}
+      <div style={{ display: showBooks ? undefined : "none" }}>
+        <section id="visual-lab" className="w-section">
+          <div id="archiv" />
+          <div className="w-wrap">
+            <div className="w-section-head">
+              <div>
+                <div className="kicker-line">
+                  <BookOpen size={13} />
+                  <span>04 · Praxis-Bücher, Bundles, Feldlabor &amp; Visuals</span>
+                </div>
+                <h2 className="w-section-title">15 Kitchen-Bücher, 4 Bundles &amp; Anomalien</h2>
+                <p className="w-section-sub">
+                  Kompakte PDF-Rezeptbücher &amp; Spar-Pakete auf Deutsch für Studio &amp; KI-Alltag,
+                  sechs interaktive Anomalien-Dossiers mit WebAudio-Hörlabor und Vektor-Studien.
+                </p>
+              </div>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                <a href="/kitchen-buecher" className="btn-acid">
+                  <span>15 Bücher &amp; 4 Bundles ansehen →</span>
+                </a>
                 <a
-                  href="https://paul1064.github.io/pce-neon/"
+                  href={GUMROAD_SUBSCRIBE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-cyan"
+                  className="btn-outline"
                 >
-                  <span>Cashflow-PWA öffnen</span>
-                  <ArrowUpRight size={14} />
+                  <span>Updates abonnieren ↗</span>
                 </a>
-                <LabLink soonLabel="Cockpit · kommt bald" href={FINANCIAL_FREEDOM_URL} className="btn-outline">
-                  Cockpit öffnen <ArrowRight size={14} />
-                </LabLink>
+                <a href="/anomalien" className="btn-ghost">
+                  <span>Anomalien (6 Akten) →</span>
+                </a>
               </div>
             </div>
-          </div>
 
-          <PlayStoreAppsSection />
-        </div>
-      </section>
+            {/* Kompakte Buch- & Bundle-Übersicht direkt in Sektor 04 */}
+            <div className="w-card featured" style={{ marginBottom: 24 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+                <div>
+                  <span className="badge-chip acid">PDF-Reihe · 4 Spar-Bundles · Kein Abo</span>
+                  <h3 className="font-display" style={{ fontSize: "1.3rem", marginTop: 8 }}>
+                    15 Kitchen-Rezeptbücher &amp; 4 Spar-Pakete (bis zu 59 % günstiger)
+                  </h3>
+                  <p style={{ color: "var(--muted)", fontSize: "0.9rem", marginTop: 4, maxWidth: 680 }}>
+                    Mix, Mastering, Ableton Live, Synthesizer, Python, Terminal und KI-Agenten — 1
+                    Seite pro Rezept, direkt im Studio oder Terminal umsetzbar.
+                  </p>
+                </div>
+                <a href="/kitchen-buecher" className="btn-outline">
+                  <span>Alle Bundles &amp; Leseprobe →</span>
+                </a>
+              </div>
 
-      {/* SEKTOR [MUSIK & SHOP]: SOUND & ABLETON LAB + KITCHEN-BÜCHER */}
-      <section id="sound-lab" className="w-section">
-        <div className="w-wrap">
-          <div className="w-section-head">
-            <div>
-              <div className="kicker-line">{GUMROAD_LIVE ? "170 BPM Musik & Kitchen-Shop" : "Musik"}</div>
-              <h2 className="w-section-title">
-                {GUMROAD_LIVE ? "170 BPM Sound-Lab & Kitchen-Bücher" : "Meine Musik zum Anhören"}
-              </h2>
-              <p className="w-section-sub">
-                {SHOWCASE_MODE
-                  ? GUMROAD_LIVE
-                    ? "Aktuelle Tracks von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser anhören — daneben meine 10 PDF-Rezeptbücher auf Gumroad und Hörproben aus SHIFT23 & meinen Ableton-Racks."
-                    : "Aktuelle Tracks von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser anhören. Dazu Hörproben aus meinen Ableton-Racks."
-                  : "Höre aktuelle Produktionen von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser vor und lade dir die produktionsfertigen Ableton-Racks und Entwickler-Blueprints ohne Umwege herunter."}
-              </p>
-            </div>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              {(GUMROAD_LIVE || !SHOWCASE_MODE) && (
-                <a href="/kitchen-buecher" className="btn-acid">Alle 10 Kitchen-Bücher (ab 10 €) →</a>
+              {GUMROAD_LIVE && (
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 10, marginTop: 6 }}>
+                  {KITCHEN_BOOK_BUNDLES.map((bundle) => (
+                    <a
+                      key={bundle.id}
+                      href={bundle.gumroadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
+                        gap: 8,
+                        padding: "13px 14px",
+                        background: bundle.featured ? "rgba(204, 255, 0, 0.05)" : "rgba(255, 255, 255, 0.025)",
+                        border: bundle.featured ? "1px solid rgba(204, 255, 0, 0.35)" : "1px solid var(--line)",
+                        borderRadius: "var(--radius-sm)",
+                      }}
+                    >
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                        <span className="font-mono" style={{ fontSize: "0.66rem", color: "var(--acid)" }}>
+                          {bundle.booksCountLabel} · {bundle.savingsBadge}
+                        </span>
+                        <ArrowUpRight size={13} color="var(--muted)" />
+                      </div>
+                      <div>
+                        <div style={{ fontWeight: 700, fontSize: "0.9rem" }}>{bundle.title}</div>
+                        <div style={{ fontSize: "0.78rem", color: "var(--muted)", marginTop: 2 }}>
+                          {bundle.subtitle}
+                        </div>
+                      </div>
+                      <div className="font-mono" style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 2 }}>
+                        <span style={{ fontSize: "0.86rem", fontWeight: 700, color: "var(--acid)" }}>
+                          {bundle.price}
+                        </span>
+                        <span style={{ fontSize: "0.68rem", color: "var(--dim)", textDecoration: "line-through" }}>
+                          {bundle.listValue}
+                        </span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
               )}
-              <a href="/plugins" className="btn-cyan">SHIFT23 &amp; SHIFT23 FX VST3 →</a>
-            </div>
-          </div>
 
-          <div id="digital-vault">
-            <SoundAbletonLab vaultSlot={digitalVaultSlot ?? <DigitalVaultGrid />} />
-          </div>
-        </div>
-      </section>
-
-      {/* SEKTOR [BILDER & LABS]: VISUAL LAB + EXPERIMENTE & KONTAKT */}
-      <section id="visual-lab" className="w-section">
-        <div className="w-wrap">
-          <div className="w-section-head">
-            <div>
-              <div className="kicker-line">Bilder &amp; Feldlabor</div>
-              <h2 className="w-section-title">Artworks aus der Werkstatt</h2>
-              <p className="w-section-sub">
-                Dunkle Cyber-Anime-Motive, Fraktal-Studien und Track-Cover — daneben das
-                Anomalien-Archiv mit sechs dokumentierten Dossiers und interaktivem WebAudio-Hörlabor.
-              </p>
-            </div>
-            <a href="/anomalien" className="btn-cyan">
-              Zum Feldlabor Anomalien (6 Akten) →
-            </a>
-          </div>
-
-          <VisualLabGallery />
-        </div>
-      </section>
-
-      {/* SEKTOR [LABS & KI-WERKBANK] */}
-      <section id="b2b-ai" className="w-section">
-        <div className="w-wrap">
-          <div className="w-section-head">
-            <div>
-              <div className="kicker-line">
-                {SHOWCASE_MODE
-                  ? "Geplante Labs & KI-Werkbank"
-                  : "[02] B2B AUTOMATION & AI // MICROFLOW SUITE"}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10, marginTop: 6 }}>
+                {FEATURED_KITCHEN_BOOKS.map((book) => (
+                  <a
+                    key={book.id}
+                    href="/kitchen-buecher"
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: 10,
+                      padding: "11px 13px",
+                      background: "rgba(255, 255, 255, 0.02)",
+                      border: "1px solid var(--line)",
+                      borderRadius: "var(--radius-sm)",
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: "0.86rem" }}>{book.title}</div>
+                      <div className="font-mono" style={{ fontSize: "0.66rem", color: "var(--dim)", marginTop: 2 }}>
+                        {book.badge}
+                      </div>
+                    </div>
+                    <span className="font-mono" style={{ fontSize: "0.75rem", color: "var(--acid)", whiteSpace: "nowrap" }}>
+                      {book.price}
+                    </span>
+                  </a>
+                ))}
               </div>
-              <h2 className="w-section-title">
-                {SHOWCASE_MODE
-                  ? "Ausblick: HOLON, KYBALION & KI-Werkbank"
-                  : "Autonome Workflows & KI-Systeme mit ROI-Fokus"}
-              </h2>
-              <p className="w-section-sub">
-                {SHOWCASE_MODE
-                  ? "Zwei kommende Lern- und Klang-Experimente auf eigenen Subdomains sowie Notizen und direkter Kontakt zu meiner Arbeit mit KI-Agenten."
-                  : "Keine fragilen No-Code-Spielereien: Wir bauen deterministische Daten-Pipelines, Prompt-Cache-gehärtete KI-Agenten und saubere API-Brücken mit klaren Abnahme-Kriterien."}
-              </p>
             </div>
-            <span className="badge-chip acid">
-              <Layers size={13} />{" "}
-              {SHOWCASE_MODE ? "Direkt im Browser · ohne Tracking" : "FESTPREIS-STUFEN & DIREKT-BUCHUNG"}
-            </span>
-          </div>
 
-          {b2bSectionSlot ?? (SHOWCASE_MODE ? <AiLabsShowcaseGrid /> : <MicroFlowOfferCard />)}
-        </div>
-      </section>
+            <VisualLabGallery />
+          </div>
+        </section>
+      </div>
     </WerkstattLayout>
   );
 };

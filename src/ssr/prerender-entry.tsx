@@ -3,9 +3,10 @@ import { renderToString } from "react-dom/server";
 import { HomePage } from "../pages/HomePage";
 import { AboTilgerPage } from "../pages/AboTilgerPage";
 import { OffensivTilgerPage } from "../pages/OffensivTilgerPage";
+import { AiStudioPage } from "../pages/AiStudioPage";
 import { renderSeoHeadHtml, type RouteKey } from "../seo/meta";
 
-export const ROUTES_TO_PRERENDER: RouteKey[] = ["/", "/abo-tilger", "/offensiv-tilger"];
+export const ROUTES_TO_PRERENDER: RouteKey[] = ["/", "/abo-tilger", "/offensiv-tilger", "/ai-studio"];
 
 export function renderRoute(route: RouteKey): { appHtml: string; headHtml: string } {
   const headHtml = renderSeoHeadHtml(route);
@@ -17,6 +18,9 @@ export function renderRoute(route: RouteKey): { appHtml: string; headHtml: strin
       break;
     case "/offensiv-tilger":
       element = <OffensivTilgerPage />;
+      break;
+    case "/ai-studio":
+      element = <AiStudioPage />;
       break;
     case "/":
     default:

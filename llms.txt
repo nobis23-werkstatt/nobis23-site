@@ -1,8 +1,8 @@
 # NOBIS23 Werkstatt
 
-> Spielbare 3D- und 2D-Welten im Browser (AI-Portals & 5D Triad Forge), Open-Source-Repositories auf GitHub, die 10 Kitchen-Bücher auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), werbefreie Android-Apps von Paul Solutions bei Google Play sowie VST3-Plugins (SHIFT23 & SHIFT23 FX) und 170-BPM-Acid/Tekno-Releases.
+> Spielbare 3D- und 2D-Welten im Browser (AI-Portals & 5D Triad Forge), AI-Visibility & Agent-Stack Studio, Open-Source-Repositories auf GitHub, 15 Kitchen-Bücher & 4 Spar-Bundles auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), werbefreie Android-Apps von Paul Solutions bei Google Play sowie VST3-Plugins (SHIFT23 & SHIFT23 FX) und 170-BPM-Acid/Tekno-Releases.
 
-Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreich. Unter den Namen **NOBIS23**, **Widerspruch23** und **MentalShift23** produziert er Underground-, Acid-, Hybrid- und Melodic-Tekno. Die Website ist auf Deutsch.
+Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreich. Unter den Namen **NOBIS23**, **Widerspruch23** und **MentalShift23** produziert er Underground-, Acid-, Hybrid- und Melodic-Tekno. Die Website ist auf Deutsch. Vollständige LLM-Referenz: https://nobis23.com/llms-full.txt
 
 ## AI-Portals & Open-Source-Projekte auf GitHub
 
@@ -16,8 +16,9 @@ Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreic
 - [THE WONDER ENGINE v1.0](https://wonder-engine.paul-live.workers.dev/): Interaktive Offline-PWA & [61-KB Android APK](https://wonder-engine.paul-live.workers.dev/wonder-engine-pixel-10a.apk) mit 6 Wissens-Säulen, 15-fach Alchemie-Reaktor, si-algo/FinOps-Simulator und WebAudio-Psychoakustik-Labor.
 - Weitere öffentliche GitHub-Repos: [Oracle Playtest Gate](https://github.com/paul1064/oracle-playtest-gate), [Agent Cache Guard](https://github.com/paul1064/agent-cache-guard), [Agent Workflow Skills](https://github.com/paul1064/agent-workflow-skills), [AetherOS](https://github.com/paul1064/AetherOS), [Focus Flow](https://paul1064.github.io/focus-flow/). Profile: https://github.com/paul1064 & https://github.com/nobis23-werkstatt
 
-## Kostenlose Finanz-Rechner im Browser
+## Kostenlose Browser-Tools & Finanz-Rechner
 
+- [AI-Visibility & Agent-Stack Studio](https://nobis23.com/ai-studio): Kostenloser Browser-Generator für `llms.txt`, `llms-full.txt`, Schema.org JSON-LD `@graph`, KI-Crawler `robots.txt` sowie `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` und Read-Only-Allowlists (`.claude/settings.json`) mit 1-Klick-ZIP-Export ohne Anmeldung.
 - [Abo-Tilger](https://nobis23.com/abo-tilger): Interaktiver Rechner für laufende Abo- und Fixkosten (Streaming, Mobilfunk, Software, Strom/Internet) direkt im Browser ohne Anmeldung.
 - [Offensiv-Tilger](https://nobis23.com/offensiv-tilger): Visueller Tilgungs-Simulator für Schneeball- vs. Lawinen-Methode direkt im Browser.
 
@@ -45,20 +46,32 @@ Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreic
 - [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Synth für Acid- und Hybrid-Tekno mit vier Makros (WALZE, ACID, ROAR, NACHT), 7 Wavetables und 108 Presets, dazu SHIFT23 FX für Riser, Downlifter und Impacts. Demnächst erhältlich.
 - Demo-Tracks direkt auf `nobis23.com`: [Humanoids Next LvL](https://nobis23.com/audio/songs/humanoids-next-lvl.mp3), [Fractals In The Sky](https://nobis23.com/audio/songs/fractals-in-the-sky.mp3), [Enlightenment](https://nobis23.com/audio/songs/enlightenment.mp3), [Die Stille danach](https://nobis23.com/audio/songs/die-stille-danach.mp3).
 
-## Kitchen-Bücher (10 PDFs auf Gumroad)
+## Kitchen-Bücher & Spar-Bundles (15 PDFs & 4 Bundles auf Gumroad)
 
 Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minuten umgesetzt. Kein Abo. Übersicht & Leseprobe unter https://nobis23.com/kitchen-buecher, Direktkauf über Gumroad (Preise exkl. USt., Gumroad als Merchant of Record):
 
+### Spar-Bundles (bis zu 59 % günstiger als Einzelkauf)
+- [The Complete Kitchen Vault – Alle 15 Rezeptbücher](https://nobis23.gumroad.com/l/complete-kitchen-vault): Alle 15 PDF-Ausgaben im Komplett-Paket · 99 € (statt 242,99 €)
+- [The Finish, Mix & Master Bundle – 5 Kitchen-Bücher](https://nobis23.gumroad.com/l/mix-master-kitchen-bundle): Finish, Arrangement, Mix, Mastering & Release · 49 € (statt 80 €)
+- [The Synth & DAW Studio Bundle – 5 Kitchen-Bücher](https://nobis23.gumroad.com/l/synth-daw-kitchen-bundle): Sound Design, Ableton Live 12, REAPER, Linux Studio & Producer · 45 € (statt 77 €)
+- [The AI, Script & Terminal Bundle – 4 Kitchen-Bücher](https://nobis23.gumroad.com/l/ai-script-kitchen-bundle): Mother of God, Script, Suno & Prompt Kitchen · 39 € (statt 69 €)
+
+### Alle 15 Einzelausgaben
+- [The Producer Kitchen](https://nobis23.gumroad.com/l/producer-kitchen): KI- & Workflow-Rezepte für Musikproduzenten · 9 €
 - [The Finish Kitchen](https://nobis23.gumroad.com/l/finish-kitchen): Routinen gegen den Ordner voller Skizzen · 17 Seiten · 10 €
 - [The Prompt Kitchen](https://nobis23.gumroad.com/l/prompt-kitchen): 60 Prompt-Rezepte für Arbeit, Lernen & kreative Projekte · 22 Seiten · 12 €
 - [The Linux Studio Kitchen](https://nobis23.gumroad.com/l/linux-studio-kitchen): Musik produzieren unter Linux – von PipeWire bis Windows-Plugins · 23 Seiten · 15 €
 - [The Release Kitchen](https://nobis23.gumroad.com/l/release-kitchen): Vom fertigen Master zum Release auf allen Plattformen · 15 Seiten · 15 €
+- [The Suno Kitchen](https://nobis23.gumroad.com/l/suno-kitchen): Prompt-, Struktur- & Workflow-Rezepte für KI-Musik · 15 €
+- [The God-Mode Kitchen](https://nobis23.gumroad.com/l/god-mode-kitchen): Hotkeys, Terminal & Multi-KI für Windows + Linux · 16,99 €
 - [The Ableton Kitchen](https://nobis23.gumroad.com/l/ableton-kitchen): Racks, Makros, Resampling & Arbeitsweise für Live 12 · 21 Seiten · 17 €
 - [The REAPER Kitchen](https://nobis23.gumroad.com/l/reaper-kitchen): Einrichten, Aktionen, Vorlagen & Skripte · 19 Seiten · 17 €
 - [The Arrangement Kitchen](https://nobis23.gumroad.com/l/arrangement-kitchen): Vom 8-Takt-Loop zum fertigen Track · 16 Seiten · 17 €
+- [The Sound Design Kitchen](https://nobis23.gumroad.com/l/sound-design-kitchen): Synth-Rezepte für Kick, Bass, Pad, Stab & Effekte · 19 €
 - [The Mix Kitchen](https://nobis23.gumroad.com/l/mix-kitchen): EQ-, Kompressor- & Raum-Rezepte für klare, druckvolle Mixe · 15 Seiten · 19 €
 - [The Mastering Kitchen](https://nobis23.gumroad.com/l/mastering-kitchen): Lautheit, LUFS & release-fertige Master im Heimstudio · 14 Seiten · 19 €
 - [The Script Kitchen](https://nobis23.gumroad.com/l/script-kitchen): 8 fertige Python-Skripte fürs Studio · 21 Seiten · 19 €
+- [The Mother of God Kitchen](https://nobis23.gumroad.com/l/mother-of-god-kitchen): Die Meisterausgabe — Hotkeys, Terminal & KI-Agenten · 23 €
 
 ## Anomalien-Archiv (Blog & Hörlabor)
 
@@ -68,11 +81,13 @@ Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minut
 
 - [Startseite](https://nobis23.com/): Überblick über AI-Portals, GitHub-Repos, Finanz-Rechner, Android-Apps, Musik, Plugins, Kitchen-Bücher und Artworks
 - [AI-Portals](https://nobis23.com/portal-gun): 471 prozedurale 3D-Welten & 2D-Modus kostenlos im Browser
+- [AI-Visibility & Agent-Stack Studio](https://nobis23.com/ai-studio): Kostenloser Generator für `llms.txt`, Schema.org JSON-LD & Coding-Agent-Regelwerke als ZIP-Download
 - [Abo-Tilger](https://nobis23.com/abo-tilger): Kostenloser Abo- & Fixkosten-Rechner im Browser
 - [Offensiv-Tilger](https://nobis23.com/offensiv-tilger): Visueller Schulden-Tilgungsrechner (Lawine vs. Schneeball)
 - [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Plugins mit allen Hörproben, Screenshots und vier Tracks
-- [Kitchen-Bücher](https://nobis23.com/kitchen-buecher): alle 10 PDF-Rezeptbücher ab 10 € mit Themenfilter, Leseprobe und Direktkauf über Gumroad
+- [Kitchen-Bücher & Bundles](https://nobis23.com/kitchen-buecher): alle 15 PDF-Rezeptbücher ab 9 € und 4 Spar-Bundles (bis −59 %) mit Themenfilter, Leseprobe und Direktkauf über Gumroad
 - [Anomalien](https://nobis23.com/anomalien): 6 Berichte über Grenzphänomene aus Akustik, Physik und KI mit WebAudio-Hörlabor
+- [Werkstatt-Updates per E-Mail (Gumroad Subscribe)](https://nobis23.gumroad.com/subscribe): Kostenlose Release-Benachrichtigungen ohne Spam
 
 ## Offizielle Kanäle & Social-Profile (NOBIS23)
 
@@ -84,5 +99,6 @@ Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minut
 - SoundCloud: https://soundcloud.com/nobis23 & https://soundcloud.com/mentalshift23
 - Spotify: https://open.spotify.com/artist/1O2GqCYVKuo2aYQOqmaZ01 (NOBIS23), https://open.spotify.com/artist/7at12xzRatvgeR29oi60it (Widerspruch23) & https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3 (MentalShift23)
 - GitHub: https://github.com/nobis23-werkstatt & https://github.com/paul1064
-- Gumroad: https://nobis23.gumroad.com
+- Gumroad Shop: https://nobis23.gumroad.com
+- Gumroad Subscribe (E-Mail-Updates): https://nobis23.gumroad.com/subscribe
 - Google Play: https://play.google.com/store/apps/dev?id=6373276693450772912

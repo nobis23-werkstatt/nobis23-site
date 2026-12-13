@@ -607,8 +607,8 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
               </h3>
               <p style={{ color: "var(--muted)", fontSize: "0.94rem" }}>
                 Direkt aus denselben Sessions wie „Die Rache der Fraktale“ und „Yuga I“:
-                phasenstabile 170-BPM-Offbeat-Basslines, Acid-Makro-Racks, SHIFT23 VST3 und 10
-                kompakte Kitchen-Handbücher.
+                phasenstabile 170-BPM-Offbeat-Basslines, Acid-Makro-Racks, SHIFT23 VST3 und 15
+                kompakte Kitchen-Handbücher (inkl. 4 Spar-Bundles).
               </p>
               <ul className="check-list">
                 <li>
@@ -621,7 +621,7 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
                 </li>
                 <li>
                   <span className="check-bullet">[+]</span>
-                  <span>10 Kitchen-Bücher (Mix, Mastering, Arrangement, Ableton &amp; Linux Studio)</span>
+                  <span>15 Kitchen-Bücher &amp; 4 Spar-Bundles (Mix, Mastering, Arrangement, Ableton, Linux &amp; KI)</span>
                 </li>
               </ul>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
@@ -629,7 +629,7 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
                   SHIFT23 VST3 ansehen →
                 </a>
                 <a href="/kitchen-buecher" className="btn-outline">
-                  10 Kitchen-Bücher →
+                  15 Kitchen-Bücher &amp; Bundles →
                 </a>
               </div>
             </div>

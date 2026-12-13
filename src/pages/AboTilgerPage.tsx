@@ -139,7 +139,7 @@ export const AboTilgerPage: React.FC = () => {
 
   return (
     <WerkstattLayout activeRoute="/abo-tilger">
-      <section className="w-section" style={{ borderTop: 0, paddingTop: 42 }}>
+      <section className="w-section" style={{ borderTop: 0, paddingTop: 26 }}>
         <div className="w-wrap">
           <div
             style={{
@@ -151,33 +151,35 @@ export const AboTilgerPage: React.FC = () => {
               marginBottom: 14,
             }}
           >
-            <div className="font-mono" style={{ fontSize: "0.74rem", color: "var(--muted)" }}>
-              <a href="/" style={{ color: "var(--acid)" }}>← NOBIS23 Werkstatt</a> / Rechner / Abo-Tilger
+            <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--dim)" }}>
+              <a href="/" style={{ color: "var(--muted)" }}>← NOBIS23 Werkstatt</a> / 02 · Browser-Tools / <span style={{ color: "var(--text)" }}>Abo-Tilger</span>
             </div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} role="navigation" aria-label="Rechner wechseln">
-              <a href="/abo-tilger" aria-current="page" className="btn-acid" style={{ padding: "6px 12px", fontSize: "0.72rem" }}>
-                1 · Abo-Tilger (Fixkosten)
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }} role="navigation" aria-label="Rechner wechseln">
+              <a href="/ai-studio" className="btn-ghost">
+                AI-Studio
               </a>
-              <a href="/offensiv-tilger" className="btn-outline" style={{ padding: "6px 12px", fontSize: "0.72rem" }}>
-                2 · Offensiv-Tilger (Schulden) →
+              <a href="/abo-tilger" aria-current="page" className="btn-ghost active">
+                Abo-Tilger
+              </a>
+              <a href="/offensiv-tilger" className="btn-ghost">
+                Offensiv-Tilger
               </a>
             </div>
           </div>
 
-          <div className="w-section-head">
+          <div className="w-section-head" style={{ marginBottom: 20 }}>
             <div>
-              <div className="kicker-line">Rechner 1 · Abos</div>
-              <h1 className="w-section-title">Abo-Tilger: Was kosten Abos im Jahr? Ein Rechenbeispiel</h1>
-              <p className="w-section-sub">
-                Markiere deine laufenden Verträge aus Streaming, Mobilfunk, Software und
-                Strom/Internet. Du siehst sofort, wie viel Geld dir im Jahr übrig bleiben könnte.
+              <h1 className="w-section-title" style={{ marginTop: 0 }}>Abo-Tilger: Was kosten laufende Verträge im Jahr?</h1>
+              <p className="w-section-sub" style={{ marginTop: 6 }}>
+                Markiere deine Verträge aus Streaming, Mobilfunk, Software und Strom/Internet. Du
+                siehst sofort dein Einsparpotenzial pro Monat, Jahr und über 5 Jahre.
               </p>
             </div>
             <LabLink soonLabel="Financial Freedom Cockpit · kommt bald" href={pwaHref}
-              className="btn-acid"
+              className="btn-outline"
             >
-              <span>Financial Freedom Cockpit öffnen</span>
-              <ArrowUpRight size={15} />
+              <span>Financial Freedom Cockpit</span>
+              <ArrowUpRight size={14} />
             </LabLink>
           </div>
 

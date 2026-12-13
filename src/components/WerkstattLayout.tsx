@@ -1,121 +1,79 @@
 import React, { useEffect, useState } from "react";
-import { Menu, X, Radio, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Sparkles, Mail } from "lucide-react";
 import type { RouteKey } from "../seo/meta";
 import {
   GUMROAD_LIVE,
   GUMROAD_SHOP_URL,
+  GUMROAD_SUBSCRIBE_URL,
   MICROFLOW_CONTACT,
-  SHOWCASE_MODE,
 } from "../config/monetization.config";
 import {
   AI_PORTALS_FEATURE,
   GITHUB_PROFILE_PAUL_URL,
 } from "../config/repos.config";
 
-interface TickerEntry {
-  tag: string;
-  tone: "acid" | "cyan" | "magenta";
-  label: string;
-  href: string;
-}
-
-const TICKER_ITEMS: TickerEntry[] = [
-  {
-    tag: "AI-PORTALS",
-    tone: "acid",
-    label: "471 prozedurale 3D-Welten + 2D-Modus (?pkm=1) kostenlos direkt im Browser spielen",
-    href: AI_PORTALS_FEATURE.liveUrl,
-  },
-  {
-    tag: "PLAY STORE",
-    tone: "cyan",
-    label: "Wonder Engine & AetherGlas – Klang & Kunst jetzt live bei Google Play (werbefrei & offline)",
-    href: "/#android-apps",
-  },
-  {
-    tag: GUMROAD_LIVE ? "SHOP LIVE" : "VAULT",
-    tone: "magenta",
-    label: GUMROAD_LIVE
-      ? "Alle 10 Kitchen-Bücher (Mix, Mastering, Ableton, Prompts & KI) ab 10 € als PDF auf Gumroad"
-      : "170 BPM Acid & Offbeat Bassline Rack (Ableton Live 12) + Modular Agent Blueprint",
-    href: GUMROAD_LIVE ? "/kitchen-buecher" : "/#digital-vault",
-  },
-  {
-    tag: "RECHNER",
-    tone: "cyan",
-    label: "Abo-Tilger & Offensiv-Tilger: jährliche Fixkosten & Schulden-Tilgung im Browser prüfen",
-    href: "/abo-tilger",
-  },
-  {
-    tag: "170 BPM",
-    tone: "acid",
-    label: 'NOBIS23 — "Die Rache der Fraktale" & SHIFT23 VST3 Synthesizer im Sound-Lab anhören',
-    href: "/#sound-lab",
-  },
-  {
-    tag: "OPEN SOURCE",
-    tone: "cyan",
-    label: "5D Triad Forge, Multie CLI, Ableton 303 Studio & weitere GitHub-Repos quelloffen",
-    href: "/#code",
-  },
-];
-
 interface WerkstattLayoutProps {
   activeRoute: RouteKey;
   children: React.ReactNode;
 }
 
-type NavId =
-  | "code"
-  | "fintech"
-  | "android-apps"
-  | "sound-lab"
-  | "plugins"
-  | "anomalien"
-  | "visual-lab";
+export type SectorNavId = "ai-code" | "tools" | "sound" | "books";
 
 export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, children }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const isFintechSubroute = activeRoute === "/abo-tilger" || activeRoute === "/offensiv-tilger";
-  const [activeNav, setActiveNav] = useState<NavId | null>(
-    isFintechSubroute ? "fintech" : null
+  const isToolsSubroute = activeRoute === "/abo-tilger" || activeRoute === "/offensiv-tilger";
+  const isAiCodeSubroute = activeRoute === "/ai-studio";
+
+  const [activeNav, setActiveNav] = useState<SectorNavId | null>(
+    isToolsSubroute ? "tools" : isAiCodeSubroute ? "ai-code" : null
   );
 
   useEffect(() => {
-    if (isFintechSubroute) {
-      setActiveNav("fintech");
+    if (isToolsSubroute) {
+      setActiveNav("tools");
+      return;
+    }
+    if (isAiCodeSubroute) {
+      setActiveNav("ai-code");
       return;
     }
     if (typeof window === "undefined") return;
 
-    const trackedIds: NavId[] = [
-      "code",
-      "fintech",
-      "android-apps",
-      "sound-lab",
-      "visual-lab",
-    ];
+    const mapHashToSector = (raw: string): SectorNavId | null => {
+      if (raw === "code" || raw === "github" || raw === "b2b-ai" || raw === "architektur-log") {
+        return "ai-code";
+      }
+      if (raw === "fintech" || raw === "android-apps") {
+        return "tools";
+      }
+      if (raw === "sound-lab" || raw === "digital-vault") {
+        return "sound";
+      }
+      if (raw === "visual-lab" || raw === "archiv") {
+        return "books";
+      }
+      return null;
+    };
 
     const syncFromHash = () => {
       const raw = window.location.hash.replace(/^#/, "");
-      if (raw === "github") {
-        setActiveNav("code");
-      } else if (raw === "digital-vault") {
-        setActiveNav("sound-lab");
-      } else if (raw === "b2b-ai" || raw === "architektur-log") {
-        setActiveNav("visual-lab");
-      } else if ((trackedIds as string[]).includes(raw)) {
-        setActiveNav(raw as NavId);
-      }
+      const mapped = mapHashToSector(raw);
+      if (mapped) setActiveNav(mapped);
     };
 
     const onScroll = () => {
-      const triggerY = window.scrollY + 190;
-      let current: NavId | null = null;
-      for (const id of trackedIds) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= triggerY) {
-          current = id;
+      const triggerY = window.scrollY + 180;
+      const anchors: { id: string; sector: SectorNavId }[] = [
+        { id: "code", sector: "ai-code" },
+        { id: "fintech", sector: "tools" },
+        { id: "sound-lab", sector: "sound" },
+        { id: "visual-lab", sector: "books" },
+      ];
+      let current: SectorNavId | null = null;
+      for (const a of anchors) {
+        const el = document.getElementById(a.id);
+        if (el && el.offsetParent !== null && el.offsetTop <= triggerY) {
+          current = a.sector;
         }
       }
       if (current) {
@@ -140,69 +98,43 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [activeRoute, isFintechSubroute]);
+  }, [activeRoute, isToolsSubroute, isAiCodeSubroute]);
 
   const navItems: {
-    id: NavId;
+    id: SectorNavId;
+    num: string;
     title: string;
     href: string;
   }[] = [
     {
-      id: "code",
-      title: "Portals & Code",
+      id: "ai-code",
+      num: "01",
+      title: "AI & Code",
       href: activeRoute === "/" ? "#code" : "/#code",
     },
     {
-      id: "fintech",
-      title: "Rechner",
+      id: "tools",
+      num: "02",
+      title: "Browser-Tools",
       href: activeRoute === "/" ? "#fintech" : "/abo-tilger",
     },
     {
-      id: "android-apps",
-      title: "Apps",
-      href: activeRoute === "/" ? "#android-apps" : "/#android-apps",
-    },
-    {
-      id: "sound-lab",
-      title: "Musik",
+      id: "sound",
+      num: "03",
+      title: "Sound & VST3",
       href: activeRoute === "/" ? "#sound-lab" : "/#sound-lab",
     },
     {
-      id: "plugins",
-      title: "Plugins",
-      href: "/plugins",
-    },
-    {
-      id: "anomalien",
-      title: "Anomalien",
-      href: "/anomalien",
-    },
-    {
-      id: "visual-lab",
-      title: "Bilder & Labs",
-      href: activeRoute === "/" ? "#visual-lab" : "/#visual-lab",
+      id: "books",
+      num: "04",
+      title: "Bücher & Archiv",
+      href: activeRoute === "/" ? "#visual-lab" : "/kitchen-buecher",
     },
   ];
 
-  const renderTickerSet = (keyPrefix: string) =>
-    TICKER_ITEMS.map((item, idx) => {
-      const isExternal = item.href.startsWith("http");
-      return (
-        <a
-          key={`${keyPrefix}-${idx}`}
-          href={item.href}
-          className="ticker-item"
-          target={isExternal ? "_blank" : undefined}
-          rel={isExternal ? "noopener noreferrer" : undefined}
-        >
-          <span className={`ticker-tag ${item.tone === "cyan" ? "" : item.tone}`}>{item.tag}</span>
-          <span>{item.label}</span>
-          <ArrowUpRight size={12} aria-hidden="true" />
-        </a>
-      );
-    });
-
   const contactHref = `mailto:${MICROFLOW_CONTACT.inquiryEmail}`;
+  const headerCtaHref = activeRoute === "/ai-studio" ? "/kitchen-buecher" : "/ai-studio";
+  const headerCtaLabel = activeRoute === "/ai-studio" ? "Kitchen-Bücher" : "AI-Studio";
 
   return (
     <>
@@ -210,29 +142,16 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
         Zum Hauptinhalt springen
       </a>
 
-      {/* Globaler Werkstatt-Status / Aktuelle Highlights Ticker */}
-      <div className="status-ticker" role="region" aria-label="Werkstatt-Status und Direktlinks">
-        <div className="status-ticker-inner">
-          <div className="status-pill">
-            <span className="pulse-dot" aria-hidden="true" />
-            <Radio size={13} aria-hidden="true" />
-            <span>WERKSTATT LIVE</span>
-          </div>
-          <div className="ticker-viewport">
-            <div className="ticker-track">
-              {renderTickerSet("a")}
-              {renderTickerSet("b")}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Einheitliche Hauptnavigation: Alle Bereiche direkt erreichbar */}
+      {/* Ruhige, fokussierte Studio-Navigation mit 4 klaren Sektoren */}
       <nav className="w-nav" aria-label="Hauptnavigation">
         <div className="w-wrap w-nav-bar">
           <div className="w-nav-left">
-            <a href="/" className="w-brand whitespace-nowrap shrink-0" aria-label="NOBIS23 Werkstatt Startseite">
-              <span className="w-brand-mark shrink-0" aria-hidden="true" />
+            <a
+              href="/"
+              className="w-brand whitespace-nowrap shrink-0"
+              aria-label="NOBIS23 Werkstatt Startseite"
+            >
+              <span className="w-brand-dot shrink-0" aria-hidden="true" />
               <span>NOBIS23</span>
               <span className="w-brand-sub">WERKSTATT</span>
             </a>
@@ -247,11 +166,22 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                     href={item.href}
                     aria-current={isActive ? "true" : undefined}
                     className={`w-nav-link whitespace-nowrap shrink-0 ${isActive ? "active" : ""}`}
-                    onClick={() => {
+                    onClick={(e) => {
                       setActiveNav(item.id);
                       setMobileOpen(false);
+                      if (activeRoute === "/" && item.href.startsWith("#")) {
+                        e.preventDefault();
+                        const hash = item.href.slice(1);
+                        window.history.replaceState(null, "", item.href);
+                        window.dispatchEvent(
+                          new CustomEvent("n23:navigate-sector", {
+                            detail: { sector: item.id, hash },
+                          })
+                        );
+                      }
                     }}
                   >
+                    <span className="w-nav-num">{item.num}</span>
                     <span className="w-nav-label">{item.title}</span>
                   </a>
                 </li>
@@ -259,24 +189,22 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             })}
             <li className="w-nav-mobile-cta shrink-0">
               <a
-                href={AI_PORTALS_FEATURE.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-cyan"
-                style={{ width: "100%" }}
+                href="/ai-studio"
+                className="w-nav-cta whitespace-nowrap shrink-0"
                 onClick={() => setMobileOpen(false)}
               >
-                <span>AI-Portals (471 Welten)</span>
-                <ArrowUpRight size={14} />
+                <Sparkles size={13} />
+                <span>AI-Studio (llms.txt &amp; Agents)</span>
               </a>
             </li>
             <li className="w-nav-mobile-cta shrink-0">
               <a
                 href="/kitchen-buecher"
-                className="w-nav-cta whitespace-nowrap shrink-0"
+                className="btn-outline"
+                style={{ width: "100%" }}
                 onClick={() => setMobileOpen(false)}
               >
-                <span>10 Kitchen-Bücher (Shop)</span>
+                <span>15 Kitchen-Bücher &amp; Bundles</span>
                 <span aria-hidden="true">→</span>
               </a>
             </li>
@@ -284,10 +212,10 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
 
           <div className="w-nav-right">
             <a
-              href="/kitchen-buecher"
+              href={headerCtaHref}
               className="w-nav-cta w-nav-desktop-cta whitespace-nowrap shrink-0"
             >
-              <span>Kitchen-Bücher</span>
+              <span>{headerCtaLabel}</span>
               <span aria-hidden="true">→</span>
             </a>
 
@@ -298,7 +226,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
               aria-controls="w-nav-menu"
               onClick={() => setMobileOpen((prev) => !prev)}
             >
-              {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+              {mobileOpen ? <X size={15} /> : <Menu size={15} />}
               <span>{mobileOpen ? "Schließen" : "Menü"}</span>
             </button>
           </div>
@@ -307,23 +235,65 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
 
       <main id="main">{children}</main>
 
-      {/* Einheitlicher Werkstatt-Footer */}
+      {/* Ruhige Werkstatt-Dispatch / Gumroad-Subscribe-Leiste (0 Dritt-Skripte bis zum Klick) */}
+      <section
+        aria-label="Werkstatt-Updates per E-Mail"
+        style={{
+          borderTop: "1px solid var(--line)",
+          background: "rgba(14, 17, 23, 0.72)",
+          padding: "26px 0",
+        }}
+      >
+        <div
+          className="w-wrap"
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "16px 24px",
+          }}
+        >
+          <div style={{ maxWidth: 680 }}>
+            <div className="font-mono" style={{ fontSize: "0.69rem", color: "var(--acid)", letterSpacing: "0.06em" }}>
+              00 // WERKSTATT-DISPATCH · 0 SPAM · KEIN TRACKING
+            </div>
+            <div className="font-display" style={{ fontSize: "1.12rem", marginTop: 4 }}>
+              Neue Browser-Tools, Open-Source-Releases, 170-BPM-Vinyl &amp; Bücher direkt ins Postfach
+            </div>
+            <p style={{ color: "var(--muted)", fontSize: "0.86rem", marginTop: 3 }}>
+              Kurze E-Mail nur wenn etwas Echtes fertig ist — Versand &amp; 1-Klick-Abmeldung über Gumroad.
+            </p>
+          </div>
+          <a
+            href={GUMROAD_SUBSCRIBE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline"
+          >
+            <Mail size={14} />
+            <span>Updates abonnieren</span>
+            <ArrowUpRight size={14} />
+          </a>
+        </div>
+      </section>
+
+      {/* Ruhiger, übersichtlicher 4-Sektoren-Footer */}
       <footer className="w-footer">
         <div className="w-wrap">
           <div className="w-footer-grid">
             <div>
-              <a href="/" className="w-brand" style={{ marginBottom: 10 }}>
-                <span className="w-brand-mark" aria-hidden="true" />
+              <a href="/" className="w-brand" style={{ marginBottom: 12 }}>
+                <span className="w-brand-dot" aria-hidden="true" />
                 <span>NOBIS23</span>
                 <span className="w-brand-sub">WERKSTATT</span>
               </a>
-              <p style={{ color: "var(--muted)", fontSize: "0.88rem", maxWidth: 320 }}>
-                Werkstatt aus Tirol: spielbare 3D-Welten &amp; Open-Source-Code auf GitHub,
-                kostenlose Finanz-Rechner, werbefreie Android-Apps, 170-BPM-Tekno und die 10
-                Kitchen-Bücher.
+              <p style={{ color: "var(--muted)", fontSize: "0.87rem", maxWidth: 310, lineHeight: 1.6 }}>
+                Unabhängige Software- und Sound-Werkstatt aus Tirol: KI-Entwicklerwerkzeuge,
+                spielbare 3D-Welten, Offline-Rechner, 170-BPM-Tekno und Praxis-Bücher.
               </p>
-              <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--dim)", marginTop: 14 }}>
-                Paul Feichtinger · Tirol, Österreich ·{" "}
+              <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--dim)", marginTop: 16 }}>
+                Paul Feichtinger · Tirol, AT ·{" "}
                 <a href={contactHref} style={{ color: "var(--muted)" }}>
                   {MICROFLOW_CONTACT.inquiryEmail}
                 </a>
@@ -339,30 +309,53 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                   gap: "6px 10px",
                 }}
               >
-                <a href="https://www.instagram.com/nob_is23/" target="_blank" rel="me noopener noreferrer" style={{ color: "var(--muted)" }}>
-                  Instagram (@nob_is23)
-                </a>
-                <span aria-hidden="true">·</span>
-                <a href="https://x.com/nob_is23" target="_blank" rel="me noopener noreferrer" style={{ color: "var(--muted)" }}>
+                <a
+                  href="https://x.com/nob_is23"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  style={{ color: "var(--muted)" }}
+                >
                   X (@nob_is23)
                 </a>
                 <span aria-hidden="true">·</span>
-                <a href="https://www.youtube.com/@nobis23" target="_blank" rel="me noopener noreferrer" style={{ color: "var(--muted)" }}>
+                <a
+                  href="https://www.instagram.com/nob_is23/"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Instagram
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href="https://www.youtube.com/@nobis23"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  style={{ color: "var(--muted)" }}
+                >
                   YouTube
                 </a>
                 <span aria-hidden="true">·</span>
-                <a href="https://bsky.app/profile/nobis23.bsky.social" target="_blank" rel="me noopener noreferrer" style={{ color: "var(--muted)" }}>
+                <a
+                  href="https://bsky.app/profile/nobis23.bsky.social"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  style={{ color: "var(--muted)" }}
+                >
                   Bluesky
                 </a>
               </div>
             </div>
 
             <div className="w-footer-col">
-              <h3>Portals &amp; GitHub</h3>
+              <h3>01 · AI &amp; Code</h3>
               <ul>
                 <li>
+                  <a href="/ai-studio">AI-Studio (llms.txt &amp; AGENTS.md)</a>
+                </li>
+                <li>
                   <a href={AI_PORTALS_FEATURE.liveUrl} target="_blank" rel="noopener noreferrer">
-                    AI-Portals (471 Welten 3D)
+                    AI-Portals 3D (471 Welten) <ArrowUpRight size={11} style={{ verticalAlign: "-1px" }} />
                   </a>
                 </li>
                 <li>
@@ -370,61 +363,56 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                     AI-Portals 2D (?pkm=1)
                   </a>
                 </li>
-                <li><a href="/portal-gun">AI-Portals Details &amp; Video</a></li>
-                <li><a href="/#code">Alle Open-Source-Repos</a></li>
+                <li>
+                  <a href="/portal-gun">AI-Portals Details &amp; Video</a>
+                </li>
+                <li>
+                  <a href="/#code">Alle GitHub-Repositories</a>
+                </li>
                 <li>
                   <a href={GITHUB_PROFILE_PAUL_URL} target="_blank" rel="me noopener noreferrer">
                     GitHub (@paul1064)
                   </a>
                 </li>
-                <li>
-                  <a href="https://nobis23-werkstatt.github.io/si-algo/" target="_blank" rel="noopener noreferrer">
-                    5D Triad Forge v4.0
-                  </a>
-                </li>
-                <li>
-                  <a href="https://nobis23-werkstatt.github.io/multie/" target="_blank" rel="noopener noreferrer">
-                    Multie CLI-Orchester
-                  </a>
-                </li>
               </ul>
             </div>
 
             <div className="w-footer-col">
-              <h3>Shop, Rechner &amp; Apps</h3>
+              <h3>02 · Tools &amp; Sound</h3>
               <ul>
-                <li><a href="/kitchen-buecher">Die 10 Kitchen-Bücher (ab 10 €)</a></li>
+                <li><a href="/abo-tilger">Abo-Tilger Rechner</a></li>
+                <li><a href="/offensiv-tilger">Offensiv-Tilger Rechner</a></li>
+                <li>
+                  <a href="https://paul1064.github.io/pce-neon/" target="_blank" rel="noopener noreferrer">
+                    Personal Cashflow PWA
+                  </a>
+                </li>
+                <li><a href="/#android-apps">Android-Apps (Google Play)</a></li>
+                <li><a href="/#sound-lab">170 BPM Sound-Lab</a></li>
+                <li><a href="/plugins">SHIFT23 &amp; SHIFT23 FX (VST3)</a></li>
+              </ul>
+            </div>
+
+            <div className="w-footer-col">
+              <h3>04 · Bücher &amp; Rechtliches</h3>
+              <ul>
+                <li><a href="/kitchen-buecher">15 Kitchen-Bücher &amp; Bundles</a></li>
                 {GUMROAD_LIVE && (
                   <li>
                     <a href={GUMROAD_SHOP_URL} target="_blank" rel="noopener noreferrer">
-                      Gumroad-Shop (PDF-Downloads)
+                      Gumroad-Shop <ArrowUpRight size={11} style={{ verticalAlign: "-1px" }} />
                     </a>
                   </li>
                 )}
-                <li><a href="/abo-tilger">Abo-Tilger (Fixkosten-Rechner)</a></li>
-                <li><a href="/offensiv-tilger">Offensiv-Tilger (Schulden-Rechner)</a></li>
-                <li><a href="/#android-apps">Android-Apps (Google Play)</a></li>
                 <li>
-                  <a href="https://wonder-engine.paul-live.workers.dev/" target="_blank" rel="noopener noreferrer">
-                    Wonder Engine Web-PWA
+                  <a href={GUMROAD_SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer">
+                    E-Mail-Updates abonnieren <ArrowUpRight size={11} style={{ verticalAlign: "-1px" }} />
                   </a>
                 </li>
-              </ul>
-            </div>
-
-            <div className="w-footer-col">
-              <h3>Musik, Wissen &amp; Recht</h3>
-              <ul>
-                <li><a href="/#sound-lab">170 BPM Acid &amp; Sound-Lab</a></li>
-                <li><a href="/plugins">SHIFT23 &amp; SHIFT23 FX (VST3)</a></li>
                 <li><a href="/anomalien">Feldlabor Anomalien (6 Akten)</a></li>
-                <li><a href="/#visual-lab">Anime-Bilder &amp; Labs</a></li>
-                <li><a href="https://soundcloud.com/nobis23" target="_blank" rel="me noopener noreferrer">SoundCloud (NOBIS23)</a></li>
-                <li><a href="https://www.youtube.com/@nobis23" target="_blank" rel="me noopener noreferrer">YouTube (@nobis23)</a></li>
-                <li><a href="https://open.spotify.com/artist/1O2GqCYVKuo2aYQOqmaZ01" target="_blank" rel="me noopener noreferrer">Spotify (NOBIS23)</a></li>
-                <li><a href="https://open.spotify.com/artist/7at12xzRatvgeR29oi60it" target="_blank" rel="me noopener noreferrer">Spotify (Widerspruch23)</a></li>
-                <li><a href="https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3" target="_blank" rel="me noopener noreferrer">Spotify (MentalShift23)</a></li>
-                <li><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></li>
+                <li><a href="/llms.txt">llms.txt (KI-Übersicht)</a></li>
+                <li><a href="/impressum">Impressum</a></li>
+                <li><a href="/datenschutz">Datenschutz (0 Cookies)</a></li>
               </ul>
             </div>
           </div>
@@ -439,18 +427,12 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
               justifyContent: "space-between",
               flexWrap: "wrap",
               gap: 12,
-              fontSize: "0.72rem",
+              fontSize: "0.71rem",
               color: "var(--dim)",
             }}
           >
-            <span>© 2026 NOBIS23 Werkstatt · Paul Feichtinger</span>
-            <span>
-              {!SHOWCASE_MODE
-                ? "OFFENLEGUNG: PARTNER- & CHECKOUT-LINKS SIND TRANSPARENT GEKENNZEICHNET"
-                : GUMROAD_LIVE
-                  ? "VERKAUF DER KITCHEN-BÜCHER ÜBER GUMROAD (MERCHANT OF RECORD)"
-                  : "Privates Portfolio · kein Verkaufsangebot"}
-            </span>
+            <span>© {new Date().getFullYear()} NOBIS23 Werkstatt · Paul Feichtinger</span>
+            <span>0 Tracking-Cookies · Lokale Browser-Ausführung · Tirol</span>
           </div>
         </div>
       </footer>

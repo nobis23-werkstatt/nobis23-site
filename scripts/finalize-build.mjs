@@ -27,6 +27,7 @@ const STATIC_FILES = [
   "impressum.html",
   "kitchen-buecher.html",
   "llms.txt",
+  "llms-full.txt",
   "manifest.webmanifest",
   "og-image.png",
   "plugins.html",

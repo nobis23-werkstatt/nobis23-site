@@ -1,25 +1,30 @@
 import React, { useState } from "react";
 import {
+  ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronDown,
+  ChevronUp,
   Code2,
   Compass,
   ExternalLink,
   Gamepad2,
-  Layers,
+  Sparkles,
 } from "lucide-react";
 import {
   AI_PORTALS_FEATURE,
   GITHUB_PROFILE_PAUL_URL,
-  GITHUB_PROFILE_WERKSTATT_URL,
   GITHUB_REPOS,
   type RepoCategory,
 } from "../config/repos.config";
 
 type RepoFilter = "all" | RepoCategory;
 
+const INITIAL_VISIBLE_REPOS = 3;
+
 export const GitHubReposSection: React.FC = () => {
   const [filter, setFilter] = useState<RepoFilter>("all");
+  const [expanded, setExpanded] = useState(false);
 
   const counts = {
     all: GITHUB_REPOS.length,
@@ -28,6 +33,8 @@ export const GitHubReposSection: React.FC = () => {
     "web-tools": GITHUB_REPOS.filter((r) => r.category === "web-tools").length,
   };
 
+  let matchingIndex = 0;
+
   return (
     <section id="code" className="w-section" aria-labelledby="github-section-heading">
       <div id="github" />
@@ -35,27 +42,23 @@ export const GitHubReposSection: React.FC = () => {
         <div className="w-section-head">
           <div>
             <div className="kicker-line">
-              <Code2 size={14} />
-              <span>Open Source · GitHub Pages &amp; Repositories</span>
+              <Code2 size={13} />
+              <span>01 · AI-Tools, 3D-Welten &amp; Open-Source Repositories</span>
             </div>
             <h2 id="github-section-heading" className="w-section-title">
-              AI-Portals &amp; meine GitHub-Projekte
+              AI-Studio, AI-Portals &amp; GitHub-Projekte
             </h2>
             <p className="w-section-sub">
-              Direkt im Browser spielbare 3D- und 2D-Welten, Studio-Werkzeuge für Ableton Live,
-              Offline-PWAs und lokale KI-Agenten-Tools — kostenlos, quelloffen und ohne Anmeldung.
+              Browser-Werkzeuge für KI-Sichtbarkeit &amp; Coding-Agenten, 471 prozedurale
+              3D-Welten und quelloffene Studio- &amp; CLI-Tools.
             </p>
           </div>
 
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <a
-              href={AI_PORTALS_FEATURE.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-acid"
-            >
-              <span>AI-Portals starten</span>
-              <ArrowUpRight size={14} />
+            <a href="/ai-studio" className="btn-acid">
+              <Sparkles size={14} />
+              <span>AI-Studio öffnen</span>
+              <ArrowRight size={14} />
             </a>
             <a
               href={GITHUB_PROFILE_PAUL_URL}
@@ -66,31 +69,59 @@ export const GitHubReposSection: React.FC = () => {
               <span>GitHub @paul1064</span>
               <ArrowUpRight size={14} />
             </a>
-            <a
-              href={GITHUB_PROFILE_WERKSTATT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost"
-            >
-              <span>@nobis23-werkstatt</span>
-              <ArrowUpRight size={13} />
-            </a>
           </div>
         </div>
 
-        {/* #1 HAUPT-HIGHLIGHT: AI-PORTALS (paul1064.github.io/ai-portals/) */}
+        {/* SPOTLIGHT 1: AI-STUDIO KOMPAKT-BANNER */}
         <article
           className="w-card featured"
           style={{
-            padding: "26px",
-            marginBottom: 26,
-            background:
-              "linear-gradient(180deg, rgba(19, 25, 36, 0.96) 0%, rgba(9, 12, 18, 0.99) 100%)",
+            padding: "20px 24px",
+            marginBottom: 20,
           }}
         >
-          <div className="grid-2" style={{ alignItems: "center", gap: 26 }}>
-            {/* Links: Visuelle Welt-Vorschau + Direkt-Dimensionen */}
-            <div style={{ display: "grid", gap: 12 }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: 16,
+            }}
+          >
+            <div style={{ maxWidth: 720 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                <span className="badge-chip acid">NEUES BROWSER-TOOL</span>
+                <span className="font-mono" style={{ fontSize: "0.7rem", color: "var(--dim)" }}>
+                  nobis23.com/ai-studio · 1-Klick-ZIP
+                </span>
+              </div>
+              <h3 className="font-display" style={{ fontSize: "1.3rem", marginTop: 8 }}>
+                AI-Visibility &amp; Agent-Stack Studio
+              </h3>
+              <p style={{ color: "var(--muted)", fontSize: "0.9rem", marginTop: 4 }}>
+                Generiert in 3 Minuten <code>llms.txt</code>, Schema.org <code>@graph</code>,{" "}
+                <code>AGENTS.md</code>, Prompt-Cache-Regeln und eine strikte Read-Only-Allowlist
+                (<code>.claude/settings.json</code>) als fertiges Projekt-ZIP.
+              </p>
+            </div>
+            <a href="/ai-studio" className="btn-outline">
+              <span>Konfigurator starten</span>
+              <ArrowRight size={14} />
+            </a>
+          </div>
+        </article>
+
+        {/* SPOTLIGHT 2: AI-PORTALS (paul1064.github.io/ai-portals/) */}
+        <article
+          className="w-card"
+          style={{
+            padding: "24px",
+            marginBottom: 26,
+          }}
+        >
+          <div className="grid-2" style={{ alignItems: "center", gap: 24 }}>
+            <div style={{ display: "grid", gap: 10 }}>
               <a
                 href={AI_PORTALS_FEATURE.liveUrl}
                 target="_blank"
@@ -101,9 +132,8 @@ export const GitHubReposSection: React.FC = () => {
                   position: "relative",
                   borderRadius: "var(--radius)",
                   overflow: "hidden",
-                  border: "1px solid rgba(204, 255, 0, 0.45)",
+                  border: "1px solid var(--line-strong)",
                   background: "#040507",
-                  boxShadow: "0 14px 36px rgba(0, 0, 0, 0.5)",
                 }}
               >
                 <img
@@ -127,74 +157,72 @@ export const GitHubReposSection: React.FC = () => {
                     position: "absolute",
                     top: 12,
                     left: 12,
-                    background: "rgba(5, 6, 8, 0.86)",
+                    background: "rgba(7, 8, 11, 0.88)",
                     backdropFilter: "blur(6px)",
                   }}
                 >
-                  <Gamepad2 size={13} /> HAUPTPROJEKT · 471 WELTEN LIVE
+                  <Gamepad2 size={12} /> 471 3D-Welten Live
                 </span>
               </a>
 
               <div
                 style={{
-                  background: "#07090d",
-                  border: "1px solid var(--line)",
-                  borderRadius: "var(--radius-sm)",
-                  padding: "12px 14px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
+                  flexWrap: "wrap",
                 }}
               >
-                <div
+                <span
                   className="font-mono"
                   style={{
-                    fontSize: "0.69rem",
-                    color: "var(--cyan)",
-                    marginBottom: 8,
-                    display: "flex",
+                    fontSize: "0.68rem",
+                    color: "var(--dim)",
+                    display: "inline-flex",
                     alignItems: "center",
-                    gap: 6,
+                    gap: 5,
+                    marginRight: 4,
                   }}
                 >
-                  <Compass size={13} />
-                  <span>DIREKT IN EINE DIMENSION SPRINGEN:</span>
-                </div>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  {AI_PORTALS_FEATURE.dimensions.map((dim) => (
-                    <a
-                      key={dim.code}
-                      href={dim.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-ghost"
-                      style={{ padding: "6px 10px", fontSize: "0.71rem" }}
-                    >
-                      <span style={{ color: "var(--acid)" }}>{dim.code}</span>
-                      <span>· {dim.name}</span>
-                      <ExternalLink size={11} />
-                    </a>
-                  ))}
-                </div>
+                  <Compass size={12} /> Direkt-Sprung:
+                </span>
+                {AI_PORTALS_FEATURE.dimensions.map((dim) => (
+                  <a
+                    key={dim.code}
+                    href={dim.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ghost"
+                    style={{ padding: "4px 9px", fontSize: "0.7rem" }}
+                  >
+                    <span style={{ color: "var(--acid)" }}>{dim.code}</span>
+                    <span>{dim.name}</span>
+                    <ExternalLink size={10} />
+                  </a>
+                ))}
               </div>
             </div>
 
-            {/* Rechts: Beschreibung, 3D + 2D Launch & Repo */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 13 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                <span className="badge-chip acid">paul1064.github.io/ai-portals</span>
-                <span className="badge-chip cyan">Three.js · 3D &amp; 2D</span>
+                <span className="badge-chip">Three.js · WebGL</span>
+                <span className="font-mono" style={{ fontSize: "0.68rem", color: "var(--dim)" }}>
+                  paul1064.github.io/ai-portals
+                </span>
               </div>
 
-              <h3 className="font-display" style={{ fontSize: "clamp(1.9rem, 3.6vw, 2.7rem)", lineHeight: 1 }}>
+              <h3 className="font-display" style={{ fontSize: "1.65rem" }}>
                 {AI_PORTALS_FEATURE.name}
               </h3>
 
-              <p style={{ color: "var(--muted)", fontSize: "0.95rem" }}>
+              <p style={{ color: "var(--muted)", fontSize: "0.92rem" }}>
                 {AI_PORTALS_FEATURE.subtitle}
               </p>
 
               <ul className="check-list">
-                {AI_PORTALS_FEATURE.highlights.map((item) => (
+                {AI_PORTALS_FEATURE.highlights.slice(0, 3).map((item) => (
                   <li key={item}>
-                    <Check size={15} color="var(--acid)" style={{ flexShrink: 0, marginTop: 3 }} />
+                    <Check size={14} color="var(--acid)" style={{ flexShrink: 0, marginTop: 4 }} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -207,35 +235,22 @@ export const GitHubReposSection: React.FC = () => {
                   rel="noopener noreferrer"
                   className="btn-acid"
                 >
-                  <span>3D-Flug starten (471 Welten)</span>
-                  <ArrowUpRight size={15} />
+                  <span>3D-Flug starten</span>
+                  <ArrowUpRight size={14} />
                 </a>
                 <a
                   href={AI_PORTALS_FEATURE.mode2dUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-cyan"
-                >
-                  <span>2D-Kreaturen-Modus (?pkm=1)</span>
-                  <ArrowUpRight size={14} />
-                </a>
-                <a
-                  href={AI_PORTALS_FEATURE.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="btn-outline"
                 >
-                  <span>GitHub Repo</span>
-                  <ArrowUpRight size={14} />
+                  <span>2D-Modus (?pkm=1)</span>
+                  <ArrowUpRight size={13} />
                 </a>
                 <a href={AI_PORTALS_FEATURE.detailPath} className="btn-ghost">
-                  <span>Alle Details &amp; Video →</span>
+                  <span>Details &amp; Repo →</span>
                 </a>
               </div>
-
-              <p className="font-mono" style={{ fontSize: "0.69rem", color: "var(--dim)", lineHeight: 1.5 }}>
-                {AI_PORTALS_FEATURE.licenseNote}
-              </p>
             </div>
           </div>
         </article>
@@ -248,16 +263,20 @@ export const GitHubReposSection: React.FC = () => {
             alignItems: "center",
             flexWrap: "wrap",
             gap: 12,
-            marginBottom: 18,
+            marginBottom: 16,
           }}
         >
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} role="group" aria-label="GitHub-Projekte nach Bereich filtern">
+          <div
+            style={{ display: "flex", gap: 6, flexWrap: "wrap" }}
+            role="group"
+            aria-label="GitHub-Projekte nach Bereich filtern"
+          >
             {(
               [
-                ["all", `Alle weiteren Repos (${counts.all})`],
-                ["worlds-audio", `3D-Welten & Audio (${counts["worlds-audio"]})`],
-                ["ai-agents", `KI & Agenten-Tools (${counts["ai-agents"]})`],
-                ["web-tools", `Web-Apps & Alltag (${counts["web-tools"]})`],
+                ["all", `Top-Auswahl & Alle (${counts.all})`],
+                ["ai-agents", `KI & Agenten (${counts["ai-agents"]})`],
+                ["worlds-audio", `3D & Audio (${counts["worlds-audio"]})`],
+                ["web-tools", `Web-Tools (${counts["web-tools"]})`],
               ] as const
             ).map(([key, label]) => (
               <button
@@ -265,30 +284,39 @@ export const GitHubReposSection: React.FC = () => {
                 type="button"
                 className={`btn-ghost ${filter === key ? "active" : ""}`}
                 aria-pressed={filter === key}
-                onClick={() => setFilter(key)}
+                onClick={() => {
+                  setFilter(key);
+                  if (key !== "all") setExpanded(true);
+                }}
               >
                 {label}
               </button>
             ))}
           </div>
 
-          <span className="font-mono" style={{ fontSize: "0.71rem", color: "var(--dim)", display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <Layers size={13} color="var(--acid)" />
-            <span>Zero-Tracking · Quelloffen auf GitHub</span>
+          <span className="font-mono" style={{ fontSize: "0.7rem", color: "var(--dim)" }}>
+            Quelloffen · Ohne Tracking
           </span>
         </div>
 
-        {/* REPOSITORY-KARTEN (alle im SSR-DOM vorhanden für vollständige SEO-Indexierung) */}
+        {/* REPOSITORY-KARTEN (alle im SSR-DOM vorhanden für vollständige SEO-Indexierung, visuell auf Top 3 reduziert bis ausgeklappt) */}
         <div className="grid-3">
           {GITHUB_REPOS.map((repo) => {
-            const visible = filter === "all" || repo.category === filter;
+            const matchesCategory = filter === "all" || repo.category === filter;
+            let showCard = false;
+            if (matchesCategory) {
+              if (expanded || filter !== "all" || matchingIndex < INITIAL_VISIBLE_REPOS) {
+                showCard = true;
+              }
+              matchingIndex++;
+            }
             return (
               <article
                 key={repo.id}
                 className="w-card"
                 style={{
                   justifyContent: "space-between",
-                  display: visible ? undefined : "none",
+                  display: showCard ? undefined : "none",
                 }}
               >
                 <div>
@@ -301,27 +329,24 @@ export const GitHubReposSection: React.FC = () => {
                       flexWrap: "wrap",
                     }}
                   >
-                    <span className={`badge-chip ${repo.accentTone}`}>{repo.categoryBadge}</span>
-                    <span className="font-mono" style={{ fontSize: "0.66rem", color: "var(--dim)" }}>
-                      {repo.liveUrl ? "LIVE WEB + REPO" : "GITHUB REPO"}
+                    <span className="badge-chip">{repo.categoryBadge}</span>
+                    <span className="font-mono" style={{ fontSize: "0.65rem", color: "var(--dim)" }}>
+                      {repo.language}
                     </span>
                   </div>
 
-                  <h3 className="font-display" style={{ fontSize: "1.6rem", marginTop: 10, lineHeight: 1.05 }}>
+                  <h3 className="font-display" style={{ fontSize: "1.22rem", marginTop: 10 }}>
                     {repo.name}
                   </h3>
-                  <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--cyan)", marginTop: 4 }}>
-                    {repo.repoSlug} · {repo.language}
-                  </div>
 
-                  <p style={{ color: "var(--muted)", fontSize: "0.89rem", marginTop: 8 }}>
+                  <p style={{ color: "var(--muted)", fontSize: "0.87rem", marginTop: 6 }}>
                     {repo.summary}
                   </p>
 
-                  <ul className="check-list" style={{ marginTop: 12, fontSize: "0.83rem" }}>
-                    {repo.highlights.map((item) => (
+                  <ul className="check-list" style={{ marginTop: 12, fontSize: "0.82rem" }}>
+                    {repo.highlights.slice(0, 2).map((item) => (
                       <li key={item}>
-                        <Check size={14} color="var(--acid)" style={{ flexShrink: 0, marginTop: 3 }} />
+                        <Check size={13} color="var(--acid)" style={{ flexShrink: 0, marginTop: 4 }} />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -342,8 +367,8 @@ export const GitHubReposSection: React.FC = () => {
                       href={repo.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-acid"
-                      style={{ padding: "8px 12px", fontSize: "0.73rem", flex: "1 1 auto" }}
+                      className="btn-outline"
+                      style={{ padding: "7px 12px", fontSize: "0.76rem", flex: "1 1 auto" }}
                     >
                       <span>{repo.liveLabel || "Live öffnen"}</span>
                       <ArrowUpRight size={13} />
@@ -353,17 +378,46 @@ export const GitHubReposSection: React.FC = () => {
                     href={repo.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-outline"
-                    style={{ padding: "8px 12px", fontSize: "0.73rem", flex: repo.liveUrl ? "0 0 auto" : "1 1 auto" }}
+                    className="btn-ghost"
+                    style={{
+                      padding: "7px 12px",
+                      fontSize: "0.75rem",
+                      flex: repo.liveUrl ? "0 0 auto" : "1 1 auto",
+                    }}
                   >
-                    <span>GitHub Code</span>
-                    <ArrowUpRight size={13} />
+                    <span>Code</span>
+                    <ArrowUpRight size={12} />
                   </a>
                 </div>
               </article>
             );
           })}
         </div>
+
+        {filter === "all" && GITHUB_REPOS.length > INITIAL_VISIBLE_REPOS && (
+          <div style={{ marginTop: 18, display: "flex", justifyContent: "center" }}>
+            <button
+              type="button"
+              className="btn-outline"
+              onClick={() => setExpanded((prev) => !prev)}
+            >
+              {expanded ? (
+                <>
+                  <ChevronUp size={15} />
+                  <span>Weniger Repositories anzeigen</span>
+                </>
+              ) : (
+                <>
+                  <ChevronDown size={15} />
+                  <span>
+                    Alle {GITHUB_REPOS.length} GitHub-Repositories anzeigen (+
+                    {GITHUB_REPOS.length - INITIAL_VISIBLE_REPOS})
+                  </span>
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

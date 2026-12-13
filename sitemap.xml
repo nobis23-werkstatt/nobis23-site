@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nobis23.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <image:image><image:loc>https://nobis23.com/og-image.png</image:loc></image:image>
     <image:image><image:loc>https://nobis23.com/img/spiel/ai-portals-lantern.jpg</image:loc></image:image>
     <image:image><image:loc>https://nobis23.com/img/plugins/shift23_ui_m4_wavetable.png</image:loc></image:image>
@@ -16,11 +16,15 @@
   </url>
   <url>
     <loc>https://nobis23.com/abo-tilger</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://nobis23.com/offensiv-tilger</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://nobis23.com/ai-studio</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://nobis23.com/plugins</loc>
@@ -33,7 +37,11 @@
   </url>
   <url>
     <loc>https://nobis23.com/kitchen-buecher</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
+    <image:image><image:loc>https://nobis23.com/img/covers/Bundle_Complete_Kitchen_Vault_1200.png</image:loc></image:image>
+    <image:image><image:loc>https://nobis23.com/img/covers/Bundle_Finish_Mix_Master_1200.png</image:loc></image:image>
+    <image:image><image:loc>https://nobis23.com/img/covers/Bundle_Synth_DAW_Studio_1200.png</image:loc></image:image>
+    <image:image><image:loc>https://nobis23.com/img/covers/Bundle_AI_Script_Terminal_1200.png</image:loc></image:image>
     <image:image><image:loc>https://nobis23.com/img/covers/The_Producer_Kitchen_DE_Thumbnail_1000.png</image:loc></image:image>
     <image:image><image:loc>https://nobis23.com/img/covers/The_Mix_Kitchen_DE_Thumbnail_1000.png</image:loc></image:image>
     <image:image><image:loc>https://nobis23.com/img/covers/The_Mother_of_God_Kitchen_DE_Thumbnail_1000.png</image:loc></image:image>
