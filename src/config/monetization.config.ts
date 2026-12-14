@@ -396,7 +396,7 @@ export const DIGITAL_VAULT_PRODUCTS: DigitalVaultProduct[] = [
     // HIER ECHTEN GUMROAD- ODER STRIPE-CHECKOUT-LINK EINTRAGEN:
     checkoutUrl: readEnv(
       "VITE_CHECKOUT_AGENT_BLUEPRINT_URL",
-      "https://nobis23.gumroad.com/l/PLACEHOLDER_AGENT_SKILL_BLUEPRINT"
+      "https://nobis23.gumroad.com/l/nobis23-modular-agent-blueprint"
     ),
     ctaLabel: "Blueprint freischalten",
     features: [
@@ -425,7 +425,7 @@ export const DIGITAL_VAULT_PRODUCTS: DigitalVaultProduct[] = [
     categoryBadge: "VST3 PLUGINS · WINDOWS X64",
     checkoutUrl: readEnv(
       "VITE_CHECKOUT_SHIFT23_VST_URL",
-      "https://nobis23.gumroad.com/l/PLACEHOLDER_SHIFT23_VST3_BUNDLE"
+      "https://nobis23.gumroad.com/l/shift23-vst3-bundle"
     ),
     ctaLabel: "VST3-Bundle sichern",
     audioPreviewSrc: "/audio/shift23/preset_AcidMorgenlicht.mp3",
@@ -457,7 +457,7 @@ export const DIGITAL_VAULT_PRODUCTS: DigitalVaultProduct[] = [
     categoryBadge: "PSYCHOAKUSTIK · 24-BIT HI-RES",
     checkoutUrl: readEnv(
       "VITE_CHECKOUT_FREQUENZLABOR_URL",
-      "https://nobis23.gumroad.com/l/PLACEHOLDER_FREQUENZLABOR_2"
+      "https://nobis23.gumroad.com/l/frequenzlabor-2"
     ),
     ctaLabel: "Hi-Res Sammlung sichern",
     features: [

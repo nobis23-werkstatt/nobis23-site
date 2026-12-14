@@ -43,7 +43,7 @@ Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreic
 
 ## Plugins (VST3, Windows) & Demo-Songs
 
-- [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Synth für Acid- und Hybrid-Tekno mit vier Makros (WALZE, ACID, ROAR, NACHT), 7 Wavetables und 108 Presets, dazu SHIFT23 FX für Riser, Downlifter und Impacts. Demnächst erhältlich.
+- [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Synth für Acid- und Hybrid-Tekno mit vier Makros (WALZE, ACID, ROAR, NACHT), 7 Wavetables und 108 Presets, dazu SHIFT23 FX für Riser, Downlifter und Impacts. Jetzt erhältlich: 29 € Bundle auf Gumroad.
 - Demo-Tracks direkt auf `nobis23.com`: [Humanoids Next LvL](https://nobis23.com/audio/songs/humanoids-next-lvl.mp3), [Fractals In The Sky](https://nobis23.com/audio/songs/fractals-in-the-sky.mp3), [Enlightenment](https://nobis23.com/audio/songs/enlightenment.mp3), [Die Stille danach](https://nobis23.com/audio/songs/die-stille-danach.mp3).
 
 ## Kitchen-Bücher & Spar-Bundles (15 PDFs & 4 Bundles auf Gumroad)
@@ -73,6 +73,12 @@ Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minut
 - [The Script Kitchen](https://nobis23.gumroad.com/l/script-kitchen): 8 fertige Python-Skripte fürs Studio · 21 Seiten · 19 €
 - [The Mother of God Kitchen](https://nobis23.gumroad.com/l/mother-of-god-kitchen): Die Meisterausgabe — Hotkeys, Terminal & KI-Agenten · 23 €
 
+## Digital Vault: Sofort-Downloads (Gumroad)
+
+- [Modular Agent Ruleset & Skill Blueprint (v1.0.0)](https://nobis23.gumroad.com/l/nobis23-modular-agent-blueprint): 10 SKILL.md-Module, byte-stabile Cache-Regeln, Least-Privilege-Allowlist & Zero-Dependency-Audit-CLI · 39 €
+- [SHIFT23 & SHIFT23 FX — Acid & Hybrid Tekno VST3 Bundle (Windows)](https://nobis23.gumroad.com/l/shift23-vst3-bundle): VST3 Synth + FX, 4-Pol-Dioden-Ladder, 108 Presets · 29 €
+- [Frequenz-Labor 2.0 — 17 Hi-Res Psychoakustik-Master](https://nobis23.gumroad.com/l/frequenzlabor-2): 17× 192 kHz/24-Bit FLAC, 240 Min., Evidenz- & Quellen-Dossier · 24 €
+
 ## Anomalien-Archiv (Blog & Hörlabor)
 
 - [Berichte über Anomalien](https://nobis23.com/anomalien): 6 Dossiers über Psychoakustik (41,2-Hz-Missing-Fundamental, Shepard-Risset-Glissando), reale Physik (Hessdalen-Tal-Plasma, 1420-MHz-Wasserstoff-Maser) sowie KI- und 3D-Gleitkomma-Anomalien, inklusive WebAudio-Hörtests und [RSS-Feed](https://nobis23.com/anomalien.xml).
@@ -84,7 +90,7 @@ Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minut
 - [AI-Visibility & Agent-Stack Studio](https://nobis23.com/ai-studio): Kostenloser Generator für `llms.txt`, Schema.org JSON-LD & Coding-Agent-Regelwerke als ZIP-Download
 - [Abo-Tilger](https://nobis23.com/abo-tilger): Kostenloser Abo- & Fixkosten-Rechner im Browser
 - [Offensiv-Tilger](https://nobis23.com/offensiv-tilger): Visueller Schulden-Tilgungsrechner (Lawine vs. Schneeball)
-- [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Plugins mit allen Hörproben, Screenshots und vier Tracks
+- [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Plugins mit allen Hörproben, Screenshots und vier Tracks — jetzt kaufbar (29 € Bundle)
 - [Kitchen-Bücher & Bundles](https://nobis23.com/kitchen-buecher): alle 15 PDF-Rezeptbücher ab 9 € und 4 Spar-Bundles (bis −59 %) mit Themenfilter, Leseprobe und Direktkauf über Gumroad
 - [Anomalien](https://nobis23.com/anomalien): 6 Berichte über Grenzphänomene aus Akustik, Physik und KI mit WebAudio-Hörlabor
 - [Agenten-Kodex](https://nobis23.com/kodex): 32 erprobte Praxisregeln für Multi-Agenten-Workflows, Prompt-Cache-Hygiene, unabhängige Gegenprüfung und Audio-Produktion
