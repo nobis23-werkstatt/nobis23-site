@@ -230,4 +230,22 @@ export const GITHUB_REPOS: GitHubRepoItem[] = [
       "100 % lokal ohne Cloud-Abhängigkeit betreibbar",
     ],
   },
+  {
+    id: "focus-flow",
+    name: "Focus Flow — Minimaler Fokus-Timer",
+    repoSlug: "paul1064/focus-flow",
+    repoUrl: "https://github.com/paul1064/focus-flow",
+    liveUrl: "https://paul1064.github.io/focus-flow/",
+    liveLabel: "Timer starten",
+    category: "web-tools",
+    categoryBadge: "Fokus · Browser-Tool",
+    accentTone: "acid",
+    language: "JavaScript · HTML",
+    summary:
+      "Ablenkungsfreier Fokus- & Arbeits-Timer direkt im Browser — ohne Konto, ohne Werbung und ohne Tracking für tiefe Produktions-Blöcke.",
+    highlights: [
+      "Sofort startklar auf Desktop und Smartphone",
+      "100 % lokal im Browser ohne externe Abhängigkeiten",
+    ],
+  },
 ];

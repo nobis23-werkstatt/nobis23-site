@@ -297,9 +297,24 @@ export const DigitalVaultGrid: React.FC = () => {
               </span>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 {product.id === "modular-agent-blueprint" && (
-                  <a href="/ai-studio" className="btn-cyan">
-                    <Terminal size={13} />
-                    <span>Kostenloses AI-Studio öffnen →</span>
+                  <>
+                    <a href="/ai-studio" className="btn-cyan">
+                      <Terminal size={13} />
+                      <span>Kostenloses AI-Studio öffnen →</span>
+                    </a>
+                    <a href="/kodex" className="btn-outline">
+                      <span>Agenten-Kodex lesen →</span>
+                    </a>
+                  </>
+                )}
+                {product.id === "shift23-vst-bundle" && (
+                  <a href="/plugins" className="btn-cyan">
+                    <span>Alle Hörproben &amp; Screenshots →</span>
+                  </a>
+                )}
+                {product.id === "frequenzlabor-2" && (
+                  <a href="/anomalien" className="btn-outline">
+                    <span>Hörlabor &amp; Anomalien →</span>
                   </a>
                 )}
                 {productBuyable && (

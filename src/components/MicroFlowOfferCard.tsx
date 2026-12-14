@@ -6,6 +6,7 @@ import {
   MICROFLOW_USE_CASE_TAGS,
   SHOWCASE_MODE,
   buildMonetizedUrl,
+  isPlaceholderUrl,
   type MicroFlowTierConfig,
   type UseCaseTag,
 } from "../config/monetization.config";
@@ -224,13 +225,13 @@ export const MicroFlowOfferCard: React.FC = () => {
               </div>
 
               <div style={{ display: "grid", gap: 8, marginTop: 18 }}>
-                {SHOWCASE_MODE ? (
+                {SHOWCASE_MODE || isPlaceholderUrl(tier.checkoutOrBookingUrl) ? (
                   <a
                     href="#microflow-direkt-anfrage"
                     className={tier.featured ? "btn-acid" : "btn-cyan"}
                     onClick={() => setActiveTierId(tier.id)}
                   >
-                    <span>Fachlicher Austausch</span>
+                    <span>{SHOWCASE_MODE ? "Fachlicher Austausch" : tier.ctaLabel}</span>
                     <ArrowDown size={14} />
                   </a>
                 ) : (
@@ -346,7 +347,7 @@ export const MicroFlowOfferCard: React.FC = () => {
               <Send size={14} />
               <span>{SHOWCASE_MODE ? "E-Mail für Austausch öffnen" : "Anfrage per Direkt-Mail öffnen"}</span>
             </a>
-            {!SHOWCASE_MODE && (
+            {!SHOWCASE_MODE && !isPlaceholderUrl(MICROFLOW_CONTACT.calendarFallbackUrl) && (
               <a
                 href={buildMonetizedUrl(MICROFLOW_CONTACT.calendarFallbackUrl, {
                   campaign: "b2b_strategy_call",

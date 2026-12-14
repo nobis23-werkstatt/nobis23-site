@@ -87,6 +87,7 @@ Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minut
 - [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Plugins mit allen Hörproben, Screenshots und vier Tracks
 - [Kitchen-Bücher & Bundles](https://nobis23.com/kitchen-buecher): alle 15 PDF-Rezeptbücher ab 9 € und 4 Spar-Bundles (bis −59 %) mit Themenfilter, Leseprobe und Direktkauf über Gumroad
 - [Anomalien](https://nobis23.com/anomalien): 6 Berichte über Grenzphänomene aus Akustik, Physik und KI mit WebAudio-Hörlabor
+- [Agenten-Kodex](https://nobis23.com/kodex): 32 erprobte Praxisregeln für Multi-Agenten-Workflows, Prompt-Cache-Hygiene, unabhängige Gegenprüfung und Audio-Produktion
 - [Werkstatt-Updates per E-Mail (Gumroad Subscribe)](https://nobis23.gumroad.com/subscribe): Kostenlose Release-Benachrichtigungen ohne Spam
 
 ## Offizielle Kanäle & Social-Profile (NOBIS23)

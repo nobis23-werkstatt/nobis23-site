@@ -5,6 +5,7 @@ import {
   PARTNER_OFFERS,
   SHOWCASE_MODE,
   buildMonetizedUrl,
+  isPlaceholderUrl,
   type PartnerCategory,
 } from "../config/monetization.config";
 
@@ -22,9 +23,11 @@ export const PartnerOfferSlot: React.FC<PartnerOfferSlotProps> = ({
   subtitle = "Direkt angebunden an unsere Partner-Konditionen inklusive Wechselbonus & Cashback-Vorteilen.",
 }) => {
   if (SHOWCASE_MODE) return null;
-  const offers = categories
-    ? PARTNER_OFFERS.filter((offer) => categories.includes(offer.category))
-    : PARTNER_OFFERS;
+  const offers = (
+    categories
+      ? PARTNER_OFFERS.filter((offer) => categories.includes(offer.category))
+      : PARTNER_OFFERS
+  ).filter((offer) => !isPlaceholderUrl(offer.affiliateUrl));
 
   if (offers.length === 0) return null;
 

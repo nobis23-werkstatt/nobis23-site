@@ -26,6 +26,7 @@ const STATIC_FILES = [
   "icon-maskable-512.png",
   "impressum.html",
   "kitchen-buecher.html",
+  "kodex.html",
   "llms.txt",
   "llms-full.txt",
   "manifest.webmanifest",

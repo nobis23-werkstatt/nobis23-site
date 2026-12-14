@@ -39,7 +39,7 @@ function readBoolEnv(key: string, fallback: boolean): boolean {
  *   (keine Preise, keine USt.-/Kauf-Angaben, keine Checkout- oder Affiliate-Links).
  * - `false` (`VITE_SHOWCASE_MODE=false`): Voller Monetarisierungs-Modus aktiv.
  */
-export const SHOWCASE_MODE: boolean = readBoolEnv("VITE_SHOWCASE_MODE", true);
+export const SHOWCASE_MODE: boolean = readBoolEnv("VITE_SHOWCASE_MODE", false);
 
 /**
  * GUMROAD-SHOP-SCHALTER (15 Kitchen-Bücher, 4 Spar-Bundles & freigegebene Gumroad-Downloads)
@@ -188,7 +188,7 @@ export interface MicroFlowTierConfig {
 }
 
 export interface DigitalVaultProduct {
-  id: "acid-170-rack" | "modular-agent-blueprint";
+  id: "acid-170-rack" | "modular-agent-blueprint" | "shift23-vst-bundle" | "frequenzlabor-2";
   code: string;
   title: string;
   subtitle: string;
@@ -412,6 +412,67 @@ export const DIGITAL_VAULT_PRODUCTS: DigitalVaultProduct[] = [
       "Modulare SKILL.md-Architektur inkl. Invarianten-Block, Selbsttest & Sicherheits-Allowlist",
       "Deterministisches Qualitäts-Gate zur strukturierten Gegenprüfung vor jedem Commit",
       "Zero-Dependency CLI-Werkzeuge für saubere, nachvollziehbare Entwickler-Workflows",
+    ],
+  },
+  {
+    id: "shift23-vst-bundle",
+    code: "VAULT // VST3-03",
+    title: "SHIFT23 & SHIFT23 FX — VST3 Synth & FX Bundle (Windows)",
+    subtitle:
+      "Eigener C++20/JUCE Acid- & Hybrid-Tekno-Synthesizer mit Dioden-Ladder, 4 Makros (WALZE, ACID, ROAR, NACHT) und 108 Presets plus SHIFT23 FX für Riser, Downlifter & Impacts.",
+    priceBadge: "29 €",
+    licenseNote: "Sofort-Download (Windows x64 VST3 + 108 Presets) · 100 % Royalty-Free",
+    categoryBadge: "VST3 PLUGINS · WINDOWS X64",
+    checkoutUrl: readEnv(
+      "VITE_CHECKOUT_SHIFT23_VST_URL",
+      "https://nobis23.gumroad.com/l/PLACEHOLDER_SHIFT23_VST3_BUNDLE"
+    ),
+    ctaLabel: "VST3-Bundle sichern",
+    audioPreviewSrc: "/audio/shift23/preset_AcidMorgenlicht.mp3",
+    audioPreviewLabel: "SHIFT23 Acid-Preset Preview",
+    secondaryAudioPreviewSrc: "/audio/shift23/kombi_Kick_FetteKick_Walze.mp3",
+    features: [
+      "SHIFT23 VST3: 4-Pol-Dioden-Ladder (ZDF), 7 Wavetables, 8-stimmig Mono/Poly + 108 Presets",
+      "SHIFT23 FX VST3: Dedizierte Riser, Downlifter & Impacts für 160–180 BPM Drops",
+      "Getestet in Ableton Live 12 & REAPER (Windows 64-Bit, ohne Kopierschutz/iLok)",
+      "Inkl. Offline-Installationsanleitung & zukünftiger Preset-Updates",
+    ],
+    showcaseStatusBadge: "In Gumroad-Freigabe",
+    showcaseFooterNote: "Kompiliertes Release-Bundle bereit · Gumroad-Freischaltung folgt",
+    showcaseFeatures: [
+      "SHIFT23 VST3: 4-Pol-Dioden-Ladder (ZDF), 7 Wavetables, 8-stimmig Mono/Poly + 108 Presets",
+      "SHIFT23 FX VST3: Dedizierte Riser, Downlifter & Impacts für 160–180 BPM Drops",
+      "Getestet in Ableton Live 12 & REAPER (Windows 64-Bit, ohne Kopierschutz/iLok)",
+      "Alle Hörproben & Screenshots auf /plugins",
+    ],
+  },
+  {
+    id: "frequenzlabor-2",
+    code: "VAULT // AUDIO-04",
+    title: "Frequenz-Labor 2.0 — 17 Hi-Res Psychoakustik-Master (240 Min.)",
+    subtitle:
+      "240 Minuten reine 64-Bit-Float-Synthese für Fokus, Deep Work, Entspannung & Schlaf (40 Hz Gamma ASSR, 0,1 Hz Vagal-Resonanz, Alpha/Theta, Deep Sleep) inkl. Evidenz-Dossier.",
+    priceBadge: "24 €",
+    licenseNote: "Sofort-Download (Hi-Res Lossless Audio + Evidenz-Tracklist PDF) · Kein Medizinprodukt",
+    categoryBadge: "PSYCHOAKUSTIK · 24-BIT HI-RES",
+    checkoutUrl: readEnv(
+      "VITE_CHECKOUT_FREQUENZLABOR_URL",
+      "https://nobis23.gumroad.com/l/PLACEHOLDER_FREQUENZLABOR_2"
+    ),
+    ctaLabel: "Hi-Res Sammlung sichern",
+    features: [
+      "17 eigenständige Master-Tracks (240 Minuten gesamt) aus reiner Float64-Synthese",
+      "Strikte Evidenz-Klassifizierung (Stufe A bis D) mit transparenten Quellenangaben",
+      "Mastering auf −1,5 dBTP Ceiling, Raised-Cosine-Fades & 1-LSB TPDF-Dither",
+      "100 % offline nutzbar ohne Abo, ohne Streaming-Kompression & ohne Werbung",
+    ],
+    showcaseStatusBadge: "In Gumroad-Freigabe",
+    showcaseFooterNote: "17 Master-Dateien fertig gemastert · Gumroad-Freischaltung folgt",
+    showcaseFeatures: [
+      "17 eigenständige Master-Tracks (240 Minuten gesamt) aus reiner Float64-Synthese",
+      "Strikte Evidenz-Klassifizierung (Stufe A bis D) mit transparenten Quellenangaben",
+      "Mastering auf −1,5 dBTP Ceiling, Raised-Cosine-Fades & 1-LSB TPDF-Dither",
+      "100 % offline nutzbar ohne Abo & ohne Streaming-Kompression",
     ],
   },
 ];
