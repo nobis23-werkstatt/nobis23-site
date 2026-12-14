@@ -53,13 +53,13 @@ Danach in `llms.txt` die Bücher-Links wieder auf Gumroad stellen, falls gewüns
 
 | Datei:Zeile | vorher → nachher |
 |---|---|
-| `index.html:82`, `kitchen-buecher.html:84`, `plugins.html:84`, `portal-gun.html:84` (JSON-LD) | Paul Christoph Nobis → Paul Feichtinger |
-| `llms.txt:5` | Paul Christoph Nobis → Paul Feichtinger |
-| `privacy-agyhq.html:38`, `privacy-oracle2035.html:38`, `privacy-wonder-engine.html:38` | Paul Christoph Feichtinger → Paul Feichtinger (Paul Solutions) |
-| `terms-agyhq.html:39`, `terms-oracle2035.html:39` | Paul Christoph Feichtinger (Paul Solutions) → Paul Feichtinger (Paul Solutions) |
+| `index.html:82`, `kitchen-buecher.html:84`, `plugins.html:84`, `portal-gun.html:84` (JSON-LD) | Alt-Name (mit Zweitname/Pseudonym) → Paul Feichtinger |
+| `llms.txt:5` | Alt-Name (mit Zweitname/Pseudonym) → Paul Feichtinger |
+| `privacy-agyhq.html:38`, `privacy-oracle2035.html:38`, `privacy-wonder-engine.html:38` | Alt-Name (mit Zweitname) → Paul Feichtinger (Paul Solutions) |
+| `terms-agyhq.html:39`, `terms-oracle2035.html:39` | Alt-Name (mit Zweitname, Paul Solutions) → Paul Feichtinger (Paul Solutions) |
 | `privacy-kesselmass.html:50+66`, `privacy-orbitpuls.html:50+66`, `privacy-taktwerk.html:50+66` | Paul Feichtinger → Paul Feichtinger (Paul Solutions) |
 
-Schon richtig und unverändert: `impressum.html:39`, `datenschutz.html:41`. „Christoph“ kommt im Repo nicht mehr vor.
+Schon richtig und unverändert: `impressum.html:39`, `datenschutz.html:41`. Der alte Zweitname kommt im gesamten Repo nicht mehr vor.
 
 ## 3. Tests
 

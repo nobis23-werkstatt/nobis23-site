@@ -94,7 +94,23 @@ async function run() {
   }
 
   rmSync(resolve(rootDir, "dist-ssr"), { recursive: true, force: true });
-  console.log(`[finalize-build] Pre-rendered ${ROUTES_TO_PRERENDER.length} routes & copied static Werkstatt assets into dist/.`);
+
+  // Build hygiene gate: fail if any rendered HTML leaks PLACEHOLDER_ in href/src
+  const placeholderRe = /(?:href|src)\s*=\s*["'][^"']*PLACEHOLDER_[^"']*["']/gi;
+  const leaks = [];
+  for (const entry of readdirSync(distDir)) {
+    if (!entry.endsWith(".html")) continue;
+    const html = readFileSync(join(distDir, entry), "utf8");
+    const matches = html.match(placeholderRe);
+    if (matches) {
+      leaks.push(`${entry}: ${matches.join(", ")}`);
+    }
+  }
+  if (leaks.length > 0) {
+    throw new Error(`Placeholder URL leak detected in dist HTML:\n  - ${leaks.join("\n  - ")}`);
+  }
+
+  console.log(`[finalize-build] Pre-rendered ${ROUTES_TO_PRERENDER.length} routes, copied static assets & passed placeholder-link check.`);
 }
 
 run().catch((err) => {
