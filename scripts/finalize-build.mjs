@@ -15,6 +15,7 @@ const STATIC_FILES = [
   "anomalien.html",
   "anomalien.xml",
   "apple-touch-icon.png",
+  "arena.html",
   "datenschutz.html",
   "f3b8c2a91d4e47a6b05c7e2d9a1f6b38.txt",
   "favicon-32.png",
@@ -44,6 +45,8 @@ const STATIC_FILES = [
   "sitemap.xml",
   "terms-agyhq.html",
   "terms-oracle2035.html",
+  "trinity-studio.html",
+  "visualizer.html",
 ];
 
 async function run() {

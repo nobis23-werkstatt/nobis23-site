@@ -188,7 +188,12 @@ export interface MicroFlowTierConfig {
 }
 
 export interface DigitalVaultProduct {
-  id: "acid-170-rack" | "modular-agent-blueprint" | "shift23-vst-bundle" | "frequenzlabor-2";
+  id:
+    | "singularity-trinity-studio"
+    | "acid-170-rack"
+    | "modular-agent-blueprint"
+    | "shift23-vst-bundle"
+    | "frequenzlabor-2";
   code: string;
   title: string;
   subtitle: string;
@@ -351,6 +356,35 @@ export const MICROFLOW_TIERS: MicroFlowTierConfig[] = [
  * 2. DIGITAL VAULT: SOFORT-DOWNLOADS (GUMROAD / STRIPE)
  * ============================================================================ */
 export const DIGITAL_VAULT_PRODUCTS: DigitalVaultProduct[] = [
+  {
+    id: "singularity-trinity-studio",
+    code: "VAULT // LIVE-SUITE-00",
+    title: "Singularity Trinity Studio — Browser Audio, MIDI-ZIP & 16:9 Visualizer",
+    subtitle:
+      "Die komplette 0-Euro-Install Web-Suite für 170-BPM-Cosmic-Drops: 6 Ableton-MIDI-Tracks + Suno-Prompt als 1-Klick-ZIP, reaktiver 16:9 Live-Visualizer und SI-Arena Release-Gate.",
+    priceBadge: "ab 9 €",
+    licenseNote: "Kostenlos im Browser testen · Lifetime-Lizenzschlüssel (Studio 9 € · Profi 15 €)",
+    categoryBadge: "WEB-STUDIO · LIVE AUF NOBIS23.COM",
+    checkoutUrl: readEnv(
+      "VITE_CHECKOUT_TRINITY_STUDIO_URL",
+      "https://nobis23.gumroad.com/l/trinity-studio"
+    ),
+    ctaLabel: "Studio Lifetime (9 €)",
+    features: [
+      "Direkt im Browser auf nobis23.com/trinity-studio startbar — null Installation, 100 % WebAudio & Canvas",
+      "Studio Lifetime (9 €): 10 Sound-Presets, 6-Track Ableton MIDI-ZIP, Full WAV & 16:9 Video-Export",
+      "Profi Lifetime (15 €): Alle 15 Sounds, unbegrenzte SI-Arena-Runden, CSV-Export & Auto-ZIP",
+      "Sofortige Freischaltung direkt im Studio über deinen Gumroad-Lizenzschlüssel (/api/license/verify)",
+    ],
+    showcaseStatusBadge: "Live Web-Suite",
+    showcaseFooterNote: "Direkt im Browser auf nobis23.com/trinity-studio testbar",
+    showcaseFeatures: [
+      "COSMIC-DROP Engine: 6 Ableton-MIDI-Spuren (Kick, 303 Acid, Arp, Rolling Bass, Psy Bass, Pad) + ZIP",
+      "Live-Soundscape World: 16:9 Audio-reaktiver Visualizer + Genie-4 Timeline-Export",
+      "SI-Arena: Deterministisches Release-Gate mit Invarianten-Veto & Brier-Kalibrierung",
+      "Zero-Dependency Architektur — 100 % Browser-Audio & -Video",
+    ],
+  },
   {
     id: "acid-170-rack",
     code: "VAULT // AUDIO-01",

@@ -1,0 +1,576 @@
+{
+  "rounds": [
+    {
+      "id": "round-1797311151042-gxi4",
+      "createdAt": "2026-12-15T05:05:51.042Z",
+      "topic": "Release Gate: Orion Nebula – Acid Telemetry (150 BPM, Gm)",
+      "edgeClass": "music-ops",
+      "forecastP": 0.8,
+      "variants": [
+        {
+          "name": "Orion Nebula – Acid Telemetry — Clean -6 dBFS Tekno-Formel Club Mix",
+          "pitch": "4-on-the-floor 909 kick + 303 Acid slides + Genie-4 16:9 visual sync at 150 BPM",
+          "successSignal": "MIDI 3/3 valid, Tekno-Formel Audit >= 85, Master <= 0 dB & -6 dBFS Headroom",
+          "killRisk": "303 slide resonance could mask vocal documentary sample in Drop 1",
+          "invariantOk": true,
+          "complexity": 4,
+          "impact": 9,
+          "score": 95,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Orion Nebula – Acid Telemetry — Unclipped Overdrive Rush (+4 dB Master)",
+          "pitch": "Skip headroom check and push limiter for instant loudness",
+          "successSignal": "Maximum LUFS on phone speakers",
+          "killRisk": "Clips club PA, fails Tekno-Formel safety invariant, ear fatigue",
+          "invariantOk": false,
+          "complexity": 2,
+          "impact": 6,
+          "score": 0,
+          "vetoed": true,
+          "critiques": [
+            "VETO: Hartes Invarianten-Kriterium verletzt (Sicherheit/Wahrheit/Regression)."
+          ]
+        }
+      ],
+      "winner": "Orion Nebula – Acid Telemetry — Clean -6 dBFS Tekno-Formel Club Mix",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.04,
+      "brierDelta": 0.21,
+      "settledAt": "2026-12-15T05:05:58.609Z"
+    },
+    {
+      "id": "round-1797273968697-qd40",
+      "createdAt": "2026-12-14T18:46:08.697Z",
+      "topic": "Release Gate: Jupiter – Vater der Planeten (148 BPM, F#m)",
+      "edgeClass": "music-ops",
+      "forecastP": 0.8,
+      "variants": [
+        {
+          "name": "Jupiter – Vater der Planeten — Clean -6 dBFS Tekno-Formel Club Mix",
+          "pitch": "4-on-the-floor 909 kick + 303 Acid slides + Genie-4 16:9 visual sync at 148 BPM",
+          "successSignal": "MIDI 3/3 valid, Tekno-Formel Audit >= 85, Master <= 0 dB & -6 dBFS Headroom",
+          "killRisk": "303 slide resonance could mask vocal documentary sample in Drop 1",
+          "invariantOk": true,
+          "complexity": 4,
+          "impact": 9,
+          "score": 95,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Jupiter – Vater der Planeten — Unclipped Overdrive Rush (+4 dB Master)",
+          "pitch": "Skip headroom check and push limiter for instant loudness",
+          "successSignal": "Maximum LUFS on phone speakers",
+          "killRisk": "Clips club PA, fails Tekno-Formel safety invariant, ear fatigue",
+          "invariantOk": false,
+          "complexity": 2,
+          "impact": 6,
+          "score": 0,
+          "vetoed": true,
+          "critiques": [
+            "VETO: Hartes Invarianten-Kriterium verletzt (Sicherheit/Wahrheit/Regression)."
+          ]
+        }
+      ],
+      "winner": "Jupiter – Vater der Planeten — Clean -6 dBFS Tekno-Formel Club Mix",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.04,
+      "brierDelta": 0.21,
+      "settledAt": "2026-12-14T18:46:19.656Z"
+    },
+    {
+      "id": "round-1797273925065-i39f",
+      "createdAt": "2026-12-14T18:45:25.065Z",
+      "topic": "Release Gate: Jupiter – Vater der Planeten (148 BPM, F#m)",
+      "edgeClass": "music-ops",
+      "forecastP": 0.8,
+      "variants": [
+        {
+          "name": "Jupiter – Vater der Planeten — Clean -6 dBFS Tekno-Formel Club Mix",
+          "pitch": "4-on-the-floor 909 kick + 303 Acid slides + Genie-4 16:9 visual sync at 148 BPM",
+          "successSignal": "MIDI 3/3 valid, Tekno-Formel Audit >= 85, Master <= 0 dB & -6 dBFS Headroom",
+          "killRisk": "303 slide resonance could mask vocal documentary sample in Drop 1",
+          "invariantOk": true,
+          "complexity": 4,
+          "impact": 9,
+          "score": 95,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Jupiter – Vater der Planeten — Unclipped Overdrive Rush (+4 dB Master)",
+          "pitch": "Skip headroom check and push limiter for instant loudness",
+          "successSignal": "Maximum LUFS on phone speakers",
+          "killRisk": "Clips club PA, fails Tekno-Formel safety invariant, ear fatigue",
+          "invariantOk": false,
+          "complexity": 2,
+          "impact": 6,
+          "score": 0,
+          "vetoed": true,
+          "critiques": [
+            "VETO: Hartes Invarianten-Kriterium verletzt (Sicherheit/Wahrheit/Regression)."
+          ]
+        }
+      ],
+      "winner": "Jupiter – Vater der Planeten — Clean -6 dBFS Tekno-Formel Club Mix",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.04,
+      "brierDelta": 0.21,
+      "settledAt": "2026-12-14T18:45:34.137Z"
+    },
+    {
+      "id": "round-1797263677004-gf9s",
+      "createdAt": "2026-12-14T15:54:37.004Z",
+      "topic": "Spontane Arena-Runde",
+      "edgeClass": "music-ops",
+      "forecastP": 0.75,
+      "variants": [
+        {
+          "name": "Acid-303 Slide Drop",
+          "pitch": "",
+          "successSignal": "Tekno-Formel Audit >= 85 & Club-Test bestehen",
+          "killRisk": "Low-End matscht unter 60 Hz mit der Kick",
+          "invariantOk": true,
+          "complexity": 4,
+          "impact": 9,
+          "score": 95,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Orchestral Break + Hard Kick",
+          "pitch": "",
+          "successSignal": "Hoher Retention-Spike ab Sekunde 54",
+          "killRisk": "Break zu lang, verliert Tanzflächen-Energie",
+          "invariantOk": true,
+          "complexity": 6,
+          "impact": 7,
+          "score": 75,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        }
+      ],
+      "winner": "Acid-303 Slide Drop",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 0,
+      "brierScore": 0.5625,
+      "brierDelta": -0.3125,
+      "settledAt": "2026-12-14T18:45:37.719Z"
+    },
+    {
+      "id": "round-1797263656669-elnn",
+      "createdAt": "2026-12-14T15:54:16.669Z",
+      "topic": "Release Gate: Jupiter – Vater der Planeten (148 BPM, F#)",
+      "edgeClass": "music-ops",
+      "forecastP": 0.8,
+      "variants": [
+        {
+          "name": "Jupiter – Vater der Planeten — Clean -6 dBFS Tekno-Formel Club Mix",
+          "pitch": "4-on-the-floor 909 kick + 303 Acid slides + Genie-4 16:9 visual sync at 148 BPM",
+          "successSignal": "MIDI 3/3 valid, Tekno-Formel Audit >= 85, Master <= 0 dB & -6 dBFS Headroom",
+          "killRisk": "303 slide resonance could mask vocal documentary sample in Drop 1",
+          "invariantOk": true,
+          "complexity": 4,
+          "impact": 9,
+          "score": 95,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Jupiter – Vater der Planeten — Unclipped Overdrive Rush (+4 dB Master)",
+          "pitch": "Skip headroom check and push limiter for instant loudness",
+          "successSignal": "Maximum LUFS on phone speakers",
+          "killRisk": "Clips club PA, fails Tekno-Formel safety invariant, ear fatigue",
+          "invariantOk": false,
+          "complexity": 2,
+          "impact": 6,
+          "score": 0,
+          "vetoed": true,
+          "critiques": [
+            "VETO: Hartes Invarianten-Kriterium verletzt (Sicherheit/Wahrheit/Regression)."
+          ]
+        }
+      ],
+      "winner": "Jupiter – Vater der Planeten — Clean -6 dBFS Tekno-Formel Club Mix",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.04,
+      "brierDelta": 0.21,
+      "settledAt": "2026-12-14T18:45:41.823Z"
+    },
+    {
+      "id": "round-1797261686286-6dg3",
+      "createdAt": "2026-12-14T15:21:26.286Z",
+      "topic": "Release Gate: Jupiter – Vater der Planeten (148 BPM, F#m)",
+      "edgeClass": "music-ops",
+      "forecastP": 0.8,
+      "variants": [
+        {
+          "name": "Jupiter – Vater der Planeten — Clean -6 dBFS Tekno-Formel Club Mix",
+          "pitch": "4-on-the-floor 909 kick + 303 Acid slides + Genie-4 16:9 visual sync at 148 BPM",
+          "successSignal": "MIDI 3/3 valid, Tekno-Formel Audit >= 85, Master <= 0 dB & -6 dBFS Headroom",
+          "killRisk": "303 slide resonance could mask vocal documentary sample in Drop 1",
+          "invariantOk": true,
+          "complexity": 4,
+          "impact": 9,
+          "score": 95,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Jupiter – Vater der Planeten — Unclipped Overdrive Rush (+4 dB Master)",
+          "pitch": "Skip headroom check and push limiter for instant loudness",
+          "successSignal": "Maximum LUFS on phone speakers",
+          "killRisk": "Clips club PA, fails Tekno-Formel safety invariant, ear fatigue",
+          "invariantOk": false,
+          "complexity": 2,
+          "impact": 6,
+          "score": 0,
+          "vetoed": true,
+          "critiques": [
+            "VETO: Hartes Invarianten-Kriterium verletzt (Sicherheit/Wahrheit/Regression)."
+          ]
+        }
+      ],
+      "winner": "Jupiter – Vater der Planeten — Clean -6 dBFS Tekno-Formel Club Mix",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.04,
+      "brierDelta": 0.21,
+      "settledAt": "2026-12-14T15:21:35.095Z"
+    },
+    {
+      "id": "round-1797261593949-yf3f",
+      "createdAt": "2026-12-14T15:19:53.949Z",
+      "topic": "Spontane Arena-Runde",
+      "edgeClass": "music-ops",
+      "forecastP": 0.45,
+      "variants": [
+        {
+          "name": "Orchestral Break + Hard Kick",
+          "pitch": "",
+          "successSignal": "Hoher Retention-Spike ab Sekunde 54",
+          "killRisk": "Break zu lang, verliert Tanzflächen-Energie",
+          "invariantOk": true,
+          "complexity": 1,
+          "impact": 10,
+          "score": 100,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Acid-303 Slide Drop",
+          "pitch": "",
+          "successSignal": "Tekno-Formel Audit >= 85 & Club-Test bestehen",
+          "killRisk": "Low-End matscht unter 60 Hz mit der Kick",
+          "invariantOk": true,
+          "complexity": 7,
+          "impact": 4,
+          "score": 49,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        }
+      ],
+      "winner": "Orchestral Break + Hard Kick",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.3025,
+      "brierDelta": -0.0525,
+      "settledAt": "2026-12-14T15:21:20.614Z"
+    },
+    {
+      "id": "round-1797261576237-y9n0",
+      "createdAt": "2026-12-14T15:19:36.237Z",
+      "topic": "Spontane Arena-Runde",
+      "edgeClass": "music-ops",
+      "forecastP": 0.45,
+      "variants": [
+        {
+          "name": "Acid-303 Slide Drop",
+          "pitch": "",
+          "successSignal": "Tekno-Formel Audit >= 85 & Club-Test bestehen",
+          "killRisk": "Low-End matscht unter 60 Hz mit der Kick",
+          "invariantOk": true,
+          "complexity": 4,
+          "impact": 9,
+          "score": 95,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Orchestral Break + Hard Kick",
+          "pitch": "",
+          "successSignal": "Hoher Retention-Spike ab Sekunde 54",
+          "killRisk": "Break zu lang, verliert Tanzflächen-Energie",
+          "invariantOk": true,
+          "complexity": 6,
+          "impact": 7,
+          "score": 75,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        }
+      ],
+      "winner": "Acid-303 Slide Drop",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.3025,
+      "brierDelta": -0.0525,
+      "settledAt": "2026-12-14T15:19:38.581Z"
+    },
+    {
+      "id": "round-1797261565029-tl7t",
+      "createdAt": "2026-12-14T15:19:25.029Z",
+      "topic": "Spontane Arena-Runde",
+      "edgeClass": "music-ops",
+      "forecastP": 0.45,
+      "variants": [
+        {
+          "name": "Acid-303 Slide Drop",
+          "pitch": "",
+          "successSignal": "Tekno-Formel Audit >= 85 & Club-Test bestehen",
+          "killRisk": "Low-End matscht unter 60 Hz mit der Kick",
+          "invariantOk": true,
+          "complexity": 4,
+          "impact": 9,
+          "score": 95,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Orchestral Break + Hard Kick",
+          "pitch": "",
+          "successSignal": "Hoher Retention-Spike ab Sekunde 54",
+          "killRisk": "Break zu lang, verliert Tanzflächen-Energie",
+          "invariantOk": true,
+          "complexity": 6,
+          "impact": 7,
+          "score": 75,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        }
+      ],
+      "winner": "Acid-303 Slide Drop",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.3025,
+      "brierDelta": -0.0525,
+      "settledAt": "2026-12-14T15:19:34.917Z"
+    },
+    {
+      "id": "round-1797261537173-v4mk",
+      "createdAt": "2026-12-14T15:18:57.173Z",
+      "topic": "Spontane Arena-Runde",
+      "edgeClass": "music-ops",
+      "forecastP": 0.45,
+      "variants": [
+        {
+          "name": "Orchestral Break + Hard Kick",
+          "pitch": "",
+          "successSignal": "Hoher Retention-Spike ab Sekunde 54",
+          "killRisk": "Break zu lang, verliert Tanzflächen-Energie",
+          "invariantOk": true,
+          "complexity": 6,
+          "impact": 7,
+          "score": 75,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Acid-303 Slide Drop",
+          "pitch": "",
+          "successSignal": "Tekno-Formel Audit >= 85 & Club-Test bestehen",
+          "killRisk": "Low-End matscht unter 60 Hz mit der Kick",
+          "invariantOk": false,
+          "complexity": 4,
+          "impact": 9,
+          "score": 0,
+          "vetoed": true,
+          "critiques": [
+            "VETO: Hartes Invarianten-Kriterium verletzt (Sicherheit/Wahrheit/Regression)."
+          ]
+        }
+      ],
+      "winner": "Orchestral Break + Hard Kick",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.3025,
+      "brierDelta": -0.0525,
+      "settledAt": "2026-12-14T18:45:48.120Z"
+    },
+    {
+      "id": "round-1797261536070-7jiu",
+      "createdAt": "2026-12-14T15:18:56.070Z",
+      "topic": "Spontane Arena-Runde",
+      "edgeClass": "music-ops",
+      "forecastP": 0.45,
+      "variants": [
+        {
+          "name": "Orchestral Break + Hard Kick",
+          "pitch": "",
+          "successSignal": "Hoher Retention-Spike ab Sekunde 54",
+          "killRisk": "Break zu lang, verliert Tanzflächen-Energie",
+          "invariantOk": true,
+          "complexity": 6,
+          "impact": 7,
+          "score": 75,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Acid-303 Slide Drop",
+          "pitch": "",
+          "successSignal": "Tekno-Formel Audit >= 85 & Club-Test bestehen",
+          "killRisk": "Low-End matscht unter 60 Hz mit der Kick",
+          "invariantOk": false,
+          "complexity": 4,
+          "impact": 9,
+          "score": 0,
+          "vetoed": true,
+          "critiques": [
+            "VETO: Hartes Invarianten-Kriterium verletzt (Sicherheit/Wahrheit/Regression)."
+          ]
+        }
+      ],
+      "winner": "Orchestral Break + Hard Kick",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.3025,
+      "brierDelta": -0.0525,
+      "settledAt": "2026-12-14T15:19:05.528Z"
+    },
+    {
+      "id": "round-1797261529319-nzo7",
+      "createdAt": "2026-12-14T15:18:49.319Z",
+      "topic": "Spontane Arena-Runde",
+      "edgeClass": "music-ops",
+      "forecastP": 0.45,
+      "variants": [
+        {
+          "name": "Orchestral Break + Hard Kick",
+          "pitch": "",
+          "successSignal": "Hoher Retention-Spike ab Sekunde 54",
+          "killRisk": "Break zu lang, verliert Tanzflächen-Energie",
+          "invariantOk": true,
+          "complexity": 6,
+          "impact": 7,
+          "score": 75,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Acid-303 Slide Drop",
+          "pitch": "",
+          "successSignal": "Tekno-Formel Audit >= 85 & Club-Test bestehen",
+          "killRisk": "Low-End matscht unter 60 Hz mit der Kick",
+          "invariantOk": false,
+          "complexity": 4,
+          "impact": 9,
+          "score": 0,
+          "vetoed": true,
+          "critiques": [
+            "VETO: Hartes Invarianten-Kriterium verletzt (Sicherheit/Wahrheit/Regression)."
+          ]
+        }
+      ],
+      "winner": "Orchestral Break + Hard Kick",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.3025,
+      "brierDelta": -0.0525,
+      "settledAt": "2026-12-14T15:19:15.686Z"
+    },
+    {
+      "id": "round-1797261340470-e9u0",
+      "createdAt": "2026-12-14T15:15:40.471Z",
+      "topic": "Release Gate: Event Horizon – Sagittarius A* (146 BPM, Em)",
+      "edgeClass": "music-ops",
+      "forecastP": 0.8,
+      "variants": [
+        {
+          "name": "Event Horizon – Sagittarius A* — Clean -6 dBFS Tekno-Formel Club Mix",
+          "pitch": "4-on-the-floor 909 kick + 303 Acid slides + Genie-4 16:9 visual sync at 146 BPM",
+          "successSignal": "MIDI 3/3 valid, Tekno-Formel Audit >= 85, Master <= 0 dB & -6 dBFS Headroom",
+          "killRisk": "303 slide resonance could mask vocal documentary sample in Drop 1",
+          "invariantOk": true,
+          "complexity": 4,
+          "impact": 9,
+          "score": 95,
+          "vetoed": false,
+          "critiques": [
+            "Syzygos-Check bestanden: klares Signal, ehrliches Risiko, positiver Hebel."
+          ]
+        },
+        {
+          "name": "Event Horizon – Sagittarius A* — Unclipped Overdrive Rush (+4 dB Master)",
+          "pitch": "Skip headroom check and push limiter for instant loudness",
+          "successSignal": "Maximum LUFS on phone speakers",
+          "killRisk": "Clips club PA, fails Tekno-Formel safety invariant, ear fatigue",
+          "invariantOk": false,
+          "complexity": 2,
+          "impact": 6,
+          "score": 0,
+          "vetoed": true,
+          "critiques": [
+            "VETO: Hartes Invarianten-Kriterium verletzt (Sicherheit/Wahrheit/Regression)."
+          ]
+        }
+      ],
+      "winner": "Event Horizon – Sagittarius A* — Clean -6 dBFS Tekno-Formel Club Mix",
+      "warnings": [],
+      "status": "SETTLED",
+      "outcome": 1,
+      "brierScore": 0.04,
+      "brierDelta": 0.21,
+      "settledAt": "2026-12-14T15:15:49.488Z"
+    }
+  ]
+}

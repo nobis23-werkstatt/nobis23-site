@@ -30,6 +30,8 @@ https://nobis23-werkstatt.netlify.app/*  https://nobis23.com/:splat  301!
 /ai               /ai-studio        301
 /agent-forge      /ai-studio        301
 /llms-studio      /ai-studio        301
+/trinity          /trinity-studio   301
+/studio           /trinity-studio   301
 /subscribe        https://nobis23.gumroad.com/subscribe  302
 /gumroad          https://nobis23.gumroad.com/           302
 /triad            https://nobis23-werkstatt.github.io/si-algo/  302

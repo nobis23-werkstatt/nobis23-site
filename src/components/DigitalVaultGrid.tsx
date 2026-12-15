@@ -296,6 +296,29 @@ export const DigitalVaultGrid: React.FC = () => {
                 {!productBuyable ? product.showcaseFooterNote : product.licenseNote}
               </span>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                {product.id === "singularity-trinity-studio" && (
+                  <>
+                    <a href="/trinity-studio" className="btn-cyan">
+                      <Play size={13} />
+                      <span>Trinity Studio öffnen →</span>
+                    </a>
+                    {productBuyable && (
+                      <a
+                        href={buildMonetizedUrl("https://nobis23.gumroad.com/l/trinity-profi", {
+                          campaign: "digital_vault",
+                          content: "singularity-trinity-profi",
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-outline"
+                      >
+                        <ShoppingBag size={13} />
+                        <span>Profi Lifetime (15 €)</span>
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+                  </>
+                )}
                 {product.id === "modular-agent-blueprint" && (
                   <>
                     <a href="/ai-studio" className="btn-cyan">
