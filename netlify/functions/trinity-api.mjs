@@ -16,8 +16,8 @@ import {
   exportRoundsToCsv,
 } from './_trinity/si-arena/si-engine.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SEED_LEDGER_PATH = path.join(__dirname, '_trinity', 'si-arena', 'ledger.json');
+const FN_DIR = path.dirname(fileURLToPath(import.meta.url));
+const SEED_LEDGER_PATH = path.join(FN_DIR, '_trinity', 'si-arena', 'ledger.json');
 const OUTPUT_ROOT = path.join(os.tmpdir(), 'trinity-output');
 const LEDGER_PATH = path.join(os.tmpdir(), 'trinity-ledger.json');
 
