@@ -512,6 +512,121 @@ textarea {
   color: var(--muted);
 }
 
+/* Above-the-Fold Shop Highlights Strip (1-Click to Revenue) */
+.shop-strip {
+  margin-bottom: 24px;
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(14, 17, 23, 0.96) 0%, rgba(10, 12, 18, 0.96) 100%);
+  border: 1px solid rgba(204, 255, 0, 0.22);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 rgba(204, 255, 0, 0.08), 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.shop-strip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.shop-strip-all-link {
+  font-size: 0.72rem;
+  color: var(--acid);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.shop-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 1080px) {
+  .shop-strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .shop-strip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shop-mini-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(7, 9, 13, 0.88);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.shop-mini-card:hover {
+  border-color: var(--line-strong);
+  background: rgba(15, 19, 28, 0.95);
+}
+
+.shop-mini-card.featured {
+  border-color: rgba(204, 255, 0, 0.36);
+  background: rgba(204, 255, 0, 0.035);
+}
+
+.shop-mini-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.shop-mini-price {
+  font-family: "Space Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--acid);
+  white-space: nowrap;
+}
+
+.shop-mini-title {
+  font-family: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.shop-mini-desc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+  flex: 1;
+}
+
+.shop-mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.shop-mini-actions .btn-acid,
+.shop-mini-actions .btn-outline {
+  padding: 7px 11px;
+  font-size: 0.76rem;
+}
+
+.shop-mini-actions .btn-ghost {
+  padding: 6px 9px;
+  font-size: 0.74rem;
+}
+
 /* Segmented 4-Sector Workspace Filter Bar */
 .sector-switcher-bar {
   display: flex;
@@ -528,11 +643,22 @@ textarea {
 
 .sector-tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
   gap: 6px;
+  max-width: 100%;
+}
+
+.sector-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .sector-tab-btn {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -552,10 +678,18 @@ textarea {
   background: rgba(255, 255, 255, 0.04);
 }
 
-.sector-tab-btn.active {
+.sector-tab-btn.active,
+.sector-tab-btn[aria-selected="true"] {
   background: var(--acid);
   color: #050608;
   border-color: var(--acid);
+}
+
+.sector-tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 10px 2px;
+  border-block-end: 2px solid #050608;
 }
 
 .sector-tab-num {

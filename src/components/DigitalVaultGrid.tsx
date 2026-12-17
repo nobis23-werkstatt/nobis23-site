@@ -80,6 +80,54 @@ export const DigitalVaultGrid: React.FC = () => {
       );
     }
 
+    if (product.id === "singularity-trinity-studio") {
+      return (
+        <div
+          className="font-mono"
+          style={{
+            background: "#06080c",
+            border: "1px solid var(--line-strong)",
+            borderRadius: "var(--radius-sm)",
+            padding: "11px 13px",
+            fontSize: "0.71rem",
+            color: "var(--cyan)",
+            lineHeight: 1.55,
+          }}
+        >
+          <div style={{ color: "var(--acid)", marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}>
+            <Play size={12} /> LIVE WEB-SUITE IM BROWSER (0 € START · KEIN INSTALL):
+          </div>
+          <div>• 6-Track Ableton MIDI-ZIP + Suno-Prompt in 1 Klick</div>
+          <div>• 16:9 Audio-reaktiver Visualizer + Full-WAV-Export</div>
+          <div>• Studio Lifetime (9 €) · Profi Lifetime (15 €) · Einmalzahlung</div>
+        </div>
+      );
+    }
+
+    if (product.id === "frequenzlabor-2") {
+      return (
+        <div
+          className="font-mono"
+          style={{
+            background: "#06080c",
+            border: "1px solid var(--line-strong)",
+            borderRadius: "var(--radius-sm)",
+            padding: "11px 13px",
+            fontSize: "0.71rem",
+            color: "var(--cyan)",
+            lineHeight: 1.55,
+          }}
+        >
+          <div style={{ color: "var(--acid)", marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}>
+            <Volume2 size={12} /> PSYCHOAKUSTIK-SPEZIFIKATION (24-BIT HI-RES):
+          </div>
+          <div>• 17 Master-Tracks · 240 Min. Gesamtlaufzeit · Float64-Synthese</div>
+          <div>• 40 Hz Gamma ASSR · 0,1 Hz Vagal-Resonanz · Alpha/Theta · Deep Sleep</div>
+          <div>• −1,5 dBTP Ceiling · Inkl. Evidenz-Dossier (PDF) · 100 % Offline</div>
+        </div>
+      );
+    }
+
     return (
       <div
         className="font-mono"
@@ -218,6 +266,7 @@ export const DigitalVaultGrid: React.FC = () => {
         </article>
       )}
 
+      <div className="grid-2">
       {DIGITAL_VAULT_PRODUCTS.map((product, index) => {
         const productBuyable = !SHOWCASE_MODE && !isPlaceholderUrl(product.checkoutUrl);
         const checkoutHref = buildMonetizedUrl(product.checkoutUrl, {
@@ -357,6 +406,7 @@ export const DigitalVaultGrid: React.FC = () => {
           </article>
         );
       })}
+      </div>
     </div>
   );
 };

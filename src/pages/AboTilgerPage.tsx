@@ -14,7 +14,14 @@ import {
 import { WerkstattLayout } from "../components/WerkstattLayout";
 import { PartnerOfferSlot } from "../components/PartnerOfferSlot";
 import { ABO_TILGER_FAQS } from "../seo/meta";
-import { FINTECH_PWA_LINKS, SHOWCASE_MODE, buildMonetizedUrl } from "../config/monetization.config";
+import {
+  FINTECH_PWA_LINKS,
+  GUMROAD_LIVE,
+  PARTNER_OFFERS,
+  SHOWCASE_MODE,
+  buildMonetizedUrl,
+  isPlaceholderUrl,
+} from "../config/monetization.config";
 
 interface LeakPreset {
   id: string;
@@ -353,9 +360,20 @@ export const AboTilgerPage: React.FC = () => {
                   <ArrowRight size={15} />
                 </a>
 
-                {!SHOWCASE_MODE && (
-                  <a href="#wechsel-slots" className="btn-outline">
-                    Passende Wechsel-Boni unten abrufen ↓
+                {!SHOWCASE_MODE &&
+                  PARTNER_OFFERS.some(
+                    (o) =>
+                      ["energy-internet", "mobile-stream", "cashback-account"].includes(o.category) &&
+                      !isPlaceholderUrl(o.affiliateUrl)
+                  ) && (
+                    <a href="#wechsel-slots" className="btn-outline">
+                      Passende Wechsel-Boni unten abrufen ↓
+                    </a>
+                  )}
+
+                {GUMROAD_LIVE && !SHOWCASE_MODE && (
+                  <a href="/kitchen-buecher" className="btn-outline">
+                    <span>Werkstatt-Shop: Praxis-Bücher ohne Abo (ab 9 €) →</span>
                   </a>
                 )}
               </div>

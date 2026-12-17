@@ -9,6 +9,7 @@ import {
   Sparkles,
   BookOpen,
   Compass,
+  ShoppingBag,
 } from "lucide-react";
 import { WerkstattLayout, type SectorNavId } from "../components/WerkstattLayout";
 import { GitHubReposSection } from "../components/GitHubReposSection";
@@ -27,6 +28,7 @@ import {
   GUMROAD_SUBSCRIBE_URL,
   KITCHEN_BOOK_BUNDLES,
   SHOWCASE_MODE,
+  buildMonetizedUrl,
 } from "../config/monetization.config";
 
 interface HomePageProps {
@@ -118,20 +120,36 @@ export const HomePage: React.FC<HomePageProps> = ({
                 werbefreie Android-Apps, eigene VST3-Synthesizer und 15 kompakte Praxis-Bücher.
               </p>
               <div className="hub-cta">
-                <a href="/ai-studio" className="btn-acid">
-                  <Sparkles size={15} />
-                  <span>AI-Studio öffnen (llms.txt &amp; Agents)</span>
-                  <ArrowRight size={14} />
-                </a>
-                <a
-                  href={AI_PORTALS_FEATURE.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline"
-                >
-                  <span>AI-Portals 3D spielen (471 Welten)</span>
-                  <ArrowUpRight size={14} />
-                </a>
+                {GUMROAD_LIVE && !SHOWCASE_MODE ? (
+                  <>
+                    <a href="#shop-highlights" className="btn-acid">
+                      <ShoppingBag size={15} />
+                      <span>Direkt-Downloads &amp; Shop (ab 9 €)</span>
+                      <ArrowRight size={14} />
+                    </a>
+                    <a href="/ai-studio" className="btn-outline">
+                      <Sparkles size={14} />
+                      <span>AI-Studio gratis öffnen</span>
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <a href="/ai-studio" className="btn-acid">
+                      <Sparkles size={15} />
+                      <span>AI-Studio öffnen (llms.txt &amp; Agents)</span>
+                      <ArrowRight size={14} />
+                    </a>
+                    <a
+                      href={AI_PORTALS_FEATURE.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline"
+                    >
+                      <span>AI-Portals 3D spielen (471 Welten)</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </>
+                )}
               </div>
             </div>
 
@@ -179,6 +197,135 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
             </div>
           </div>
+
+          {/* DIREKT ERHÄLTLICH · ABOVE-THE-FOLD SHOP-HIGHLIGHTS (1-KLICK ZUM CHECKOUT) */}
+          {GUMROAD_LIVE && !SHOWCASE_MODE && (
+            <div id="shop-highlights" className="shop-strip" role="region" aria-label="Direkt erhältliche Downloads & Tools">
+              <div className="shop-strip-head">
+                <div className="kicker-line">
+                  <ShoppingBag size={13} />
+                  <span>Sofort-Download · Einmalzahlung, kein Abo · direkt über Gumroad</span>
+                </div>
+                <a href="/kitchen-buecher" className="font-mono shop-strip-all-link">
+                  Alle 15 Bücher &amp; 4 Bundles ansehen →
+                </a>
+              </div>
+
+              <div className="shop-strip-grid">
+                <article className="shop-mini-card featured">
+                  <div className="shop-mini-top">
+                    <span className="badge-chip acid">Einstieg · Browser</span>
+                    <span className="shop-mini-price">ab 9 €</span>
+                  </div>
+                  <h2 className="shop-mini-title">Singularity Trinity Studio</h2>
+                  <p className="shop-mini-desc">
+                    6-Track Ableton MIDI-ZIP, Suno-Prompt &amp; 16:9 Live-Visualizer. Erst gratis im Browser testen, dann Lifetime freischalten.
+                  </p>
+                  <div className="shop-mini-actions">
+                    <a
+                      href={buildMonetizedUrl("https://nobis23.gumroad.com/l/trinity-studio", {
+                        campaign: "hero_shop_strip",
+                        content: "trinity-studio",
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-acid"
+                    >
+                      <span>Lifetime (9 €)</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                    <a href="/trinity-studio" className="btn-ghost">
+                      Gratis testen →
+                    </a>
+                  </div>
+                </article>
+
+                <article className="shop-mini-card">
+                  <div className="shop-mini-top">
+                    <span className="badge-chip cyan">2× VST3 · Win x64</span>
+                    <span className="shop-mini-price">29 €</span>
+                  </div>
+                  <h2 className="shop-mini-title">SHIFT23 + SHIFT23 FX Bundle</h2>
+                  <p className="shop-mini-desc">
+                    Beide Plugins zusammen (1× zahlen, kein iLok): Acid/Tekno-Synth mit 108 Presets + Riser/Impact-Instrument.
+                  </p>
+                  <div className="shop-mini-actions">
+                    <a
+                      href={buildMonetizedUrl("https://nobis23.gumroad.com/l/shift23-vst3-bundle", {
+                        campaign: "hero_shop_strip",
+                        content: "shift23-vst3-bundle",
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline"
+                    >
+                      <span>Bundle (29 €)</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                    <a href="/plugins" className="btn-ghost">
+                      21 Hörproben →
+                    </a>
+                  </div>
+                </article>
+
+                <article className="shop-mini-card">
+                  <div className="shop-mini-top">
+                    <span className="badge-chip acid">15 PDFs · −59 %</span>
+                    <span className="shop-mini-price">ab 10 € / 99 €</span>
+                  </div>
+                  <h2 className="shop-mini-title">Kitchen-Bücher &amp; Vault</h2>
+                  <p className="shop-mini-desc">
+                    1 Seite pro Rezept für Mix, Mastering, Ableton &amp; KI. Einstieg ab 10 € oder alle 15 PDFs im Complete Vault (99 €).
+                  </p>
+                  <div className="shop-mini-actions">
+                    <a
+                      href={buildMonetizedUrl("https://nobis23.gumroad.com/l/complete-kitchen-vault", {
+                        campaign: "hero_shop_strip",
+                        content: "complete-kitchen-vault",
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline"
+                    >
+                      <span>Vault (99 €)</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                    <a href="/kitchen-buecher" className="btn-ghost">
+                      Leseprobe →
+                    </a>
+                  </div>
+                </article>
+
+                <article className="shop-mini-card">
+                  <div className="shop-mini-top">
+                    <span className="badge-chip">KI-Agenten · Dev</span>
+                    <span className="shop-mini-price">39 €</span>
+                  </div>
+                  <h2 className="shop-mini-title">Modular Agent Blueprint</h2>
+                  <p className="shop-mini-desc">
+                    Prompt-Cache-Regeln, 10 geprüfte SKILL.md-Vorlagen &amp; Qualitäts-Gates für Claude Code, Cursor &amp; Antigravity.
+                  </p>
+                  <div className="shop-mini-actions">
+                    <a
+                      href={buildMonetizedUrl("https://nobis23.gumroad.com/l/nobis23-modular-agent-blueprint", {
+                        campaign: "hero_shop_strip",
+                        content: "modular-agent-blueprint",
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline"
+                    >
+                      <span>Sichern (39 €)</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                    <a href="/kodex" className="btn-ghost">
+                      Kodex lesen →
+                    </a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          )}
 
           {/* INTERAKTIVER 4-SEKTOREN-FILTER GEGEN DIE ENDLOS-SCROLLWAND */}
           <div className="sector-switcher-bar" role="region" aria-label="Ansicht nach Bereich filtern">

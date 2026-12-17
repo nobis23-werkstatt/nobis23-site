@@ -279,10 +279,10 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
         }}
       />
 
-      <div className="grid-2" style={{ alignItems: "start" }}>
-        {/* Left: Embedded 170 BPM Acid / DnB & Studio Master Player */}
+      <div style={{ display: "grid", gap: 24 }}>
+        {/* Top: Full-width 170 BPM Acid / DnB & Studio Master Player (balanced 2-column inner layout) */}
         <div className="player-shell">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 16 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
             <div>
               <div className="kicker-line">
                 <Disc3 size={14} />
@@ -296,6 +296,9 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
               <Volume2 size={12} /> Alles selbst gemacht
             </span>
           </div>
+
+          <div className="grid-2" style={{ alignItems: "start", gap: 20 }}>
+          <div>
 
           {/* 12-Zoll-Vinyl & Digital Meilenstein: OMEGA // ALPHA */}
           <div
@@ -476,6 +479,10 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
             </div>
           </div>
 
+          </div>
+
+          {/* Right column inside player: Tracklist, One-Shots & Spotify Gate */}
+          <div>
           {/* Tracklist */}
           <div>
             {LAB_TRACKS.map((track, idx) => {
@@ -593,9 +600,11 @@ export const SoundAbletonLab: React.FC<SoundAbletonLabProps> = ({ vaultSlot }) =
               />
             )}
           </div>
+          </div>
+          </div>
         </div>
 
-        {/* Right: Ableton Racks, Sample Packs & Digital Vault Slot */}
+        {/* Bottom: Full-width Digital Vault & Immediate Downloads */}
         <div>
           {vaultSlot ? (
             vaultSlot

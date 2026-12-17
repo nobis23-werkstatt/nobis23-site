@@ -133,8 +133,18 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
   ];
 
   const contactHref = `mailto:${MICROFLOW_CONTACT.inquiryEmail}`;
-  const headerCtaHref = activeRoute === "/ai-studio" ? "/kitchen-buecher" : "/ai-studio";
-  const headerCtaLabel = activeRoute === "/ai-studio" ? "Kitchen-Bücher" : "AI-Studio";
+  const headerCtaHref = GUMROAD_LIVE
+    ? activeRoute === "/"
+      ? "#shop-highlights"
+      : "/kitchen-buecher"
+    : activeRoute === "/ai-studio"
+      ? "/kitchen-buecher"
+      : "/ai-studio";
+  const headerCtaLabel = GUMROAD_LIVE
+    ? "Shop (ab 9 €)"
+    : activeRoute === "/ai-studio"
+      ? "Kitchen-Bücher"
+      : "AI-Studio";
 
   return (
     <>
