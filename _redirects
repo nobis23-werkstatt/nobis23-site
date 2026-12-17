@@ -9,6 +9,10 @@
 # Alte Netlify-Adresse dauerhaft auf die eigene Domain umleiten
 https://nobis23-werkstatt.netlify.app/*  https://nobis23.com/:splat  301!
 
+# Studio-Subdomain auf die Trinity-Landing weiterleiten
+https://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
+http://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
+
 # Bestehende Regeln (aus dem Live-Stand gemessen)
 /privacy          /datenschutz   301
 /privacy-policy   /datenschutz   301
