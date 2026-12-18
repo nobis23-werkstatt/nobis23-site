@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { LabLink } from "../components/LabLink";
 import {
   CheckSquare,
@@ -99,6 +99,10 @@ export const AboTilgerPage: React.FC = () => {
     ABO_PRESETS.filter((p) => p.defaultSelected).map((p) => p.id)
   );
   const [customExtraLeakMonthly, setCustomExtraLeakMonthly] = useState<number>(0);
+  const annualRef = useRef<HTMLDivElement | null>(null);
+  const cockpitRef = useRef<HTMLElement | null>(null);
+  const [displayAnnual, setDisplayAnnual] = useState<number | null>(null);
+  const prevAnnualRef = useRef<number | null>(null);
 
   const toggleAbo = (id: string) => {
     setSelectedIds((prev) =>
@@ -125,6 +129,53 @@ export const AboTilgerPage: React.FC = () => {
       fiveYearCompound,
     };
   }, [selectedIds, customExtraLeakMonthly]);
+
+  // Smooth Anime.js v5 tween for Abo-Tilger savings counter & subtle pulse
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const target = metrics.annualSavings;
+    if (prevAnnualRef.current === null) {
+      prevAnnualRef.current = target;
+      setDisplayAnnual(target);
+      return;
+    }
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      prevAnnualRef.current = target;
+      setDisplayAnnual(target);
+      return;
+    }
+
+    const state = { val: prevAnnualRef.current };
+    prevAnnualRef.current = target;
+    let cancelled = false;
+
+    import("animejs")
+      .then(({ animate }) => {
+        if (cancelled) return;
+        animate(state, {
+          val: target,
+          duration: 420,
+          ease: "outExpo",
+          onUpdate: () => {
+            if (!cancelled) setDisplayAnnual(Math.round(state.val));
+          },
+        });
+        if (cockpitRef.current) {
+          animate(cockpitRef.current, {
+            scale: [1, 1.015, 1],
+            duration: 280,
+            ease: "outQuad",
+          });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setDisplayAnnual(target);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [metrics.annualSavings]);
 
   const pwaHref = buildMonetizedUrl(FINTECH_PWA_LINKS.aboTilgerPwaUrl, {
     campaign: "abo_tilger_route",
@@ -282,7 +333,7 @@ export const AboTilgerPage: React.FC = () => {
             </div>
 
             {/* Live Ergebnis-Board + PWA CTA */}
-            <aside className="w-card featured" aria-live="polite">
+            <aside ref={cockpitRef} className="w-card featured" aria-live="polite">
               <span className="badge-chip acid">
                 <Sparkles size={12} /> Beispielrechnung
               </span>
@@ -292,6 +343,7 @@ export const AboTilgerPage: React.FC = () => {
                   So viel könnte im Jahr übrig bleiben:
                 </div>
                 <div
+                  ref={annualRef}
                   className="font-display"
                   style={{
                     fontSize: "clamp(2.8rem, 5vw, 4rem)",
@@ -300,7 +352,7 @@ export const AboTilgerPage: React.FC = () => {
                     marginTop: 6,
                   }}
                 >
-                  {formatEur(metrics.annualSavings)} / JAHR
+                  {formatEur(displayAnnual ?? metrics.annualSavings)} / JAHR
                 </div>
                 <div className="font-mono" style={{ fontSize: "0.82rem", color: "var(--text)", marginTop: 6 }}>
                   = <strong>{formatEur(metrics.monthlySavings)}</strong> im Monat, sobald die Verträge umgestellt sind

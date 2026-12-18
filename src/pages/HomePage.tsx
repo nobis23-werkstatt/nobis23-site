@@ -11,7 +11,10 @@ import {
   Compass,
   ShoppingBag,
 } from "lucide-react";
+import { motion } from "motion/react";
 import { WerkstattLayout, type SectorNavId } from "../components/WerkstattLayout";
+import { LottiePulseBadge } from "../components/LottiePulseBadge";
+import { LumeDepthStage } from "../components/LumeDepthStage";
 import { GitHubReposSection } from "../components/GitHubReposSection";
 import { SoundAbletonLab } from "../components/SoundAbletonLab";
 import { VisualLabGallery } from "../components/VisualLabGallery";
@@ -107,8 +110,13 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="hub-viewport" aria-labelledby="hub-main-heading">
         <div className="w-wrap">
           <div className="hub-header">
-            <div>
-              <div className="kicker-line">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="kicker-line" style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                <LottiePulseBadge size={18} />
                 <span>00 // NOBIS23 Werkstatt · Paul Feichtinger · Tirol</span>
               </div>
               <h1 id="hub-main-heading" className="hub-title">
@@ -151,9 +159,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </>
                 )}
               </div>
-            </div>
+            </motion.div>
 
-            {/* Rechts: Teenage-Engineering-inspiriertes Sektor-Verzeichnis (klickbar) */}
+            {/* Rechts: Teenage-Engineering-inspiriertes Sektor-Verzeichnis (klickbar, Lume 3D Depth) */}
+            <LumeDepthStage>
             <div className="studio-index-card" role="navigation" aria-label="Sektoren-Direktwahl">
               <div className="studio-index-head">
                 <span>Werkstatt-Index</span>
@@ -196,6 +205,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span className="studio-index-meta">15 PDFs · 4 Bundles</span>
               </button>
             </div>
+            </LumeDepthStage>
           </div>
 
           {/* DIREKT ERHÄLTLICH · ABOVE-THE-FOLD SHOP-HIGHLIGHTS (1-KLICK ZUM CHECKOUT) */}
