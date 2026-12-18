@@ -6,6 +6,8 @@
 > - **Beim Einschalten der Kauf-Knöpfe (2.1) zusätzlich:** im Preis-Hinweis (`#preis-hinweis`, `index.html` und `kitchen-buecher.html`) den Satz „Die Preise sind vorläufig, bis der Verkauf startet.“ streichen und die FAQ „Wie bekomme ich das Buch?“ in `kitchen-buecher.html` anpassen. Vorher WKO-Frage 13 (Preise ohne Umsatzsteuer) klären.
 > - **Datierte Aussagen:** `datenschutz.html` nennt „Stand: 8. Dezember 2026“ für die DPF-Listung von Netlify, Cloudflare und GitHub. Einmal im Jahr auf dataprivacyframework.gov/list nachsehen.
 > - **Offene Rechtsfragen:** Fundament-Mappe, `fragen-wko.md`, Fragen 13–18.
+>
+> **Nachtrag 18.12.2026 (Paul):** Der Verkauf ist freigegeben — die früheren Einschränkungen zu Kauf-Knöpfen und Gumroad gelten nicht mehr. Neu im Repo: NOBIS23 DSP Suite (GRAVITY/VORTEX/FRACTURE 99 €, MONOLITH 149 €, Complete Suite 249 €, Duos 199/149 €) auf `/plugins` + Gumroad (`f6169ab`). `llms.txt`, `llms-full.txt` und `manifest.webmanifest` wurden am 18.12. ergänzt und mit Deploy `6b24daa6f163a9f5ab3c074c` live gegangen; `/plugins` liefert seither die neue Seite (Title „NOBIS23 DSP Suite & SHIFT23 – 6 VST3-Plugins“). Dieser Bericht bleibt der 08.12-Lauf; aktueller Stand = git log + Netlify-Deploy-Log.
 
 **Stand:** Alle Fixes und der Meta-Chart-Entwurf liegen **uncommittet** im Branch `golive/schaufenster-2026-12` (von `main` @ `2725411`). Nichts committet, gepusht oder deployt.
 

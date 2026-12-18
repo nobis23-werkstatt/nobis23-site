@@ -1,7 +1,7 @@
 {
   "name": "NOBIS23 Werkstatt",
   "short_name": "NOBIS23",
-  "description": "AI-Portals (471 Welten), AI-Studio & Open-Source-Repos, 15 Kitchen-Bücher & 4 Spar-Bundles auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), Google-Play-Apps und 170-BPM-Tekno.",
+  "description": "AI-Portals (471 Welten), AI-Studio & Open-Source-Repos, 15 Kitchen-Bücher & 4 Spar-Bundles auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), Google-Play-Apps, NOBIS23 DSP Suite (4 VST3-Plugins) und 170-BPM-Tekno.",
   "lang": "de",
   "start_url": "/",
   "scope": "/",
@@ -39,10 +39,15 @@
       "url": "/ai-studio"
     },
     {
-      "name": "15 Kitchen-Bücher & Bundles",
-      "short_name": "Bücher",
-      "url": "/kitchen-buecher"
-    },
+          "name": "NOBIS23 DSP Suite",
+          "short_name": "DSP Suite",
+          "url": "/plugins"
+        },
+        {
+          "name": "15 Kitchen-Bücher & Bundles",
+          "short_name": "Bücher",
+          "url": "/kitchen-buecher"
+        },
     {
       "name": "Abo-Tilger Rechner",
       "short_name": "Abo-Tilger",

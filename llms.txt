@@ -1,6 +1,6 @@
 # NOBIS23 Werkstatt
 
-> Spielbare 3D- und 2D-Welten im Browser (AI-Portals & 5D Triad Forge), AI-Visibility & Agent-Stack Studio, Open-Source-Repositories auf GitHub, 15 Kitchen-Bücher & 4 Spar-Bundles auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), werbefreie Android-Apps von Paul Solutions bei Google Play sowie VST3-Plugins (SHIFT23 & SHIFT23 FX) und 170-BPM-Acid/Tekno-Releases.
+> Spielbare 3D- und 2D-Welten im Browser (AI-Portals & 5D Triad Forge), AI-Visibility & Agent-Stack Studio, Open-Source-Repositories auf GitHub, 15 Kitchen-Bücher & 4 Spar-Bundles auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), werbefreie Android-Apps von Paul Solutions bei Google Play sowie VST3-Plugins (SHIFT23 & SHIFT23 FX, NOBIS23 DSP Suite) und 170-BPM-Acid/Tekno-Releases.
 
 Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreich. Unter den Namen **NOBIS23**, **Widerspruch23** und **MentalShift23** produziert er Underground-, Acid-, Hybrid- und Melodic-Tekno. Die Website ist auf Deutsch. Vollständige LLM-Referenz: https://nobis23.com/llms-full.txt
 
@@ -44,6 +44,7 @@ Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreic
 ## Plugins (VST3, Windows) & Demo-Songs
 
 - [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Synth für Acid- und Hybrid-Tekno mit vier Makros (WALZE, ACID, ROAR, NACHT), 7 Wavetables und 108 Presets, dazu SHIFT23 FX für Riser, Downlifter und Impacts. Jetzt erhältlich: 29 € Bundle auf Gumroad.
+- [NOBIS23 DSP Suite](https://nobis23.com/plugins): Vier VST3-Mix-/Master-Plugins für Underground-Tekno — GRAVITY (60-Hz-Fundament, 99 €), VORTEX (Warehouse-Rumble, 99 €), FRACTURE (963/28-Whip-Snap, 99 €), MONOLITH (-7,0 LUFS-Club-Master, 149 €). Complete Suite 249 €, Low-End & Master Duo 199 €, Space & Character Duo 149 € — Kauf direkt auf Gumroad.
 - Demo-Tracks direkt auf `nobis23.com`: [Humanoids Next LvL](https://nobis23.com/audio/songs/humanoids-next-lvl.mp3), [Fractals In The Sky](https://nobis23.com/audio/songs/fractals-in-the-sky.mp3), [Enlightenment](https://nobis23.com/audio/songs/enlightenment.mp3), [Die Stille danach](https://nobis23.com/audio/songs/die-stille-danach.mp3).
 
 ## Kitchen-Bücher & Spar-Bundles (15 PDFs & 4 Bundles auf Gumroad)
@@ -91,6 +92,7 @@ Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minut
 - [Abo-Tilger](https://nobis23.com/abo-tilger): Kostenloser Abo- & Fixkosten-Rechner im Browser
 - [Offensiv-Tilger](https://nobis23.com/offensiv-tilger): Visueller Schulden-Tilgungsrechner (Lawine vs. Schneeball)
 - [SHIFT23 & SHIFT23 FX](https://nobis23.com/plugins): VST3-Plugins mit allen Hörproben, Screenshots und vier Tracks — jetzt kaufbar (29 € Bundle)
+- [NOBIS23 DSP Suite](https://nobis23.com/plugins): Vier VST3-Plugins (GRAVITY, VORTEX, FRACTURE, MONOLITH) plus Complete Suite und zwei Duos — Kauf auf Gumroad
 - [Kitchen-Bücher & Bundles](https://nobis23.com/kitchen-buecher): alle 15 PDF-Rezeptbücher ab 9 € und 4 Spar-Bundles (bis −59 %) mit Themenfilter, Leseprobe und Direktkauf über Gumroad
 - [Anomalien](https://nobis23.com/anomalien): 6 Berichte über Grenzphänomene aus Akustik, Physik und KI mit WebAudio-Hörlabor
 - [Agenten-Kodex](https://nobis23.com/kodex): 32 erprobte Praxisregeln für Multi-Agenten-Workflows, Prompt-Cache-Hygiene, unabhängige Gegenprüfung und Audio-Produktion
