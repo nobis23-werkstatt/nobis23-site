@@ -281,11 +281,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <article className="shop-mini-card">
                   <div className="shop-mini-top">
                     <span className="badge-chip acid">15 PDFs · −59 %</span>
-                    <span className="shop-mini-price">ab 10 € / 99 €</span>
+                    <span className="shop-mini-price">ab 9 € / 99 €</span>
                   </div>
                   <h2 className="shop-mini-title">Kitchen-Bücher &amp; Vault</h2>
                   <p className="shop-mini-desc">
-                    1 Seite pro Rezept für Mix, Mastering, Ableton &amp; KI. Einstieg ab 10 € oder alle 15 PDFs im Complete Vault (99 €).
+                    1 Seite pro Rezept für Mix, Mastering, Ableton &amp; KI. Einstieg ab 9 € oder alle 15 PDFs im Complete Vault (99 €).
                   </p>
                   <div className="shop-mini-actions">
                     <a

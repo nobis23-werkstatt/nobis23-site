@@ -160,5 +160,6 @@ function draw(){const q=$('q').value.trim().toLowerCase();const rs=K.regeln.filt
 [{id:'alle',name:'Alle'},...K.bereiche].forEach(b=>{const btn=el('button','f',b.name);btn.type='button';btn.setAttribute('aria-pressed',b.id===active);btn.onclick=()=>{active=b.id;document.querySelectorAll('button.f').forEach(x=>x.setAttribute('aria-pressed',x===btn));draw()};$('filters').append(btn,' ')});
 $('q').addEventListener('input',draw);draw();
 </script>
+<script src="/js/utm-passthrough.js" defer></script>
 </body>
 </html>

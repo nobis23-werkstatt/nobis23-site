@@ -47,6 +47,10 @@ Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreic
 - [NOBIS23 DSP Suite](https://nobis23.com/plugins): Vier VST3-Mix-/Master-Plugins für Underground-Tekno — GRAVITY (60-Hz-Fundament, 99 €), VORTEX (Warehouse-Rumble, 99 €), FRACTURE (963/28-Whip-Snap, 99 €), MONOLITH (-7,0 LUFS-Club-Master, 149 €). Complete Suite 249 €, Low-End & Master Duo 199 €, Space & Character Duo 149 € — Kauf direkt auf Gumroad.
 - Demo-Tracks direkt auf `nobis23.com`: [Humanoids Next LvL](https://nobis23.com/audio/songs/humanoids-next-lvl.mp3), [Fractals In The Sky](https://nobis23.com/audio/songs/fractals-in-the-sky.mp3), [Enlightenment](https://nobis23.com/audio/songs/enlightenment.mp3), [Die Stille danach](https://nobis23.com/audio/songs/die-stille-danach.mp3).
 
+## Singularity Trinity Studio (Browser-Trackstudio, ab 9 €)
+
+- [Singularity Trinity Studio](https://nobis23.com/trinity-studio): Track im Browser bauen (BPM, Tonart, Skala, Preset), 6-Track-Ableton-MIDI-ZIP, Suno-Prompt, 16:9-Live-Visualizer und Ideen-Arena. Gratis startbar; Studio-Lifetime 9 €, Profi-Lifetime 15 € — einmalige Zahlung, kein Abo. Kauf: https://nobis23.gumroad.com/l/trinity-studio und https://nobis23.gumroad.com/l/trinity-profi
+
 ## Kitchen-Bücher & Spar-Bundles (15 PDFs & 4 Bundles auf Gumroad)
 
 Rezepte statt Theorie: jedes Kapitel eine Seite, jedes Rezept in 10 bis 30 Minuten umgesetzt. Kein Abo. Übersicht & Leseprobe unter https://nobis23.com/kitchen-buecher, Direktkauf über Gumroad (Preise exkl. USt., Gumroad als Merchant of Record):

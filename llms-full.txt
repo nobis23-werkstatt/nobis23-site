@@ -125,6 +125,7 @@ Direktshop: https://nobis23.gumroad.com · Updates abonnieren: https://nobis23.g
   - *MentalShift23 – Frei wie das Morgenlicht* (Spotify: https://open.spotify.com/album/29pcqq0WX0p4ekHx7AtFwo · 5-Track EP)
 - **VST3-Plugins (`https://nobis23.com/plugins`):** `SHIFT23` (Wavetable/Acid-Synth mit 4 Makros WALZE, ACID, ROAR, NACHT, 7 Wavetables, 108 Presets) & `SHIFT23 FX` (Riser, Downlifter, Impacts). Zusätzlich das NOBIS23 DSP Suite: `GRAVITY` (60-Hz-Fundament, 99 €), `VORTEX` (Warehouse-Rumble, 99 €), `FRACTURE` (963/28-Whip-Snap, 99 €), `MONOLITH` (-7,0 LUFS-Club-Master, 149 €); Complete Suite 249 €, Low-End & Master Duo 199 €, Space & Character Duo 149 € — Kauf über Gumroad, Links auf der Seite.
 - **Anomalien-Archiv (`https://nobis23.com/anomalien` & RSS `https://nobis23.com/anomalien.xml`):** 6 Dossiers aus Akustik, Physik und KI mit interaktivem WebAudio-Hörlabor.
+- **Singularity Trinity Studio (`https://nobis23.com/trinity-studio`):** Browser-Trackstudio für 170-BPM-Drops — Preset, BPM, Tonart & Skala wählen, 6-Track-Ableton-MIDI-ZIP, Suno-Prompt, 16:9-Live-Visualizer und Ideen-Arena. Gratis testbar; Studio-Lifetime 9 € (`https://nobis23.gumroad.com/l/trinity-studio`), Profi-Lifetime 15 € (`https://nobis23.gumroad.com/l/trinity-profi`), Einmalzahlung, kein Abo, Lizenzschlüssel via Gumroad.
 
 ---
 

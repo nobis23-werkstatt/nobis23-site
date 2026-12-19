@@ -83,6 +83,11 @@
   <h2>Kauf und E-Mail-Updates über Gumroad</h2>
   <p>Alle Buch- und Bundle-Cover im Bereich „Kitchen-Bücher“ werden direkt von dieser Website geladen; beim bloßen Ansehen entsteht keine Verbindung zu Gumroad. Erst wenn du einem Kauf-Link zu einem Buch oder Bundle oder dem externen Abo-Link (<code>nobis23.gumroad.com/subscribe</code>) für E-Mail-Updates folgst, wechselst du zum externen Anbieter Gumroad, Inc. (USA). Kauf, Bezahlung sowie Versand und Abmeldung der E-Mail-Updates laufen dort; es gelten die Bedingungen und die Datenschutzerklärung von Gumroad.</p>
 
+    <!-- TODO(legal): Diese Verarbeitungen fehlen in der Erklärung und sind vor einem Werbe-Start zu prüfen:
+       - /api/license/verify (Singularity Trinity Studio): Der eingegebene Gumroad-Lizenzschlüssel geht an die Netlify-Funktion auf nobis23.com und wird von dort an api.gumroad.com übermittelt.
+       - /api/arena/* und /api/generate: Das Trinity-Studio legt Arena-Runden in einem Ledger auf dem Netlify-Server ab (temporäres Verzeichnis) — Zweck, Umfang und Löschung beschreiben.
+       - Externe AVIF-/WebP-Bilder über /.netlify/images (Netlify Image CDN) werden bisher nicht genannt. -->
+
   <h2>Spotify-Player (Zwei-Klick-Lösung)</h2>
   <p>Im Musik-Bereich der Startseite kannst du optional einen eingebetteten Player von Spotify AB (Regeringsgatan 19, 111 53 Stockholm, Schweden) nachladen. Beim normalen Laden und Scrollen dieser Seite wird noch keine Verbindung zu Spotify aufgebaut. Erst wenn du aktiv auf „Spotify-Player hier laden“ klickst, lädt dein Browser den Player von <code>open.spotify.com</code>; dabei werden deine IP-Adresse und technische Browser-Angaben an Spotify übertragen, und Spotify kann im Rahmen des Players Cookies oder lokalen Speicher nutzen. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 165 Abs. 3 TKG 2021). Wenn du die Seite neu lädst, ist der Player wieder deaktiviert.</p>
 
@@ -146,5 +151,6 @@ if (navToggle && navMenu) {
   });
 }
 </script>
+<script src="/js/utm-passthrough.js" defer></script>
 </body>
 </html>
