@@ -28,6 +28,7 @@ http://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
 /en/books                    /en/kitchen-buecher  301
 /en/kitchen-books            /en/kitchen-buecher  301
 /en/kitchen                  /en/kitchen-buecher  301
+/en/kitchen-buecher/*        /en/kitchen-buecher  301
 /en/shop                     /en/kitchen-buecher  301
 /en/vault                    /en/kitchen-buecher  301
 /en/bundles                  /en/kitchen-buecher  301
@@ -59,7 +60,12 @@ http://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
 /shift23-fx       /plugins          301
 /vst3             /plugins          301
 /buecher          /kitchen-buecher  301
+/dokumente        /kitchen-buecher  301
 /kitchen          /kitchen-buecher  301
+/kitchen-buecher.html  /kitchen-buecher  301
+/kodex.html       /kodex            301
+/plugins.html     /plugins          301
+/anomalien.html   /anomalien        301
 /shop             /kitchen-buecher  301
 /vault            /kitchen-buecher  301
 /bundles          /kitchen-buecher  301

@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/ssr/prerender-entry.tsx --outDir dist-ssr",
-    "build": "npm run typecheck && npm run build:client && npm run build:ssr && node scripts/finalize-build.mjs",
+    "build": "npm run typecheck && node scripts/generate-book-pages.mjs && npm run build:client && npm run build:ssr && node scripts/finalize-build.mjs",
     "preview": "vite preview --port 4173"
   },
   "dependencies": {

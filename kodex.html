@@ -1,177 +1,400 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="/js/lang-router.js"></script>
 <title>Agenten-Kodex — Praxisregeln für KI-Agenten &amp; Studio-Workflows | NOBIS23</title>
-<meta name="description" content="Der NOBIS23 Agenten-Kodex: Erprobte Arbeits-, Musik-, Prüf- und Sicherheitsregeln aus der täglichen Praxis mit mehreren KI-Agenten (Claude, Antigravity, Grok).">
-<meta name="robots" content="index, follow">
+<meta name="description" content="Der NOBIS23 Agenten-Kodex: 32 erprobte Arbeits-, Musik-, Prüf- und Sicherheitsregeln aus der täglichen Praxis mit mehreren KI-Agenten.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://nobis23.com/kodex">
 <link rel="alternate" hreflang="de" href="https://nobis23.com/kodex">
 <link rel="alternate" hreflang="en" href="https://nobis23.com/en/kodex">
 <link rel="alternate" hreflang="x-default" href="https://nobis23.com/en/kodex">
+<link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/SpaceMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#050608">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<meta name="theme-color" content="#0d0f0a">
-<meta property="og:type" content="website">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="NOBIS23 Werkstatt">
 <meta property="og:locale" content="de_AT">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://nobis23.com/kodex">
 <meta property="og:title" content="Agenten-Kodex — Praxisregeln für KI-Agenten | NOBIS23">
-<meta property="og:description" content="Erprobte Regeln für Prompt-Cache-Hygiene, unabhängige Gegenprüfung, Audio-Produktion und Fokus im Solo-Studio.">
-<style>
-:root{--bg:#0d0f0a;--card:#161a11;--ink:#edf1e4;--mut:#9aa38c;--line:#2a3020;--acc:#b6ff00;--acc-bg:#1f2b08;--warn:#ffc266;--warn-bg:#33260d;--old:#a3a8b3;--old-bg:#22252b;--cyan:#38bdf8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
-.topbar{border-bottom:1px solid var(--line);background:#090b07}
-.topbar-in{max-width:1040px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
-.topbar a{color:var(--acc);text-decoration:none;font-weight:600}
-.topbar a:hover{text-decoration:underline}
-.topbar .nav-links{display:flex;gap:14px;flex-wrap:wrap}
-.topbar .nav-links a{color:var(--mut);font-weight:500}
-.topbar .nav-links a:hover{color:var(--ink)}
-.lang-switch{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--card);gap:2px}
-.lang-switch a{padding:3px 9px;border-radius:999px;font:700 12px ui-monospace,Consolas,monospace;color:var(--mut);text-decoration:none}
-.lang-switch a.active{background:var(--acc);color:#090b07}
-.lang-switch a:hover:not(.active){color:var(--ink);text-decoration:none}
-main{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
-h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
-h2{font-size:20px;margin:40px 0 12px}
-.sub{color:var(--mut);margin:0 0 20px;max-width:72ch}
-.stats{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mut);font-size:14px;margin-bottom:24px}
-.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
-.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.top article{border-left:4px solid var(--acc)}
-.bar{position:sticky;top:0;background:var(--bg);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:1;border-bottom:1px solid var(--line)}
-input[type=search]{flex:1 1 220px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
-button.f{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
-button.f[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc);color:var(--acc);font-weight:600}
-button.f:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.list{display:grid;gap:10px;margin-top:14px}
-article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-article p{margin:0}
-.regel{font-weight:600}
-.warum{color:var(--mut);font-size:14.5px;margin-top:6px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mut);margin-top:10px}
-.id{font:600 12px ui-monospace,Consolas,monospace;color:var(--acc)}
-.tag{padding:1px 8px;border-radius:999px;font-size:12px}
-.deutung{background:var(--warn-bg);color:var(--warn)}
-.archiviert{background:var(--old-bg);color:var(--old)}
-.cta-box{margin-top:42px;padding:20px;border:1px solid var(--acc);border-radius:12px;background:var(--acc-bg);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.cta-box a{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--acc);color:#090b07;font-weight:700;text-decoration:none}
-.none{color:var(--mut);padding:20px 0}
-footer{max-width:1040px;margin:0 auto;padding:20px 16px 40px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:var(--mut)}
-</style>
+<meta property="og:description" content="32 erprobte Regeln für Prompt-Cache-Hygiene, unabhängige Gegenprüfung, Audio-Produktion und Fokus im Solo-Studio.">
+<meta property="og:image" content="https://nobis23.com/og-image.png">
+<meta property="og:image:alt" content="NOBIS23 Werkstatt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@nob_is23">
+<meta name="twitter:title" content="Agenten-Kodex — Praxisregeln für KI-Agenten | NOBIS23">
+<meta name="twitter:description" content="32 erprobte Regeln für Prompt-Cache-Hygiene, unabhängige Gegenprüfung, Audio-Produktion und Fokus im Solo-Studio.">
+<meta name="twitter:image" content="https://nobis23.com/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nobis23.com/kodex#webpage",
+      "url": "https://nobis23.com/kodex",
+      "name": "Agenten-Kodex — Praxisregeln für KI-Agenten & Studio-Workflows | NOBIS23",
+      "description": "32 erprobte Praxisregeln für Multi-Agenten-Workflows, Prompt-Cache-Hygiene, unabhängige Gegenprüfung und Audio-Produktion.",
+      "inLanguage": "de",
+      "dateModified": "2026-12-14",
+      "isPartOf": {
+        "@id": "https://nobis23.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://nobis23.com/kodex#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://nobis23.com/kodex#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NOBIS23 Werkstatt",
+          "item": "https://nobis23.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Agenten-Kodex",
+          "item": "https://nobis23.com/kodex"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "NOBIS23 Agenten-Kodex",
+      "numberOfItems": 32,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "A1: Messung ersetzt kein Hören. Klangliche Entscheidungen als Hörprobe vorlegen, nie nur per Messwert festlegen."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "A2: Manuelle Änderungen des Menschen nie stillschweigend zurücksetzen (Set, Presets, Regler, Texte)."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "A3: Direktes Feedback hat Vorrang vor eigenen Agenten-Ideen. Notizen ergänzen, nicht blind überschreiben."
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "A4: Eigene Deutung immer als Deutung kennzeichnen — nie als gesicherte Tatsache ausgeben."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "A5: Bei mehrdeutigen Aufträgen zuerst lokal in Dateien klären; bei umkehrbaren Schritten mit genannter Annahme weitermachen."
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "A6: Kompakt, strukturiert oder visuell antworten — keine Textwüsten."
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "A7: Ehrlich und direkt bleiben, auch bei Hype-Claims oder unrentablen Ideen. Ton warm und auf Augenhöhe."
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "A8: Tokens sparen: Wissen zuerst aus lokalen Dateien lesen statt riesige Zustände komplett zu scannen. Subagenten nur gezielt nutzen."
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "M1: Tekno-Bass: genau EIN Ton pro Schlag, ein Sechzehntel nach der Kick (x.25), ca. 0,62 Viertel lang, unter der Kick ~7 dB weggedrückt."
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "M2: Minimalistisch bauen: 2–5 tragende Spuren, 3+1-Regel hörbar, ruhige Linien, lieber wegnehmen statt stapeln."
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "M3: 100 % eigene Synthese ohne Fremd-Samples für eigene Releases."
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "M6: Ein Vocal endet, bevor der Riser beginnt (Ausnahme: leiser werdendes Echo unter dem Riser)."
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "M7: Das Phrasenende kommt heim (Grundton/Quinte). Spannungston nie unaufgelöst als Schlussnote stehen lassen."
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "M12: Schnelle Skizzen und Messungen zuerst offline rendern, Feinschliff und Hörurteil in der DAW."
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "P1: Vor „fertig“ einen frischen Prüfer ohne Vorwissen drüberlassen (Fresh-Eyes-Check)."
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "P2: Erfolgssignal vor dem Start festlegen und markieren, welches Signal lokal prüfbar ist."
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "P3: Jede kritische Messzahl gegen eine zweite unabhängige Quelle prüfen."
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "P4: Das Echtsystem nicht ändern, während eine automatische Suche/Analyse darauf läuft."
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "P5: Was nicht geprüft wurde, ausdrücklich als „Ungeprüft:“ melden."
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "P6: Bei Selbstverbesserungen pro Lauf höchstens eine belegte Änderung, vorher Snapshot, Rückweg testen."
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "P7: Sicherheits-Gates nie per --no-verify oder --dangerously-skip-permissions umgehen."
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "T2: Arbeiten mehrere Sessions im selben Repository: nur eine pusht. Die anderen stagen gezielt ihre eigenen Dateien."
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "T4: Bei Widerspruch: datierter Eintrag schlägt undatierten, die aktuelle Aussage des Menschen schlägt jedes Memory."
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "T5: CLAUDE.md, GEMINI.md, AGENTS.md und aktive SKILL.md während einer laufenden Session nicht ändern. Nie Datum/Uhrzeit/UUID hinein."
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "name": "T7: Skill-Sets schlank halten — pro System nur die wirklich aktiven Skills laden."
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "name": "G1: Keine Schlüssel, Passwörter, Tokens, Konto- oder Kartennummern in Vault, Memory, Git oder Kodex. Roh-Exporte nie ungefiltert in ein LLM laden."
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "name": "G2: Öffentliche Social-Posts und Produktiv-Pushes brauchen immer eine bewusste Freigabe (Human-in-the-Loop)."
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "name": "G4: Keine ungeprüften Krypto-/Trading-Automatismen mit echtem Geld."
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "name": "F1: Höchstens drei Spuren gleichzeitig: Fundament, ein Hauptwerk, ein Abenteuer. Immer den kleinsten nächsten Fertigstellungsschritt nennen."
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "name": "F2: Neue Idee: drei Zeilen in den Ideenteich, zwei Nächte ruhen lassen. Start erst, wenn ein anderes Projekt abgeschlossen oder archiviert ist."
+        },
+        {
+          "@type": "ListItem",
+          "position": 31,
+          "name": "W4: In YAML-Frontmatter (SKILL.md) die description in Anführungszeichen setzen, sobald „: “ darin vorkommt."
+        },
+        {
+          "@type": "ListItem",
+          "position": 32,
+          "name": "W5: In Automations-Skripten konkrete Pfade und plattformkompatible Befehle nutzen (PowerShell ≠ Bash)."
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-in">
-    <a href="/">← Zurück zur NOBIS23 Werkstatt</a>
-    <nav class="nav-links" aria-label="Werkstatt-Seiten">
-      <a href="/ai-studio">AI-Studio</a>
-      <a href="/plugins">VST3-Plugins</a>
-      <a href="/kitchen-buecher">Kitchen-Bücher</a>
-      <a href="/anomalien">Anomalien</a>
-    </nav>
-    <div class="lang-switch" role="group" aria-label="Sprache wechseln">
-      <a href="/en/kodex" lang="en" hreflang="en" data-set-lang="en">EN</a>
-      <a class="active" href="/kodex" lang="de" hreflang="de" data-set-lang="de" aria-current="page">DE</a>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<nav class="w-nav w-nav-4sec" aria-label="Hauptnavigation">
+  <div class="w-wrap w-nav-bar">
+    <div class="w-nav-left">
+      <a class="w-brand" href="/" aria-label="NOBIS23 Werkstatt Startseite">
+        <span class="w-brand-mark" aria-hidden="true"></span>
+        <span>NOBIS23</span>
+        <span class="w-brand-sub">WERKSTATT</span>
+      </a>
+    </div>
+    <ul id="nav-menu" class="w-nav-dock">
+      <li><a class="w-nav-link" href="/#code">01 AI &amp; Code</a></li>
+      <li><a class="w-nav-link" href="/ai-studio">AI-Studio</a></li>
+      <li><a class="w-nav-link" href="/abo-tilger">02 Tools &amp; Apps</a></li>
+      <li><a class="w-nav-link" href="/#sound-lab">03 Sound &amp; VST3</a></li>
+      <li><a class="w-nav-link" href="/kitchen-buecher">04 Bücher &amp; Bundles</a></li>
+      <li class="w-nav-mobile-cta"><a class="w-nav-cta" href="/kitchen-buecher">15 Kitchen-Bücher &amp; Bundles →</a></li>
+    </ul>
+    <div class="w-nav-right">
+      <div class="w-lang-switch" role="group" aria-label="Sprache wechseln">
+        <a class="w-lang-opt" href="/en/kodex" lang="en" hreflang="en" data-set-lang="en">EN</a>
+        <a class="w-lang-opt active" href="/kodex" lang="de" hreflang="de" data-set-lang="de" aria-current="page">DE</a>
+      </div>
+      <a class="w-nav-cta w-nav-desktop-cta" href="/ai-studio"><span>AI-Studio</span><span aria-hidden="true">→</span></a>
+      <button aria-controls="nav-menu" aria-expanded="false" class="w-mobile-btn" id="nav-toggle" type="button">Menü ☰</button>
     </div>
   </div>
-</header>
-<main>
-  <h1 id="t">Agenten-Kodex</h1>
-  <p class="sub" id="s"></p>
-  <div class="stats" id="stats"></div>
-
-  <h2>Die 7 wichtigsten Regeln</h2>
-  <div class="top" id="top"></div>
-
-  <h2>Alle Praxisregeln durchsuchen</h2>
-  <div class="bar">
-    <input type="search" id="q" placeholder="Suchen, z. B. Bass, Cache, Prüfer, Push, Fokus" aria-label="Regeln durchsuchen">
-    <span id="filters"></span>
-  </div>
-  <div class="list" id="list"></div>
-
-  <section class="cta-box">
-    <div>
-      <strong>Eigene Agenten-Regeln &amp; llms.txt direkt erzeugen?</strong>
-      <p style="margin:4px 0 0;color:var(--mut);font-size:14.5px">Im kostenlosen AI-Visibility &amp; Agent-Stack Studio baust du AGENTS.md, CLAUDE.md, GEMINI.md und Read-Only-Allowlists lokal im Browser.</p>
+</nav>
+<main id="main">
+<section>
+  <div class="wrap">
+    <p class="crumbs"><a href="/">NOBIS23 Werkstatt</a> / Agenten-Kodex</p>
+    <div class="mono kicker">Dokumentation · Stand 14.12.2026</div>
+    <h1>NOBIS23 Agenten-Kodex</h1>
+    <p class="lead">Erprobte Praxisregeln aus der täglichen Zusammenarbeit mit Claude, Antigravity (Gemini) und Grok — keine Theorie, sondern echte Lehren aus Code-, Audio- und Automatisierungs-Sessions.</p>
+    <p class="kodex-stats"><b>32</b> Praxisregeln · <b>32</b> aktiv · <b>7</b> Kategorien</p>
+    <h2 class="mono subhead">Die 7 wichtigsten Regeln</h2>
+    <div class="kodex-top"><article class="kodex-card" data-bereich="arbeit" data-search="messung ersetzt kein hören. klangliche entscheidungen als hörprobe vorlegen, nie nur per messwert festlegen. mehrfach belegt: tracks trafen alle zielwerte (lufs/spektrum) und fielen im echten hörtest trotzdem durch. praxis-log a1"><p class="regel">Messung ersetzt kein Hören. Klangliche Entscheidungen als Hörprobe vorlegen, nie nur per Messwert festlegen.</p><p class="warum">Mehrfach belegt: Tracks trafen alle Zielwerte (LUFS/Spektrum) und fielen im echten Hörtest trotzdem durch.</p><div class="meta"><span class="id">A1</span><span>Arbeitsweise</span><span>Praxis-Log, 19.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="arbeit" data-search="manuelle änderungen des menschen nie stillschweigend zurücksetzen (set, presets, regler, texte). was bewusst von hand eingestellt wurde, hat vorrang vor jeder automatik. praxis-log a2"><p class="regel">Manuelle Änderungen des Menschen nie stillschweigend zurücksetzen (Set, Presets, Regler, Texte).</p><p class="warum">Was bewusst von Hand eingestellt wurde, hat Vorrang vor jeder Automatik.</p><div class="meta"><span class="id">A2</span><span>Arbeitsweise</span><span>Praxis-Log, 13.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="musik" data-search="tekno-bass: genau ein ton pro schlag, ein sechzehntel nach der kick (x.25), ca. 0,62 viertel lang, unter der kick ~7 db weggedrückt. schafft saubere trennung zwischen kick-punch und rollender bass-walze. studio-praxis m1"><p class="regel">Tekno-Bass: genau EIN Ton pro Schlag, ein Sechzehntel nach der Kick (x.25), ca. 0,62 Viertel lang, unter der Kick ~7 dB weggedrückt.</p><p class="warum">Schafft saubere Trennung zwischen Kick-Punch und rollender Bass-Walze.</p><div class="meta"><span class="id">M1</span><span>Musik &amp; Audio</span><span>Studio-Praxis, 19.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="musik" data-search="minimalistisch bauen: 2–5 tragende spuren, 3+1-regel hörbar, ruhige linien, lieber wegnehmen statt stapeln. zu viele parallele elemente erzeugen matsch statt hypnose und druck. studio-praxis m2"><p class="regel">Minimalistisch bauen: 2–5 tragende Spuren, 3+1-Regel hörbar, ruhige Linien, lieber wegnehmen statt stapeln.</p><p class="warum">Zu viele parallele Elemente erzeugen Matsch statt Hypnose und Druck.</p><div class="meta"><span class="id">M2</span><span>Musik &amp; Audio</span><span>Studio-Praxis, 15.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="pruefen" data-search="vor „fertig“ einen frischen prüfer ohne vorwissen drüberlassen (fresh-eyes-check). selbst bei 48/48 grünen unit-tests deckte ein frischer prüfer 5 echte fehler auf. qa-praxis p1"><p class="regel">Vor „fertig“ einen frischen Prüfer ohne Vorwissen drüberlassen (Fresh-Eyes-Check).</p><p class="warum">Selbst bei 48/48 grünen Unit-Tests deckte ein frischer Prüfer 5 echte Fehler auf.</p><div class="meta"><span class="id">P1</span><span>Bauen &amp; Prüfen</span><span>QA-Praxis, 27.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="geld" data-search="keine schlüssel, passwörter, tokens, konto- oder kartennummern in vault, memory, git oder kodex. roh-exporte nie ungefiltert in ein llm laden. exporte enthalten oft versteckte session- und auth-metadaten. security g1"><p class="regel">Keine Schlüssel, Passwörter, Tokens, Konto- oder Kartennummern in Vault, Memory, Git oder Kodex. Roh-Exporte nie ungefiltert in ein LLM laden.</p><p class="warum">Exporte enthalten oft versteckte Session- und Auth-Metadaten.</p><div class="meta"><span class="id">G1</span><span>Sicherheit &amp; Releases</span><span>Security, 26.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="fokus" data-search="höchstens drei spuren gleichzeitig: fundament, ein hauptwerk, ein abenteuer. immer den kleinsten nächsten fertigstellungsschritt nennen. schützt vor zu vielen offenen baustellen gleichzeitig. fokus-system f1"><p class="regel">Höchstens drei Spuren gleichzeitig: Fundament, ein Hauptwerk, ein Abenteuer. Immer den kleinsten nächsten Fertigstellungsschritt nennen.</p><p class="warum">Schützt vor zu vielen offenen Baustellen gleichzeitig.</p><div class="meta"><span class="id">F1</span><span>Fokus</span><span>Fokus-System, 23.11.2026</span></div></article></div>
+    <h2 class="mono subhead">Alle Praxisregeln durchsuchen</h2>
+    <label class="book-search" for="kodex-q">
+      <span class="visually-hidden">Regeln durchsuchen</span>
+      <input id="kodex-q" type="search" placeholder="Suchen, z. B. Bass, Cache, Prüfer, Push, Fokus">
+    </label>
+    <div class="filters" id="kodex-filters" role="group" aria-label="Regeln nach Bereich filtern">
+      <button type="button" class="fbtn on" data-bereich="alle" aria-pressed="true">Alle</button><button type="button" class="fbtn" data-bereich="arbeit" aria-pressed="false">Arbeitsweise</button><button type="button" class="fbtn" data-bereich="musik" aria-pressed="false">Musik &amp; Audio</button><button type="button" class="fbtn" data-bereich="pruefen" aria-pressed="false">Bauen &amp; Prüfen</button><button type="button" class="fbtn" data-bereich="team" aria-pressed="false">Multi-Agent</button><button type="button" class="fbtn" data-bereich="geld" aria-pressed="false">Sicherheit &amp; Releases</button><button type="button" class="fbtn" data-bereich="fokus" aria-pressed="false">Fokus</button><button type="button" class="fbtn" data-bereich="werkzeug" aria-pressed="false">Werkzeug-Fallen</button>
     </div>
-    <a href="/ai-studio">AI-Studio öffnen →</a>
-  </section>
+    <div class="kodex-list" id="kodex-list">
+      <article class="kodex-card" data-bereich="arbeit" data-search="messung ersetzt kein hören. klangliche entscheidungen als hörprobe vorlegen, nie nur per messwert festlegen. mehrfach belegt: tracks trafen alle zielwerte (lufs/spektrum) und fielen im echten hörtest trotzdem durch. praxis-log a1"><p class="regel">Messung ersetzt kein Hören. Klangliche Entscheidungen als Hörprobe vorlegen, nie nur per Messwert festlegen.</p><p class="warum">Mehrfach belegt: Tracks trafen alle Zielwerte (LUFS/Spektrum) und fielen im echten Hörtest trotzdem durch.</p><div class="meta"><span class="id">A1</span><span>Arbeitsweise</span><span>Praxis-Log, 19.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="arbeit" data-search="manuelle änderungen des menschen nie stillschweigend zurücksetzen (set, presets, regler, texte). was bewusst von hand eingestellt wurde, hat vorrang vor jeder automatik. praxis-log a2"><p class="regel">Manuelle Änderungen des Menschen nie stillschweigend zurücksetzen (Set, Presets, Regler, Texte).</p><p class="warum">Was bewusst von Hand eingestellt wurde, hat Vorrang vor jeder Automatik.</p><div class="meta"><span class="id">A2</span><span>Arbeitsweise</span><span>Praxis-Log, 13.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="arbeit" data-search="direktes feedback hat vorrang vor eigenen agenten-ideen. notizen ergänzen, nicht blind überschreiben. verhindert wissensverlust über mehrere sessions hinweg. praxis-log a3"><p class="regel">Direktes Feedback hat Vorrang vor eigenen Agenten-Ideen. Notizen ergänzen, nicht blind überschreiben.</p><p class="warum">Verhindert Wissensverlust über mehrere Sessions hinweg.</p><div class="meta"><span class="id">A3</span><span>Arbeitsweise</span><span>Praxis-Log, 11.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="arbeit" data-search="eigene deutung immer als deutung kennzeichnen — nie als gesicherte tatsache ausgeben. ohne saubere trennung werden annahmen in folgesessions als harte regeln behandelt. praxis-log a4"><p class="regel">Eigene Deutung immer als Deutung kennzeichnen — nie als gesicherte Tatsache ausgeben.</p><p class="warum">Ohne saubere Trennung werden Annahmen in Folgesessions als harte Regeln behandelt.</p><div class="meta"><span class="id">A4</span><span>Arbeitsweise</span><span>Praxis-Log, 21.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="arbeit" data-search="bei mehrdeutigen aufträgen zuerst lokal in dateien klären; bei umkehrbaren schritten mit genannter annahme weitermachen. spart unnötige rückfrage-schleifen und hält den flow stabil. skill-läufe a5"><p class="regel">Bei mehrdeutigen Aufträgen zuerst lokal in Dateien klären; bei umkehrbaren Schritten mit genannter Annahme weitermachen.</p><p class="warum">Spart unnötige Rückfrage-Schleifen und hält den Flow stabil.</p><div class="meta"><span class="id">A5</span><span>Arbeitsweise</span><span>Skill-Läufe, 25.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="arbeit" data-search="kompakt, strukturiert oder visuell antworten — keine textwüsten. klare tabellen, checklisten und kurze absätze sind schneller prüfbar und fehlerärmer. praxis-log a6"><p class="regel">Kompakt, strukturiert oder visuell antworten — keine Textwüsten.</p><p class="warum">Klare Tabellen, Checklisten und kurze Absätze sind schneller prüfbar und fehlerärmer.</p><div class="meta"><span class="id">A6</span><span>Arbeitsweise</span><span>Praxis-Log, 23.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="arbeit" data-search="ehrlich und direkt bleiben, auch bei hype-claims oder unrentablen ideen. ton warm und auf augenhöhe. realitätscheck schlägt gefälligkeit. praxis-log a7"><p class="regel">Ehrlich und direkt bleiben, auch bei Hype-Claims oder unrentablen Ideen. Ton warm und auf Augenhöhe.</p><p class="warum">Realitätscheck schlägt Gefälligkeit.</p><div class="meta"><span class="id">A7</span><span>Arbeitsweise</span><span>Praxis-Log, 23.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="arbeit" data-search="tokens sparen: wissen zuerst aus lokalen dateien lesen statt riesige zustände komplett zu scannen. subagenten nur gezielt nutzen. ungezielte multi-agenten-scans verbrennen hunderttausende tokens ohne mehrwert. praxis-log a8"><p class="regel">Tokens sparen: Wissen zuerst aus lokalen Dateien lesen statt riesige Zustände komplett zu scannen. Subagenten nur gezielt nutzen.</p><p class="warum">Ungezielte Multi-Agenten-Scans verbrennen hunderttausende Tokens ohne Mehrwert.</p><div class="meta"><span class="id">A8</span><span>Arbeitsweise</span><span>Praxis-Log, 11.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="musik" data-search="tekno-bass: genau ein ton pro schlag, ein sechzehntel nach der kick (x.25), ca. 0,62 viertel lang, unter der kick ~7 db weggedrückt. schafft saubere trennung zwischen kick-punch und rollender bass-walze. studio-praxis m1"><p class="regel">Tekno-Bass: genau EIN Ton pro Schlag, ein Sechzehntel nach der Kick (x.25), ca. 0,62 Viertel lang, unter der Kick ~7 dB weggedrückt.</p><p class="warum">Schafft saubere Trennung zwischen Kick-Punch und rollender Bass-Walze.</p><div class="meta"><span class="id">M1</span><span>Musik &amp; Audio</span><span>Studio-Praxis, 19.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="musik" data-search="minimalistisch bauen: 2–5 tragende spuren, 3+1-regel hörbar, ruhige linien, lieber wegnehmen statt stapeln. zu viele parallele elemente erzeugen matsch statt hypnose und druck. studio-praxis m2"><p class="regel">Minimalistisch bauen: 2–5 tragende Spuren, 3+1-Regel hörbar, ruhige Linien, lieber wegnehmen statt stapeln.</p><p class="warum">Zu viele parallele Elemente erzeugen Matsch statt Hypnose und Druck.</p><div class="meta"><span class="id">M2</span><span>Musik &amp; Audio</span><span>Studio-Praxis, 15.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="musik" data-search="100 % eigene synthese ohne fremd-samples für eigene releases. volle rechte-klarheit bei jedem vertriebs-release (vinyl, spotify, apple music). studio-praxis m3"><p class="regel">100 % eigene Synthese ohne Fremd-Samples für eigene Releases.</p><p class="warum">Volle Rechte-Klarheit bei jedem Vertriebs-Release (Vinyl, Spotify, Apple Music).</p><div class="meta"><span class="id">M3</span><span>Musik &amp; Audio</span><span>Studio-Praxis, 10.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="musik" data-search="ein vocal endet, bevor der riser beginnt (ausnahme: leiser werdendes echo unter dem riser). verhindert frequenz-maskierung im aufbau vor dem drop. studio-praxis m6"><p class="regel">Ein Vocal endet, bevor der Riser beginnt (Ausnahme: leiser werdendes Echo unter dem Riser).</p><p class="warum">Verhindert Frequenz-Maskierung im Aufbau vor dem Drop.</p><div class="meta"><span class="id">M6</span><span>Musik &amp; Audio</span><span>Studio-Praxis, 11.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="musik" data-search="das phrasenende kommt heim (grundton/quinte). spannungston nie unaufgelöst als schlussnote stehen lassen. hält melodische tekno-motive episch statt schief. studio-praxis m7"><p class="regel">Das Phrasenende kommt heim (Grundton/Quinte). Spannungston nie unaufgelöst als Schlussnote stehen lassen.</p><p class="warum">Hält melodische Tekno-Motive episch statt schief.</p><div class="meta"><span class="id">M7</span><span>Musik &amp; Audio</span><span>Studio-Praxis, 11.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="musik" data-search="schnelle skizzen und messungen zuerst offline rendern, feinschliff und hörurteil in der daw. offline-dsp-rendering dauert unter 1 sekunde und beschleunigt iterationen drastisch. studio-praxis m12"><p class="regel">Schnelle Skizzen und Messungen zuerst offline rendern, Feinschliff und Hörurteil in der DAW.</p><p class="warum">Offline-DSP-Rendering dauert unter 1 Sekunde und beschleunigt Iterationen drastisch.</p><div class="meta"><span class="id">M12</span><span>Musik &amp; Audio</span><span>Studio-Praxis, 15.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="pruefen" data-search="vor „fertig“ einen frischen prüfer ohne vorwissen drüberlassen (fresh-eyes-check). selbst bei 48/48 grünen unit-tests deckte ein frischer prüfer 5 echte fehler auf. qa-praxis p1"><p class="regel">Vor „fertig“ einen frischen Prüfer ohne Vorwissen drüberlassen (Fresh-Eyes-Check).</p><p class="warum">Selbst bei 48/48 grünen Unit-Tests deckte ein frischer Prüfer 5 echte Fehler auf.</p><div class="meta"><span class="id">P1</span><span>Bauen &amp; Prüfen</span><span>QA-Praxis, 27.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="pruefen" data-search="erfolgssignal vor dem start festlegen und markieren, welches signal lokal prüfbar ist. ohne messbares lokales signal bleiben verbesserungen unbelegt. skill-läufe p2"><p class="regel">Erfolgssignal vor dem Start festlegen und markieren, welches Signal lokal prüfbar ist.</p><p class="warum">Ohne messbares lokales Signal bleiben Verbesserungen unbelegt.</p><div class="meta"><span class="id">P2</span><span>Bauen &amp; Prüfen</span><span>Skill-Läufe, 24.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="pruefen" data-search="jede kritische messzahl gegen eine zweite unabhängige quelle prüfen. verhindert systematische messfehler in eigenen skripten. skill-läufe p3"><p class="regel">Jede kritische Messzahl gegen eine zweite unabhängige Quelle prüfen.</p><p class="warum">Verhindert systematische Messfehler in eigenen Skripten.</p><div class="meta"><span class="id">P3</span><span>Bauen &amp; Prüfen</span><span>Skill-Läufe, 25.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="pruefen" data-search="das echtsystem nicht ändern, während eine automatische suche/analyse darauf läuft. verhindert schein-funde und inkonsistente zustandsräume. skill-läufe p4"><p class="regel">Das Echtsystem nicht ändern, während eine automatische Suche/Analyse darauf läuft.</p><p class="warum">Verhindert Schein-Funde und inkonsistente Zustandsräume.</p><div class="meta"><span class="id">P4</span><span>Bauen &amp; Prüfen</span><span>Skill-Läufe, 24.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="pruefen" data-search="was nicht geprüft wurde, ausdrücklich als „ungeprüft:“ melden. trennt verifizierte fakten sauber von annahmen und offenen punkten. qa-praxis p5"><p class="regel">Was nicht geprüft wurde, ausdrücklich als „Ungeprüft:“ melden.</p><p class="warum">Trennt verifizierte Fakten sauber von Annahmen und offenen Punkten.</p><div class="meta"><span class="id">P5</span><span>Bauen &amp; Prüfen</span><span>QA-Praxis, 27.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="pruefen" data-search="bei selbstverbesserungen pro lauf höchstens eine belegte änderung, vorher snapshot, rückweg testen. ohne geprüften rollback schaukeln sich fehler unbemerkt hoch. skill-läufe p6"><p class="regel">Bei Selbstverbesserungen pro Lauf höchstens eine belegte Änderung, vorher Snapshot, Rückweg testen.</p><p class="warum">Ohne geprüften Rollback schaukeln sich Fehler unbemerkt hoch.</p><div class="meta"><span class="id">P6</span><span>Bauen &amp; Prüfen</span><span>Skill-Läufe, 24.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="pruefen" data-search="sicherheits-gates nie per --no-verify oder --dangerously-skip-permissions umgehen. harte invarianten gelten für alle agenten gleichermaßen. multi-agent p7"><p class="regel">Sicherheits-Gates nie per --no-verify oder --dangerously-skip-permissions umgehen.</p><p class="warum">Harte Invarianten gelten für alle Agenten gleichermaßen.</p><div class="meta"><span class="id">P7</span><span>Bauen &amp; Prüfen</span><span>Multi-Agent, 26.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="team" data-search="arbeiten mehrere sessions im selben repository: nur eine pusht. die anderen stagen gezielt ihre eigenen dateien. vermeidet merge-konflikte und versehentliches überschreiben. multi-agent t2"><p class="regel">Arbeiten mehrere Sessions im selben Repository: nur eine pusht. Die anderen stagen gezielt ihre eigenen Dateien.</p><p class="warum">Vermeidet Merge-Konflikte und versehentliches Überschreiben.</p><div class="meta"><span class="id">T2</span><span>Multi-Agent</span><span>Multi-Agent, 21.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="team" data-search="bei widerspruch: datierter eintrag schlägt undatierten, die aktuelle aussage des menschen schlägt jedes memory. verhindert veraltete geister-regeln im agenten-gedächtnis. multi-agent t4"><p class="regel">Bei Widerspruch: datierter Eintrag schlägt undatierten, die aktuelle Aussage des Menschen schlägt jedes Memory.</p><p class="warum">Verhindert veraltete Geister-Regeln im Agenten-Gedächtnis.</p><div class="meta"><span class="id">T4</span><span>Multi-Agent</span><span>Multi-Agent, 23.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="team" data-search="claude.md, gemini.md, agents.md und aktive skill.md während einer laufenden session nicht ändern. nie datum/uhrzeit/uuid hinein. jede änderung im statischen vorspann bricht den prompt-cache (10× höhere kosten). finops t5"><p class="regel">CLAUDE.md, GEMINI.md, AGENTS.md und aktive SKILL.md während einer laufenden Session nicht ändern. Nie Datum/Uhrzeit/UUID hinein.</p><p class="warum">Jede Änderung im statischen Vorspann bricht den Prompt-Cache (10× höhere Kosten).</p><div class="meta"><span class="id">T5</span><span>Multi-Agent</span><span>FinOps, 26.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="team" data-search="skill-sets schlank halten — pro system nur die wirklich aktiven skills laden. zu viele geladene skills blähen den kontext auf und verwässern die auswahl. multi-agent t7"><p class="regel">Skill-Sets schlank halten — pro System nur die wirklich aktiven Skills laden.</p><p class="warum">Zu viele geladene Skills blähen den Kontext auf und verwässern die Auswahl.</p><div class="meta"><span class="id">T7</span><span>Multi-Agent</span><span>Multi-Agent, 11.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="geld" data-search="keine schlüssel, passwörter, tokens, konto- oder kartennummern in vault, memory, git oder kodex. roh-exporte nie ungefiltert in ein llm laden. exporte enthalten oft versteckte session- und auth-metadaten. security g1"><p class="regel">Keine Schlüssel, Passwörter, Tokens, Konto- oder Kartennummern in Vault, Memory, Git oder Kodex. Roh-Exporte nie ungefiltert in ein LLM laden.</p><p class="warum">Exporte enthalten oft versteckte Session- und Auth-Metadaten.</p><div class="meta"><span class="id">G1</span><span>Sicherheit &amp; Releases</span><span>Security, 26.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="geld" data-search="öffentliche social-posts und produktiv-pushes brauchen immer eine bewusste freigabe (human-in-the-loop). kein agent veröffentlicht ungeprüft nach außen. security g2"><p class="regel">Öffentliche Social-Posts und Produktiv-Pushes brauchen immer eine bewusste Freigabe (Human-in-the-Loop).</p><p class="warum">Kein Agent veröffentlicht ungeprüft nach außen.</p><div class="meta"><span class="id">G2</span><span>Sicherheit &amp; Releases</span><span>Security, 27.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="geld" data-search="keine ungeprüften krypto-/trading-automatismen mit echtem geld. klare schutzgrenze gegen hype und scam-risiken. security g4"><p class="regel">Keine ungeprüften Krypto-/Trading-Automatismen mit echtem Geld.</p><p class="warum">Klare Schutzgrenze gegen Hype und Scam-Risiken.</p><div class="meta"><span class="id">G4</span><span>Sicherheit &amp; Releases</span><span>Security, 23.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="fokus" data-search="höchstens drei spuren gleichzeitig: fundament, ein hauptwerk, ein abenteuer. immer den kleinsten nächsten fertigstellungsschritt nennen. schützt vor zu vielen offenen baustellen gleichzeitig. fokus-system f1"><p class="regel">Höchstens drei Spuren gleichzeitig: Fundament, ein Hauptwerk, ein Abenteuer. Immer den kleinsten nächsten Fertigstellungsschritt nennen.</p><p class="warum">Schützt vor zu vielen offenen Baustellen gleichzeitig.</p><div class="meta"><span class="id">F1</span><span>Fokus</span><span>Fokus-System, 23.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="fokus" data-search="neue idee: drei zeilen in den ideenteich, zwei nächte ruhen lassen. start erst, wenn ein anderes projekt abgeschlossen oder archiviert ist. parkplatz-regel „ein same pro beet“. fokus-system f2"><p class="regel">Neue Idee: drei Zeilen in den Ideenteich, zwei Nächte ruhen lassen. Start erst, wenn ein anderes Projekt abgeschlossen oder archiviert ist.</p><p class="warum">Parkplatz-Regel „Ein Same pro Beet“.</p><div class="meta"><span class="id">F2</span><span>Fokus</span><span>Fokus-System, 23.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="werkzeug" data-search="in yaml-frontmatter (skill.md) die description in anführungszeichen setzen, sobald „: “ darin vorkommt. verhindert stille parser-abbrüche in strikten yaml-loadern. skill-läufe w4"><p class="regel">In YAML-Frontmatter (SKILL.md) die description in Anführungszeichen setzen, sobald „: “ darin vorkommt.</p><p class="warum">Verhindert stille Parser-Abbrüche in strikten YAML-Loadern.</p><div class="meta"><span class="id">W4</span><span>Werkzeug-Fallen</span><span>Skill-Läufe, 25.11.2026</span></div></article>
+<article class="kodex-card" data-bereich="werkzeug" data-search="in automations-skripten konkrete pfade und plattformkompatible befehle nutzen (powershell ≠ bash). verhindert unnötige fehlversuche unter windows. skill-läufe w5"><p class="regel">In Automations-Skripten konkrete Pfade und plattformkompatible Befehle nutzen (PowerShell ≠ Bash).</p><p class="warum">Verhindert unnötige Fehlversuche unter Windows.</p><div class="meta"><span class="id">W5</span><span>Werkzeug-Fallen</span><span>Skill-Läufe, 24.11.2026</span></div></article>
+      <p class="kodex-none" id="kodex-none" hidden>Keine Regel passt. Suchbegriff kürzen oder Filter auf „Alle“ stellen.</p>
+    </div>
+    <div class="kodex-cta">
+      <div>
+        <strong>Eigene Agenten-Regeln &amp; llms.txt direkt erzeugen?</strong>
+        <p>Im kostenlosen AI-Visibility &amp; Agent-Stack Studio baust du AGENTS.md, CLAUDE.md, GEMINI.md und Read-Only-Allowlists lokal im Browser.</p>
+      </div>
+      <a class="btn solid" href="/ai-studio">AI-Studio öffnen →</a>
+    </div>
+  </div>
+</section>
 </main>
-<footer>
-  <span>NOBIS23 Werkstatt · Paul Feichtinger · Tirol, Österreich</span>
-  <span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span>
+<div class="spectrum"></div>
+<footer class="w-footer">
+  <div class="w-wrap">
+    <div class="w-footer-bottom" style="margin-top:0;padding-top:0;border-top:0">
+      <span>© 2026 NOBIS23 Werkstatt · Paul Feichtinger</span>
+      <span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span>
+    </div>
+  </div>
 </footer>
 <script>
-const K={
-  titel:"NOBIS23 Agenten-Kodex",
-  untertitel:"Erprobte Praxisregeln aus der täglichen Zusammenarbeit mit Claude, Antigravity (Gemini) und Grok — keine Theorie, sondern echte Lehren aus Code-, Audio- und Automatisierungs-Sessions",
-  stand:"2026-12-14",
-  bereiche:[
-    {id:"arbeit",name:"Arbeitsweise"},
-    {id:"musik",name:"Musik & Audio"},
-    {id:"pruefen",name:"Bauen & Prüfen"},
-    {id:"team",name:"Multi-Agent"},
-    {id:"geld",name:"Sicherheit & Releases"},
-    {id:"fokus",name:"Fokus"},
-    {id:"werkzeug",name:"Werkzeug-Fallen"}
-  ],
-  regeln:[
-    {id:"A1",bereich:"arbeit",top:true,status:"gilt",regel:"Messung ersetzt kein Hören. Klangliche Entscheidungen als Hörprobe vorlegen, nie nur per Messwert festlegen.",warum:"Mehrfach belegt: Tracks trafen alle Zielwerte (LUFS/Spektrum) und fielen im echten Hörtest trotzdem durch.",quelle:"Praxis-Log",datum:"2026-11-19"},
-    {id:"A2",bereich:"arbeit",top:true,status:"gilt",regel:"Manuelle Änderungen des Menschen nie stillschweigend zurücksetzen (Set, Presets, Regler, Texte).",warum:"Was bewusst von Hand eingestellt wurde, hat Vorrang vor jeder Automatik.",quelle:"Praxis-Log",datum:"2026-11-13"},
-    {id:"A3",bereich:"arbeit",status:"gilt",regel:"Direktes Feedback hat Vorrang vor eigenen Agenten-Ideen. Notizen ergänzen, nicht blind überschreiben.",warum:"Verhindert Wissensverlust über mehrere Sessions hinweg.",quelle:"Praxis-Log",datum:"2026-11-11"},
-    {id:"A4",bereich:"arbeit",status:"gilt",regel:"Eigene Deutung immer als Deutung kennzeichnen — nie als gesicherte Tatsache ausgeben.",warum:"Ohne saubere Trennung werden Annahmen in Folgesessions als harte Regeln behandelt.",quelle:"Praxis-Log",datum:"2026-11-21"},
-    {id:"A5",bereich:"arbeit",status:"gilt",regel:"Bei mehrdeutigen Aufträgen zuerst lokal in Dateien klären; bei umkehrbaren Schritten mit genannter Annahme weitermachen.",warum:"Spart unnötige Rückfrage-Schleifen und hält den Flow stabil.",quelle:"Skill-Läufe",datum:"2026-11-25"},
-    {id:"A6",bereich:"arbeit",status:"gilt",regel:"Kompakt, strukturiert oder visuell antworten — keine Textwüsten.",warum:"Klare Tabellen, Checklisten und kurze Absätze sind schneller prüfbar und fehlerärmer.",quelle:"Praxis-Log",datum:"2026-11-23"},
-    {id:"A7",bereich:"arbeit",status:"gilt",regel:"Ehrlich und direkt bleiben, auch bei Hype-Claims oder unrentablen Ideen. Ton warm und auf Augenhöhe.",warum:"Realitätscheck schlägt Gefälligkeit.",quelle:"Praxis-Log",datum:"2026-11-23"},
-    {id:"A8",bereich:"arbeit",status:"gilt",regel:"Tokens sparen: Wissen zuerst aus lokalen Dateien lesen statt riesige Zustände komplett zu scannen. Subagenten nur gezielt nutzen.",warum:"Ungezielte Multi-Agenten-Scans verbrennen hunderttausende Tokens ohne Mehrwert.",quelle:"Praxis-Log",datum:"2026-11-11"},
-    {id:"M1",bereich:"musik",top:true,status:"gilt",regel:"Tekno-Bass: genau EIN Ton pro Schlag, ein Sechzehntel nach der Kick (x.25), ca. 0,62 Viertel lang, unter der Kick ~7 dB weggedrückt.",warum:"Schafft saubere Trennung zwischen Kick-Punch und rollender Bass-Walze.",quelle:"Studio-Praxis",datum:"2026-11-19"},
-    {id:"M2",bereich:"musik",top:true,status:"gilt",regel:"Minimalistisch bauen: 2–5 tragende Spuren, 3+1-Regel hörbar, ruhige Linien, lieber wegnehmen statt stapeln.",warum:"Zu viele parallele Elemente erzeugen Matsch statt Hypnose und Druck.",quelle:"Studio-Praxis",datum:"2026-11-15"},
-    {id:"M3",bereich:"musik",status:"gilt",regel:"100 % eigene Synthese ohne Fremd-Samples für eigene Releases.",warum:"Volle Rechte-Klarheit bei jedem Vertriebs-Release (Vinyl, Spotify, Apple Music).",quelle:"Studio-Praxis",datum:"2026-11-10"},
-    {id:"M6",bereich:"musik",status:"gilt",regel:"Ein Vocal endet, bevor der Riser beginnt (Ausnahme: leiser werdendes Echo unter dem Riser).",warum:"Verhindert Frequenz-Maskierung im Aufbau vor dem Drop.",quelle:"Studio-Praxis",datum:"2026-11-11"},
-    {id:"M7",bereich:"musik",status:"gilt",regel:"Das Phrasenende kommt heim (Grundton/Quinte). Spannungston nie unaufgelöst als Schlussnote stehen lassen.",warum:"Hält melodische Tekno-Motive episch statt schief.",quelle:"Studio-Praxis",datum:"2026-11-11"},
-    {id:"M12",bereich:"musik",status:"gilt",regel:"Schnelle Skizzen und Messungen zuerst offline rendern, Feinschliff und Hörurteil in der DAW.",warum:"Offline-DSP-Rendering dauert unter 1 Sekunde und beschleunigt Iterationen drastisch.",quelle:"Studio-Praxis",datum:"2026-11-15"},
-    {id:"P1",bereich:"pruefen",top:true,status:"gilt",regel:"Vor „fertig“ einen frischen Prüfer ohne Vorwissen drüberlassen (Fresh-Eyes-Check).",warum:"Selbst bei 48/48 grünen Unit-Tests deckte ein frischer Prüfer 5 echte Fehler auf.",quelle:"QA-Praxis",datum:"2026-11-27"},
-    {id:"P2",bereich:"pruefen",status:"gilt",regel:"Erfolgssignal vor dem Start festlegen und markieren, welches Signal lokal prüfbar ist.",warum:"Ohne messbares lokales Signal bleiben Verbesserungen unbelegt.",quelle:"Skill-Läufe",datum:"2026-11-24"},
-    {id:"P3",bereich:"pruefen",status:"gilt",regel:"Jede kritische Messzahl gegen eine zweite unabhängige Quelle prüfen.",warum:"Verhindert systematische Messfehler in eigenen Skripten.",quelle:"Skill-Läufe",datum:"2026-11-25"},
-    {id:"P4",bereich:"pruefen",status:"gilt",regel:"Das Echtsystem nicht ändern, während eine automatische Suche/Analyse darauf läuft.",warum:"Verhindert Schein-Funde und inkonsistente Zustandsräume.",quelle:"Skill-Läufe",datum:"2026-11-24"},
-    {id:"P5",bereich:"pruefen",status:"gilt",regel:"Was nicht geprüft wurde, ausdrücklich als „Ungeprüft:“ melden.",warum:"Trennt verifizierte Fakten sauber von Annahmen und offenen Punkten.",quelle:"QA-Praxis",datum:"2026-11-27"},
-    {id:"P6",bereich:"pruefen",status:"gilt",regel:"Bei Selbstverbesserungen pro Lauf höchstens eine belegte Änderung, vorher Snapshot, Rückweg testen.",warum:"Ohne geprüften Rollback schaukeln sich Fehler unbemerkt hoch.",quelle:"Skill-Läufe",datum:"2026-11-24"},
-    {id:"P7",bereich:"pruefen",status:"gilt",regel:"Sicherheits-Gates nie per --no-verify oder --dangerously-skip-permissions umgehen.",warum:"Harte Invarianten gelten für alle Agenten gleichermaßen.",quelle:"Multi-Agent",datum:"2026-11-26"},
-    {id:"T2",bereich:"team",status:"gilt",regel:"Arbeiten mehrere Sessions im selben Repository: nur eine pusht. Die anderen stagen gezielt ihre eigenen Dateien.",warum:"Vermeidet Merge-Konflikte und versehentliches Überschreiben.",quelle:"Multi-Agent",datum:"2026-11-21"},
-    {id:"T4",bereich:"team",status:"gilt",regel:"Bei Widerspruch: datierter Eintrag schlägt undatierten, die aktuelle Aussage des Menschen schlägt jedes Memory.",warum:"Verhindert veraltete Geister-Regeln im Agenten-Gedächtnis.",quelle:"Multi-Agent",datum:"2026-11-23"},
-    {id:"T5",bereich:"team",status:"gilt",regel:"CLAUDE.md, GEMINI.md, AGENTS.md und aktive SKILL.md während einer laufenden Session nicht ändern. Nie Datum/Uhrzeit/UUID hinein.",warum:"Jede Änderung im statischen Vorspann bricht den Prompt-Cache (10× höhere Kosten).",quelle:"FinOps",datum:"2026-11-26"},
-    {id:"T7",bereich:"team",status:"gilt",regel:"Skill-Sets schlank halten — pro System nur die wirklich aktiven Skills laden.",warum:"Zu viele geladene Skills blähen den Kontext auf und verwässern die Auswahl.",quelle:"Multi-Agent",datum:"2026-11-11"},
-    {id:"G1",bereich:"geld",top:true,status:"gilt",regel:"Keine Schlüssel, Passwörter, Tokens, Konto- oder Kartennummern in Vault, Memory, Git oder Kodex. Roh-Exporte nie ungefiltert in ein LLM laden.",warum:"Exporte enthalten oft versteckte Session- und Auth-Metadaten.",quelle:"Security",datum:"2026-11-26"},
-    {id:"G2",bereich:"geld",status:"gilt",regel:"Öffentliche Social-Posts und Produktiv-Pushes brauchen immer eine bewusste Freigabe (Human-in-the-Loop).",warum:"Kein Agent veröffentlicht ungeprüft nach außen.",quelle:"Security",datum:"2026-11-27"},
-    {id:"G4",bereich:"geld",status:"gilt",regel:"Keine ungeprüften Krypto-/Trading-Automatismen mit echtem Geld.",warum:"Klare Schutzgrenze gegen Hype und Scam-Risiken.",quelle:"Security",datum:"2026-11-23"},
-    {id:"F1",bereich:"fokus",top:true,status:"gilt",regel:"Höchstens drei Spuren gleichzeitig: Fundament, ein Hauptwerk, ein Abenteuer. Immer den kleinsten nächsten Fertigstellungsschritt nennen.",warum:"Schützt vor zu vielen offenen Baustellen gleichzeitig.",quelle:"Fokus-System",datum:"2026-11-23"},
-    {id:"F2",bereich:"fokus",status:"gilt",regel:"Neue Idee: drei Zeilen in den Ideenteich, zwei Nächte ruhen lassen. Start erst, wenn ein anderes Projekt abgeschlossen oder archiviert ist.",warum:"Parkplatz-Regel „Ein Same pro Beet“.",quelle:"Fokus-System",datum:"2026-11-23"},
-    {id:"W4",bereich:"werkzeug",status:"gilt",regel:"In YAML-Frontmatter (SKILL.md) die description in Anführungszeichen setzen, sobald „: “ darin vorkommt.",warum:"Verhindert stille Parser-Abbrüche in strikten YAML-Loadern.",quelle:"Skill-Läufe",datum:"2026-11-25"},
-    {id:"W5",bereich:"werkzeug",status:"gilt",regel:"In Automations-Skripten konkrete Pfade und plattformkompatible Befehle nutzen (PowerShell ≠ Bash).",warum:"Verhindert unnötige Fehlversuche unter Windows.",quelle:"Skill-Läufe",datum:"2026-11-24"}
-  ]
-};
-const $=(id)=>document.getElementById(id);
-const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
-const fmt=(iso)=>iso.split('-').reverse().join('.');
-const name=Object.fromEntries(K.bereiche.map(b=>[b.id,b.name]));
-$('t').textContent=K.titel;
-$('s').textContent=K.untertitel+' · Stand '+fmt(K.stand)+'.';
-const n=(s)=>K.regeln.filter(r=>r.status===s).length;
-[[K.regeln.length,'Praxisregeln'],[n('gilt'),'aktiv'],[K.bereiche.length,'Kategorien']].forEach(([v,l])=>{const s=el('span');s.append(el('b',null,v),' '+l);$('stats').append(s)});
-function card(r){const a=el('article');a.append(el('p','regel',r.regel),el('p','warum',r.warum));const m=el('div','meta');m.append(el('span','id',r.id),el('span',null,name[r.bereich]),el('span',null,r.quelle+', '+fmt(r.datum)));a.append(m);return a}
-K.regeln.filter(r=>r.top).forEach(r=>$('top').append(card(r)));
-let active='alle';
-function draw(){const q=$('q').value.trim().toLowerCase();const rs=K.regeln.filter(r=>(active==='alle'||r.bereich===active)&&(!q||(r.regel+' '+r.warum+' '+r.quelle+' '+r.id).toLowerCase().includes(q)));$('list').replaceChildren(...(rs.length?rs.map(card):[el('p','none','Keine Regel passt. Suchbegriff kürzen oder Filter auf „Alle“ stellen.')]))}
-[{id:'alle',name:'Alle'},...K.bereiche].forEach(b=>{const btn=el('button','f',b.name);btn.type='button';btn.setAttribute('aria-pressed',b.id===active);btn.onclick=()=>{active=b.id;document.querySelectorAll('button.f').forEach(x=>x.setAttribute('aria-pressed',x===btn));draw()};$('filters').append(btn,' ')});
-$('q').addEventListener('input',draw);draw();
+const q = document.getElementById("kodex-q");
+const cards = [...document.querySelectorAll("#kodex-list .kodex-card")];
+const none = document.getElementById("kodex-none");
+const buttons = [...document.querySelectorAll("#kodex-filters .fbtn")];
+let active = "alle";
+function draw() {
+  const term = q.value.trim().toLowerCase();
+  let shown = 0;
+  cards.forEach((card) => {
+    const vis = (active === "alle" || card.dataset.bereich === active) && (!term || card.dataset.search.includes(term));
+    card.hidden = !vis;
+    if (vis) shown++;
+  });
+  none.hidden = shown > 0;
+}
+buttons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    active = btn.dataset.bereich;
+    buttons.forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    draw();
+  });
+});
+q.addEventListener("input", draw);
+const navToggle = document.getElementById("nav-toggle");
+const navMenu = document.getElementById("nav-menu");
+if (navToggle && navMenu) {
+  const closeNav = () => {
+    navMenu.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.textContent = "Menü ☰";
+  };
+  navToggle.addEventListener("click", () => {
+    const open = navMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Schließen ✕" : "Menü ☰";
+  });
+  navMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navMenu.classList.contains("open")) { closeNav(); navToggle.focus(); }
+  });
+}
 </script>
 <script src="/js/utm-passthrough.js" defer></script>
 </body>

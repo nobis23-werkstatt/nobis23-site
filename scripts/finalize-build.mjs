@@ -8,7 +8,7 @@ const distDir = resolve(rootDir, "dist");
 const distEnDir = resolve(distDir, "en");
 const ssrEntryUrl = pathToFileURL(resolve(rootDir, "dist-ssr/prerender-entry.js")).href;
 
-const STATIC_DIRS = ["audio", "css", "en", "fonts", "img", "js", "video"];
+const STATIC_DIRS = ["audio", "css", "en", "fonts", "img", "js", "kitchen-buecher", "video"];
 const STATIC_FILES = [
   "_headers",
   "_redirects",
@@ -128,6 +128,11 @@ async function run() {
     if (/^(privacy|terms)-.*\.html$/i.test(entry)) {
       cpSync(join(rootDir, entry), join(distDir, entry));
     }
+  }
+
+  const bookDir = join(rootDir, "kitchen-buecher");
+  if (existsSync(bookDir)) {
+    cpSync(bookDir, join(distDir, "kitchen-buecher"), { recursive: true });
   }
 
   rmSync(resolve(rootDir, "dist-ssr"), { recursive: true, force: true });

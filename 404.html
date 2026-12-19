@@ -13,7 +13,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
-<nav class="w-nav" aria-label="Navigation">
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<nav class="w-nav" aria-label="Hauptnavigation">
   <div class="w-wrap w-nav-bar">
     <div class="w-nav-left">
       <a class="w-brand" id="n404-brand" href="/" aria-label="NOBIS23 Home">
@@ -30,17 +31,20 @@
       <li><a class="w-nav-link" data-en-href="/en/#sound-lab" data-en-label="Music" href="/#sound-lab">Musik</a></li>
       <li><a class="w-nav-link" data-en-href="/en/plugins" href="/plugins">Plugins</a></li>
       <li><a class="w-nav-link" data-en-href="/en/anomalien" data-en-label="Anomalies" href="/anomalien">Anomalien</a></li>
+      <li><a class="w-nav-link" data-en-href="/en/kitchen-buecher" data-en-label="Kitchen Books" href="/kitchen-buecher">Kitchen-Bücher</a></li>
+      <li class="w-nav-mobile-cta"><a class="w-nav-cta" id="n404-mobile-cta" href="/kitchen-buecher">15 Kitchen-Bücher &amp; Bundles →</a></li>
     </ul>
     <div class="w-nav-right">
       <div class="w-lang-switch" role="group" aria-label="Switch language">
         <a class="w-lang-opt" id="n404-en" href="/en/" lang="en" hreflang="en" data-set-lang="en">EN</a>
         <a class="w-lang-opt active" id="n404-de" href="/" lang="de" hreflang="de" data-set-lang="de">DE</a>
       </div>
-      <a class="w-nav-cta" id="n404-cta" href="/plugins"><span>VST3 Plugins</span><span aria-hidden="true">→</span></a>
+      <a class="w-nav-cta w-nav-desktop-cta" id="n404-cta" href="/plugins"><span>VST3 Plugins</span><span aria-hidden="true">→</span></a>
+      <button aria-controls="nav-menu" aria-expanded="false" class="w-mobile-btn" id="nav-toggle" type="button">Menü ☰</button>
     </div>
   </div>
 </nav>
-<main class="legal-main" style="padding-top:72px">
+<main id="main" class="legal-main" style="padding-top:72px">
   <div class="mono kicker" id="n404-kicker">Fehler 404 · NOBIS23 Werkstatt</div>
   <h1 id="n404-title">Hier ist <span class="grad">nichts</span></h1>
   <p id="n404-lead">Diese Adresse gibt es nicht oder nicht mehr. Die NOBIS23 DSP Suite &amp; SHIFT23 Plugins, AI-Portals, das AI-Studio, meine GitHub-Repos, Finanz-Rechner, Android-Apps und alle 15 Kitchen-Bücher erreichst du direkt über die Startseite.</p>
@@ -71,6 +75,13 @@
   document.getElementById("n404-en").classList.add("active");
   document.getElementById("n404-de").classList.remove("active");
   document.getElementById("n404-cta").setAttribute("href", "/en/plugins");
+  var mobileCta = document.getElementById("n404-mobile-cta");
+  if (mobileCta) {
+    mobileCta.setAttribute("href", "/en/kitchen-buecher");
+    mobileCta.textContent = "15 Kitchen Books & Bundles →";
+  }
+  var toggle = document.getElementById("nav-toggle");
+  if (toggle) toggle.textContent = "Menu ☰";
   document.getElementById("n404-kicker").textContent = "Error 404 · NOBIS23 Studio";
   document.getElementById("n404-title").innerHTML = 'Nothing <span class="grad">here</span>';
   document.getElementById("n404-lead").textContent = "This URL does not exist or has moved. Jump straight to the NOBIS23 DSP Suite & SHIFT23 VST3 plugins, Singularity Trinity Studio, AI-Portals, AI-Studio, calculators, or open-source GitHub repos below.";
@@ -79,6 +90,27 @@
   var ba = document.getElementById("n404-btn-ai"); ba.setAttribute("href", "/en/ai-studio"); ba.textContent = "Open AI-Studio →";
   document.getElementById("n404-foot").innerHTML = 'NOBIS23 Studio · Paul Feichtinger · Tyrol, Austria · <a href="/en/impressum">Imprint</a> · <a href="/en/datenschutz">Privacy Policy</a>';
 })();
+</script>
+<script>
+const navToggle = document.getElementById("nav-toggle");
+const navMenu = document.getElementById("nav-menu");
+if (navToggle && navMenu) {
+  const isEn = document.documentElement.lang === "en";
+  const closeNav = () => {
+    navMenu.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.textContent = isEn ? "Menu ☰" : "Menü ☰";
+  };
+  navToggle.addEventListener("click", () => {
+    const open = navMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? (isEn ? "Close ✕" : "Schließen ✕") : (isEn ? "Menu ☰" : "Menü ☰");
+  });
+  navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && navMenu.classList.contains("open")) { closeNav(); navToggle.focus(); }
+  });
+}
 </script>
 <script src="/js/utm-passthrough.js" defer></script>
 </body>
