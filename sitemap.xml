@@ -127,6 +127,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nobis23.com/en/offensiv-tilger"/>
   </url>
   <url>
+    <loc>https://nobis23.com/shop</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://nobis23.com/shop"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nobis23.com/shop"/>
+    <image:image><image:loc>https://nobis23.com/og-image.png</image:loc></image:image>
+    <image:image><image:loc>https://nobis23.com/img/covers/Bundle_Complete_Kitchen_Vault_1200.png</image:loc></image:image>
+    <image:image><image:loc>https://nobis23.com/img/plugins/shift23_ui_m4_wavetable.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://nobis23.com/kitchen-buecher</loc>
     <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nobis23.com/kitchen-buecher"/>

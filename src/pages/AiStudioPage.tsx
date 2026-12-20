@@ -1426,6 +1426,9 @@ export const AiStudioPage: React.FC = () => {
                         : "AI & Terminal Bundle (39 €) ↗"}
                     </span>
                   </a>
+                  <a href={isEn ? lp("/kitchen-buecher") : "/shop"} className="btn-outline">
+                    <span>{isEn ? "All books & bundles →" : "Alle Produkte im Shop →"}</span>
+                  </a>
                   <a
                     href={GUMROAD_SUBSCRIBE_URL}
                     target="_blank"

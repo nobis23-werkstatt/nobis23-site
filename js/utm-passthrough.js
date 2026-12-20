@@ -9,19 +9,22 @@
   } catch (e) {
     return;
   }
-  var pass = {};
+  var pass = {
+    utm_source: "nobis23.com",
+    utm_medium: "site",
+    utm_campaign: (window.location.pathname || "/").replace(/[^\w/-]+/g, "").replace(/\//g, "_") || "home"
+  };
   for (var i = 0; i < KEYS.length; i++) {
     var v = q.get(KEYS[i]);
     if (v) pass[KEYS[i]] = v;
   }
-  if (Object.keys(pass).length === 0) return;
 
   function apply(link) {
     try {
       var u = new URL(link.getAttribute("href"), window.location.href);
       if (!/(^|\.)gumroad\.com$/i.test(u.hostname)) return;
       Object.keys(pass).forEach(function (k) {
-        u.searchParams.set(k, pass[k]);
+        if (!u.searchParams.get(k) || q.get(k)) u.searchParams.set(k, pass[k]);
       });
       link.href = u.toString();
     } catch (e) {}
