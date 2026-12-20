@@ -24,6 +24,9 @@ function buildRollupInputs(): Record<string, string> {
   return inputs;
 }
 
+const CLEAN_STATIC_SLUGS =
+  "abo-tilger|offensiv-tilger|ai-studio|plugins|kitchen-buecher|trinity-studio|portal-gun|anomalien|kodex|impressum|datenschutz|arena|visualizer";
+
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     react(),
@@ -31,19 +34,46 @@ export default defineConfig(({ isSsrBuild }) => ({
       name: "clean-mpa-routes",
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
-          if (req.url === "/abo-tilger" || req.url?.startsWith("/abo-tilger?")) {
-            req.url = req.url.replace("/abo-tilger", "/abo-tilger/index.html");
-          } else if (req.url === "/offensiv-tilger" || req.url?.startsWith("/offensiv-tilger?")) {
-            req.url = req.url.replace("/offensiv-tilger", "/offensiv-tilger/index.html");
-          } else if (req.url === "/ai-studio" || req.url?.startsWith("/ai-studio?")) {
-            req.url = req.url.replace("/ai-studio", "/ai-studio/index.html");
+          if (req.url?.startsWith("/.netlify/images?")) {
+            try {
+              const target = new URL(req.url, "http://localhost").searchParams.get("url");
+              if (target && target.startsWith("/")) {
+                req.url = target;
+              }
+            } catch {}
+          } else if (req.url === "/en" || req.url === "/en/" || req.url?.startsWith("/en/?")) {
+            req.url = req.url.replace(/^\/en\/?/, "/index.html");
+          } else if (req.url === "/abo-tilger" || req.url?.startsWith("/abo-tilger?") || req.url === "/en/abo-tilger" || req.url?.startsWith("/en/abo-tilger?")) {
+            req.url = req.url.replace(/^\/(?:en\/)?abo-tilger/, "/abo-tilger/index.html");
+          } else if (req.url === "/offensiv-tilger" || req.url?.startsWith("/offensiv-tilger?") || req.url === "/en/offensiv-tilger" || req.url?.startsWith("/en/offensiv-tilger?")) {
+            req.url = req.url.replace(/^\/(?:en\/)?offensiv-tilger/, "/offensiv-tilger/index.html");
+          } else if (req.url === "/ai-studio" || req.url?.startsWith("/ai-studio?") || req.url === "/en/ai-studio" || req.url?.startsWith("/en/ai-studio?")) {
+            req.url = req.url.replace(/^\/(?:en\/)?ai-studio/, "/ai-studio/index.html");
+          } else if (req.url && new RegExp(`^/en/(${CLEAN_STATIC_SLUGS})(?:\\?|$)`).test(req.url)) {
+            req.url = req.url.replace(/^\/en\/([^?]+)/, "/en/$1.html");
+          } else if (req.url && new RegExp(`^/(${CLEAN_STATIC_SLUGS}|(?:privacy|terms)-[a-z0-9-]+)(?:\\?|$)`).test(req.url)) {
+            req.url = req.url.replace(/^\/([^?]+)/, "/$1.html");
           }
           next();
         });
       },
       configurePreviewServer(server) {
         server.middlewares.use((req, _res, next) => {
-          if (req.url && /^\/(abo-tilger|offensiv-tilger|ai-studio|plugins|kitchen-buecher|anomalien|impressum|datenschutz|(?:privacy|terms)-[a-z0-9-]+)(?:\?|$)/.test(req.url)) {
+          if (req.url?.startsWith("/.netlify/images?")) {
+            try {
+              const target = new URL(req.url, "http://localhost").searchParams.get("url");
+              if (target && target.startsWith("/")) {
+                req.url = target;
+              }
+            } catch {}
+          } else if (req.url === "/en" || req.url === "/en/" || req.url?.startsWith("/en/?")) {
+            req.url = req.url.replace(/^\/en\/?/, "/en/index.html");
+          } else if (req.url && new RegExp(`^/en/(${CLEAN_STATIC_SLUGS})(?:\\?|$)`).test(req.url)) {
+            req.url = req.url.replace(/^\/en\/([^?]+)/, "/en/$1.html");
+          } else if (
+            req.url &&
+            new RegExp(`^/(${CLEAN_STATIC_SLUGS}|(?:privacy|terms)-[a-z0-9-]+)(?:\\?|$)`).test(req.url)
+          ) {
             req.url = req.url.replace(/^\/([^?]+)/, "/$1.html");
           }
           next();

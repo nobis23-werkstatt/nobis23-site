@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/js/lang-router.js"></script>
+<title>Legal Notice / Imprint | NOBIS23 Studio</title>
+<meta name="description" content="Legal Notice and media disclosure for NOBIS23 Werkstatt / Studio (Paul Feichtinger, Tyrol, Austria).">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nobis23.com/en/impressum">
+<link rel="alternate" hreflang="de" href="https://nobis23.com/impressum">
+<link rel="alternate" hreflang="en" href="https://nobis23.com/en/impressum">
+<link rel="alternate" hreflang="x-default" href="https://nobis23.com/en/impressum">
+<link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="w-nav" aria-label="Primary">
+  <div class="w-wrap w-nav-bar">
+    <div class="w-nav-left">
+      <a class="w-brand" href="/en/" aria-label="NOBIS23 Studio Home">
+        <span class="w-brand-mark" aria-hidden="true"></span>
+        <span>NOBIS23</span>
+        <span class="w-brand-sub">STUDIO</span>
+      </a>
+    </div>
+    <ul id="nav-menu" class="w-nav-dock">
+      <li><a class="w-nav-link" href="/en/#code">Portals &amp; Code</a></li>
+      <li><a class="w-nav-link" href="/en/ai-studio">AI-Studio</a></li>
+      <li><a class="w-nav-link" href="/en/abo-tilger">Calculators</a></li>
+      <li><a class="w-nav-link" href="/en/#android-apps">Apps</a></li>
+      <li><a class="w-nav-link" href="/en/#sound-lab">Music</a></li>
+      <li><a class="w-nav-link" href="/en/plugins">Plugins</a></li>
+      <li><a class="w-nav-link" href="/en/anomalien">Anomalies</a></li>
+      <li><a class="w-nav-link" href="/en/#visual-lab">Visuals &amp; Labs</a></li>
+      <li class="w-nav-mobile-cta"><a class="w-nav-cta" href="/en/plugins">NOBIS23 DSP Suite &amp; VST3 →</a></li>
+    </ul>
+    <div class="w-nav-right">
+      <div class="w-lang-switch" role="group" aria-label="Switch language">
+        <a class="w-lang-opt active" href="/en/impressum" lang="en" hreflang="en" data-set-lang="en" aria-current="page">EN</a>
+        <a class="w-lang-opt" href="/impressum" lang="de" hreflang="de" data-set-lang="de">DE</a>
+      </div>
+      <a class="w-nav-cta w-nav-desktop-cta" href="/en/plugins"><span>VST3 Plugins</span><span aria-hidden="true">→</span></a>
+      <button aria-controls="nav-menu" aria-expanded="false" class="w-mobile-btn" id="nav-toggle" type="button">Menu ☰</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" class="legal-main">
+  <p class="crumbs"><a href="/en/">← NOBIS23 Studio</a> / Imprint</p>
+  <h1>Legal Notice (Imprint)</h1>
+
+  <h2>Media Owner and Publisher</h2>
+  <address>
+    Paul Feichtinger<br>
+    Schlinglberg 10<br>
+    6130 Schwaz<br>
+    Austria
+  </address>
+  <p>Email: <a href="mailto:mintpaul93@gmail.com">mintpaul93@gmail.com</a></p>
+  <p><strong>Project &amp; Site Name:</strong> NOBIS23 Werkstatt / NOBIS23 Studio (nobis23.com)</p>
+
+  <h2>Scope of This Website</h2>
+  <p>NOBIS23 Werkstatt presents independent projects and digital tools built by Paul Feichtinger: the Windows VST3 plugins SHIFT23, SHIFT23 FX, and the NOBIS23 DSP Suite (GRAVITY, VORTEX, FRACTURE, MONOLITH), the browser-based track studio Singularity Trinity Studio, the 15 Kitchen recipe books and 4 value bundles (sold externally via Gumroad as Merchant of Record), the free AI-Visibility &amp; Agent-Stack Studio (<code>/en/ai-studio</code>), open-source web worlds and GitHub repositories (including AI-Portals, 5D Triad Forge, and Multie), free client-side finance calculators, ad-free Android apps on Google Play (Paul Solutions), and original electronic music releases.</p>
+
+  <h2>Editorial Purpose</h2>
+  <p>Information about the software, music, open-source builds, and publications of NOBIS23 Werkstatt.</p>
+
+  <h2>External Links</h2>
+  <p>This website links to external platforms including Gumroad, Google Play, Spotify, SoundCloud, and GitHub. The respective platform operators are solely responsible for the content of external websites.</p>
+
+  <div class="next-pages" style="margin-top:36px">
+    <a class="btn" href="/en/datenschutz">Privacy Policy →</a>
+    <a class="btn" href="/en/">Back to Studio Home →</a>
+  </div>
+</main>
+
+<script>
+const navToggle = document.getElementById("nav-toggle");
+const navMenu = document.getElementById("nav-menu");
+if (navToggle && navMenu) {
+  const closeNav = () => {
+    navMenu.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.textContent = "Menu ☰";
+  };
+  navToggle.addEventListener("click", () => {
+    const open = navMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Close ✕" : "Menu ☰";
+  });
+  navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && navMenu.classList.contains("open")) { closeNav(); navToggle.focus(); }
+  });
+}
+</script>
+<script src="/js/utm-passthrough.js" defer></script>
+</body>
+</html>

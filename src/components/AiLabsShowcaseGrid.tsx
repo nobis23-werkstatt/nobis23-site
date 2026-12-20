@@ -3,6 +3,7 @@ import { LabLink } from "./LabLink";
 import { Check, Compass, Sparkles, Cpu, Send } from "lucide-react";
 import { HOLON_URL, KYBALION_URL, isExternalLabUrl } from "../config/labs.config";
 import { MICROFLOW_CONTACT } from "../config/monetization.config";
+import { localizePath, useLocale } from "../i18n/locale";
 
 interface LabCardItem {
   id: string;
@@ -18,14 +19,13 @@ interface LabCardItem {
   href: string;
 }
 
-const LAB_CARDS: LabCardItem[] = [
+const LAB_CARDS_DE: LabCardItem[] = [
   {
     id: "holon",
     badge: "Lernreise",
     badgeTone: "acid",
     title: "HOLON",
-    subtitle:
-      "Eine Lernreise in sieben Stufen: von der einzelnen Zelle bis zum großen Ganzen.",
+    subtitle: "Eine Lernreise in sieben Stufen: von der einzelnen Zelle bis zum großen Ganzen.",
     highlightBoxTitle: "Sieben Stufen, eine Idee",
     highlightBoxMeta: "Zelle · Skala · Dichte · Organisation · 33. Impuls · Kohärenz · Prüfung",
     featured: true,
@@ -42,8 +42,7 @@ const LAB_CARDS: LabCardItem[] = [
     badge: "Bewegung & Klang",
     badgeTone: "cyan",
     title: "KYBALION",
-    subtitle:
-      "Die sieben Gesetze aus dem Kybalion, einem Buch von 1908, zum Anschauen und Anhören.",
+    subtitle: "Die sieben Gesetze aus dem Kybalion, einem Buch von 1908, zum Anschauen und Anhören.",
     highlightBoxTitle: "Sieben Gesetze in Bewegung und Klang",
     highlightBoxMeta: "Geist · Entsprechung · Schwingung · Polarität · Rhythmus · Kausalität · Geschlecht",
     bullets: [
@@ -59,8 +58,7 @@ const LAB_CARDS: LabCardItem[] = [
     badge: "KI-Werkbank",
     badgeTone: "magenta",
     title: "KI-WERKBANK",
-    subtitle:
-      "Wie ich mehrere KI-Agenten zusammenarbeiten lasse und was ich dabei gelernt habe.",
+    subtitle: "Wie ich mehrere KI-Agenten zusammenarbeiten lasse und was ich dabei gelernt habe.",
     highlightBoxTitle: "Notizen aus der Praxis",
     highlightBoxMeta: "Agenten · eigene Werkzeuge · Arbeiten am eigenen Rechner",
     bullets: [
@@ -73,15 +71,72 @@ const LAB_CARDS: LabCardItem[] = [
   },
 ];
 
+const LAB_CARDS_EN: LabCardItem[] = [
+  {
+    id: "holon",
+    badge: "Interactive Journey",
+    badgeTone: "acid",
+    title: "HOLON",
+    subtitle: "A seven-stage interactive journey: from a single cell up to emergent whole systems.",
+    highlightBoxTitle: "Seven stages, one principle",
+    highlightBoxMeta: "Cell · Scale · Density · Organization · 33rd Impulse · Coherence · Test",
+    featured: true,
+    bullets: [
+      "Shows step by step how small parts organize into larger systems",
+      "Live sliders you dial yourself instead of static diagrams",
+      "Runs right in your browser with no login and zero tracking, desktop or mobile",
+    ],
+    ctaLabel: "START JOURNEY →",
+    href: HOLON_URL,
+  },
+  {
+    id: "kybalion",
+    badge: "Motion & Sound",
+    badgeTone: "cyan",
+    title: "KYBALION",
+    subtitle: "The seven principles from the 1908 Kybalion turned into interactive visuals and sound.",
+    highlightBoxTitle: "Seven principles in motion and sound",
+    highlightBoxMeta: "Mind · Correspondence · Vibration · Polarity · Rhythm · Cause · Gender",
+    bullets: [
+      "Each principle is a hands-on browser experiment",
+      "Every visual motion drives real-time sound synthesis",
+      "Audio stays muted until you actively turn it on",
+    ],
+    ctaLabel: "OPEN EXPERIMENT →",
+    href: KYBALION_URL,
+  },
+  {
+    id: "agentic-systems",
+    badge: "AI Workbench",
+    badgeTone: "magenta",
+    title: "AI WORKBENCH",
+    subtitle: "How I run multiple coding agents together and what actually holds up in daily practice.",
+    highlightBoxTitle: "Field notes from daily builds",
+    highlightBoxMeta: "Agents · custom MCP tools · local-first workflows",
+    bullets: [
+      "Independent counter-checks before any commit ships",
+      "Least-privilege tools that only allow what an agent actually needs",
+      "Prompt-cache rules that cut token burn + local GPU pipelines",
+    ],
+    ctaLabel: "OPEN AI-STUDIO →",
+    href: "/en/ai-studio",
+  },
+];
+
 export const AiLabsShowcaseGrid: React.FC = () => {
+  const locale = useLocale();
+  const isEn = locale === "en";
+  const lp = (p: string) => localizePath(p, locale);
+  const cards = isEn ? LAB_CARDS_EN : LAB_CARDS_DE;
+
   const exchangeMailHref = `mailto:${MICROFLOW_CONTACT.inquiryEmail}?subject=${encodeURIComponent(
-    "[NOBIS23 Werkstatt] Fachlicher Austausch zu AI & Labs"
+    isEn ? "[NOBIS23 Studio] Note on AI & Labs" : "[NOBIS23 Werkstatt] Fachlicher Austausch zu AI & Labs"
   )}`;
 
   return (
     <div>
       <div className="grid-3">
-        {LAB_CARDS.map((lab, idx) => {
+        {cards.map((lab, idx) => {
           const external = isExternalLabUrl(lab.href);
           const icon =
             idx === 0 ? (
@@ -102,7 +157,7 @@ export const AiLabsShowcaseGrid: React.FC = () => {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                   <span className={`badge-chip ${lab.badgeTone}`}>{lab.badge}</span>
                   <span className="font-mono" style={{ fontSize: "0.66rem", color: "var(--muted)" }}>
-                    {external ? "Im Browser" : "Notizen"}
+                    {external ? (isEn ? "In Browser" : "Im Browser") : isEn ? "Notes" : "Notizen"}
                   </span>
                 </div>
 
@@ -151,7 +206,8 @@ export const AiLabsShowcaseGrid: React.FC = () => {
               </div>
 
               <div style={{ marginTop: 20 }}>
-                <LabLink href={lab.href}
+                <LabLink
+                  href={lab.href}
                   className={idx === 0 ? "btn-acid" : idx === 1 ? "btn-cyan" : "btn-outline"}
                   style={{ width: "100%" }}
                 >
@@ -163,7 +219,6 @@ export const AiLabsShowcaseGrid: React.FC = () => {
         })}
       </div>
 
-      {/* Neutraler Architektur-Log & Portfolio-Kontakt (Anker für Card 03 & Header-Kontakt) */}
       <div
         id="architektur-log"
         className="w-card"
@@ -175,19 +230,21 @@ export const AiLabsShowcaseGrid: React.FC = () => {
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
           <div style={{ maxWidth: 760 }}>
-            <div className="kicker-line">Notizen aus der KI-Werkbank</div>
+            <div className="kicker-line">
+              {isEn ? "Notes from the AI Workbench" : "Notizen aus der KI-Werkbank"}
+            </div>
             <h3 className="font-display" style={{ fontSize: "1.55rem", marginTop: 4 }}>
-              Wie ich mit KI-Agenten arbeite
+              {isEn ? "How I work with AI agents" : "Wie ich mit KI-Agenten arbeite"}
             </h3>
             <p style={{ color: "var(--muted)", fontSize: "0.9rem", marginTop: 6 }}>
-              Ich probiere aus, wie man KI-Agenten so arbeiten lässt, dass das Ergebnis verlässlich ist:
-              mit Prüfschritten gegen erfundene Antworten, eigenen kleinen Werkzeugen und Abläufen,
-              die auf dem eigenen Rechner laufen.
+              {isEn
+                ? "I test practical ways to keep AI coding agents reliable: verification steps against hallucinated output, small focused CLI tools, and workflows that run locally on my own machine."
+                : "Ich probiere aus, wie man KI-Agenten so arbeiten lässt, dass das Ergebnis verlässlich ist: mit Prüfschritten gegen erfundene Antworten, eigenen kleinen Werkzeugen und Abläufen, die auf dem eigenen Rechner laufen."}
             </p>
           </div>
 
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <a href="/ai-studio" className="btn-cyan">
+            <a href={lp("/ai-studio")} className="btn-cyan">
               <span>AI-Studio (llms.txt &amp; Agents) →</span>
             </a>
             <a
@@ -196,11 +253,11 @@ export const AiLabsShowcaseGrid: React.FC = () => {
               rel="noopener noreferrer"
               className="btn-outline"
             >
-              <span>Wonder Engine öffnen →</span>
+              <span>{isEn ? "Open Wonder Engine →" : "Wonder Engine öffnen →"}</span>
             </a>
             <a href={exchangeMailHref} className="btn-acid">
               <Send size={14} />
-              <span>Schreib mir</span>
+              <span>{isEn ? "Email me" : "Schreib mir"}</span>
             </a>
           </div>
         </div>

@@ -5,9 +5,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, "..");
 const distDir = resolve(rootDir, "dist");
+const distEnDir = resolve(distDir, "en");
 const ssrEntryUrl = pathToFileURL(resolve(rootDir, "dist-ssr/prerender-entry.js")).href;
 
-const STATIC_DIRS = ["audio", "css", "fonts", "img", "js", "video"];
+const STATIC_DIRS = ["audio", "css", "en", "fonts", "img", "js", "video"];
 const STATIC_FILES = [
   "_headers",
   "_redirects",
@@ -29,6 +30,7 @@ const STATIC_FILES = [
   "kitchen-buecher.html",
   "kodex.html",
   "llms.txt",
+  "llms-en.txt",
   "llms-full.txt",
   "manifest.webmanifest",
   "og-image.png",
@@ -49,8 +51,32 @@ const STATIC_FILES = [
   "visualizer.html",
 ];
 
+function collectHtmlFiles(dir, prefix = "") {
+  const results = [];
+  if (!existsSync(dir)) return results;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      results.push(...collectHtmlFiles(join(dir, entry.name), rel));
+    } else if (entry.name.endsWith(".html")) {
+      results.push({ abs: join(dir, entry.name), rel });
+    }
+  }
+  return results;
+}
+
 async function run() {
   const { renderRoute, ROUTES_TO_PRERENDER } = await import(ssrEntryUrl);
+
+  // Copy static directories first (including root `en/*.html` static pages)
+  for (const dir of STATIC_DIRS) {
+    const src = join(rootDir, dir);
+    if (existsSync(src)) {
+      cpSync(src, join(distDir, dir), { recursive: true });
+    }
+  }
+
+  mkdirSync(distEnDir, { recursive: true });
 
   for (const route of ROUTES_TO_PRERENDER) {
     const cleanSlug = route.replace(/^\//, "");
@@ -58,27 +84,31 @@ async function run() {
     const sourcePath = join(distDir, relHtml);
     if (!existsSync(sourcePath)) continue;
 
-    let html = readFileSync(sourcePath, "utf8");
-    const { appHtml, headHtml } = renderRoute(route);
+    const rawTemplate = readFileSync(sourcePath, "utf8");
 
-    html = html.replace("<!--SEO_HEAD-->", headHtml);
-    html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+    // 1. Pre-render German route
+    const deRendered = renderRoute(route, "de");
+    let deHtml = rawTemplate
+      .replace("<!--SEO_HEAD-->", deRendered.headHtml)
+      .replace('<div id="root"></div>', `<div id="root">${deRendered.appHtml}</div>`);
+
+    // 2. Pre-render English route (/en/ and /en/<slug>)
+    const enRendered = renderRoute(route, "en");
+    let enHtml = rawTemplate
+      .replace('<html lang="de">', '<html lang="en">')
+      .replace("<!--SEO_HEAD-->", enRendered.headHtml)
+      .replace('<div id="root"></div>', `<div id="root">${enRendered.appHtml}</div>`);
 
     if (route === "/") {
-      writeFileSync(sourcePath, html, "utf8");
+      writeFileSync(sourcePath, deHtml, "utf8");
+      writeFileSync(join(distEnDir, "index.html"), enHtml, "utf8");
     } else {
-      // Write flat <slug>.html and remove <slug>/index.html directory so Netlify serves
-      // /<slug> directly with HTTP 200 OK (matching canonical & sitemap) instead of 301 -> /<slug>/
+      // Write flat <slug>.html and en/<slug>.html and remove <slug>/index.html directory so Netlify serves
+      // /<slug> and /en/<slug> directly with HTTP 200 OK (matching canonical & sitemap) instead of 301 -> /<slug>/
       const flatTargetPath = join(distDir, `${cleanSlug}.html`);
-      writeFileSync(flatTargetPath, html, "utf8");
+      writeFileSync(flatTargetPath, deHtml, "utf8");
+      writeFileSync(join(distEnDir, `${cleanSlug}.html`), enHtml, "utf8");
       rmSync(join(distDir, cleanSlug), { recursive: true, force: true });
-    }
-  }
-
-  for (const dir of STATIC_DIRS) {
-    const src = join(rootDir, dir);
-    if (existsSync(src)) {
-      cpSync(src, join(distDir, dir), { recursive: true });
     }
   }
 
@@ -98,22 +128,23 @@ async function run() {
 
   rmSync(resolve(rootDir, "dist-ssr"), { recursive: true, force: true });
 
-  // Build hygiene gate: fail if any rendered HTML leaks PLACEHOLDER_ in href/src
+  // Build hygiene gate: fail if any rendered HTML (in dist/ or dist/en/) leaks PLACEHOLDER_ in href/src
   const placeholderRe = /(?:href|src)\s*=\s*["'][^"']*PLACEHOLDER_[^"']*["']/gi;
   const leaks = [];
-  for (const entry of readdirSync(distDir)) {
-    if (!entry.endsWith(".html")) continue;
-    const html = readFileSync(join(distDir, entry), "utf8");
+  for (const { abs, rel } of collectHtmlFiles(distDir)) {
+    const html = readFileSync(abs, "utf8");
     const matches = html.match(placeholderRe);
     if (matches) {
-      leaks.push(`${entry}: ${matches.join(", ")}`);
+      leaks.push(`${rel}: ${matches.join(", ")}`);
     }
   }
   if (leaks.length > 0) {
     throw new Error(`Placeholder URL leak detected in dist HTML:\n  - ${leaks.join("\n  - ")}`);
   }
 
-  console.log(`[finalize-build] Pre-rendered ${ROUTES_TO_PRERENDER.length} routes, copied static assets & passed placeholder-link check.`);
+  console.log(
+    `[finalize-build] Pre-rendered ${ROUTES_TO_PRERENDER.length} DE + ${ROUTES_TO_PRERENDER.length} EN routes, copied static assets & passed placeholder-link check.`
+  );
 }
 
 run().catch((err) => {

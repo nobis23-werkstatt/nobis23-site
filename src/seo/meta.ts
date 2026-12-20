@@ -1,10 +1,12 @@
-import { PLAY_STORE_APPS, PLAY_STORE_DEVELOPER_URL } from "../config/apps.config";
+import { PLAY_STORE_APPS, PLAY_STORE_APPS_EN, PLAY_STORE_DEVELOPER_URL } from "../config/apps.config";
 import { GUMROAD_LIVE, SHOWCASE_MODE } from "../config/monetization.config";
 import {
   AI_PORTALS_FEATURE,
+  AI_PORTALS_FEATURE_EN,
   GITHUB_PROFILE_PAUL_URL,
   GITHUB_PROFILE_WERKSTATT_URL,
   GITHUB_REPOS,
+  GITHUB_REPOS_EN,
 } from "../config/repos.config";
 
 export type RouteKey = "/" | "/abo-tilger" | "/offensiv-tilger" | "/ai-studio";
@@ -67,6 +69,72 @@ export const AI_STUDIO_FAQS: FaqEntry[] = [
       "Nein. Sowohl der Konfigurator als auch das Schnell-Röntgen und der ZIP-Archiv-Generator laufen zu 100 % lokal in deinem Browser. Es findet keine Übertragung an einen Server statt.",
   },
 ];
+
+export const ABO_TILGER_FAQS_EN: FaqEntry[] = [
+  {
+    question: "How do I calculate my true annual subscription cost?",
+    answer:
+      "Add up every recurring monthly contract across streaming, mobile plans, cloud/SaaS software, power, and internet, then multiply by 12. In the Subscription Leak Calculator you select common contract buckets in one click and add smaller forgotten subscriptions with the slider.",
+  },
+  {
+    question: "Which recurring contracts usually hide the biggest annual savings?",
+    answer:
+      "The biggest levers are usually unreviewed legacy electricity and internet plans, mobile contracts where the phone was paid off long ago, and four or five overlapping streaming or AI subscriptions running in parallel.",
+  },
+  {
+    question: "Are my numbers stored or sent to a server?",
+    answer:
+      "No. No account and no bank login required. Every calculation runs strictly locally inside your browser — zero financial data ever leaves your device.",
+  },
+];
+
+export const OFFENSIV_TILGER_FAQS_EN: FaqEntry[] = [
+  {
+    question: "What is the difference between the Avalanche and Snowball payoff methods?",
+    answer:
+      "With the Avalanche method, every extra monthly euro goes toward the loan with the highest interest rate first (lowest total interest paid). With the Snowball method, you wipe out the smallest balance first so your first loan disappears as quickly as possible.",
+  },
+  {
+    question: "Which debt payoff strategy saves more interest?",
+    answer:
+      "Mathematically, the Avalanche method always saves the most interest because expensive overdrafts and credit cards get cleared first. As soon as one loan hits zero, its old minimum payment automatically rolls into the next loan.",
+  },
+  {
+    question: "How much difference does an extra monthly payment actually make?",
+    answer:
+      "Even 50 to 150 € per month in extra principal — for example freed up from trimmed subscriptions — often cuts years off the total payoff timeline and saves hundreds or thousands in interest, as shown live on the payoff curve.",
+  },
+];
+
+export const AI_STUDIO_FAQS_EN: FaqEntry[] = [
+  {
+    question: "Why put an llms.txt file on my website?",
+    answer:
+      "An llms.txt file in your web root gives AI answer engines like ChatGPT Search, Claude, Perplexity, and Gemini a clean, structured Markdown map of your key pages, facts, and citation rules — instead of forcing crawlers to guess through nested UI markup.",
+  },
+  {
+    question: "Why combine llms.txt with AGENTS.md and read-only allowlists?",
+    answer:
+      "Modern software projects have two AI surfaces: externally, llms.txt, Schema.org JSON-LD, and robots.txt control how AI search engines cite your work. Internally, AGENTS.md, prompt-cache hygiene, and read-only allowlists (.claude/settings.json) keep coding agents fast, cheap, and safe inside your repo.",
+  },
+  {
+    question: "Is my project data or pasted source snippet uploaded anywhere?",
+    answer:
+      "No. The configurator, the Paste & Check X-ray inspector, and the ZIP generator all run 100% locally in your browser. Nothing is transmitted to any server.",
+  },
+];
+
+export function getAboTilgerFaqs(locale: "de" | "en"): FaqEntry[] {
+  return locale === "en" ? ABO_TILGER_FAQS_EN : ABO_TILGER_FAQS;
+}
+
+export function getOffensivTilgerFaqs(locale: "de" | "en"): FaqEntry[] {
+  return locale === "en" ? OFFENSIV_TILGER_FAQS_EN : OFFENSIV_TILGER_FAQS;
+}
+
+export function getAiStudioFaqs(locale: "de" | "en"): FaqEntry[] {
+  return locale === "en" ? AI_STUDIO_FAQS_EN : AI_STUDIO_FAQS;
+}
 
 export interface RouteSeoMeta {
   route: RouteKey;
@@ -560,21 +628,373 @@ function escapeAttr(val: string): string {
     .replace(/>/g, "&gt;");
 }
 
-export function renderSeoHeadHtml(route: RouteKey): string {
-  const meta = ROUTE_SEO[route];
+const livePlayAppsSchemaEn = PLAY_STORE_APPS_EN.filter((app) => app.live).map((app) => ({
+  "@type": "MobileApplication",
+  "@id": `https://nobis23.com/#app-${app.id}`,
+  name: app.name,
+  operatingSystem: "Android",
+  applicationCategory: "UtilitiesApplication",
+  inLanguage: "en",
+  description: app.tagline,
+  installUrl: app.playStoreUrl,
+  url: app.playStoreUrl,
+  author: { "@id": "https://nobis23.com/#person" },
+  publisher: { "@id": "https://nobis23.com/#organization" },
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "EUR",
+    availability: "https://schema.org/InStock",
+    url: app.playStoreUrl,
+  },
+}));
+
+const githubReposSchemaEn = GITHUB_REPOS_EN.map((repo) => ({
+  "@type": "SoftwareSourceCode",
+  "@id": `https://nobis23.com/#repo-${repo.id}`,
+  name: repo.name,
+  codeRepository: repo.repoUrl,
+  url: repo.liveUrl || repo.repoUrl,
+  programmingLanguage: repo.language,
+  inLanguage: "en",
+  description: repo.summary,
+  author: { "@id": "https://nobis23.com/#person" },
+}));
+
+const personNodeEn = {
+  ...personNode,
+  jobTitle: "Indie Software Developer & Music Producer",
+  url: "https://nobis23.com/en/",
+};
+
+export const ROUTE_SEO_EN: Record<RouteKey, RouteSeoMeta> = {
+  "/": {
+    route: "/",
+    title: "NOBIS23 Studio | Tekno VST3 Plugins, AI Tools & 3D Worlds",
+    description:
+      "NOBIS23 by Paul Feichtinger: NOBIS23 DSP Suite & SHIFT23 VST3 plugins, Singularity Trinity Studio, AI-Portals (471 3D worlds), AI-Studio, free tools & 170 BPM Tekno.",
+    canonical: "https://nobis23.com/en/",
+    ogTitle: "NOBIS23 Studio | Tekno VST3 Plugins, AI Tools & 471 Browser Worlds",
+    ogDescription:
+      "NOBIS23 DSP Suite & SHIFT23 VST3s, Singularity Trinity Web Studio, AI-Portals (471 3D & 2D worlds), AI-Studio (llms.txt & AGENTS.md), open-source repos & 170 BPM Tekno.",
+    ogImage: "https://nobis23.com/og-image.png",
+    ogImageAlt: "NOBIS23 Studio — Tekno VST3 Plugins, AI Developer Tools & 170 BPM Sound from Tyrol",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://nobis23.com/en/#website",
+          url: "https://nobis23.com/en/",
+          name: "NOBIS23 Studio",
+          alternateName: ["NOBIS23 Werkstatt", "NOBIS23"],
+          inLanguage: "en",
+          publisher: { "@id": "https://nobis23.com/#organization" },
+          description:
+            "Independent software and sound studio from Tyrol, Austria: NOBIS23 DSP Suite & SHIFT23 VST3 plugins, Singularity Trinity Studio, AI-Portals (471 browser worlds), AI-Studio, open-source tools, ad-free Android apps, and 170 BPM Tekno.",
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://nobis23.com/en/#webpage",
+          url: "https://nobis23.com/en/",
+          name: "NOBIS23 Studio — Software, AI Tools & 170 BPM Sound",
+          inLanguage: "en",
+          dateModified: "2026-12-20",
+          isPartOf: { "@id": "https://nobis23.com/en/#website" },
+          about: { "@id": "https://nobis23.com/#organization" },
+        },
+        organizationNode,
+        personNodeEn,
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://nobis23.com/en/ai-studio#app",
+          name: "NOBIS23 AI-Visibility & Agent-Stack Studio",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Web",
+          inLanguage: "en",
+          isAccessibleForFree: true,
+          url: "https://nobis23.com/en/ai-studio",
+          author: { "@id": "https://nobis23.com/#person" },
+          publisher: { "@id": "https://nobis23.com/#organization" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "EUR",
+            availability: "https://schema.org/InStock",
+            url: "https://nobis23.com/en/ai-studio",
+          },
+          description:
+            "Free client-side generator for llms.txt, llms-full.txt, Schema.org JSON-LD, AI crawler robots.txt, AGENTS.md, CLAUDE.md, GEMINI.md, and read-only allowlists.",
+        },
+        {
+          "@type": "VideoGame",
+          "@id": "https://nobis23.com/#ai-portals",
+          name: "AI-Portals — 471 Worlds in Your Browser (3D & 2D)",
+          url: AI_PORTALS_FEATURE_EN.liveUrl,
+          codeRepository: AI_PORTALS_FEATURE_EN.repoUrl,
+          image: "https://nobis23.com/img/spiel/ai-portals-lantern.jpg",
+          gamePlatform: "Web Browser",
+          playMode: "SinglePlayer",
+          inLanguage: "en",
+          isAccessibleForFree: true,
+          license: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          isBasedOn: "https://github.com/emollick/ai-portals",
+          description: AI_PORTALS_FEATURE_EN.subtitle,
+          author: { "@id": "https://nobis23.com/#person" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "EUR",
+            availability: "https://schema.org/InStock",
+            url: AI_PORTALS_FEATURE_EN.liveUrl,
+          },
+        },
+        ...githubReposSchemaEn,
+        ...livePlayAppsSchemaEn,
+        {
+          "@type": "MusicAlbum",
+          "@id": "https://nobis23.com/#release-omega-alpha",
+          name: "OMEGA // ALPHA",
+          albumProductionType: "https://schema.org/StudioAlbum",
+          albumReleaseType: "https://schema.org/AlbumRelease",
+          datePublished: "2026-12-21",
+          numTracks: 4,
+          genre: "Techno",
+          image: "https://nobis23.com/img/covers/omega-alpha-vinyl-cover.jpg",
+          description:
+            "12-inch vinyl & digital album by NOBIS23 (4 tracks, 30:04 min, 162 BPM): Vinyl out Dec 21, 2026 via SoundCloud × elasticStage, digital release Jan 7, 2027 on Spotify, Apple Music & more.",
+          byArtist: {
+            "@type": "MusicGroup",
+            name: "NOBIS23",
+            url: "https://open.spotify.com/artist/1O2GqCYVKuo2aYQOqmaZ01",
+          },
+          url: "https://soundcloud.com/nobis23/birth-melancholic-mental-tekno",
+          sameAs: [
+            "https://soundcloud.com/nobis23/silent-crying-angels",
+            "https://soundcloud.com/nobis23/kleine-seele",
+          ],
+        },
+      ],
+    },
+  },
+  "/abo-tilger": {
+    route: "/abo-tilger",
+    title: "Subscription Leak Calculator: Annual Fixed Costs | NOBIS23",
+    description:
+      "Free browser calculator for recurring fixed costs: see what streaming, mobile plans, SaaS tools, power & internet cost per year and over 5 years — zero login.",
+    canonical: "https://nobis23.com/en/abo-tilger",
+    ogTitle: "Subscription Leak Calculator | Free Annual Fixed-Cost Tool",
+    ogDescription:
+      "What do streaming, phone plans, SaaS subscriptions, and utilities really cost over 1 and 5 years? Calculate locally in your browser — zero tracking.",
+    ogImage: "https://nobis23.com/og-image.png",
+    ogImageAlt: "NOBIS23 Subscription Leak Calculator — Annual fixed costs in your browser",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://nobis23.com/en/abo-tilger#webpage",
+          url: "https://nobis23.com/en/abo-tilger",
+          name: "Subscription Leak Calculator: Annual Fixed Costs | NOBIS23",
+          inLanguage: "en",
+          dateModified: "2026-12-20",
+          isPartOf: { "@id": "https://nobis23.com/en/#website" },
+          breadcrumb: { "@id": "https://nobis23.com/en/abo-tilger#breadcrumb" },
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nobis23.com/en/abo-tilger#breadcrumb",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "NOBIS23 Studio", item: "https://nobis23.com/en/" },
+            { "@type": "ListItem", position: 2, name: "Subscription Leak Calculator", item: "https://nobis23.com/en/abo-tilger" },
+          ],
+        },
+        organizationNode,
+        personNodeEn,
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://nobis23.com/en/abo-tilger#app",
+          name: "NOBIS23 Subscription Leak Calculator",
+          applicationCategory: "FinanceApplication",
+          operatingSystem: "Web",
+          inLanguage: "en",
+          url: "https://nobis23.com/en/abo-tilger",
+          author: { "@id": "https://nobis23.com/#person" },
+          publisher: { "@id": "https://nobis23.com/#organization" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "EUR",
+            availability: "https://schema.org/InStock",
+          },
+          description: "Free local browser calculator for annual subscription and recurring contract costs.",
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://nobis23.com/en/abo-tilger#faq",
+          mainEntity: ABO_TILGER_FAQS_EN.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        },
+      ],
+    },
+  },
+  "/offensiv-tilger": {
+    route: "/offensiv-tilger",
+    title: "Debt Payoff Simulator: Avalanche vs. Snowball | NOBIS23",
+    description:
+      "Free visual debt payoff calculator in your browser: compare Avalanche (highest APR) vs. Snowball (smallest balance), simulate extra monthly payments & interest saved.",
+    canonical: "https://nobis23.com/en/offensiv-tilger",
+    ogTitle: "Debt Payoff Simulator | Avalanche vs. Snowball Curve",
+    ogDescription:
+      "Simulate extra monthly principal, interest saved, and months to debt-free side by side between Avalanche and Snowball payoff methods.",
+    ogImage: "https://nobis23.com/og-image.png",
+    ogImageAlt: "NOBIS23 Debt Payoff Simulator — Avalanche vs. Snowball payoff curve",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://nobis23.com/en/offensiv-tilger#webpage",
+          url: "https://nobis23.com/en/offensiv-tilger",
+          name: "Debt Payoff Simulator: Avalanche vs. Snowball | NOBIS23",
+          inLanguage: "en",
+          dateModified: "2026-12-20",
+          isPartOf: { "@id": "https://nobis23.com/en/#website" },
+          breadcrumb: { "@id": "https://nobis23.com/en/offensiv-tilger#breadcrumb" },
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nobis23.com/en/offensiv-tilger#breadcrumb",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "NOBIS23 Studio", item: "https://nobis23.com/en/" },
+            { "@type": "ListItem", position: 2, name: "Debt Payoff Simulator", item: "https://nobis23.com/en/offensiv-tilger" },
+          ],
+        },
+        organizationNode,
+        personNodeEn,
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://nobis23.com/en/offensiv-tilger#app",
+          name: "NOBIS23 Debt Payoff Simulator",
+          applicationCategory: "FinanceApplication",
+          operatingSystem: "Web",
+          inLanguage: "en",
+          url: "https://nobis23.com/en/offensiv-tilger",
+          author: { "@id": "https://nobis23.com/#person" },
+          publisher: { "@id": "https://nobis23.com/#organization" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "EUR",
+            availability: "https://schema.org/InStock",
+          },
+          description:
+            "Interactive debt and loan payoff simulator comparing Avalanche and Snowball strategies with extra monthly payments.",
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://nobis23.com/en/offensiv-tilger#faq",
+          mainEntity: OFFENSIV_TILGER_FAQS_EN.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        },
+      ],
+    },
+  },
+  "/ai-studio": {
+    route: "/ai-studio",
+    title: "AI-Studio: Free llms.txt & AGENTS.md Generator | NOBIS23",
+    description:
+      "Free browser generator for llms.txt, Schema.org @graph, AI crawler robots.txt, AGENTS.md, CLAUDE.md & read-only allowlists — 1-click ZIP download, zero tracking.",
+    canonical: "https://nobis23.com/en/ai-studio",
+    ogTitle: "AI-Visibility & Agent-Stack Studio | llms.txt & AGENTS.md Generator",
+    ogDescription:
+      "Generate llms.txt, Schema.org @graph, robots.txt, AGENTS.md, CLAUDE.md, and least-privilege allowlists locally in your browser as a ready-to-drop ZIP.",
+    ogImage: "https://nobis23.com/og-image.png",
+    ogImageAlt: "NOBIS23 AI-Visibility & Agent-Stack Studio — llms.txt and coding-agent configurator",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://nobis23.com/en/ai-studio#webpage",
+          url: "https://nobis23.com/en/ai-studio",
+          name: "AI-Studio: Free llms.txt & AGENTS.md Generator | NOBIS23",
+          inLanguage: "en",
+          dateModified: "2026-12-20",
+          isPartOf: { "@id": "https://nobis23.com/en/#website" },
+          breadcrumb: { "@id": "https://nobis23.com/en/ai-studio#breadcrumb" },
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://nobis23.com/en/ai-studio#breadcrumb",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "NOBIS23 Studio", item: "https://nobis23.com/en/" },
+            { "@type": "ListItem", position: 2, name: "AI-Studio", item: "https://nobis23.com/en/ai-studio" },
+          ],
+        },
+        organizationNode,
+        personNodeEn,
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://nobis23.com/en/ai-studio#app",
+          name: "NOBIS23 AI-Visibility & Agent-Stack Studio",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Web",
+          inLanguage: "en",
+          url: "https://nobis23.com/en/ai-studio",
+          author: { "@id": "https://nobis23.com/#person" },
+          publisher: { "@id": "https://nobis23.com/#organization" },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "EUR",
+            availability: "https://schema.org/InStock",
+          },
+          description:
+            "Free client-side generator for llms.txt, llms-full.txt, Schema.org JSON-LD, AI crawler robots.txt, AGENTS.md, CLAUDE.md, GEMINI.md, and read-only allowlists.",
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://nobis23.com/en/ai-studio#faq",
+          mainEntity: AI_STUDIO_FAQS_EN.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
+        },
+      ],
+    },
+  },
+};
+
+export function renderSeoHeadHtml(route: RouteKey, locale: "de" | "en" = "de"): string {
+  const isEn = locale === "en";
+  const deMeta = ROUTE_SEO[route];
+  const enMeta = ROUTE_SEO_EN[route];
+  const meta = isEn ? enMeta : deMeta;
+
   return [
     `<title>${escapeAttr(meta.title)}</title>`,
     `<meta name="description" content="${escapeAttr(meta.description)}">`,
     `<meta name="robots" content="index, follow, max-image-preview:large">`,
     `<link rel="canonical" href="${escapeAttr(meta.canonical)}">`,
-    `<link rel="alternate" hreflang="de" href="${escapeAttr(meta.canonical)}">`,
-    `<link rel="alternate" hreflang="x-default" href="${escapeAttr(meta.canonical)}">`,
-    `<link rel="alternate" type="text/markdown" title="NOBIS23 Werkstatt — LLM Context (llms.txt)" href="https://nobis23.com/llms.txt">`,
-    `<link rel="alternate" type="text/markdown" title="NOBIS23 Werkstatt — Full LLM Reference (llms-full.txt)" href="https://nobis23.com/llms-full.txt">`,
-    `<link rel="alternate" type="application/rss+xml" title="NOBIS23 Anomalien-Archiv (RSS)" href="https://nobis23.com/anomalien.xml">`,
+    `<link rel="alternate" hreflang="de" href="${escapeAttr(deMeta.canonical)}">`,
+    `<link rel="alternate" hreflang="en" href="${escapeAttr(enMeta.canonical)}">`,
+    `<link rel="alternate" hreflang="x-default" href="${escapeAttr(enMeta.canonical)}">`,
+    `<link rel="alternate" type="text/markdown" title="NOBIS23 — LLM Context (DE)" href="https://nobis23.com/llms.txt">`,
+    `<link rel="alternate" type="text/markdown" title="NOBIS23 — LLM Context (EN)" href="https://nobis23.com/llms-en.txt">`,
+    `<link rel="alternate" type="text/markdown" title="NOBIS23 — Full LLM Reference" href="https://nobis23.com/llms-full.txt">`,
+    `<link rel="alternate" type="application/rss+xml" title="NOBIS23 Anomalies Archive (RSS)" href="https://nobis23.com/anomalien.xml">`,
     `<meta property="og:type" content="website">`,
-    `<meta property="og:site_name" content="NOBIS23 Werkstatt">`,
-    `<meta property="og:locale" content="de_AT">`,
+    `<meta property="og:site_name" content="${isEn ? "NOBIS23 Studio" : "NOBIS23 Werkstatt"}">`,
+    `<meta property="og:locale" content="${isEn ? "en_US" : "de_AT"}">`,
+    `<meta property="og:locale:alternate" content="${isEn ? "de_AT" : "en_US"}">`,
     `<meta property="og:url" content="${escapeAttr(meta.canonical)}">`,
     `<meta property="og:title" content="${escapeAttr(meta.ogTitle)}">`,
     `<meta property="og:description" content="${escapeAttr(meta.ogDescription)}">`,

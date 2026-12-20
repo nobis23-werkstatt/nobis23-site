@@ -1,0 +1,94 @@
+# NOBIS23 Studio (NOBIS23 Werkstatt)
+
+> Native C++20 Windows VST3 plugins for 150–180 BPM Tekno & Hard Techno (NOBIS23 DSP Suite & SHIFT23), browser-based track & Ableton MIDI studio (Singularity Trinity Studio), playable 3D & 2D browser worlds (AI-Portals & 5D Triad Forge), AI-Visibility & Agent-Stack Studio, open-source repositories on GitHub, ad-free Android apps on Google Play, client-side finance calculators, 15 Kitchen recipe books on Gumroad, and original 162–180 BPM Acid/Mental/Underground Tekno releases.
+
+NOBIS23 Studio (German: *NOBIS23 Werkstatt*) is the independent software and music studio of Paul Feichtinger in Tyrol, Austria. Under the artist monikers **NOBIS23**, **Widerspruch23**, and **MentalShift23**, he produces Underground, Acid, Hybrid, and Melodic Tekno from 100% original synthesis.
+English site root: https://nobis23.com/en/ · German site root: https://nobis23.com/ · German LLM context: https://nobis23.com/llms.txt & https://nobis23.com/llms-full.txt
+
+## VST3 Audio Plugins for Windows x64 (No Subscription, Zero iLok)
+
+All 6 plugins run natively on 64-bit Windows in Ableton Live, REAPER, Bitwig, FL Studio, and any VST3 host — 100% offline, statically linked UIs, zero background DRM or iLok. Product page with 21 audio demos and 4 full demo tracks: https://nobis23.com/en/plugins
+
+### NOBIS23 DSP Suite (4 Specialized C++20 Mixing & Mastering Processors)
+- **Complete NOBIS23 DSP Suite (All 4 Plugins)**: 249 € one-time (save 197 € / −44% vs. 446 € individual total) — https://nobis23.gumroad.com/l/nobis23-dsp-suite
+- **Low-End & Master Duo (GRAVITY + MONOLITH)**: 199 € one-time — https://nobis23.gumroad.com/l/nobis23-lowend-duo
+- **Space & Character Duo (VORTEX + FRACTURE)**: 149 € one-time — https://nobis23.gumroad.com/l/nobis23-space-duo
+- **NOBIS23 GRAVITY (99 €)**: 60 Hz kick & sub foundation processor with Infrasonic Guard (20–38 Hz), Sub Push (45–80 Hz, <0.15 dB phase loss), Mud Pull (195 Hz), Iron Split 4x ADAA upper-bass transformer saturation, Mono Anchor (<130 Hz), and tempo-synced Bezier `Sync x.25 (Roll)` ducker — https://nobis23.gumroad.com/l/nobis23-gravity
+- **NOBIS23 VORTEX (99 €)**: Tuned concrete warehouse rumble processor with 4x4 Householder reverb, live pitch readout (e.g. `F#2`), counter-rotating Ida/Pingala stereo helix (> +0.99 mono phase correlation), and `< 60 ms` DROP-KILL cut to `-180 dBFS` — https://nobis23.gumroad.com/l/nobis23-vortex
+- **NOBIS23 FRACTURE (99 €)**: 963 ms / 28 ms whip-snap transient shaper, 3-band ADAA saturation (`Warm Triode`, `Germanium Acid`, `Crushed Tape` with Subtle→Brutal formant morph), and 3+1 Yuga bar mutator (`Quiet-Door Dip`, `Analog Scream`, `Tape-Brake`, `1/16 Gate`) — https://nobis23.gumroad.com/l/nobis23-fracture
+- **NOBIS23 MONOLITH (149 €)**: `-7.0 LUFS` club mastering processor with Sub Shield (80–160 Hz bypass around the hard 8x linear-phase ADAA clipper), `-1.0 dBTP` true-peak limiter, built-in `GAIN-MATCH A/B` (<0.3 LU delta), and `SUB ONLY <120Hz` solo monitor — https://nobis23.gumroad.com/l/nobis23-monolith
+
+### SHIFT23 & SHIFT23 FX (Synth + Transition Bundle · 29 €)
+- **SHIFT23 & SHIFT23 FX Bundle (29 € one-time)**: Acid & Hybrid Tekno VST3 synthesizer with 4 performance macros (`WALZE`, `ACID`, `ROAR`, `NACHT`), 4-pole diode ladder filter, 7 wavetables, up to 16 voices, built-in quarter-note pump & mono-anchored space, and 108 presets — bundled with **SHIFT23 FX** for tempo-locked 1–16 bar risers, downlifters, and impacts — https://nobis23.gumroad.com/l/shift23-vst3-bundle
+- Full demo tracks hosted on `nobis23.com`: [Humanoids Next LvL](https://nobis23.com/audio/songs/humanoids-next-lvl.mp3), [Fractals In The Sky](https://nobis23.com/audio/songs/fractals-in-the-sky.mp3), [Enlightenment](https://nobis23.com/audio/songs/enlightenment.mp3), [Die Stille danach](https://nobis23.com/audio/songs/die-stille-danach.mp3).
+
+## Singularity Trinity Studio (Browser Track & MIDI Studio · Free / 9 € / 15 €)
+
+- [Singularity Trinity Studio](https://nobis23.com/en/trinity-studio): Build a 148–170+ BPM track directly in your browser (BPM, root key, scale, preset), export a 6-track Ableton MIDI ZIP + Suno prompt, jam on the reactive 16:9 WebAudio visualizer ([/en/visualizer](https://nobis23.com/en/visualizer)), and verify A/B ideas with Brier calibration in the Idea Arena ([/en/arena](https://nobis23.com/en/arena)). Free Simple tier; Studio Lifetime 9 € (`https://nobis23.gumroad.com/l/trinity-studio`); Pro Lifetime 15 € (`https://nobis23.gumroad.com/l/trinity-profi`) — one-time payment, zero subscription.
+
+## Free Browser Tools, AI-Studio & Finance Calculators
+
+- [AI-Visibility & Agent-Stack Studio](https://nobis23.com/en/ai-studio): Free 100% client-side generator for `llms.txt`, `llms-full.txt`, Schema.org JSON-LD `@graph`, AI-crawler `robots.txt`, plus `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and read-only `.claude/settings.json` allowlists with 1-click ZIP export.
+- [Modular Agent Ruleset & Skill Blueprint (v1.0.0 · 39 €)](https://nobis23.gumroad.com/l/nobis23-modular-agent-blueprint): Production bundle of 10 `SKILL.md` modules, byte-stable prompt-cache rules (`GLOBAL_CACHE_HYGIENE.md`), least-privilege allowlists, and zero-dependency Node audit CLI.
+- [Subscription Leak Calculator (Abo-Tilger)](https://nobis23.com/en/abo-tilger): Interactive browser calculator for recurring monthly subscriptions and fixed costs with 1/5/10-year compound opportunity-cost projections.
+- [Debt Payoff Simulator (Offensiv-Tilger)](https://nobis23.com/en/offensiv-tilger): Client-side Avalanche vs. Snowball debt payoff simulator with exact debt-free date and interest-saved breakdown.
+
+## AI-Portals & Open-Source Repositories on GitHub
+
+- [AI-Portals – 471 Worlds in the Browser (3D & 2D)](https://paul1064.github.io/ai-portals/): Free, uncut real-time flight through 471 procedurally generated 3D worlds with zero login and zero tracking, direct dimension links (`?dim=AT-078`, `?dim=RV-493`, `?dim=FF-175`), and standalone [2D Creature Mode (?pkm=1)](https://paul1064.github.io/ai-portals/?pkm=1). Overview & video: https://nobis23.com/en/portal-gun · Source: https://github.com/paul1064/ai-portals (CC BY-NC-SA 4.0, non-commercial continuation of `emollick/ai-portals`).
+- [5D Triad Forge v4.0 Ultra](https://nobis23-werkstatt.github.io/si-algo/): Browser studio with 16 playable 3D worlds locked to 180 BPM B minor, WebAudio Acid-303 synth with 4-track Ableton MIDI export, and A* infinite escape room. Source: https://github.com/nobis23-werkstatt/si-algo
+- [Multie v1.0](https://nobis23-werkstatt.github.io/multie/): Local zero-dependency CLI orchestrator for Claude, Grok, and Antigravity featuring 4-stage adversarial debate and the `si-algo` Jaccard collusion gate. Source: https://github.com/nobis23-werkstatt/multie
+- [Ableton 303 MIDI & -9 LUFS Studio](https://paul1064.github.io/ableton-release-studio/): Zero-dep SMF0 480-TPB MIDI generator & verifier, 13-point `ppalPos` curve, headroom calculator, and 24-bit WAV lab. Source: https://github.com/paul1064/ableton-release-studio
+- [Creator Growth & Shop CSV Studio](https://paul1064.github.io/creator-growth-mcp/): 0–100 post/thread auditor, PII-stripping multi-currency CSV analyzer for Gumroad/Stripe, and fee calculator. Source: https://github.com/paul1064/creator-growth-mcp
+- [Personal Cashflow Engine (PCE)](https://paul1064.github.io/pce-neon/) · [Austrian Water Hardness Atlas](https://paul1064.github.io/wasserhaerte-oesterreich/) · [THE WONDER ENGINE v1.0](https://wonder-engine.paul-live.workers.dev/)
+- Additional GitHub repositories: [Oracle Playtest Gate](https://github.com/paul1064/oracle-playtest-gate), [Agent Cache Guard](https://github.com/paul1064/agent-cache-guard), [Agent Workflow Skills](https://github.com/paul1064/agent-workflow-skills), [AetherOS](https://github.com/paul1064/AetherOS). Profiles: https://github.com/paul1064 & https://github.com/nobis23-werkstatt
+
+## Android Apps (Paul Solutions · Google Play · Zero Ads & Zero Tracking)
+
+- [Wonder Engine (Google Play)](https://play.google.com/store/apps/details?id=dev.paul1064.wonderengine): 6 knowledge pillars, 15-way alchemy reactor, focus compass & WebAudio psychoacoustics lab (`dev.paul1064.wonderengine`).
+- [AetherGlas – Sound & Art (Google Play)](https://play.google.com/store/apps/details?id=dev.paul1064.aetherglas): 2D Chladni cymatics, star harp, kaleidoscope mandala, 4K PNG & 24-bit WAV export (`dev.paul1064.aetherglas`).
+- Upcoming / in Play review: TaktWerk (`dev.paul1064.taktwerk`), OrbitPuls (`dev.paul1064.orbitpuls`), KesselMaß (`dev.paul1064.kesselmass`), ORACLE 2035 (`dev.paul1064.oracle2035`), agyHQ (`dev.paul1064.agyhq`). Developer page: https://play.google.com/store/apps/dev?id=6373276693450772912
+
+## Music Releases (Spotify, Apple Music, 12" Vinyl & SoundCloud)
+
+- **NOBIS23 – OMEGA // ALPHA (12" Vinyl & Digital)**: Album · 12" vinyl from 2026-12-21 (SoundCloud × elasticStage) & digital from 2027-01-07 · 4 tracks · 30:04 min · 162 BPM · Techno · Side A: Birth (8:47), Die Stille davor (6:48) · Side B: Silent Crying Angels (8:47), Kleine Seele (5:42).
+- [NOBIS23 – Fragile Giants (Spotify)](https://open.spotify.com/track/6isShqL93rLVC0LOSAoqJN): Single · 2026-12-11 · 6:50 · Techno · also on [Apple Music](https://music.apple.com/at/album/fragile-giants/6834343172).
+- [NOBIS23 – Silent Return (SoundCloud)](https://soundcloud.com/nobis23/silent-return): 8:47 · 162 BPM · B minor · Melancholic Mental Tekno (100% original synthesis).
+- [Widerspruch23 – Yuga I (Spotify)](https://open.spotify.com/album/1dVxLuPm4smGnrjh8p4Tzv): Single · 165 BPM · B minor · 8:43 · Underground Tekno (100% original synthesis) · also on [Apple Music](https://music.apple.com/us/album/yuga-i-single/6837671918).
+- [MentalShift23 – Frei wie das Morgenlicht (Spotify)](https://open.spotify.com/album/29pcqq0WX0p4ekHx7AtFwo): 5-track Melodic Techno / Trance EP (24:52).
+- [Frequenz-Labor 2.0 — 17 Hi-Res Psychoacoustic Masters (24 €)](https://nobis23.gumroad.com/l/frequenzlabor-2): 17× 192 kHz / 24-bit FLAC (240 min) + scientific evidence dossier.
+
+## Kitchen Recipe Books & Value Bundles (15 German-Language PDF Editions on Gumroad)
+
+- [Kitchen Books & Bundles Overview (English Page + Translated Free Sample Recipe)](https://nobis23.com/en/kitchen-buecher): 15 one-page-per-recipe studio PDFs (currently published in **German**) from 9 € to 23 €, plus 4 value bundles up to 59% off (`The Complete Kitchen Vault` 99 €, `Finish, Mix & Master Bundle` 49 €, `Synth & DAW Studio Bundle` 45 €, `AI, Script & Terminal Bundle` 39 €).
+
+## Anomalies Field Lab & Agent Codex
+
+- [Anomalies Archive](https://nobis23.com/en/anomalien): 6 technical dossiers on psychoacoustics (41.2 Hz missing fundamental, Shepard-Risset glissando), real-world physics (Hessdalen valley plasma, 1420 MHz `6EQUJ5` hydrogen maser), and IEEE-754 Float32 / LLM centroid glitches — with interactive WebAudio ear tests.
+- [NOBIS23 Agent Codex](https://nobis23.com/en/kodex): 32 field-tested operating rules for multi-agent workflows, prompt-cache hygiene, adversarial verification, and 170 BPM audio DSP.
+
+## English Pages on nobis23.com
+
+- Studio Home: https://nobis23.com/en/
+- VST3 Plugins (NOBIS23 DSP Suite & SHIFT23): https://nobis23.com/en/plugins
+- Singularity Trinity Web Studio: https://nobis23.com/en/trinity-studio
+- AI-Visibility & Agent-Stack Studio: https://nobis23.com/en/ai-studio
+- AI-Portals (471 Worlds): https://nobis23.com/en/portal-gun
+- Subscription Leak Calculator: https://nobis23.com/en/abo-tilger
+- Debt Payoff Simulator: https://nobis23.com/en/offensiv-tilger
+- Kitchen Books & Bundles (German PDF Editions): https://nobis23.com/en/kitchen-buecher
+- Anomalies Field Lab: https://nobis23.com/en/anomalien
+- Agent Codex (32 Field Rules): https://nobis23.com/en/kodex
+
+## Official Channels & Profiles
+
+- Website: https://nobis23.com/en/ (EN) · https://nobis23.com/ (DE)
+- Gumroad Shop: https://nobis23.gumroad.com · Subscribe: https://nobis23.gumroad.com/subscribe
+- X (Twitter): https://x.com/nob_is23
+- Instagram: https://www.instagram.com/nob_is23/
+- YouTube: https://www.youtube.com/@nobis23
+- Bluesky: https://bsky.app/profile/nobis23.bsky.social
+- SoundCloud: https://soundcloud.com/nobis23 & https://soundcloud.com/mentalshift23
+- Spotify: https://open.spotify.com/artist/1O2GqCYVKuo2aYQOqmaZ01 (NOBIS23) · https://open.spotify.com/artist/7at12xzRatvgeR29oi60it (Widerspruch23) · https://open.spotify.com/artist/6Wg761ae2Igsz1vbnQx4g3 (MentalShift23)
+- GitHub: https://github.com/nobis23-werkstatt & https://github.com/paul1064
+- Google Play: https://play.google.com/store/apps/dev?id=6373276693450772912

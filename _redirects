@@ -20,6 +20,33 @@ http://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
 /blog             /anomalien     301
 /blog/*           /anomalien     301
 
+# Kurze Adressen für die englischen Landingpages (/en/*)
+/en/dsp                      /en/plugins          301
+/en/shift23                  /en/plugins          301
+/en/shift23-fx               /en/plugins          301
+/en/vst3                     /en/plugins          301
+/en/books                    /en/kitchen-buecher  301
+/en/kitchen-books            /en/kitchen-buecher  301
+/en/kitchen                  /en/kitchen-buecher  301
+/en/shop                     /en/kitchen-buecher  301
+/en/vault                    /en/kitchen-buecher  301
+/en/bundles                  /en/kitchen-buecher  301
+/en/portals                  /en/portal-gun       301
+/en/ai                       /en/ai-studio        301
+/en/agent-forge              /en/ai-studio        301
+/en/llms-studio              /en/ai-studio        301
+/en/trinity                  /en/trinity-studio   301
+/en/studio                   /en/trinity-studio   301
+/en/anomalies                /en/anomalien        301
+/en/blog                     /en/anomalien        301
+/en/blog/*                   /en/anomalien        301
+/en/codex                    /en/kodex            301
+/en/imprint                  /en/impressum        301
+/en/privacy                  /en/datenschutz      301
+/en/privacy-policy           /en/datenschutz      301
+/en/subscription-calculator  /en/abo-tilger       301
+/en/debt-payoff              /en/offensiv-tilger  301
+
 # Kurze Adressen für die neuen Landingpages
 /shift23          /plugins          301
 /shift23-fx       /plugins          301

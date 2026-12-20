@@ -11,6 +11,7 @@ import {
   AI_PORTALS_FEATURE,
   GITHUB_PROFILE_PAUL_URL,
 } from "../config/repos.config";
+import { getLanguagePairPaths, localizePath, useLocale } from "../i18n/locale";
 
 interface WerkstattLayoutProps {
   activeRoute: RouteKey;
@@ -20,6 +21,11 @@ interface WerkstattLayoutProps {
 export type SectorNavId = "ai-code" | "tools" | "sound" | "books";
 
 export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, children }) => {
+  const locale = useLocale();
+  const isEn = locale === "en";
+  const lp = (p: string) => localizePath(p, locale);
+  const langPair = getLanguagePairPaths(activeRoute);
+
   const [mobileOpen, setMobileOpen] = useState(false);
   const isToolsSubroute = activeRoute === "/abo-tilger" || activeRoute === "/offensiv-tilger";
   const isAiCodeSubroute = activeRoute === "/ai-studio";
@@ -110,25 +116,25 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
       id: "ai-code",
       num: "01",
       title: "AI & Code",
-      href: activeRoute === "/" ? "#code" : "/#code",
+      href: activeRoute === "/" ? "#code" : lp("/#code"),
     },
     {
       id: "tools",
       num: "02",
-      title: "Browser-Tools",
-      href: activeRoute === "/" ? "#fintech" : "/abo-tilger",
+      title: isEn ? "Browser Tools" : "Browser-Tools",
+      href: activeRoute === "/" ? "#fintech" : lp("/abo-tilger"),
     },
     {
       id: "sound",
       num: "03",
       title: "Sound & VST3",
-      href: activeRoute === "/" ? "#sound-lab" : "/#sound-lab",
+      href: activeRoute === "/" ? "#sound-lab" : lp("/#sound-lab"),
     },
     {
       id: "books",
       num: "04",
-      title: "Bücher & Archiv",
-      href: activeRoute === "/" ? "#visual-lab" : "/kitchen-buecher",
+      title: isEn ? "Books & Archive" : "Bücher & Archiv",
+      href: activeRoute === "/" ? "#visual-lab" : lp("/kitchen-buecher"),
     },
   ];
 
@@ -136,34 +142,38 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
   const headerCtaHref = GUMROAD_LIVE
     ? activeRoute === "/"
       ? "#shop-highlights"
-      : "/kitchen-buecher"
+      : lp("/kitchen-buecher")
     : activeRoute === "/ai-studio"
-      ? "/kitchen-buecher"
-      : "/ai-studio";
+      ? lp("/kitchen-buecher")
+      : lp("/ai-studio");
   const headerCtaLabel = GUMROAD_LIVE
-    ? "Shop (ab 9 €)"
+    ? isEn
+      ? "Shop (from 9 €)"
+      : "Shop (ab 9 €)"
     : activeRoute === "/ai-studio"
-      ? "Kitchen-Bücher"
+      ? isEn
+        ? "Kitchen Books"
+        : "Kitchen-Bücher"
       : "AI-Studio";
 
   return (
     <>
       <a className="skip-link" href="#main">
-        Zum Hauptinhalt springen
+        {isEn ? "Skip to main content" : "Zum Hauptinhalt springen"}
       </a>
 
-      {/* Ruhige, fokussierte Studio-Navigation mit 4 klaren Sektoren */}
-      <nav className="w-nav" aria-label="Hauptnavigation">
+      {/* Calm, focused 4-sector studio navigation with visible EN | DE language switcher */}
+      <nav className="w-nav" aria-label={isEn ? "Primary" : "Hauptnavigation"}>
         <div className="w-wrap w-nav-bar">
           <div className="w-nav-left">
             <a
-              href="/"
+              href={lp("/")}
               className="w-brand whitespace-nowrap shrink-0"
-              aria-label="NOBIS23 Werkstatt Startseite"
+              aria-label={isEn ? "NOBIS23 Werkstatt Home" : "NOBIS23 Werkstatt Startseite"}
             >
               <span className="w-brand-dot shrink-0" aria-hidden="true" />
               <span>NOBIS23</span>
-              <span className="w-brand-sub">WERKSTATT</span>
+              <span className="w-brand-sub">{isEn ? "STUDIO" : "WERKSTATT"}</span>
             </a>
           </div>
 
@@ -199,7 +209,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             })}
             <li className="w-nav-mobile-cta shrink-0">
               <a
-                href="/ai-studio"
+                href={lp("/ai-studio")}
                 className="w-nav-cta whitespace-nowrap shrink-0"
                 onClick={() => setMobileOpen(false)}
               >
@@ -209,18 +219,56 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             </li>
             <li className="w-nav-mobile-cta shrink-0">
               <a
-                href="/kitchen-buecher"
+                href={lp("/plugins")}
                 className="btn-outline"
                 style={{ width: "100%" }}
                 onClick={() => setMobileOpen(false)}
               >
-                <span>15 Kitchen-Bücher &amp; Bundles</span>
+                <span>{isEn ? "NOBIS23 DSP Suite & SHIFT23" : "NOBIS23 DSP Suite & SHIFT23"}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li className="w-nav-mobile-cta shrink-0">
+              <a
+                href={lp("/kitchen-buecher")}
+                className="btn-outline"
+                style={{ width: "100%" }}
+                onClick={() => setMobileOpen(false)}
+              >
+                <span>{isEn ? "15 Kitchen Books & Bundles" : "15 Kitchen-Bücher & Bundles"}</span>
                 <span aria-hidden="true">→</span>
               </a>
             </li>
           </ul>
 
           <div className="w-nav-right">
+            <div
+              className="w-lang-switch"
+              role="group"
+              aria-label={isEn ? "Switch language" : "Sprache wechseln"}
+            >
+              <a
+                href={langPair.en}
+                lang="en"
+                hrefLang="en"
+                data-set-lang="en"
+                aria-current={isEn ? "page" : undefined}
+                className={`w-lang-opt ${isEn ? "active" : ""}`}
+              >
+                EN
+              </a>
+              <a
+                href={langPair.de}
+                lang="de"
+                hrefLang="de"
+                data-set-lang="de"
+                aria-current={!isEn ? "page" : undefined}
+                className={`w-lang-opt ${!isEn ? "active" : ""}`}
+              >
+                DE
+              </a>
+            </div>
+
             <a
               href={headerCtaHref}
               className="w-nav-cta w-nav-desktop-cta whitespace-nowrap shrink-0"
@@ -237,7 +285,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
               onClick={() => setMobileOpen((prev) => !prev)}
             >
               {mobileOpen ? <X size={15} /> : <Menu size={15} />}
-              <span>{mobileOpen ? "Schließen" : "Menü"}</span>
+              <span>{mobileOpen ? (isEn ? "Close" : "Schließen") : isEn ? "Menu" : "Menü"}</span>
             </button>
           </div>
         </div>
@@ -245,9 +293,9 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
 
       <main id="main">{children}</main>
 
-      {/* Ruhige Werkstatt-Dispatch / Gumroad-Subscribe-Leiste (0 Dritt-Skripte bis zum Klick) */}
+      {/* Calm studio dispatch / Gumroad subscribe strip (0 third-party scripts until click) */}
       <section
-        aria-label="Werkstatt-Updates per E-Mail"
+        aria-label={isEn ? "Studio email updates" : "Werkstatt-Updates per E-Mail"}
         style={{
           borderTop: "1px solid var(--line)",
           background: "rgba(14, 17, 23, 0.72)",
@@ -266,13 +314,19 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
         >
           <div style={{ maxWidth: 680 }}>
             <div className="font-mono" style={{ fontSize: "0.69rem", color: "var(--acid)", letterSpacing: "0.06em" }}>
-              00 // WERKSTATT-DISPATCH · 0 SPAM · KEIN TRACKING
+              {isEn
+                ? "00 // STUDIO DISPATCH · 0 SPAM · ZERO TRACKING"
+                : "00 // WERKSTATT-DISPATCH · 0 SPAM · KEIN TRACKING"}
             </div>
             <div className="font-display" style={{ fontSize: "1.12rem", marginTop: 4 }}>
-              Neue Browser-Tools, Open-Source-Releases, 170-BPM-Vinyl &amp; Bücher direkt ins Postfach
+              {isEn
+                ? "New browser tools, open-source drops, 170 BPM vinyl & VST3 releases straight to your inbox"
+                : "Neue Browser-Tools, Open-Source-Releases, 170-BPM-Vinyl & Bücher direkt ins Postfach"}
             </div>
             <p style={{ color: "var(--muted)", fontSize: "0.86rem", marginTop: 3 }}>
-              Kurze E-Mail nur wenn etwas Echtes fertig ist — Versand &amp; 1-Klick-Abmeldung über Gumroad.
+              {isEn
+                ? "A short email only when something real ships — delivery & 1-click unsubscribe via Gumroad."
+                : "Kurze E-Mail nur wenn etwas Echtes fertig ist — Versand & 1-Klick-Abmeldung über Gumroad."}
             </p>
           </div>
           <a
@@ -282,28 +336,29 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             className="btn-outline"
           >
             <Mail size={14} />
-            <span>Updates abonnieren</span>
+            <span>{isEn ? "Subscribe to updates" : "Updates abonnieren"}</span>
             <ArrowUpRight size={14} />
           </a>
         </div>
       </section>
 
-      {/* Ruhiger, übersichtlicher 4-Sektoren-Footer */}
+      {/* Calm, structured 4-sector footer */}
       <footer className="w-footer">
         <div className="w-wrap">
           <div className="w-footer-grid">
             <div>
-              <a href="/" className="w-brand" style={{ marginBottom: 12 }}>
+              <a href={lp("/")} className="w-brand" style={{ marginBottom: 12 }}>
                 <span className="w-brand-dot" aria-hidden="true" />
                 <span>NOBIS23</span>
-                <span className="w-brand-sub">WERKSTATT</span>
+                <span className="w-brand-sub">{isEn ? "STUDIO" : "WERKSTATT"}</span>
               </a>
               <p style={{ color: "var(--muted)", fontSize: "0.87rem", maxWidth: 310, lineHeight: 1.6 }}>
-                Unabhängige Software- und Sound-Werkstatt aus Tirol: KI-Entwicklerwerkzeuge,
-                spielbare 3D-Welten, Offline-Rechner, 170-BPM-Tekno und Praxis-Bücher.
+                {isEn
+                  ? "Independent software and sound studio in Tyrol, Austria: AI developer tools, playable 3D worlds, offline calculators, 170 BPM Tekno, VST3 plugins, and practical recipe books."
+                  : "Unabhängige Software- und Sound-Werkstatt aus Tirol: KI-Entwicklerwerkzeuge, spielbare 3D-Welten, Offline-Rechner, 170-BPM-Tekno und Praxis-Bücher."}
               </p>
               <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--dim)", marginTop: 16 }}>
-                Paul Feichtinger · Tirol, AT ·{" "}
+                Paul Feichtinger · {isEn ? "Tyrol, Austria" : "Tirol, AT"} ·{" "}
                 <a href={contactHref} style={{ color: "var(--muted)" }}>
                   {MICROFLOW_CONTACT.inquiryEmail}
                 </a>
@@ -361,11 +416,12 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
               <h3>01 · AI &amp; Code</h3>
               <ul>
                 <li>
-                  <a href="/ai-studio">AI-Studio (llms.txt &amp; AGENTS.md)</a>
+                  <a href={lp("/ai-studio")}>AI-Studio (llms.txt &amp; AGENTS.md)</a>
                 </li>
                 <li>
                   <a href={AI_PORTALS_FEATURE.liveUrl} target="_blank" rel="noopener noreferrer">
-                    AI-Portals 3D (471 Welten) <ArrowUpRight size={11} style={{ verticalAlign: "-1px" }} />
+                    {isEn ? "AI-Portals 3D (471 Worlds)" : "AI-Portals 3D (471 Welten)"}{" "}
+                    <ArrowUpRight size={11} style={{ verticalAlign: "-1px" }} />
                   </a>
                 </li>
                 <li>
@@ -374,10 +430,14 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                   </a>
                 </li>
                 <li>
-                  <a href="/portal-gun">AI-Portals Details &amp; Video</a>
+                  <a href={lp("/portal-gun")}>
+                    {isEn ? "AI-Portals Details & Video" : "AI-Portals Details & Video"}
+                  </a>
                 </li>
                 <li>
-                  <a href="/#code">Alle GitHub-Repositories</a>
+                  <a href={lp("/#code")}>
+                    {isEn ? "All GitHub Repositories" : "Alle GitHub-Repositories"}
+                  </a>
                 </li>
                 <li>
                   <a href={GITHUB_PROFILE_PAUL_URL} target="_blank" rel="me noopener noreferrer">
@@ -390,39 +450,77 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             <div className="w-footer-col">
               <h3>02 · Tools &amp; Sound</h3>
               <ul>
-                <li><a href="/abo-tilger">Abo-Tilger Rechner</a></li>
-                <li><a href="/offensiv-tilger">Offensiv-Tilger Rechner</a></li>
+                <li>
+                  <a href={lp("/abo-tilger")}>
+                    {isEn ? "Subscription Leak Calculator" : "Abo-Tilger Rechner"}
+                  </a>
+                </li>
+                <li>
+                  <a href={lp("/offensiv-tilger")}>
+                    {isEn ? "Debt Payoff Simulator" : "Offensiv-Tilger Rechner"}
+                  </a>
+                </li>
                 <li>
                   <a href="https://paul1064.github.io/pce-neon/" target="_blank" rel="noopener noreferrer">
                     Personal Cashflow PWA
                   </a>
                 </li>
-                <li><a href="/#android-apps">Android-Apps (Google Play)</a></li>
-                <li><a href="/#sound-lab">170 BPM Sound-Lab</a></li>
-                <li><a href="/plugins">SHIFT23 &amp; SHIFT23 FX (VST3)</a></li>
+                <li>
+                  <a href={lp("/#android-apps")}>
+                    {isEn ? "Android Apps (Google Play)" : "Android-Apps (Google Play)"}
+                  </a>
+                </li>
+                <li>
+                  <a href={lp("/#sound-lab")}>170 BPM Sound-Lab</a>
+                </li>
+                <li>
+                  <a href={lp("/plugins")}>
+                    {isEn ? "NOBIS23 DSP Suite & SHIFT23 (VST3)" : "SHIFT23 & SHIFT23 FX (VST3)"}
+                  </a>
+                </li>
               </ul>
             </div>
 
             <div className="w-footer-col">
-              <h3>04 · Bücher &amp; Rechtliches</h3>
+              <h3>{isEn ? "04 · Books & Legal" : "04 · Bücher & Rechtliches"}</h3>
               <ul>
-                <li><a href="/kitchen-buecher">15 Kitchen-Bücher &amp; Bundles</a></li>
+                <li>
+                  <a href={lp("/kitchen-buecher")}>
+                    {isEn ? "15 Kitchen Books & Bundles" : "15 Kitchen-Bücher & Bundles"}
+                  </a>
+                </li>
                 {GUMROAD_LIVE && (
                   <li>
                     <a href={GUMROAD_SHOP_URL} target="_blank" rel="noopener noreferrer">
-                      Gumroad-Shop <ArrowUpRight size={11} style={{ verticalAlign: "-1px" }} />
+                      {isEn ? "Gumroad Store" : "Gumroad-Shop"}{" "}
+                      <ArrowUpRight size={11} style={{ verticalAlign: "-1px" }} />
                     </a>
                   </li>
                 )}
                 <li>
                   <a href={GUMROAD_SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer">
-                    E-Mail-Updates abonnieren <ArrowUpRight size={11} style={{ verticalAlign: "-1px" }} />
+                    {isEn ? "Subscribe to email updates" : "E-Mail-Updates abonnieren"}{" "}
+                    <ArrowUpRight size={11} style={{ verticalAlign: "-1px" }} />
                   </a>
                 </li>
-                <li><a href="/anomalien">Feldlabor Anomalien (6 Akten)</a></li>
-                <li><a href="/llms.txt">llms.txt (KI-Übersicht)</a></li>
-                <li><a href="/impressum">Impressum</a></li>
-                <li><a href="/datenschutz">Datenschutz (0 Cookies)</a></li>
+                <li>
+                  <a href={lp("/anomalien")}>
+                    {isEn ? "Anomalies Field Lab (6 Dossiers)" : "Feldlabor Anomalien (6 Akten)"}
+                  </a>
+                </li>
+                <li>
+                  <a href={isEn ? "/llms-en.txt" : "/llms.txt"}>
+                    {isEn ? "llms-en.txt (AI Context)" : "llms.txt (KI-Übersicht)"}
+                  </a>
+                </li>
+                <li>
+                  <a href={lp("/impressum")}>{isEn ? "Legal Notice / Imprint" : "Impressum"}</a>
+                </li>
+                <li>
+                  <a href={lp("/datenschutz")}>
+                    {isEn ? "Privacy Policy (0 Cookies)" : "Datenschutz (0 Cookies)"}
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
@@ -442,7 +540,11 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             }}
           >
             <span>© {new Date().getFullYear()} NOBIS23 Werkstatt · Paul Feichtinger</span>
-            <span>0 Tracking-Cookies · Lokale Browser-Ausführung · Tirol</span>
+            <span>
+              {isEn
+                ? "0 Tracking Cookies · Local Browser Execution · Tyrol, Austria"
+                : "0 Tracking-Cookies · Lokale Browser-Ausführung · Tirol"}
+            </span>
           </div>
         </div>
       </footer>

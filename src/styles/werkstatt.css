@@ -300,6 +300,45 @@ textarea {
   cursor: pointer;
 }
 
+.w-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line-strong);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.w-lang-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 29px;
+  min-block-size: 26px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-family: "Space Mono", monospace;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.14s ease, background 0.14s ease;
+}
+
+.w-lang-opt:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.w-lang-opt.active,
+.w-lang-opt[aria-current="page"] {
+  background: var(--acid);
+  color: #050608;
+}
+
 /* ============================================================================
  * BUTTONS, BADGES & EYEBROW KICKERS (Restrained, High-Contrast Hierarchy)
  * ============================================================================ */
@@ -1219,7 +1258,7 @@ textarea {
 /* ============================================================================
  * RESPONSIVE BREAKPOINTS (Zero overflow at 860px split-pane; mobile drawer < 760px)
  * ============================================================================ */
-@media (max-width: 1040px) {
+@media (max-width: 1100px) {
   .w-brand-sub,
   .w-nav-num {
     display: none;
@@ -1240,7 +1279,7 @@ textarea {
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 820px) {
   .w-mobile-btn {
     display: inline-flex;
   }

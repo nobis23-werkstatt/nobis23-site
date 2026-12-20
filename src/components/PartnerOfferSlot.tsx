@@ -1,13 +1,14 @@
 import React from "react";
 import { ArrowUpRight, Gift, ShieldAlert } from "lucide-react";
 import {
-  AFFILIATE_DISCLOSURE,
   PARTNER_OFFERS,
   SHOWCASE_MODE,
   buildMonetizedUrl,
+  getAffiliateDisclosure,
   isPlaceholderUrl,
   type PartnerCategory,
 } from "../config/monetization.config";
+import { useLocale } from "../i18n/locale";
 
 interface PartnerOfferSlotProps {
   categories?: PartnerCategory[];
@@ -19,9 +20,12 @@ interface PartnerOfferSlotProps {
 export const PartnerOfferSlot: React.FC<PartnerOfferSlotProps> = ({
   categories,
   campaign,
-  title = "Geprüfte Wechsel- & Refinanzierungs-Hebel",
-  subtitle = "Direkt angebunden an unsere Partner-Konditionen inklusive Wechselbonus & Cashback-Vorteilen.",
+  title,
+  subtitle,
 }) => {
+  const locale = useLocale();
+  const isEn = locale === "en";
+
   if (SHOWCASE_MODE) return null;
   const offers = (
     categories
@@ -31,14 +35,22 @@ export const PartnerOfferSlot: React.FC<PartnerOfferSlotProps> = ({
 
   if (offers.length === 0) return null;
 
+  const resolvedTitle =
+    title ?? (isEn ? "Verified Switching & Refinancing Levers" : "Geprüfte Wechsel- & Refinanzierungs-Hebel");
+  const resolvedSubtitle =
+    subtitle ??
+    (isEn
+      ? "Direct partner rates including switching bonuses and cashback perks."
+      : "Direkt angebunden an unsere Partner-Konditionen inklusive Wechselbonus & Cashback-Vorteilen.");
+
   return (
     <div id="wechsel-slots" style={{ marginTop: 48 }}>
       <div style={{ marginBottom: 22 }}>
-        <div className="kicker-line">REFINANZIERUNGS- &amp; TARIF-SLOTS // MONETIZATION CONFIG</div>
+        <div className="kicker-line">REFINANCING &amp; TARIFF SLOTS // MONETIZATION CONFIG</div>
         <h2 className="w-section-title" style={{ fontSize: "clamp(1.75rem, 3.6vw, 2.6rem)" }}>
-          {title}
+          {resolvedTitle}
         </h2>
-        <p className="w-section-sub">{subtitle}</p>
+        <p className="w-section-sub">{resolvedSubtitle}</p>
       </div>
 
       <div className="grid-2">
@@ -102,7 +114,7 @@ export const PartnerOfferSlot: React.FC<PartnerOfferSlotProps> = ({
                   <ArrowUpRight size={14} />
                 </a>
                 <span className="font-mono" style={{ fontSize: "0.67rem", color: "var(--dim)" }}>
-                  OHNE MEHRKOSTEN · SOFORT-CHECK
+                  {isEn ? "NO EXTRA COST · INSTANT CHECK" : "OHNE MEHRKOSTEN · SOFORT-CHECK"}
                 </span>
               </div>
             </article>
@@ -121,7 +133,7 @@ export const PartnerOfferSlot: React.FC<PartnerOfferSlotProps> = ({
         }}
       >
         <ShieldAlert size={14} style={{ flexShrink: 0, marginTop: 3 }} />
-        <span>{AFFILIATE_DISCLOSURE}</span>
+        <span>{getAffiliateDisclosure(locale)}</span>
       </p>
     </div>
   );

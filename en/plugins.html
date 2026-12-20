@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/js/lang-router.js"></script>
+<title>NOBIS23 DSP Suite &amp; SHIFT23 – 6 Windows VST3 Plugins for Underground Tekno | NOBIS23</title>
+<meta name="description" content="NOBIS23 DSP Suite (GRAVITY, VORTEX, FRACTURE, MONOLITH) + SHIFT23 &amp; SHIFT23 FX: 6 native C++20 Windows VST3 plugins for 150–180 BPM Tekno, Acid &amp; Hard Techno. No subscription, no iLok.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nobis23.com/en/plugins">
+<link rel="alternate" hreflang="de" href="https://nobis23.com/plugins">
+<link rel="alternate" hreflang="en" href="https://nobis23.com/en/plugins">
+<link rel="alternate" hreflang="x-default" href="https://nobis23.com/en/plugins">
+<link rel="alternate" type="text/markdown" title="NOBIS23 — LLM Context (EN)" href="https://nobis23.com/llms-en.txt">
+<link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/SpaceMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOBIS23 Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_AT">
+<meta property="og:url" content="https://nobis23.com/en/plugins">
+<meta property="og:title" content="NOBIS23 DSP Suite &amp; SHIFT23 – 6 VST3 Plugins for Underground Tekno | NOBIS23">
+<meta property="og:description" content="GRAVITY, VORTEX, FRACTURE &amp; MONOLITH + SHIFT23 &amp; SHIFT23 FX: 6 native Windows x64 VST3 plugins built for 150–180 BPM club weight. One-time license, zero iLok.">
+<meta property="og:image" content="https://nobis23.com/img/plugins/shift23_ui_m4_wavetable.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="832">
+<meta property="og:image:alt" content="SHIFT23 VST3 Synthesizer UI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@nob_is23">
+<meta name="twitter:creator" content="@nob_is23">
+<meta name="twitter:title" content="NOBIS23 DSP Suite &amp; SHIFT23 – 6 VST3 Plugins for Underground Tekno | NOBIS23">
+<meta name="twitter:description" content="GRAVITY, VORTEX, FRACTURE &amp; MONOLITH + SHIFT23 &amp; SHIFT23 FX: 6 native Windows x64 VST3 plugins built for 150–180 BPM club weight. One-time license, zero iLok.">
+<meta name="twitter:image" content="https://nobis23.com/img/plugins/shift23_ui_m4_wavetable.png">
+<meta name="twitter:image:alt" content="SHIFT23 VST3 Synthesizer UI">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://nobis23.com/en/plugins#webpage",
+   "url": "https://nobis23.com/en/plugins",
+   "name": "NOBIS23 DSP Suite & SHIFT23 – 6 Windows VST3 Plugins for Underground Tekno | NOBIS23",
+   "description": "NOBIS23 DSP Suite (GRAVITY, VORTEX, FRACTURE, MONOLITH) + SHIFT23 & SHIFT23 FX: 6 native C++20 Windows VST3 plugins for 150–180 BPM Tekno, Acid & Hard Techno.",
+   "inLanguage": "en",
+   "isPartOf": { "@id": "https://nobis23.com/en/#website" },
+   "publisher": { "@id": "https://nobis23.com/#organization" },
+   "dateModified": "2026-12-20",
+   "breadcrumb": { "@id": "https://nobis23.com/en/plugins#breadcrumb" }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://nobis23.com/en/plugins#breadcrumb",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "NOBIS23 Studio", "item": "https://nobis23.com/en/" },
+    { "@type": "ListItem", "position": 2, "name": "VST3 Plugins", "item": "https://nobis23.com/en/plugins" }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://nobis23.com/#organization",
+   "name": "NOBIS23 Werkstatt",
+   "alternateName": ["NOBIS23 Studio", "NOBIS23"],
+   "url": "https://nobis23.com/en/",
+   "logo": { "@type": "ImageObject", "url": "https://nobis23.com/apple-touch-icon.png", "width": 180, "height": 180 },
+   "founder": { "@id": "https://nobis23.com/#person" },
+   "sameAs": [
+    "https://www.instagram.com/nob_is23/",
+    "https://x.com/nob_is23",
+    "https://www.youtube.com/@nobis23",
+    "https://bsky.app/profile/nobis23.bsky.social",
+    "https://github.com/paul1064",
+    "https://github.com/nobis23-werkstatt",
+    "https://soundcloud.com/nobis23",
+    "https://nobis23.gumroad.com"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://nobis23.com/#person",
+   "name": "Paul Feichtinger",
+   "alternateName": ["NOBIS23", "nob_is23", "Widerspruch23", "mentalshift23"],
+   "url": "https://nobis23.com/en/",
+   "sameAs": [
+    "https://www.instagram.com/nob_is23/",
+    "https://x.com/nob_is23",
+    "https://www.youtube.com/@nobis23",
+    "https://bsky.app/profile/nobis23.bsky.social",
+    "https://github.com/paul1064",
+    "https://soundcloud.com/nobis23"
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://nobis23.com/en/plugins#nobis23-dsp-suite",
+   "name": "NOBIS23 DSP Suite",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Windows 64-bit",
+   "inLanguage": "en",
+   "description": "Four specialized C++20 mixing and mastering VST3 plugins for 150–180 BPM Tekno and Hard Techno: GRAVITY (60 Hz foundation & x.25 roll ducker), VORTEX (tuned warehouse rumble & DROP-KILL), FRACTURE (963/28 whip-snap saturation & 3+1 Yuga mutator), and MONOLITH (-7.0 LUFS linear-phase club master with Sub Shield).",
+   "url": "https://nobis23.com/en/plugins#nobis23-dsp",
+   "image": "https://nobis23.com/img/plugins/nobis23_gravity_100.png",
+   "author": { "@id": "https://nobis23.com/#person" },
+   "publisher": { "@id": "https://nobis23.com/#organization" },
+   "offers": {
+    "@type": "Offer",
+    "price": "249",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock",
+    "url": "https://nobis23.gumroad.com/l/nobis23-dsp-suite"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://nobis23.com/en/plugins#gravity",
+   "name": "NOBIS23 GRAVITY",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Windows 64-bit",
+   "description": "60 Hz kick & sub foundation VST3 with Infrasonic Guard (20–38 Hz), Iron Split 4x ADAA saturation, Mono Anchor (<130 Hz), and tempo-synced x.25 roll Bezier ducker.",
+   "url": "https://nobis23.com/en/plugins#nobis23-dsp",
+   "image": "https://nobis23.com/img/plugins/nobis23_gravity_100.png",
+   "offers": { "@type": "Offer", "price": "99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://nobis23.gumroad.com/l/nobis23-gravity" }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://nobis23.com/en/plugins#vortex",
+   "name": "NOBIS23 VORTEX",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Windows 64-bit",
+   "description": "Tuned warehouse concrete rumble VST3 with 4x4 Householder reverb, counter-rotating Ida/Pingala stereo helix (> +0.99 mono correlation), and < 60 ms DROP-KILL cut to -180 dBFS.",
+   "url": "https://nobis23.com/en/plugins#nobis23-dsp",
+   "image": "https://nobis23.com/img/plugins/nobis23_vortex_100.png",
+   "offers": { "@type": "Offer", "price": "99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://nobis23.gumroad.com/l/nobis23-vortex" }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://nobis23.com/en/plugins#fracture",
+   "name": "NOBIS23 FRACTURE",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Windows 64-bit",
+   "description": "963 ms / 28 ms whip-snap transient shaper, 3-band ADAA distortion (Warm Triode, Germanium Acid, Crushed Tape), and 3+1 Yuga phrase mutator VST3.",
+   "url": "https://nobis23.com/en/plugins#nobis23-dsp",
+   "image": "https://nobis23.com/img/plugins/nobis23_fracture_100.png",
+   "offers": { "@type": "Offer", "price": "99", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://nobis23.gumroad.com/l/nobis23-fracture" }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://nobis23.com/en/plugins#monolith",
+   "name": "NOBIS23 MONOLITH",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Windows 64-bit",
+   "description": "-7.0 LUFS club mastering VST3 with Sub Shield (80–160 Hz bypass around the 8x linear-phase clipper), -1.0 dBTP True-Peak limiter, Gain-Match A/B, and <120 Hz solo audit.",
+   "url": "https://nobis23.com/en/plugins#nobis23-dsp",
+   "image": "https://nobis23.com/img/plugins/nobis23_monolith_100.png",
+   "offers": { "@type": "Offer", "price": "149", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://nobis23.gumroad.com/l/nobis23-monolith" }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://nobis23.com/en/plugins#shift23",
+   "name": "SHIFT23 & SHIFT23 FX Bundle",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Windows 64-bit",
+   "description": "Acid & Hybrid Tekno VST3 synthesizer with 4 macros (WALZE, ACID, ROAR, NACHT), 4-pole diode ladder filter, 7 wavetables, and 108 presets — bundled with SHIFT23 FX for tempo-synced risers, downlifters, and impacts.",
+   "url": "https://nobis23.com/en/plugins#plugins",
+   "image": "https://nobis23.com/img/plugins/shift23_ui_m4_wavetable.png",
+   "offers": { "@type": "Offer", "price": "29", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://nobis23.gumroad.com/l/shift23-vst3-bundle" }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is inside the NOBIS23 DSP Suite?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The NOBIS23 DSP Suite contains four native Windows x64 VST3 mixing and mastering processors built for 150–180 BPM Tekno and Hard Techno: GRAVITY (60 Hz kick/sub anchor & x.25 roll ducker), VORTEX (tuned warehouse rumble & <60 ms DROP-KILL), FRACTURE (963/28 ms whip-snap & 3+1 Yuga mutator), and MONOLITH (-7.0 LUFS club master with Sub Shield). Available individually (99 € / 149 €), as Duos (149 € / 199 €), or all four together for 249 €."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is SHIFT23 & SHIFT23 FX?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SHIFT23 is an Acid and Hybrid Tekno VST3 synthesizer covering kick, rolling bass, 303 diode-ladder lines, stabs, pads, and atmospheres in one window via four macros (WALZE, ACID, ROAR, NACHT) and 108 presets. SHIFT23 FX is included in the 29 € bundle and handles bar-locked risers, downlifters, and impacts over 1 to 16 bars."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which DAWs and systems are supported, and is there DRM or iLok?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "All six plugins are native 64-bit Windows VST3 plugins and run in any VST3-compatible DAW including Ableton Live, REAPER, Bitwig, and FL Studio. Every plugin runs 100% offline with zero iLok, zero background dongles, and no subscription."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<nav class="w-nav" aria-label="Primary">
+  <div class="w-wrap w-nav-bar">
+    <div class="w-nav-left">
+      <a class="w-brand" href="/en/" aria-label="NOBIS23 Studio Home">
+        <span class="w-brand-mark" aria-hidden="true"></span>
+        <span>NOBIS23</span>
+        <span class="w-brand-sub">STUDIO</span>
+      </a>
+    </div>
+    <ul id="nav-menu" class="w-nav-dock">
+      <li><a class="w-nav-link" href="/en/#code">Portals &amp; Code</a></li>
+      <li><a class="w-nav-link" href="/en/abo-tilger">Calculators</a></li>
+      <li><a class="w-nav-link" href="/en/#android-apps">Apps</a></li>
+      <li><a class="w-nav-link" href="/en/#sound-lab">Music</a></li>
+      <li><a class="w-nav-link active" href="/en/plugins" aria-current="page">Plugins</a></li>
+      <li><a class="w-nav-link" href="/en/anomalien">Anomalies</a></li>
+      <li><a class="w-nav-link" href="/en/#visual-lab">Visuals &amp; Labs</a></li>
+      <li class="w-nav-mobile-cta"><a class="btn cyan" href="https://paul1064.github.io/ai-portals/" target="_blank" rel="noopener">AI-Portals (471 Worlds) ↗</a></li>
+      <li class="w-nav-mobile-cta"><a class="w-nav-cta" href="/en/trinity-studio">Trinity Web Studio (from 9 €) →</a></li>
+    </ul>
+    <div class="w-nav-right">
+      <div class="w-lang-switch" role="group" aria-label="Switch language">
+        <a class="w-lang-opt active" href="/en/plugins" lang="en" hreflang="en" data-set-lang="en" aria-current="page">EN</a>
+        <a class="w-lang-opt" href="/plugins" lang="de" hreflang="de" data-set-lang="de">DE</a>
+      </div>
+      <a class="w-nav-cta w-nav-desktop-cta" href="/en/trinity-studio"><span>Trinity Studio</span><span aria-hidden="true">→</span></a>
+      <button aria-controls="nav-menu" aria-expanded="false" class="w-mobile-btn" id="nav-toggle" type="button">Menu ☰</button>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<section id="nobis23-dsp">
+<div class="wrap">
+<p class="crumbs"><a href="/en/">NOBIS23 Studio</a> / VST3 Plugins</p>
+<div class="mono kicker">NEW · C++20 VST3 Suite · Windows x64 · 4× &amp; 8× ADAA · Zero iLok</div>
+<h1>NOBIS23 DSP Suite &amp; <span class="grad">SHIFT23</span></h1>
+<p class="lead">Six native Windows VST3 plugins built from my own 162–170 BPM studio sessions: four specialized mixing &amp; mastering processors for club low-end, tuned concrete rumble, whip-snap distortion, and −7.0 LUFS masters — plus <a href="#plugins" style="color:var(--acid);text-decoration:underline">SHIFT23 &amp; SHIFT23 FX</a> (29 € synth + transition bundle with 21 audio demos below).</p>
+
+<div class="cta" style="margin-top:18px;margin-bottom:24px;padding:16px 18px;border:1px solid rgba(204,255,0,.35);border-radius:10px;background:rgba(204,255,0,.04);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+<div>
+<div class="mono" style="font-size:.74rem;color:var(--acid);letter-spacing:.06em">★ BEST VALUE · ALL 4 DSP PLUGINS (−44% / SAVE 197 €)</div>
+<div style="font-weight:700;font-size:1.05rem;margin-top:3px">Complete NOBIS23 DSP Suite for 249 € <span style="text-decoration:line-through;opacity:.55;font-weight:400">446 €</span> · also available as Duos (149 € / 199 €) or individually</div>
+<div class="mono" style="font-size:.72rem;color:var(--muted);margin-top:2px">GRAVITY (99 €) · VORTEX (99 €) · FRACTURE (99 €) · MONOLITH (149 €) · Windows x64 VST3 · One-time payment · No iLok</div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a class="btn solid" href="https://nobis23.gumroad.com/l/nobis23-dsp-suite?utm_source=nobis23.com&amp;utm_medium=en_plugins_dsp_suite" target="_blank" rel="noopener">Get Complete DSP Suite (249 €) ↗</a>
+<a class="btn cyan" href="#plugins">SHIFT23 Synth Bundle (29 €) ↓</a>
+</div>
+</div>
+
+<p class="lead" style="margin-top:10px">Every processor in the NOBIS23 DSP Suite stays under 20 parameters (immediately Push-2-ready), runs 100% offline with statically linked Obsidian Glass UIs, and solves one concrete job in high-BPM club mixes without menu diving.</p>
+
+<div class="plugin">
+<div class="shot">
+<img alt="NOBIS23 GRAVITY VST3 UI — 60 Hz Foundation, Iron Split 4x ADAA, and Bezier x.25 Roll Ducker" decoding="async" height="1480" src="/img/plugins/nobis23_gravity_100.png" width="2200"/>
+</div>
+<div>
+<h3>1. NOBIS23 GRAVITY</h3>
+<div class="mono sub">60 Hz Foundation · Iron Drive (4× ADAA) · x.25 Roll Ducker</div>
+<ul>
+<li><b>Infrasonic Guard (20–38 Hz) &amp; Sub Push (45–80 Hz):</b> Strips subsonic mud while pushing your 60 Hz kick fundamental forward (&lt; 0.15 dB phase energy loss).</li>
+<li><b>Mud Pull (195 Hz) &amp; Iron Split:</b> Applies warm transformer iron drive strictly to the upper bass — keeping the sub underneath clean and solid.</li>
+<li><b>Mono Anchor (&lt; 130 Hz) &amp; Bezier Ducker:</b> Tempo-locked <code>Sync x.25 (Roll)</code>, offbeat curves, or external sidechain audio edited directly on the canvas.</li>
+</ul>
+<div style="display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap"><span class="mono badge grad">99 € · Single License</span><a class="btn solid" href="https://nobis23.gumroad.com/l/nobis23-gravity?utm_source=nobis23.com&amp;utm_medium=en_plugins_gravity" target="_blank" rel="noopener">Get GRAVITY (99 €) ↗</a></div>
+</div>
+</div>
+
+<div class="plugin rev">
+<div class="shot">
+<img alt="NOBIS23 VORTEX VST3 UI — Tuned Warehouse Rumble, Ida/Pingala Stereo Helix, and DROP-KILL" decoding="async" height="1480" loading="lazy" src="/img/plugins/nobis23_vortex_100.png" width="2200"/>
+</div>
+<div>
+<h3>2. NOBIS23 VORTEX</h3>
+<div class="mono sub">Warehouse Rumble · Ida/Pingala Helix · DROP-KILL (&lt; 60 ms)</div>
+<ul>
+<li><b>Tuned Concrete Rumble:</b> 4×4 Householder reverb with live pitch readout (e.g. <code>F#2</code>), tape drive, and automatic kick ducking.</li>
+<li><b>Ida/Pingala Double Helix:</b> Counter-rotating stereo field above 160 Hz that collapses cleanly on mono club stacks (phase correlation &gt; +0.99).</li>
+<li><b>DROP-KILL Cut:</b> Chops the entire reverb tail to bone-dry silence (<code>−180 dBFS</code>) in under 60 ms right before the drop hits.</li>
+</ul>
+<div style="display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap"><span class="mono badge grad">99 € · Single License</span><a class="btn solid" href="https://nobis23.gumroad.com/l/nobis23-vortex?utm_source=nobis23.com&amp;utm_medium=en_plugins_vortex" target="_blank" rel="noopener">Get VORTEX (99 €) ↗</a></div>
+</div>
+</div>
+
+<div class="plugin">
+<div class="shot">
+<img alt="NOBIS23 FRACTURE VST3 UI — 963/28 Whip-Snap, 3-Band ADAA, and 3+1 Yuga Mutator" decoding="async" height="1480" loading="lazy" src="/img/plugins/nobis23_fracture_100.png" width="2200"/>
+</div>
+<div>
+<h3>3. NOBIS23 FRACTURE</h3>
+<div class="mono sub">963/28 Whip-Snap · 3-Band ADAA · 3+1 Yuga Mutator</div>
+<ul>
+<li><b>963 ms / 28 ms Whip-Snap:</b> Lets the initial transient crack straight through, then pulls the tail forward aggressively.</li>
+<li><b>3 Analog Circuits &amp; Subtle → Brutal Morph:</b> Switch between <code>Warm Triode</code>, <code>Germanium Acid</code>, and <code>Crushed Tape</code> plus formant morphing.</li>
+<li><b>3+1 Yuga Mutator:</b> Holds a locked 3-bar hypnotic groove, then automatically fires <code>Quiet-Door Dip</code>, <code>Analog Scream</code>, <code>Tape-Brake</code>, or <code>1/16 Gate</code> on bar 4 or 16.</li>
+</ul>
+<div style="display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap"><span class="mono badge grad">99 € · Single License</span><a class="btn solid" href="https://nobis23.gumroad.com/l/nobis23-fracture?utm_source=nobis23.com&amp;utm_medium=en_plugins_fracture" target="_blank" rel="noopener">Get FRACTURE (99 €) ↗</a></div>
+</div>
+</div>
+
+<div class="plugin rev">
+<div class="shot">
+<img alt="NOBIS23 MONOLITH VST3 UI — -7.0 LUFS Club Master, Sub Shield, and Gain-Match A/B" decoding="async" height="1480" loading="lazy" src="/img/plugins/nobis23_monolith_100.png" width="2200"/>
+</div>
+<div>
+<h3>4. NOBIS23 MONOLITH</h3>
+<div class="mono sub">−7.0 LUFS Club Master · Sub Shield · −1.0 dBTP True-Peak</div>
+<ul>
+<li><b>Sub Shield (80–160 Hz):</b> Routes your deep sub around the hard 8× ADAA clipper so your 60 Hz kick stays round and punchy instead of square-clipped.</li>
+<li><b>8× Linear-Phase Clipper + True-Peak Limiter:</b> Pushes cleanly to <code>−7.0 LUFS</code> with a hard <code>−1.0 dBTP</code> ceiling ready for Beatport, streaming, and big club PAs.</li>
+<li><b>Honest Level-Matched Listening:</b> Built-in <code>GAIN-MATCH A/B</code> (&lt; 0.3 LU delta) and one-click <code>SUB ONLY &lt;120Hz</code> low-end solo check.</li>
+</ul>
+<div style="display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap"><span class="mono badge grad">149 € · Flagship Master</span><a class="btn solid" href="https://nobis23.gumroad.com/l/nobis23-monolith?utm_source=nobis23.com&amp;utm_medium=en_plugins_monolith" target="_blank" rel="noopener">Get MONOLITH (149 €) ↗</a></div>
+</div>
+</div>
+
+<div class="cta" style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn solid" href="https://nobis23.gumroad.com/l/nobis23-dsp-suite?utm_source=nobis23.com&amp;utm_medium=en_plugins_dsp_footer" target="_blank" rel="noopener">★ Complete DSP Suite — all 4 plugins (249 € instead of 446 €) ↗</a>
+<a class="btn" href="https://nobis23.gumroad.com/l/nobis23-lowend-duo?utm_source=nobis23.com&amp;utm_medium=en_plugins_lowend_duo" target="_blank" rel="noopener">Low-End &amp; Master Duo: GRAVITY + MONOLITH (199 €) ↗</a>
+<a class="btn" href="https://nobis23.gumroad.com/l/nobis23-space-duo?utm_source=nobis23.com&amp;utm_medium=en_plugins_space_duo" target="_blank" rel="noopener">Space &amp; Character Duo: VORTEX + FRACTURE (149 €) ↗</a>
+</div>
+</div>
+</section>
+
+<section id="plugins">
+<div class="wrap">
+<div class="mono kicker">VST3 Synth + Transition Instrument · Windows x64 · by mentalshift23</div>
+<h2>SHIFT23 &amp; SHIFT23 FX</h2>
+<p class="lead">One synth built to carry a full Tekno track: kick, rolling bass, 303 acid, stabs, pads, and dark atmospheres from a single window — paired with a dedicated transition instrument just for risers, downlifters, and impacts. Listen to the raw presets and four full tracks right below.</p>
+
+<div class="cta" style="margin-top:16px;margin-bottom:24px;padding:16px 18px;border:1px solid rgba(204,255,0,.35);border-radius:10px;background:rgba(204,255,0,.04);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+<div>
+<div class="mono" style="font-size:.74rem;color:var(--acid);letter-spacing:.06em">COMPLETE SYNTH BUNDLE · BOTH PLUGINS INCLUDED</div>
+<div style="font-weight:700;font-size:1.05rem;margin-top:3px">SHIFT23 + SHIFT23 FX + 108 Presets for 29 € one-time</div>
+<div class="mono" style="font-size:.72rem;color:var(--muted);margin-top:2px">Windows x64 VST3 · No subscription · No iLok · Instant download via Gumroad</div>
+</div>
+<a class="btn solid" href="https://nobis23.gumroad.com/l/shift23-vst3-bundle?utm_source=nobis23.com&amp;utm_medium=en_plugins_hero" target="_blank" rel="noopener">Get Both Plugins (29 €) ↗</a>
+</div>
+
+<div class="plugin">
+<div class="shot">
+<img alt="SHIFT23 VST3 UI showing the Ah-Voice preset with vocal wavetable, chorus, and reverb" decoding="async" height="832" loading="lazy" src="/img/plugins/shift23_ui_m4_wavetable.png" width="960"/>
+</div>
+<div>
+<h3>SHIFT23</h3>
+<div class="mono sub">Acid Hybrid Tekno Synth</div>
+<ul>
+<li><b>Four performance macros:</b> WALZE (low-end roll), ACID, ROAR, and NACHT (dark space) reshape the entire patch with one knob — built for long 16- and 32-bar tension rides.</li>
+<li><b>Dual filter architecture:</b> 4-pole ZDF diode ladder with glide and accent for biting acid lines, plus a clean state-variable bandpass and highpass.</li>
+<li><b>7 custom wavetables</b> alongside saw and square: Glass, Vocal, Metal, Organ, Sync, Pulse, and Fractal.</li>
+<li><b>Mono or up to 16 voices</b>, up to 7 oscillators per voice, plus one-finger chord modes (minor, minor 7th, tritone).</li>
+<li><b>Built-in space, mono-safe low end:</b> Tempo-synced chorus, ping-pong delay, and reverb while keeping the bass locked dead-center.</li>
+<li><b>Pump control:</b> Quarter-note ducking straight inside the synth — zero sidechain routing required.</li>
+<li><b>108 presets</b> across nine studio categories: Kick, Bass, Acid, Stab, Lead, Texture, Pad, Chord, and Atmosphere.</li>
+</ul>
+<div style="display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap"><span class="mono badge grad">29 € · includes SHIFT23 FX</span><a class="btn solid" href="https://nobis23.gumroad.com/l/shift23-vst3-bundle?utm_source=nobis23.com&amp;utm_medium=en_plugins_shift23" target="_blank" rel="noopener">Buy Complete Bundle (29 €) ↗</a></div>
+</div>
+</div>
+
+<div class="mono kicker" style="margin-top:28px">SHIFT23 Audio Previews (Raw Plugin Output)</div>
+<div class="snd-list">
+  <div class="snd-item"><span>Acid Dawn (Morgenlicht)</span><audio controls preload="none" src="/audio/shift23/preset_AcidMorgenlicht.mp3"></audio></div>
+  <div class="snd-item"><span>Walze (Rolling Bass)</span><audio controls preload="none" src="/audio/shift23/preset_Walze.mp3"></audio></div>
+  <div class="snd-item"><span>Roar Distortion</span><audio controls preload="none" src="/audio/shift23/roar.mp3"></audio></div>
+  <div class="snd-item"><span>Lead · Siren</span><audio controls preload="none" src="/audio/shift23/preset_Lead_Sirene.mp3"></audio></div>
+  <div class="snd-item"><span>Kick · Heavy Kick</span><audio controls preload="none" src="/audio/shift23/preset_Kick_FetteKick.mp3"></audio></div>
+  <div class="snd-item"><span>Stab · Floor Anchor</span><audio controls preload="none" src="/audio/shift23/preset_Stab_TanzAnker.mp3"></audio></div>
+  <div class="snd-item"><span>Texture · Cathedral</span><audio controls preload="none" src="/audio/shift23/preset_Flaeche_Kathedrale.mp3"></audio></div>
+  <div class="snd-item"><span>Kick + Rolling Walze</span><audio controls preload="none" src="/audio/shift23/kombi_Kick_FetteKick_Walze.mp3"></audio></div>
+  <div class="snd-item"><span>Lead · Glass Harp</span><audio controls preload="none" src="/audio/shift23/preset_Lead_Glasharfe.mp3"></audio></div>
+  <div class="snd-item"><span>Lead · Fractal Flute</span><audio controls preload="none" src="/audio/shift23/preset_Lead_Fraktalfloete.mp3"></audio></div>
+  <div class="snd-item"><span>Pad · Ah-Choir</span><audio controls preload="none" src="/audio/shift23/preset_Pad_AhStimme.mp3"></audio></div>
+  <div class="snd-item"><span>Atmosphere · Machine Hall</span><audio controls preload="none" src="/audio/shift23/preset_Atmo_Maschinenhalle.mp3"></audio></div>
+</div>
+
+<div class="plugin rev">
+<div class="shot">
+<img alt="SHIFT23 FX VST3 UI showing a 4-bar tempo-locked riser" decoding="async" height="540" loading="lazy" src="/img/plugins/shift23fx_ui_fahrt.png" width="960"/>
+</div>
+<div>
+<h3>SHIFT23 FX</h3>
+<div class="mono sub">Riser · Downlifter · Impact</div>
+<ul>
+<li><b>Three transition engines:</b> Riser, Downlifter, and Impact in one dedicated instrument.</li>
+<li><b>One MIDI note = one exact sweep:</b> Set 1 to 16 bars, hold a note, and it locks to host BPM and lands dead on the downbeat.</li>
+<li><b>Live trajectory display</b> shows exactly where the sweep is heading in real time.</li>
+<li><b>9 ready-to-drop presets</b> from subtle tension lifts to full storm impacts.</li>
+<li><b>2× oversampling</b> blending noise, pitched oscillators, and tempo tremolo.</li>
+</ul>
+<div style="display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap"><span class="mono badge grad">Included in the 29 € Bundle</span><a class="btn solid" href="https://nobis23.gumroad.com/l/shift23-vst3-bundle?utm_source=nobis23.com&amp;utm_medium=en_plugins_shift23fx" target="_blank" rel="noopener">Get Both Plugins Together (29 €) ↗</a></div>
+</div>
+</div>
+
+<div class="mono kicker" style="margin-top:28px">SHIFT23 FX Audio Previews</div>
+<div class="snd-list">
+  <div class="snd-item"><span>Ascent (Riser)</span><audio controls preload="none" src="/audio/fx/fxpreset_Aufgang.mp3"></audio></div>
+  <div class="snd-item"><span>Storm (Riser)</span><audio controls preload="none" src="/audio/fx/fxpreset_Sturm.mp3"></audio></div>
+  <div class="snd-item"><span>Exhale (Downlifter)</span><audio controls preload="none" src="/audio/fx/fxpreset_Ausatmen.mp3"></audio></div>
+  <div class="snd-item"><span>Strike (Impact)</span><audio controls preload="none" src="/audio/fx/fxpreset_Einschlag.mp3"></audio></div>
+  <div class="snd-item"><span>Riser + Impact Combo</span><audio controls preload="none" src="/audio/fx/fx_riser_mit_impact.mp3"></audio></div>
+</div>
+</div>
+</section>
+
+<section id="workflow">
+  <div class="wrap">
+    <div class="mono kicker">Studio Workflow</div>
+    <h2>A Full Track from Two Windows</h2>
+    <p class="lead">SHIFT23 was built for producers who mix by ear instead of juggling ten separate synth windows. Kick, rolling offbeat bass, diode-ladder acid line, and breakdown pad all come out of the same instrument. The four macros are voiced so a single automation lane builds tension across 16 or 32 bars: WALZE pushes the bass weight forward, ACID opens cutoff and resonance, ROAR drives harmonic grit, and NACHT pulls open the hall.</p>
+    <p class="lead">SHIFT23 FX handles the transitions. Instead of stacking white noise, filter curves, and volume automation by hand, you trigger a single MIDI note: pick the bar length (1 to 16 bars), and the sweep follows your DAW tempo and resolves right on the one. Same workflow for post-drop downlifters and sub impacts — and when it is time to lock the mix down to −7.0 LUFS for club systems, the four processors of the NOBIS23 DSP Suite take over.</p>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <div class="mono kicker">UI Gallery</div>
+    <h2>Inside SHIFT23 &amp; SHIFT23 FX</h2>
+    <div class="lp-shots">
+      <a href="/img/plugins/shift23_ui_m4_wavetable.png" target="_blank" rel="noopener"><img src="/.netlify/images?url=/img/plugins/shift23_ui_m4_wavetable.png&amp;w=640" alt="SHIFT23 Ah-Voice preset with vocal wavetable" width="960" height="832" loading="lazy" decoding="async"></a>
+      <a href="/img/plugins/shift23_ui_m4.png" target="_blank" rel="noopener"><img src="/.netlify/images?url=/img/plugins/shift23_ui_m4.png&amp;w=640" alt="SHIFT23 Acid Dawn preset with Walze, Acid, Roar, and Nacht macros" width="960" height="832" loading="lazy" decoding="async"></a>
+      <a href="/img/plugins/shift23fx_ui_fahrt.png" target="_blank" rel="noopener"><img src="/.netlify/images?url=/img/plugins/shift23fx_ui_fahrt.png&amp;w=640" alt="SHIFT23 FX 4-bar riser trajectory" width="960" height="540" loading="lazy" decoding="async"></a>
+      <a href="/img/plugins/shift23fx_ui_downlifter.png" target="_blank" rel="noopener"><img src="/.netlify/images?url=/img/plugins/shift23fx_ui_downlifter.png&amp;w=640" alt="SHIFT23 FX in Downlifter mode" width="960" height="540" loading="lazy" decoding="async"></a>
+      <a href="/img/plugins/shift23fx_ui_impact.png" target="_blank" rel="noopener"><img src="/.netlify/images?url=/img/plugins/shift23fx_ui_impact.png&amp;w=640" alt="SHIFT23 FX in Impact mode" width="960" height="540" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+</section>
+
+<section id="songs">
+  <div class="wrap">
+    <div class="mono kicker">Produced with SHIFT23 + SHIFT23 FX</div>
+    <h2>Four Full-Length Demo Tracks</h2>
+    <p class="lead">Between 162 and 165 BPM. Every kick, bassline, lead, pad, and riser comes directly out of SHIFT23 and SHIFT23 FX — only hi-hats and spoken vocals were added externally.</p>
+    <div class="snd-list">
+      <div class="snd-item"><span>Humanoids Next LvL · 164 BPM · B minor · heartbeat sub instead of a standard drop · 6:09</span><audio controls preload="none" src="/audio/songs/humanoids-next-lvl.mp3"></audio></div>
+      <div class="snd-item"><span>Fractals In The Sky · 165 BPM · D minor · spoken fractal narrative · 6:18</span><audio controls preload="none" src="/audio/songs/fractals-in-the-sky.mp3"></audio></div>
+      <div class="snd-item"><span>Enlightenment · 163 BPM · B minor · sub-octave 303 acid · 6:11</span><audio controls preload="none" src="/audio/songs/enlightenment.mp3"></audio></div>
+      <div class="snd-item"><span>Die Stille danach · 162 BPM · D minor · a single phrase echoes into the drop · 6:25</span><audio controls preload="none" src="/audio/songs/die-stille-danach.mp3"></audio></div>
+    </div>
+
+    <div class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>What is inside the NOBIS23 DSP Suite?</summary>
+        <p>Four native Windows x64 VST3 mixing and mastering processors built specifically for 150–180 BPM Tekno and Hard Techno: GRAVITY (60 Hz foundation &amp; x.25 roll ducker · 99 €), VORTEX (tuned warehouse rumble &amp; &lt;60 ms DROP-KILL · 99 €), FRACTURE (963/28 ms whip-snap &amp; 3+1 Yuga phrase mutator · 99 €), and MONOLITH (−7.0 LUFS club master with Sub Shield · 149 €). You can grab them individually, as the Low-End &amp; Master Duo (199 €) or Space &amp; Character Duo (149 €), or all four together in the Complete DSP Suite for 249 €.</p>
+      </details>
+      <details>
+        <summary>What is SHIFT23 &amp; SHIFT23 FX?</summary>
+        <p>SHIFT23 is an Acid and Hybrid Tekno VST3 synth covering kick, rolling bass, 303 diode-ladder lines, stabs, pads, and atmospheres in one window via four macros (WALZE, ACID, ROAR, NACHT) and 108 presets. SHIFT23 FX is included in the same 29 € bundle and generates bar-locked risers, downlifters, and impacts that land right on bar 1.</p>
+      </details>
+      <details>
+        <summary>Which systems and DAWs are supported, and is there iLok or DRM?</summary>
+        <p>All six plugins are 64-bit Windows VST3 binaries tested in Ableton Live 12, REAPER, Bitwig, and FL Studio. Every plugin runs 100% offline with zero iLok, zero background license daemons, and no subscription.</p>
+      </details>
+      <details>
+        <summary>How do checkout, VAT, and delivery work?</summary>
+        <p>Checkout and instant file delivery run via Gumroad (acting as Merchant of Record). Listed EUR prices are excluding VAT/sales tax; any applicable local tax is calculated automatically at Gumroad checkout. Questions before or after buying? Just email me directly at <a href="mailto:mintpaul93@gmail.com" style="color:var(--acid)">mintpaul93@gmail.com</a>.</p>
+      </details>
+    </div>
+
+    <div class="next-pages">
+      <a class="btn solid" href="/en/trinity-studio">Try Singularity Trinity Web Studio →</a>
+      <a class="btn" href="/en/kitchen-buecher">15 Kitchen Recipe Books →</a>
+      <a class="btn" href="/en/">Back to Studio Home →</a>
+    </div>
+  </div>
+</section>
+</main>
+<div class="spectrum"></div>
+<footer class="w-footer">
+  <div class="w-wrap">
+    <div class="w-footer-grid">
+      <div>
+        <a href="/en/" class="w-brand" style="margin-bottom:10px">
+          <span class="w-brand-mark" aria-hidden="true"></span>
+          <span>NOBIS23</span>
+          <span class="w-brand-sub">STUDIO</span>
+        </a>
+        <p style="color:var(--muted);font-size:.88rem;max-width:320px">Independent software and sound studio in Tyrol, Austria: C++20 VST3 plugins, playable 3D browser worlds, open-source developer tools, ad-free Android apps, and 170 BPM Tekno.</p>
+        <div class="mono" style="font-size:.72rem;color:var(--dim);margin-top:14px;text-transform:none;letter-spacing:0">Paul Feichtinger · Tyrol, Austria · <a href="mailto:mintpaul93@gmail.com" style="color:var(--muted)">mintpaul93@gmail.com</a></div>
+        <div class="mono" style="font-size:.72rem;color:var(--dim);margin-top:8px;text-transform:none;letter-spacing:0"><a href="https://www.instagram.com/nob_is23/" target="_blank" rel="me noopener" style="color:var(--muted)">Instagram (@nob_is23)</a> · <a href="https://x.com/nob_is23" target="_blank" rel="me noopener" style="color:var(--muted)">X (@nob_is23)</a> · <a href="https://www.youtube.com/@nobis23" target="_blank" rel="me noopener" style="color:var(--muted)">YouTube</a> · <a href="https://bsky.app/profile/nobis23.bsky.social" target="_blank" rel="me noopener" style="color:var(--muted)">Bluesky</a></div>
+      </div>
+      <div class="w-footer-col">
+        <h3>Portals &amp; GitHub</h3>
+        <ul>
+          <li><a href="https://paul1064.github.io/ai-portals/" target="_blank" rel="noopener">AI-Portals (471 3D Worlds)</a></li>
+          <li><a href="https://paul1064.github.io/ai-portals/?pkm=1" target="_blank" rel="noopener">AI-Portals 2D (?pkm=1)</a></li>
+          <li><a href="/en/portal-gun">AI-Portals Details &amp; Video</a></li>
+          <li><a href="/en/ai-studio">AI-Studio (llms.txt &amp; Agents)</a></li>
+          <li><a href="/en/#code">All Open-Source Repos</a></li>
+          <li><a href="https://github.com/paul1064" target="_blank" rel="noopener">GitHub (@paul1064)</a></li>
+          <li><a href="https://nobis23-werkstatt.github.io/si-algo/" target="_blank" rel="noopener">5D Triad Forge v4.0</a></li>
+        </ul>
+      </div>
+      <div class="w-footer-col">
+        <h3>Store, Tools &amp; Apps</h3>
+        <ul>
+          <li><a href="/en/trinity-studio">Singularity Trinity Studio (from 9 €)</a></li>
+          <li><a href="/en/kitchen-buecher">15 Kitchen Books &amp; 4 Bundles</a></li>
+          <li><a href="https://nobis23.gumroad.com" target="_blank" rel="noopener">Gumroad Store (Instant Downloads)</a></li>
+          <li><a href="https://nobis23.gumroad.com/subscribe" target="_blank" rel="noopener">Subscribe to Email Updates ↗</a></li>
+          <li><a href="/en/abo-tilger">Subscription Leak Calculator</a></li>
+          <li><a href="/en/offensiv-tilger">Debt Payoff Simulator</a></li>
+          <li><a href="/en/#android-apps">Android Apps (Google Play)</a></li>
+        </ul>
+      </div>
+      <div class="w-footer-col">
+        <h3>Music, Field Lab &amp; Legal</h3>
+        <ul>
+          <li><a href="/en/#sound-lab">170 BPM Acid &amp; Sound-Lab</a></li>
+          <li><a href="/en/plugins">NOBIS23 DSP Suite &amp; SHIFT23</a></li>
+          <li><a href="/en/anomalien">Anomalies Field Lab (6 Dossiers)</a></li>
+          <li><a href="/en/kodex">Agent Codex (32 Rules)</a></li>
+          <li><a href="https://soundcloud.com/nobis23" target="_blank" rel="noopener">SoundCloud (NOBIS23)</a></li>
+          <li><a href="https://open.spotify.com/artist/1O2GqCYVKuo2aYQOqmaZ01" target="_blank" rel="noopener">Spotify (NOBIS23)</a></li>
+          <li><a href="/en/impressum">Imprint</a> · <a href="/en/datenschutz">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="w-footer-bottom">
+      <span>© 2026 NOBIS23 Werkstatt · Paul Feichtinger</span>
+      <span>CHECKOUT &amp; INSTANT DELIVERY VIA GUMROAD (MERCHANT OF RECORD)</span>
+    </div>
+  </div>
+</footer>
+<script>
+const navToggle = document.getElementById("nav-toggle");
+const navMenu = document.getElementById("nav-menu");
+if (navToggle && navMenu) {
+  const closeNav = () => {
+    navMenu.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.textContent = "Menu ☰";
+  };
+  navToggle.addEventListener("click", () => {
+    const open = navMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Close ✕" : "Menu ☰";
+  });
+  navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && navMenu.classList.contains("open")) { closeNav(); navToggle.focus(); }
+  });
+}
+if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+  document.querySelectorAll('img[src^="/.netlify/images?url="]').forEach(img => {
+    const u = new URL(img.getAttribute("src"), location.origin).searchParams.get("url");
+    if (u) img.setAttribute("src", u);
+  });
+}
+</script>
+<script src="/js/utm-passthrough.js" defer></script>
+</body>
+</html>

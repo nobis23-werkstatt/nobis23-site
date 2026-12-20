@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="/js/lang-router.js"></script>
+  <title>Idea Arena — Singularity Trinity Studio | NOBIS23</title>
+  <meta name="description" content="Idea Arena: pit two track variants against each other in real-world listening tests, settle outcomes, and track your Brier hit rate." />
+  <link rel="canonical" href="https://nobis23.com/en/arena" />
+  <link rel="alternate" hreflang="de" href="https://nobis23.com/arena" />
+  <link rel="alternate" hreflang="en" href="https://nobis23.com/en/arena" />
+  <link rel="alternate" hreflang="x-default" href="https://nobis23.com/en/arena" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <style>
+    :root {
+      --bg:#060812; --card:#101526; --card2:#161d36; --line:#253055;
+      --fg:#eef2ff; --muted:#94a3b8; --cyan:#38bdf8; --purple:#a855f7;
+      --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+      background:radial-gradient(circle at top,#161d38,var(--bg) 58%);
+      color:var(--fg); padding:20px; min-height:100vh;
+    }
+    .wrap { max-width:1040px; margin:0 auto; }
+    .topbar {
+      display:flex; justify-content:space-between; align-items:center;
+      gap:12px; flex-wrap:wrap; margin-bottom:16px;
+    }
+    h1 {
+      margin:0; font-size:1.45rem; letter-spacing:.04em;
+      background:linear-gradient(90deg,var(--cyan),#c084fc,#f472b6);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .sub { color:var(--muted); margin:4px 0 0; font-size:.88rem; }
+    .top-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .mode-switch {
+      display:inline-flex; background:#0b1020; border:1px solid var(--line);
+      border-radius:999px; padding:3px; gap:3px;
+    }
+    .mode-btn {
+      background:transparent; color:var(--muted); border:0; border-radius:999px;
+      padding:6px 12px; font-size:.78rem; font-weight:700; cursor:pointer;
+    }
+    .mode-btn.active { background:linear-gradient(90deg,#0284c7,#7c3aed); color:#fff; }
+    .lang-switch { display:inline-flex; background:#0b1020; border:1px solid var(--line); border-radius:999px; padding:2px; gap:2px; }
+    .lang-switch a { color:var(--muted); text-decoration:none; border-radius:999px; padding:5px 10px; font-size:.74rem; font-weight:800; }
+    .lang-switch a.active { background:var(--cyan); color:#050814; }
+    .guide {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+      margin-bottom:16px;
+    }
+    @media (max-width:720px){ .guide { grid-template-columns:1fr; } }
+    .guide-step {
+      background:rgba(56,189,248,.07); border:1px solid rgba(56,189,248,.25);
+      border-radius:12px; padding:11px 14px; font-size:.83rem; line-height:1.4;
+    }
+    .guide-step b { color:var(--cyan); display:block; margin-bottom:2px; font-size:.86rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-bottom:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
+    .kpi-label { font-size:.74rem; color:var(--muted); display:flex; justify-content:space-between; }
+    .kpi-val { font-size:1.35rem; font-weight:800; margin-top:4px; color:var(--cyan); }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:.74rem; font-weight:700; }
+    .KEEP { background:rgba(34,197,94,.2); color:#4ade80; }
+    .SHARPEN { background:rgba(245,158,11,.2); color:#fbbf24; }
+    .REVERT { background:rgba(239,68,68,.2); color:#f87171; }
+    .INSUFFICIENT_DATA { background:rgba(56,189,248,.16); color:#7dd3fc; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; }
+    @media (max-width:740px){ .row { grid-template-columns:1fr; } }
+    label { display:block; font-size:.76rem; color:var(--muted); margin:8px 0 4px; }
+    input, textarea, select {
+      width:100%; background:#0a0e1b; color:var(--fg); border:1px solid var(--line);
+      border-radius:9px; padding:9px 11px; font:inherit; font-size:.88rem;
+    }
+    input[type=range] { padding:0; accent-color:var(--cyan); cursor:pointer; }
+    .btn, button.act {
+      background:linear-gradient(90deg,#0284c7,#7c3aed); color:#fff; border:0;
+      border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer;
+      font-size:.86rem; text-decoration:none; display:inline-flex; align-items:center; gap:7px;
+    }
+    .btn.sec, button.act.sec { background:#1d2642; color:#dbe4ff; padding:8px 13px; font-size:.8rem; }
+    button.act.hit { background:#15803d; }
+    button.act.miss { background:#b91c1c; }
+    button.act.play { background:linear-gradient(90deg,#0284c7,#0ea5e9); }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+    .tpl-row { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 6px; }
+    .tpl-btn {
+      background:#161f3a; border:1px solid var(--line); color:#dbeafe;
+      border-radius:999px; padding:6px 12px; font-size:.78rem; font-weight:700; cursor:pointer;
+    }
+    .tpl-btn:hover { border-color:var(--cyan); }
+    .variant-box { background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:12px; }
+    .round { border-left:4px solid var(--cyan); }
+    .round.settled { border-left-color:var(--ok); }
+    .v-card { background:#0b1020; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:8px; }
+    .v-card.win { border-color:rgba(34,197,94,.55); }
+    .v-card.veto { border-color:rgba(239,68,68,.55); opacity:.78; }
+    .crit { color:var(--muted); font-size:.82rem; margin:4px 0 0; }
+    .test-box {
+      margin-top:12px; background:rgba(56,189,248,.08);
+      border:1px solid rgba(56,189,248,.35); border-radius:12px; padding:12px 14px;
+    }
+    .test-box-title { font-weight:800; font-size:.88rem; color:#e0f2fe; margin-bottom:4px; }
+    .inline-stage {
+      display:none; margin-bottom:16px; background:var(--card);
+      border:1.5px solid var(--cyan); border-radius:14px; padding:14px;
+    }
+    .inline-stage.open { display:block; }
+    .inline-stage iframe { width:100%; height:480px; border:1px solid var(--line); border-radius:10px; background:#03050c; display:block; margin-top:10px; }
+    details.pro-drawer {
+      margin-top:10px; background:#0a0e1b; border:1px solid var(--line);
+      border-radius:10px; padding:8px 12px;
+    }
+    details.pro-drawer summary { cursor:pointer; font-size:.8rem; font-weight:700; color:var(--muted); }
+    .pro-only { display:none; }
+    body.pro-mode .pro-only { display:inline-block; }
+    body.pro-mode .pro-only-block { display:block; }
+    .pro-only-block { display:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>IDEA ARENA (REAL-WORLD VERIFICATION)</h1>
+        <p class="sub">Compare 2 variants → Test the winner straight in the Live Studio → Settle whether it actually delivered.</p>
+      </div>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Switch language">
+          <a class="active" href="/en/arena" lang="en" hreflang="en" data-set-lang="en" aria-current="page">EN</a>
+          <a href="/arena" lang="de" hreflang="de" data-set-lang="de">DE</a>
+        </div>
+        <div class="mode-switch" role="group" aria-label="View mode">
+          <button class="mode-btn active" id="modeSimple" data-mode="simple" title="3 clear steps, zero jargon">Simple</button>
+          <button class="mode-btn" id="modePro" data-mode="pro" title="Full Brier calibration metrics, impact, risk & invariant vetoes">Pro</button>
+        </div>
+        <a class="btn sec pro-only" href="/api/export.csv">⬇ CSV</a>
+        <a class="btn sec" href="/en/trinity-studio">← Trinity Studio</a>
+      </div>
+    </div>
+
+    <div class="guide">
+      <div class="guide-step"><b>① Compare Two Variants</b>Pick a quick template below or type Idea A vs. Idea B and start the round.</div>
+      <div class="guide-step"><b>② Audition the Winner</b>Click <em>“Test now in Live Studio”</em> on the open round — the visualizer opens right inline!</div>
+      <div class="guide-step"><b>③ Settle the Outcome</b>Click <em>Yes, delivered</em> or <em>No, missed</em> afterwards. Done!</div>
+    </div>
+
+    <div class="inline-stage" id="inlineStage">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <strong style="color:var(--cyan);">LIVE TEST STAGE</strong>
+          <span class="crit" id="stageHint" style="margin-left:8px;">Audition the winner live — then settle the round below!</span>
+        </div>
+        <div class="actions" style="margin:0;">
+          <a class="btn sec" href="/en/visualizer?theme=jupiter" target="_blank">↗ Open in new tab</a>
+          <button class="act sec" id="closeStageBtn">✕ Close stage</button>
+        </div>
+      </div>
+      <iframe id="stageFrame" src="about:blank" title="Live Visualizer Test Stage"></iframe>
+    </div>
+
+    <div class="grid" id="kpis"></div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong style="font-size:1rem;">① Start a New Comparison Round</strong>
+        <span class="crit">Click a quick template or enter your own:</span>
+      </div>
+
+      <div class="tpl-row" id="tplRow">
+        <button type="button" class="tpl-btn" data-tpl="bass">Bassline Duel (Rolling vs. Psy Triple)</button>
+        <button type="button" class="tpl-btn" data-tpl="lead">Lead Duel (Cosmic Rhodes vs. Dreamy Pad)</button>
+        <button type="button" class="tpl-btn" data-tpl="drop">Drop Build (Filter Sweep vs. Orchestral Break)</button>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="topic">What decision are you testing?</label>
+          <input id="topic" value="Which bassline locks better with the 162 BPM kick?" />
+        </div>
+        <div>
+          <label for="confSlider">How confident are you that the winner delivers? <strong id="confPct" style="color:var(--cyan);">75%</strong></label>
+          <input id="confSlider" type="range" min="50" max="95" step="5" value="75" style="margin-top:8px;" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="variant-box">
+          <strong>Idea A</strong>
+          <label for="aName">Name</label>
+          <input id="aName" value="Deep Rolling Sub" />
+          <label for="aSignal">Measurable success signal</label>
+          <input id="aSignal" value="Warm chest pressure locked under the kick without mud" />
+          <details class="pro-drawer">
+            <summary>Pro Parameters Idea A (Risk, Impact, Veto)</summary>
+            <label for="aRisk">Biggest risk</label><input id="aRisk" value="Could feel slightly too polite in peak drop" />
+            <div class="row" style="margin-top:4px;">
+              <div><label for="aImpact">Impact (1–10)</label><input id="aImpact" type="number" min="1" max="10" value="9" /></div>
+              <div><label for="aComp">Effort (1–10)</label><input id="aComp" type="number" min="1" max="10" value="3" /></div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer;">
+              <input id="aInv" type="checkbox" checked style="width:auto;" /> Safety invariants OK (uncheck = Veto)
+            </label>
+          </details>
+        </div>
+
+        <div class="variant-box">
+          <strong>Idea B</strong>
+          <label for="bName">Name</label>
+          <input id="bName" value="Psy Triple Bass (K-B-B-B)" />
+          <label for="bSignal">Measurable success signal</label>
+          <input id="bSignal" value="Immediate forward drive and crisp 16th-note articulation" />
+          <details class="pro-drawer">
+            <summary>Pro Parameters Idea B (Risk, Impact, Veto)</summary>
+            <label for="bRisk">Biggest risk</label><input id="bRisk" value="Can get busy at high filter cutoff" />
+            <div class="row" style="margin-top:4px;">
+              <div><label for="bImpact">Impact (1–10)</label><input id="bImpact" type="number" min="1" max="10" value="8" /></div>
+              <div><label for="bComp">Effort (1–10)</label><input id="bComp" type="number" min="1" max="10" value="5" /></div>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;margin-top:8px;cursor:pointer;">
+              <input id="bInv" type="checkbox" checked style="width:auto;" /> Safety invariants OK (uncheck = Veto)
+            </label>
+          </details>
+        </div>
+      </div>
+
+      <details class="pro-drawer">
+        <summary>Pro Category (edge_class)</summary>
+        <label for="edgeClass">Category</label>
+        <input id="edgeClass" value="music-ops" />
+      </details>
+
+      <div class="actions">
+        <button class="act" id="runBtn">Compare Both Variants</button>
+      </div>
+    </div>
+
+    <div id="rounds"></div>
+  </div>
+
+  <script>
+    let proMode = localStorage.getItem('arena_pro_mode') === '1';
+
+    const TEMPLATES = {
+      bass: {
+        topic: 'Which bassline locks better with the 162 BPM kick?',
+        a: { name: 'Deep Rolling Sub', signal: 'Warm chest pressure locked under the kick without mud', risk: 'Could feel slightly too polite in peak drop', impact: 9, comp: 3 },
+        b: { name: 'Psy Triple Bass (K-B-B-B)', signal: 'Immediate forward drive and crisp 16th-note articulation', risk: 'Can get busy at high filter cutoff', impact: 8, comp: 5 },
+      },
+      lead: {
+        topic: 'Which lead timbre carries the main hook better?',
+        a: { name: 'Cosmic Rhodes', signal: 'Clear melodic hook cutting cleanly above the kick', risk: 'Slightly softer against heavy distortion', impact: 9, comp: 3 },
+        b: { name: 'Dreamy Synth Pad', signal: 'Wide hypnotic atmosphere across 16 bars', risk: 'Less rhythmic transient bite', impact: 8, comp: 4 },
+      },
+      drop: {
+        topic: 'Which pre-drop transition hits harder on bar 33?',
+        a: { name: 'Kick-Cut + XY Filter Sweep', signal: 'Clean tension release straight onto beat one', risk: 'Release timing has to be tight', impact: 9, comp: 4 },
+        b: { name: 'Orchestral Break + Hard Kick', signal: 'Maximum contrast between silence and full sub', risk: 'Break too long, loses floor momentum', impact: 7, comp: 6 },
+      },
+    };
+
+    function escHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function applyMode(isPro) {
+      proMode = isPro;
+      localStorage.setItem('arena_pro_mode', isPro ? '1' : '0');
+      document.body.classList.toggle('pro-mode', isPro);
+      document.getElementById('modeSimple').classList.toggle('active', !isPro);
+      document.getElementById('modePro').classList.toggle('active', isPro);
+      document.querySelectorAll('details.pro-drawer').forEach((d) => { d.open = isPro; });
+      load();
+    }
+
+    function verdictText(v) {
+      if (v === 'KEEP') return 'Calibrated well';
+      if (v === 'SHARPEN') return 'Sharpen criteria';
+      if (v === 'REVERT') return 'Rethink assumptions';
+      return 'Settle 1–2 tests first';
+    }
+
+    function openInlineStage(winnerName) {
+      const stage = document.getElementById('inlineStage');
+      const frame = document.getElementById('stageFrame');
+      document.getElementById('stageHint').textContent =
+        `Audition "${winnerName}" live right now — then mark Delivered or Missed below!`;
+      if (frame.src === 'about:blank') {
+        frame.src = '/en/visualizer?theme=jupiter';
+      }
+      stage.classList.add('open');
+      stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function load() {
+      const container = document.getElementById('rounds');
+      try {
+        const res = await fetch('/api/state');
+        if (!res.ok) throw new Error('offline');
+        const data = await res.json();
+        const c = data.calibration;
+
+        document.getElementById('kpis').innerHTML = `
+          <div class="card" style="margin:0;"><div class="kpi-label"><span>Settled Tests</span></div><div class="kpi-val">${escHtml(c.settledCount)}</div></div>
+          <div class="card" style="margin:0;"><div class="kpi-label"><span>Hit Rate</span></div><div class="kpi-val">${c.hitRate !== null ? escHtml(c.hitRate) + '%' : '—'}</div></div>
+          <div class="card" style="margin:0;"><div class="kpi-label"><span>Verdict</span></div><div class="kpi-val" style="font-size:1.05rem;padding-top:4px;"><span class="badge ${escHtml(c.verdict)}">${verdictText(c.verdict)}</span></div></div>
+          ${proMode ? `<div class="card" style="margin:0;"><div class="kpi-label"><span>Mean Brier / Delta</span></div><div class="kpi-val" style="font-size:1.1rem;">${escHtml(c.meanBrier ?? '—')} (${c.meanDelta !== null ? (c.meanDelta >= 0 ? '+' : '') + escHtml(c.meanDelta) : '—'})</div></div>` : ''}
+        `;
+
+        if (!data.rounds.length) {
+          container.innerHTML = '<div class="card"><span class="crit">No rounds yet. Pick a template above and click <strong>Compare Both Variants</strong>!</span></div>';
+          return;
+        }
+
+        container.innerHTML = data.rounds.map((r) => {
+          const pct = Math.round(Number(r.forecastP || 0) * 100);
+          return `
+            <div class="card round ${r.status === 'SETTLED' ? 'settled' : ''}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <div>
+                  <strong style="font-size:1rem;">${escHtml(r.topic)}</strong>
+                  ${proMode ? `<span class="badge INSUFFICIENT_DATA" style="margin-left:6px;">${escHtml(r.edgeClass)}</span>` : ''}
+                </div>
+                <div>
+                  <span class="badge ${r.status === 'SETTLED' ? 'KEEP' : r.status === 'ALL_VETOED' ? 'REVERT' : 'SHARPEN'}">
+                    ${r.status === 'SETTLED' ? '✓ Settled' : r.status === 'ALL_VETOED' ? 'Blocked' : 'Awaiting real test'}
+                  </span>
+                  <span class="crit" style="margin-left:6px;">Confidence: ${pct}%${proMode && r.brierScore !== null ? ` · Brier=${escHtml(r.brierScore)}` : ''}</span>
+                </div>
+              </div>
+
+              ${r.variants.map((v) => `
+                <div class="v-card ${v.name === r.winner ? 'win' : ''} ${v.vetoed ? 'veto' : ''}">
+                  <strong>${v.name === r.winner ? '★ ' : ''}${escHtml(v.name)}</strong> — Score: <strong>${escHtml(v.score)}/100</strong> ${v.vetoed ? 'VETO' : ''}
+                  <div class="crit">Signal: ${escHtml(v.successSignal || '—')}${proMode ? ` | Risk: ${escHtml(v.killRisk || '—')}` : ''}</div>
+                </div>
+              `).join('')}
+
+              ${r.status === 'OPEN' ? `
+                <div class="test-box">
+                  <div class="test-box-title">Real-world listening check for "${escHtml(r.winner || 'the winner')}":</div>
+                  <div class="crit">Audition it live first, then grade honestly — did the winning variant deliver?</div>
+                  <div class="actions">
+                    <button class="act play" data-action="test" data-winner="${escHtml(r.winner || 'Winner')}">② Test now in Live Studio</button>
+                    <button class="act hit" data-action="hit" data-id="${escHtml(r.id)}">③ Yes, delivered! (+ Auto MIDI-ZIP)</button>
+                    <button class="act miss" data-action="miss" data-id="${escHtml(r.id)}">③ No, missed</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      } catch {
+        container.innerHTML = '<div class="card"><span class="crit">Pick a template above and click <strong>Compare Both Variants</strong> to launch an A/B round.</span></div>';
+      }
+    }
+
+    async function settle(id, outcome) {
+      await fetch('/api/settle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, outcome }),
+      });
+      if (outcome) {
+        const a = document.createElement('a');
+        a.href = '/api/midi-pack.zip?theme=jupiter';
+        a.download = '';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+      load();
+    }
+
+    document.querySelector('.mode-switch').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-mode]');
+      if (btn) applyMode(btn.dataset.mode === 'pro');
+    });
+
+    document.getElementById('confSlider').addEventListener('input', (e) => {
+      document.getElementById('confPct').textContent = `${e.target.value}%`;
+    });
+
+    document.getElementById('tplRow').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-tpl]');
+      if (!btn) return;
+      const t = TEMPLATES[btn.dataset.tpl];
+      if (!t) return;
+      document.getElementById('topic').value = t.topic;
+      document.getElementById('aName').value = t.a.name;
+      document.getElementById('aSignal').value = t.a.signal;
+      document.getElementById('aRisk').value = t.a.risk;
+      document.getElementById('aImpact').value = t.a.impact;
+      document.getElementById('aComp').value = t.a.comp;
+      document.getElementById('bName').value = t.b.name;
+      document.getElementById('bSignal').value = t.b.signal;
+      document.getElementById('bRisk').value = t.b.risk;
+      document.getElementById('bImpact').value = t.b.impact;
+      document.getElementById('bComp').value = t.b.comp;
+    });
+
+    document.getElementById('closeStageBtn').addEventListener('click', () => {
+      document.getElementById('inlineStage').classList.remove('open');
+    });
+
+    document.getElementById('rounds').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      if (btn.dataset.action === 'test') openInlineStage(btn.dataset.winner);
+      else if (btn.dataset.action === 'hit') settle(btn.dataset.id, true);
+      else if (btn.dataset.action === 'miss') settle(btn.dataset.id, false);
+    });
+
+    document.getElementById('runBtn').addEventListener('click', async () => {
+      const payload = {
+        topic: document.getElementById('topic').value || 'Quick Arena Round',
+        edgeClass: document.getElementById('edgeClass').value || 'music-ops',
+        forecastP: Number(document.getElementById('confSlider').value) / 100,
+        variants: [
+          {
+            name: document.getElementById('aName').value,
+            successSignal: document.getElementById('aSignal').value,
+            killRisk: document.getElementById('aRisk').value,
+            impact: Number(document.getElementById('aImpact').value),
+            complexity: Number(document.getElementById('aComp').value),
+            invariantOk: document.getElementById('aInv').checked,
+          },
+          {
+            name: document.getElementById('bName').value,
+            successSignal: document.getElementById('bSignal').value,
+            killRisk: document.getElementById('bRisk').value,
+            impact: Number(document.getElementById('bImpact').value),
+            complexity: Number(document.getElementById('bComp').value),
+            invariantOk: document.getElementById('bInv').checked,
+          },
+        ],
+      };
+      await fetch('/api/rounds', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      load();
+    });
+
+    applyMode(proMode);
+  </script>
+<footer style="max-width:1160px;margin:0 auto;padding:14px 20px 34px;border-top:1px solid #253055;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;font-size:.78rem;color:#94a3b8;font-family:system-ui,sans-serif"><span>NOBIS23 Studio · Paul Feichtinger · Tyrol, Austria</span><span><a href="/en/impressum" style="color:#94a3b8">Imprint</a> · <a href="/en/datenschutz" style="color:#94a3b8">Privacy Policy</a></span></footer>
+</body>
+</html>

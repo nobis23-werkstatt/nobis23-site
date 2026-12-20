@@ -2,11 +2,14 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "../styles/werkstatt.css";
 import { OffensivTilgerPage } from "../pages/OffensivTilgerPage";
+import { LocaleProvider } from "../i18n/locale";
 
 const el = document.getElementById("root")!;
 const app = (
   <React.StrictMode>
-    <OffensivTilgerPage />
+    <LocaleProvider>
+      <OffensivTilgerPage />
+    </LocaleProvider>
   </React.StrictMode>
 );
 

@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="/js/lang-router.js"></script>
+  <title>Singularity Trinity Studio — Track, Ableton MIDI ZIP &amp; Visualizer in the Browser | NOBIS23</title>
+  <meta name="description" content="Singularity Trinity Studio builds a 170 BPM track in your browser with a 6-track Ableton MIDI ZIP, Suno prompt, and reactive 16:9 visualizer. Free tier, Studio Lifetime 9 €, Pro 15 € — one-time, no subscription." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://nobis23.com/en/trinity-studio" />
+  <link rel="alternate" hreflang="de" href="https://nobis23.com/trinity-studio" />
+  <link rel="alternate" hreflang="en" href="https://nobis23.com/en/trinity-studio" />
+  <link rel="alternate" hreflang="x-default" href="https://nobis23.com/en/trinity-studio" />
+  <link rel="alternate" type="text/markdown" title="NOBIS23 — LLM Context (EN)" href="https://nobis23.com/llms-en.txt" />
+  <meta name="theme-color" content="#050608" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NOBIS23 Studio" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="de_AT" />
+  <meta property="og:url" content="https://nobis23.com/en/trinity-studio" />
+  <meta property="og:title" content="Singularity Trinity Studio — Track, Ableton MIDI ZIP &amp; Visualizer in the Browser" />
+  <meta property="og:description" content="Build a track, jam live, and verify variants in the Idea Arena: 6-track Ableton MIDI ZIP, Suno prompt, and 16:9 audio visualizer right in your browser. Try free, lifetime from 9 €." />
+  <meta property="og:image" content="https://nobis23.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@nob_is23" />
+  <meta name="twitter:title" content="Singularity Trinity Studio — Track, Ableton MIDI ZIP &amp; Visualizer in the Browser" />
+  <meta name="twitter:description" content="Build a track, jam live, and verify variants in the Idea Arena: 6-track Ableton MIDI ZIP, Suno prompt, and 16:9 audio visualizer right in your browser. Try free, lifetime from 9 €." />
+  <meta name="twitter:image" content="https://nobis23.com/og-image.png" />
+  <style>
+    :root {
+      --bg:#060812; --panel:#0f1426; --panel2:#151d36; --border:#253055;
+      --text:#eef2ff; --muted:#94a3b8; --accent:#38bdf8; --accent2:#a855f7;
+      --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      background:radial-gradient(circle at 85% 0%,#1b1f45 0%,var(--bg) 55%);
+      color:var(--text);
+      font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+      min-height:100vh;
+    }
+    header {
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      padding:14px 24px; border-bottom:1px solid var(--border);
+      background:rgba(6,8,18,.9); backdrop-filter:blur(12px);
+      position:sticky; top:0; z-index:20; flex-wrap:wrap;
+    }
+    .brand h1 {
+      margin:0; font-size:1.18rem; letter-spacing:.06em;
+      background:linear-gradient(90deg,#38bdf8,#c084fc,#f472b6);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .brand .sub { color:var(--muted); font-size:.82rem; margin-top:2px; }
+    .mode-switch {
+      display:inline-flex; background:#0b1020; border:1px solid var(--border);
+      border-radius:999px; padding:3px; gap:3px;
+    }
+    .mode-btn {
+      background:transparent; color:var(--muted); border:0; border-radius:999px;
+      padding:6px 12px; font-size:.78rem; font-weight:700; cursor:pointer;
+      transition:all .15s ease;
+    }
+    .mode-btn.active {
+      background:linear-gradient(90deg,#0284c7,#7c3aed); color:#fff;
+    }
+    .lang-switch {
+      display:inline-flex; background:#0b1020; border:1px solid var(--border);
+      border-radius:999px; padding:2px; gap:2px;
+    }
+    .lang-switch a {
+      color:var(--muted); text-decoration:none; border-radius:999px;
+      padding:5px 10px; font-size:.74rem; font-weight:800; letter-spacing:.04em;
+    }
+    .lang-switch a.active { background:#38bdf8; color:#050814; }
+    .lang-switch a:hover:not(.active) { color:#fff; }
+    main { max-width:1160px; margin:0 auto; padding:20px 20px 44px; }
+    .stepper {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+      margin-bottom:20px;
+    }
+    @media (max-width:720px) { .stepper { grid-template-columns:1fr; } }
+    .step-tab {
+      display:flex; align-items:center; gap:12px; text-align:left;
+      background:var(--panel); border:1px solid var(--border); border-radius:14px;
+      padding:13px 16px; cursor:pointer; color:var(--text);
+      transition:border-color .15s, transform .15s, background .15s;
+    }
+    .step-tab:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .step-tab.active {
+      background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(168,85,247,.14));
+      border-color:var(--accent);
+      box-shadow:0 0 0 1px rgba(56,189,248,.35), 0 8px 24px rgba(0,0,0,.35);
+    }
+    .step-num {
+      width:30px; height:30px; border-radius:50%; flex-shrink:0;
+      display:grid; place-items:center; font-weight:800; font-size:.86rem;
+      background:#1b2442; color:var(--accent);
+    }
+    .step-tab.active .step-num { background:var(--accent); color:#050814; }
+    .step-tab.done .step-num { background:var(--ok); color:#05140a; }
+    .step-title { font-weight:800; font-size:.94rem; }
+    .step-desc { font-size:.76rem; color:var(--muted); margin-top:2px; }
+    .step-badge {
+      margin-left:auto; font-size:.72rem; font-weight:700; padding:3px 8px;
+      border-radius:999px; background:#1e293b; color:#cbd5e1; white-space:nowrap;
+    }
+    .step-badge.warn { background:rgba(245,158,11,.2); color:#fbbf24; }
+    .step-badge.ok { background:rgba(34,197,94,.2); color:#4ade80; }
+    .tab-view { display:none; }
+    .tab-view.active { display:grid; gap:16px; animation:fadeIn .18s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+    .card {
+      background:var(--panel); border:1px solid var(--border);
+      border-radius:16px; padding:20px;
+    }
+    .card-head {
+      display:flex; justify-content:space-between; align-items:center;
+      gap:10px; flex-wrap:wrap; margin-bottom:14px;
+    }
+    .card h2 { margin:0; font-size:1.05rem; letter-spacing:.02em; color:#fff; }
+    .hint-bar {
+      background:rgba(56,189,248,.08); border:1px solid rgba(56,189,248,.28);
+      border-radius:12px; padding:11px 14px; font-size:.86rem; color:#dbeafe;
+      margin-bottom:16px; line-height:1.45;
+    }
+    .preset-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:10px; margin-bottom:16px;
+    }
+    .preset-card {
+      background:var(--panel2); border:1.5px solid var(--border); border-radius:12px;
+      padding:13px 14px; cursor:pointer; text-align:left; color:var(--text);
+      transition:border-color .15s, transform .12s, background .15s;
+    }
+    .preset-card:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .preset-card.selected {
+      border-color:var(--accent);
+      background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(124,58,237,.16));
+      box-shadow:0 0 0 1px rgba(56,189,248,.35);
+    }
+    .preset-title { font-weight:800; font-size:.94rem; margin-bottom:4px; }
+    .preset-meta { font-size:.78rem; color:var(--accent); font-weight:700; }
+    .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:12px; }
+    label { display:block; font-size:.74rem; color:var(--muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:.04em; }
+    input, select, textarea {
+      width:100%; background:#0a0e1b; border:1px solid var(--border);
+      color:var(--text); border-radius:9px; padding:9px 11px; font-size:.88rem;
+    }
+    .btn, button.action-btn {
+      background:linear-gradient(90deg,#0284c7,#7c3aed); color:#fff; border:0;
+      border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer;
+      font-size:.86rem; text-decoration:none; display:inline-flex; align-items:center;
+      gap:7px; transition:opacity .15s, transform .1s;
+    }
+    .btn:hover, button.action-btn:hover { opacity:.93; transform:translateY(-1px); }
+    .btn.big, button.action-btn.big { padding:12px 22px; font-size:.95rem; }
+    .btn.sec, button.action-btn.sec { background:#1d2642; color:#dbe4ff; }
+    .btn.ok, button.action-btn.ok { background:#15803d; color:#fff; }
+    .btn.bad, button.action-btn.bad { background:#b91c1c; color:#fff; }
+    .actions { display:flex; gap:9px; flex-wrap:wrap; align-items:center; }
+    .pill {
+      display:inline-block; padding:4px 10px; border-radius:999px;
+      font-size:.75rem; font-weight:700; margin-right:6px; margin-bottom:6px;
+      background:#1e293b; color:#e2e8f0;
+    }
+    .pill.ok { background:rgba(34,197,94,.2); color:#4ade80; }
+    .pill.bad { background:rgba(239,68,68,.2); color:#f87171; }
+    .pill.warn { background:rgba(245,158,11,.2); color:#fbbf24; }
+    .prompt-box {
+      background:#090d19; border:1px solid var(--border); border-radius:12px;
+      padding:12px 14px; font-size:.86rem; line-height:1.45; color:#e2e8f0;
+      margin-top:8px;
+    }
+    details.pro-drawer {
+      margin-top:14px; background:#090d19; border:1px solid var(--border);
+      border-radius:12px; padding:10px 14px;
+    }
+    details.pro-drawer summary {
+      cursor:pointer; font-size:.82rem; font-weight:700; color:var(--muted);
+      list-style:none; display:flex; align-items:center; gap:8px;
+    }
+    details.pro-drawer summary::-webkit-details-marker { display:none; }
+    details.pro-drawer[open] summary { color:var(--accent); margin-bottom:10px; }
+    .mono {
+      font-family:ui-monospace,Consolas,monospace; font-size:.77rem;
+      overflow:auto; max-height:260px; white-space:pre-wrap; color:#cbd5f5;
+    }
+    .pro-only { display:none; }
+    body.pro-mode .pro-only { display:inline; }
+    body.simple-mode .arena-only,
+    body.simple-mode details.pro-drawer { display:none !important; }
+    body.simple-mode .stepper { grid-template-columns:repeat(2,1fr); }
+    .vis-frame {
+      width:100%; height:540px; border:1px solid var(--border);
+      border-radius:14px; background:#03050c; display:block;
+    }
+    .story-grid {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+      gap:10px; margin-top:14px;
+    }
+    .story-card {
+      background:var(--panel2); border:1px solid var(--border);
+      border-radius:12px; padding:12px;
+    }
+    .story-top { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; }
+    .story-name { font-weight:800; font-size:.86rem; color:var(--accent); }
+    .story-bar { font-size:.74rem; color:var(--muted); }
+    .energy-track { height:5px; background:#0b1020; border-radius:999px; overflow:hidden; margin-bottom:8px; }
+    .energy-fill { height:100%; background:linear-gradient(90deg,#38bdf8,#a855f7,#f43f5e); }
+    .story-prompt { font-size:.78rem; color:#cbd5e1; line-height:1.38; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:16px; }
+    .kpi {
+      background:var(--panel2); border:1px solid var(--border);
+      border-radius:12px; padding:12px 14px;
+    }
+    .kpi .v { font-size:1.35rem; font-weight:800; color:var(--accent); margin-top:2px; }
+    .kpi .l { font-size:.74rem; color:var(--muted); display:flex; justify-content:space-between; gap:6px; }
+    .kpi .tip { cursor:help; color:var(--accent); font-weight:800; }
+    .round {
+      background:var(--panel2); border:1px solid var(--border);
+      border-radius:14px; padding:15px; margin-bottom:12px;
+    }
+    .round-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .round-winner { font-size:.92rem; margin:8px 0; color:#e2e8f0; }
+    .variants-mini { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:10px 0; }
+    .v-mini {
+      background:#0b1020; border:1px solid var(--border); border-radius:10px;
+      padding:9px 11px; font-size:.8rem;
+    }
+    .v-mini.win { border-color:rgba(34,197,94,.5); }
+    .v-mini.veto { border-color:rgba(239,68,68,.5); opacity:.78; }
+    .toast {
+      position:fixed; right:18px; bottom:18px; background:#0f172a;
+      border:1px solid var(--accent); color:#e0f2fe; padding:10px 15px;
+      border-radius:10px; font-size:.85rem; display:none; z-index:99;
+      box-shadow:0 10px 25px rgba(0,0,0,.45);
+    }
+    .modal-backdrop {
+      position:fixed; inset:0; background:rgba(3,5,12,.78); backdrop-filter:blur(8px);
+      display:none; align-items:center; justify-content:center; padding:18px; z-index:120;
+    }
+    .modal-backdrop.open { display:flex; }
+    .modal-box {
+      width:min(760px,100%); background:var(--panel); border:1px solid rgba(56,189,248,.4);
+      border-radius:18px; padding:22px; box-shadow:0 24px 60px rgba(0,0,0,.6);
+    }
+    .tier-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin:14px 0; }
+    .tier-card {
+      background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:13px;
+      font-size:.82rem; line-height:1.45; display:flex; flex-direction:column; gap:6px;
+      cursor:pointer; text-decoration:none; color:inherit; text-align:left; font-family:inherit;
+      transition:transform .14s, border-color .14s, background .14s;
+    }
+    .tier-card:hover { transform:translateY(-2px); border-color:var(--accent); background:#182040; }
+    .tier-card.featured { border-color:var(--accent); box-shadow:0 0 0 1px rgba(56,189,248,.3); }
+    .tier-price { font-size:1.2rem; font-weight:800; color:var(--accent); margin:2px 0; }
+    .tier-cta {
+      margin-top:auto; padding:7px 10px; border-radius:8px; font-size:.78rem; font-weight:700;
+      text-align:center; background:#1e293b; color:#e2e8f0; border:1px solid var(--border);
+    }
+    .tier-card.featured .tier-cta { background:linear-gradient(135deg,#0284c7,#7c3aed); border-color:transparent; color:#fff; }
+    .tier-card[data-tier-link="pro"] .tier-cta { background:linear-gradient(135deg,#6d28d9,#db2777); border-color:transparent; color:#fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="/en/" style="color:#94a3b8;text-decoration:none;font-size:.76rem;font-weight:700;padding:3px 9px;border:1px solid var(--border);border-radius:999px;background:#0b1020;" title="Back to NOBIS23 Studio">← nobis23.com</a>
+        <h1>SINGULARITY TRINITY STUDIO</h1>
+      </div>
+      <div class="sub" id="headerSub">1. Build Track · 2. Jam &amp; Listen Live · 3. Verify Best Variant in Real Test</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div class="lang-switch" role="group" aria-label="Switch language">
+        <a class="active" href="/en/trinity-studio" lang="en" hreflang="en" data-set-lang="en" aria-current="page">EN</a>
+        <a href="/trinity-studio" lang="de" hreflang="de" data-set-lang="de">DE</a>
+      </div>
+      <div class="mode-switch" role="group" aria-label="View mode">
+        <button class="mode-btn" id="modeSimpleBtn" data-mode="simple" title="Simple mode: Preset, BPM, key & live visualizer (Free)">Simple</button>
+        <button class="mode-btn active" id="modeStudioBtn" data-mode="studio" title="Studio mode (9 € one-time on nobis23.com): 10 instruments, Ableton MIDI ZIP, 16-bar WAV & clean video">Studio</button>
+        <button class="mode-btn" id="modeProBtn" data-mode="pro" title="Pro mode (15 € one-time on nobis23.com): All 15 instruments, Idea Arena + Auto-ZIP & JSON plans">Pro</button>
+      </div>
+      <button class="action-btn sec" id="licenseBtn" style="padding:7px 12px;font-size:.78rem;" title="nobis23.com license key & upgrade tiers">License</button>
+    </div>
+  </header>
+
+  <main>
+    <nav class="stepper" id="stepper">
+      <button class="step-tab active" data-tab="build" id="tabBtnBuild">
+        <span class="step-num">1</span>
+        <span>
+          <div class="step-title">Build Track</div>
+          <div class="step-desc">Preset, Ableton MIDI &amp; Suno Prompt</div>
+        </span>
+        <span class="step-badge" id="badgeBuild">Ready</span>
+      </button>
+      <button class="step-tab" data-tab="listen" id="tabBtnListen">
+        <span class="step-num">2</span>
+        <span>
+          <div class="step-title">Listen Live</div>
+          <div class="step-desc">Visualizer &amp; 5-Part Storyboard</div>
+        </span>
+        <span class="step-badge" id="badgeListen">5 Parts</span>
+      </button>
+      <button class="step-tab arena-only" data-tab="arena" id="tabBtnArena">
+        <span class="step-num">3</span>
+        <span>
+          <div class="step-title">Idea Arena</div>
+          <div class="step-desc">Compare variants &amp; score hits</div>
+        </span>
+        <span class="step-badge" id="badgeArena">0 open</span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: BUILD TRACK -->
+    <section class="tab-view active" id="view-build">
+      <div class="card">
+        <div class="card-head">
+          <h2>Step 1 · Choose Your Sound Vibe</h2>
+          <span class="pill ok">Ear Protection Active (−6 dBFS)</span>
+        </div>
+
+        <div class="preset-grid" id="presetGrid"></div>
+
+        <div class="row">
+          <div>
+            <label for="bpmIn">Tempo (BPM)</label>
+            <input id="bpmIn" type="number" min="60" max="220" value="148" />
+          </div>
+          <div>
+            <label for="rootSel">Root Key</label>
+            <select id="rootSel">
+              <option value="C">C</option>
+              <option value="C#">C# / Db</option>
+              <option value="D">D</option>
+              <option value="D#">D# / Eb</option>
+              <option value="E">E</option>
+              <option value="F">F</option>
+              <option value="F#" selected>F# / Gb</option>
+              <option value="G">G</option>
+              <option value="G#">G# / Ab</option>
+              <option value="A">A</option>
+              <option value="A#">A# / Bb</option>
+              <option value="B">B</option>
+            </select>
+          </div>
+          <div>
+            <label for="scaleSel">Scale</label>
+            <select id="scaleSel">
+              <option value="phrygian" selected>Phrygian (Dark / Tekno)</option>
+              <option value="minor">Natural Minor (Classic / Deep)</option>
+              <option value="harmonic-minor">Harmonic Minor (Dramatic)</option>
+              <option value="dorian">Dorian (Hypnotic / Rolling)</option>
+              <option value="pentatonic-minor">Minor Pentatonic (Open)</option>
+              <option value="major">Major (Bright / Uplifting)</option>
+            </select>
+          </div>
+          <div>
+            <label for="titleIn">Custom Track Title (optional)</label>
+            <input id="titleIn" placeholder="Leave blank to use preset title" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="action-btn big" id="genBtn">Generate Track, MIDI &amp; Visuals</button>
+          <button class="action-btn sec" id="quickListenBtn">▶ Jam Current Preset Live</button>
+        </div>
+      </div>
+
+      <div class="card" id="genResult" style="display:none;">
+        <div class="card-head">
+          <h2 id="genResultTitle">Your track is ready!</h2>
+          <div id="genBadges"></div>
+        </div>
+
+        <div class="actions" style="margin-bottom:14px;">
+          <button class="action-btn big ok" id="goListenBtn">▶ Step 2: Listen &amp; Jam Live →</button>
+          <button class="action-btn sec arena-only" id="bridgeBtn">Step 3: Send to Idea Arena →</button>
+        </div>
+
+        <label>MIDI Tracks for Ableton Live &amp; Any DAW</label>
+        <div class="actions" id="midiLinks" style="margin-bottom:14px;"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label style="margin:0;">Suno Prompt (ready to copy)</label>
+          <button class="action-btn sec" id="copySunoBtn" style="padding:6px 11px; font-size:.78rem;">Copy Prompt</button>
+        </div>
+        <div class="prompt-box" id="sunoBox"></div>
+
+        <details class="pro-drawer" id="abletonDrawer">
+          <summary>Pro Details: AbletonMCP Safety Push Plan (JSON · Dry-Run)</summary>
+          <div class="mono" id="abletonBox"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- STEP 2: LISTEN LIVE -->
+    <section class="tab-view" id="view-listen">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="visTitle">Step 2 · Live Soundscape Visualizer</h2>
+            <div class="brand" style="margin-top:3px;"><div class="sub" id="timelineMeta">Loading track…</div></div>
+          </div>
+          <div class="actions">
+            <a class="btn ok" id="listenZipLink" href="/api/midi-pack.zip?theme=jupiter" download>Ableton MIDI ZIP</a>
+            <a class="btn sec" id="openVisLink" href="/en/visualizer?theme=jupiter" target="_blank">↗ Open Fullscreen</a>
+            <button class="action-btn arena-only" id="listenToArenaBtn">Continue to Step 3 →</button>
+          </div>
+        </div>
+
+        <iframe class="vis-frame" id="visFrame" src="about:blank" title="Live Soundscape Visualizer"></iframe>
+
+        <div class="story-grid" id="storyGrid"></div>
+
+        <details class="pro-drawer" id="timelineDrawer">
+          <summary>Pro Details: Genie-4 Steering &amp; Gemini Omni Storyboard (JSON)</summary>
+          <div class="mono" id="timelineBox">Loading timeline…</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- STEP 3: IDEA ARENA -->
+    <section class="tab-view" id="view-arena">
+      <div class="card">
+        <div class="card-head">
+          <h2>Step 3 · Idea Arena (Real-World Verification)</h2>
+          <div class="actions">
+            <button class="action-btn" id="arenaBridgeBtn">Test Current Track</button>
+            <a class="btn ok" id="arenaZipLink" href="/api/midi-pack.zip?theme=jupiter" download>Ableton MIDI ZIP</a>
+            <a class="btn sec" href="/en/arena" target="_blank">+ Custom Round / Fullscreen</a>
+            <a class="btn sec" href="/api/arena/export.csv">⬇ CSV</a>
+          </div>
+        </div>
+
+        <div class="hint-bar">
+          <strong>How it works:</strong>
+          1) Pit two track variants against each other →
+          2) Test the winner in the real world (DAW / PA / release) →
+          3) Mark <strong>✓ Delivered</strong> or <strong>✗ Missed</strong> below. Over time you get an honest Brier calibration score on your studio instincts.
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="l"><span>Settled Tests</span><span class="tip" title="Number of rounds settled after a real test">?</span></div>
+            <div class="v" id="kSettled">0</div>
+          </div>
+          <div class="kpi">
+            <div class="l"><span>Hit Rate</span><span class="tip" title="How often the Arena winner delivered in real listening">?</span></div>
+            <div class="v" id="kHit">—</div>
+          </div>
+          <div class="kpi">
+            <div class="l"><span>Calibration (Brier)</span><span class="tip" title="Brier score (0.00 = perfect, 0.25 = coin flip). Lower is better!">?</span></div>
+            <div class="v" id="kBrier">—</div>
+          </div>
+          <div class="kpi">
+            <div class="l"><span>System Verdict</span><span class="tip" title="Recommendation based on your calibration vs. random chance">?</span></div>
+            <div class="v" id="kVerdict" style="font-size:1.02rem; padding-top:4px;">—</div>
+          </div>
+        </div>
+
+        <div id="roundsBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="max-width:1160px;margin:0 auto;padding:18px 20px 40px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;font-size:.78rem;color:var(--muted)">
+    <span>NOBIS23 Studio · Paul Feichtinger · Tyrol, Austria · <a href="mailto:mintpaul93@gmail.com" style="color:var(--muted)">mintpaul93@gmail.com</a></span>
+    <span><a href="/en/impressum" style="color:var(--muted)">Imprint</a> · <a href="/en/datenschutz" style="color:var(--muted)">Privacy Policy</a></span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="licenseModal" role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+    <div class="modal-box">
+      <div class="card-head" style="margin-bottom:8px;">
+        <h2 id="licenseModalTitle">Singularity Trinity Studio — nobis23.com Edition</h2>
+        <button class="action-btn sec" id="licenseCloseBtn" style="padding:5px 10px;">✕</button>
+      </div>
+      <div style="font-size:.84rem;color:var(--muted);">
+        Pay once, own forever — zero subscription, runs straight in your browser. Active tier: <strong id="licStatusTxt" style="color:#4ade80;">Local Owner (Unlocked)</strong>
+      </div>
+      <div class="tier-grid">
+        <button type="button" class="tier-card" id="tierCardSimple">
+          <strong>Simple</strong>
+          <div class="tier-price">0 €</div>
+          <div>5 instruments, XY FX pad, scale-locked keyboard, free 4-bar WAV bounce, video REC with <code>nobis23.com</code> badge.</div>
+          <span class="tier-cta">→ Start Free in Step 1</span>
+        </button>
+        <a class="tier-card featured" id="tierCardStudio" data-tier-link="studio" href="https://nobis23.gumroad.com/l/trinity-studio" target="_blank" rel="noopener noreferrer">
+          <strong>Studio</strong>
+          <div class="tier-price">9 € one-time</div>
+          <div>10 instruments, 16-step sequencer + state save, 6-track Ableton MIDI ZIP, 16-bar full WAV &amp; watermark-free video.</div>
+          <span class="tier-cta">Get on Gumroad (9 €) ↗</span>
+        </a>
+        <a class="tier-card" id="tierCardPro" data-tier-link="pro" href="https://nobis23.gumroad.com/l/trinity-profi" target="_blank" rel="noopener noreferrer">
+          <strong>Pro</strong>
+          <div class="tier-price">15 € one-time</div>
+          <div>All 15 instruments, Step 3 Idea Arena + auto MIDI-ZIP on verified hits, AbletonMCP push plans &amp; Brier metrics.</div>
+          <span class="tier-cta">Get on Gumroad (15 €) ↗</span>
+        </a>
+      </div>
+      <div class="row" style="align-items:end;margin-bottom:8px;">
+        <div>
+          <label for="licenseKeyIn">Gumroad / nobis23.com License Key</label>
+          <input id="licenseKeyIn" placeholder="Paste license key from your Gumroad receipt" />
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="action-btn ok" id="licenseVerifyBtn" style="width:100%;justify-content:center;">✓ Activate Key</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:8px;">
+        <label id="simGuestWrap" style="display:inline-flex;align-items:center;gap:6px;text-transform:none;cursor:pointer;margin:0;">
+          <input type="checkbox" id="simGuestChk" style="width:auto;" /> Simulate guest paywall locally (lock to Simple tier)
+        </label>
+        <span id="licFeedback" style="color:#38bdf8;"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_PRESETS = [
+      { id: 'jupiter', title: 'Jupiter – Orbital Acid Drive', bpm: 148, key: 'F#m' },
+      { id: 'warehouse-162', title: 'Warehouse Concrete 162', bpm: 162, key: 'Fm' },
+      { id: 'singularity-170', title: 'Singularity Core 170', bpm: 170, key: 'Bm' }
+    ];
+    let currentTheme = 'jupiter';
+    let presets = [];
+    let visLoadedTheme = null;
+    let uiMode = localStorage.getItem('trinity_ui_mode') || (localStorage.getItem('trinity_pro_mode') === '1' ? 'pro' : 'studio');
+    let proMode = uiMode === 'pro';
+
+    function notify(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => (t.style.display = 'none'), 2600);
+    }
+
+    function escHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function applyMode(mode) {
+      uiMode = ['simple', 'studio', 'pro'].includes(mode) ? mode : 'studio';
+      proMode = uiMode === 'pro';
+      localStorage.setItem('trinity_ui_mode', uiMode);
+      document.body.classList.toggle('simple-mode', uiMode === 'simple');
+      document.body.classList.toggle('pro-mode', proMode);
+      document.getElementById('modeSimpleBtn').classList.toggle('active', uiMode === 'simple');
+      document.getElementById('modeStudioBtn').classList.toggle('active', uiMode === 'studio');
+      document.getElementById('modeProBtn').classList.toggle('active', uiMode === 'pro');
+      document.getElementById('headerSub').textContent = uiMode === 'simple'
+        ? '1. Pick preset, BPM & key → generate · 2. Jam & listen live'
+        : '1. Build Track · 2. Jam & Listen Live · 3. Verify Best Variant in Real Test';
+      document.querySelectorAll('details.pro-drawer').forEach((d) => { d.open = proMode; });
+      if (uiMode === 'simple' && document.getElementById('view-arena').classList.contains('active')) {
+        switchTab('build');
+      }
+      const frame = document.getElementById('visFrame');
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'trinity-mode', mode: uiMode }, '*');
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.step-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-view').forEach((v) => {
+        v.classList.toggle('active', v.id === 'view-' + tabName);
+      });
+      if (tabName === 'listen') {
+        document.getElementById('tabBtnListen').classList.add('done');
+        syncVisualizerFrame();
+      }
+      if (tabName === 'arena') {
+        loadArena();
+      }
+    }
+
+    function syncVisualizerFrame(forceReload = false) {
+      const targetUrl = `/en/visualizer?theme=${encodeURIComponent(currentTheme)}&mode=${encodeURIComponent(uiMode)}`;
+      document.getElementById('openVisLink').href = targetUrl;
+      const frame = document.getElementById('visFrame');
+      if (forceReload || visLoadedTheme !== currentTheme || frame.src === 'about:blank') {
+        visLoadedTheme = currentTheme;
+        frame.src = targetUrl;
+      } else if (frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'trinity-mode', mode: uiMode }, '*');
+      }
+    }
+
+    function selectPreset(id) {
+      const p = presets.find((x) => x.id === id);
+      if (!p) return;
+      currentTheme = p.id;
+      document.getElementById('bpmIn').value = p.bpm;
+      const rootMatch = String(p.key || 'F#').match(/^([A-G]#?)/);
+      if (rootMatch) document.getElementById('rootSel').value = rootMatch[1];
+      document.getElementById('openVisLink').href = `/en/visualizer?theme=${encodeURIComponent(p.id)}`;
+      document.querySelectorAll('.preset-card').forEach((el) => {
+        el.classList.toggle('selected', el.dataset.presetId === p.id);
+      });
+      loadTimeline(p.id);
+    }
+
+    async function loadPresets() {
+      try {
+        const r = await fetch('/api/themes');
+        if (!r.ok) throw new Error('offline');
+        const data = await r.json();
+        presets = data.presets || FALLBACK_PRESETS;
+      } catch {
+        presets = FALLBACK_PRESETS;
+      }
+      const grid = document.getElementById('presetGrid');
+      grid.innerHTML = presets.map((p, i) => `
+        <button type="button" class="preset-card ${i === 0 ? 'selected' : ''}" data-preset-id="${escHtml(p.id)}">
+          <div class="preset-title">${escHtml(p.title)}</div>
+          <div class="preset-meta">${escHtml(p.bpm)} BPM · ${escHtml(p.key)}</div>
+        </button>
+      `).join('');
+      if (presets[0]) selectPreset(presets[0].id);
+    }
+
+    function renderTimeline(tl) {
+      document.getElementById('visTitle').textContent = `Step 2 · ${tl.sourceTitle}`;
+      document.getElementById('timelineMeta').textContent =
+        `${tl.bpm} BPM · ${tl.key} · ${tl.totalDurationSec || 120}s · ${(tl.genie4?.steeringCues || []).length} Live Parts`;
+      document.getElementById('timelineBox').textContent = JSON.stringify(tl, null, 2);
+
+      const cues = tl.genie4?.steeringCues || [];
+      document.getElementById('storyGrid').innerHTML = cues.map((c, idx) => {
+        const pct = Math.round((c.energy || 0.4) * 100);
+        return `
+          <div class="story-card">
+            <div class="story-top">
+              <span class="story-name">${idx + 1}. ${escHtml(c.section)}</span>
+              <span class="story-bar">Bar ${escHtml((c.triggerAtBar ?? 0) + 1)}</span>
+            </div>
+            <div class="energy-track"><div class="energy-fill" style="width:${pct}%;"></div></div>
+            <div class="story-prompt">${escHtml(c.prompt || c.steeringPrompt || '')}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadTimeline(theme) {
+      try {
+        const r = await fetch(`/api/timeline?theme=${encodeURIComponent(theme)}`);
+        if (!r.ok) throw new Error('offline');
+        const tl = await r.json();
+        renderTimeline(tl);
+      } catch {
+        const p = presets.find((x) => x.id === theme) || FALLBACK_PRESETS[0];
+        renderTimeline({
+          sourceTitle: p.title,
+          bpm: p.bpm,
+          key: p.key,
+          totalDurationSec: 128,
+          genie4: {
+            steeringCues: [
+              { section: 'Intro – Sub Lock', triggerAtBar: 0, energy: 0.35, prompt: 'Dark obsidian chamber with pulsing sub-bass floor grid' },
+              { section: 'Build – Filter Climb', triggerAtBar: 16, energy: 0.65, prompt: 'High-speed flight through violet plasma rings synced to 16th hi-hats' },
+              { section: 'Drop 1 – Acid Drive', triggerAtBar: 32, energy: 1.0, prompt: 'Full-impact warehouse strobe with 303 diode resonance filaments' },
+              { section: 'Break – Orbital Calm', triggerAtBar: 64, energy: 0.4, prompt: 'Weightless suspension above gas giant horizon' },
+              { section: 'Drop 2 – Singularity', triggerAtBar: 80, energy: 1.0, prompt: 'Gravity core ignition at peak club pressure' }
+            ]
+          }
+        });
+      }
+    }
+
+    async function generateNow() {
+      const bpm = Number(document.getElementById('bpmIn').value);
+      const key = document.getElementById('rootSel').value;
+      const scale = document.getElementById('scaleSel').value;
+      const customTitle = document.getElementById('titleIn').value.trim() || null;
+
+      try {
+        const r = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ theme: currentTheme, bpm, key, scale, customTitle }),
+        });
+        const data = await r.json();
+        if (!r.ok) return notify('Error: ' + (data.error || r.status));
+
+        currentTheme = data.slug;
+        visLoadedTheme = null;
+        const zipHref = `/api/midi-pack.zip?theme=${encodeURIComponent(data.slug)}`;
+        document.getElementById('openVisLink').href = `/en/visualizer?theme=${encodeURIComponent(data.slug)}`;
+        document.getElementById('listenZipLink').href = zipHref;
+        document.getElementById('arenaZipLink').href = zipHref;
+        document.getElementById('genResult').style.display = 'block';
+        document.getElementById('genResultTitle').textContent = `✓ Ready: ${data.manifest.title} (${data.manifest.bpm} BPM)`;
+
+        const tabBuild = document.getElementById('tabBtnBuild');
+        tabBuild.classList.add('done');
+        const bBuild = document.getElementById('badgeBuild');
+        bBuild.textContent = '✓ Built';
+        bBuild.className = 'step-badge ok';
+
+        const vals = Object.entries(data.manifest.midiValidation);
+        document.getElementById('genBadges').innerHTML =
+          `<span class="pill ok">Safe: ${escHtml(data.manifest.safety.targetHeadroomDbfs)} dBFS</span>` +
+          vals.map(([k, v]) => `<span class="pill ${v.valid ? 'ok' : 'bad'}">${escHtml(k.toUpperCase())}: ${v.valid ? escHtml(v.noteOns) + ' notes' : 'FAIL'}</span>`).join('');
+
+        document.getElementById('midiLinks').innerHTML =
+          `<a class="btn ok" href="${zipHref}" download>All 6 MIDIs + Suno Prompt (Ableton ZIP)</a>` +
+          [
+            ['01_kick_perc.mid', '⬇ Kick & Perc (.mid)'],
+            ['04_deep_rolling_bass.mid', '⬇ Deep Rolling Bass (.mid)'],
+            ['05_psy_triple_bass.mid', '⬇ Psy Triple Bass (.mid)'],
+            ['02_acid_303.mid', '⬇ Lead / Acid 303 (.mid)'],
+            ['03_cosmic_arp.mid', '⬇ Cosmic Arp (.mid)'],
+            ['06_space_pad_chords.mid', '⬇ Space Pad Chords (.mid)'],
+          ].map(([f, lbl]) => `<a class="btn sec" href="/api/midi/${encodeURIComponent(data.slug)}/${f}">${lbl}</a>`).join('');
+
+        document.getElementById('sunoBox').textContent = data.manifest.sunoPrompt;
+        document.getElementById('abletonBox').textContent = JSON.stringify(data.abletonPlan, null, 2);
+        renderTimeline(data.timeline);
+        notify(`Built: ${data.manifest.title} (${data.manifest.bpm} BPM)`);
+      } catch {
+        notify('Live Visualizer ready — switch to Step 2 to jam right away.');
+        switchTab('listen');
+      }
+    }
+
+    async function sendDropToArena(goToArena = true) {
+      try {
+        const r = await fetch('/api/bridge/drop-to-arena', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ theme: currentTheme, forecastP: 0.8 }),
+        });
+        const data = await r.json();
+        if (!r.ok) return notify('Bridge error: ' + data.error);
+        notify(`New Arena round created: Winner = ${data.round.winner}`);
+        await loadArena();
+        if (goToArena) switchTab('arena');
+      } catch {
+        notify('Arena backend active on live deployment.');
+      }
+    }
+
+    function triggerMidiZipDownload(themeSlug) {
+      const a = document.createElement('a');
+      a.href = `/api/midi-pack.zip?theme=${encodeURIComponent(themeSlug || currentTheme || 'jupiter')}`;
+      a.download = '';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    async function settle(id, outcome) {
+      await fetch('/api/arena/settle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, outcome }),
+      });
+      if (outcome) {
+        triggerMidiZipDownload(currentTheme);
+        notify('✓ Verified hit! Downloading Ableton MIDI ZIP automatically');
+      } else {
+        notify('Settled: Winner missed in real test ✗');
+      }
+      await loadArena();
+    }
+
+    async function removeRound(id) {
+      await fetch(`/api/arena/rounds/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      await loadArena();
+    }
+
+    function verdictLabel(v) {
+      if (v === 'KEEP') return 'Strong (KEEP)';
+      if (v === 'SHARPEN') return 'Sharpen Criteria (SHARPEN)';
+      if (v === 'REVERT') return 'Rethink (REVERT)';
+      return 'Need more settled tests';
+    }
+
+    function statusLabel(s) {
+      if (s === 'SETTLED') return '✓ Settled';
+      if (s === 'ALL_VETOED') return 'Blocked (Veto)';
+      return 'Awaiting real-world test';
+    }
+
+    async function loadArena() {
+      const box = document.getElementById('roundsBox');
+      try {
+        const r = await fetch('/api/arena/state');
+        if (!r.ok) throw new Error('offline');
+        const data = await r.json();
+        const c = data.calibration;
+        const openCount = data.rounds.filter((x) => x.status === 'OPEN').length;
+
+        const bArena = document.getElementById('badgeArena');
+        bArena.textContent = openCount > 0 ? `${openCount} open` : `${c.settledCount} verified`;
+        bArena.className = 'step-badge ' + (openCount > 0 ? 'warn' : (c.settledCount > 0 ? 'ok' : ''));
+        if (c.settledCount > 0) document.getElementById('tabBtnArena').classList.add('done');
+
+        document.getElementById('kSettled').textContent = c.settledCount;
+        document.getElementById('kHit').textContent = c.hitRate !== null ? c.hitRate + '%' : '—';
+        document.getElementById('kBrier').textContent = c.meanBrier !== null
+          ? `${c.meanBrier}${proMode && c.meanDelta !== null ? ` (Δ ${c.meanDelta >= 0 ? '+' : ''}${c.meanDelta})` : ''}`
+          : '—';
+        document.getElementById('kVerdict').textContent = verdictLabel(c.verdict);
+
+        if (!data.rounds.length) {
+          box.innerHTML = '<div class="hint-bar" style="margin:0;">No Arena rounds yet. Click <strong>Test Current Track</strong> above to launch your first A/B test round.</div>';
+          return;
+        }
+
+        box.innerHTML = data.rounds.map((rd) => {
+          const pct = Math.round(Number(rd.forecastP || 0) * 100);
+          const variantsHtml = (rd.variants || []).map((v) => `
+            <div class="v-mini ${v.name === rd.winner ? 'win' : ''} ${v.vetoed ? 'veto' : ''}">
+              <strong>${escHtml(v.name)}</strong> — <b>${v.vetoed ? 'VETO' : escHtml(v.score) + '/100'}</b>
+              <div style="color:var(--muted); margin-top:3px;">Signal: ${escHtml(v.signal)}</div>
+            </div>
+          `).join('');
+
+          return `
+            <div class="round">
+              <div class="round-head">
+                <strong>${escHtml(rd.topic)}</strong>
+                <span class="pill ${rd.status === 'SETTLED' ? 'ok' : rd.status === 'ALL_VETOED' ? 'bad' : 'warn'}">
+                  ${statusLabel(rd.status)} · Forecast: ${pct}% confidence<span class="pro-only"> (p=${escHtml(rd.forecastP)})</span>
+                </span>
+              </div>
+              <div class="round-winner">
+                Winner: <b>${escHtml(rd.winner || 'NONE (Veto)')}</b>
+                ${rd.brierScore !== null ? `<span class="pro-only"> · Brier=${escHtml(rd.brierScore)} (Δ=${rd.brierDelta >= 0 ? '+' : ''}${escHtml(rd.brierDelta)})</span>` : ''}
+              </div>
+              ${variantsHtml ? `<div class="variants-mini">${variantsHtml}</div>` : ''}
+              ${(rd.warnings || []).map((w) => `<div class="pill warn">${escHtml(w)}</div>`).join('')}
+              <div class="actions" style="margin-top:10px;">
+                ${rd.status === 'OPEN'
+                  ? `<button class="action-btn ok" data-action="hit" data-id="${escHtml(rd.id)}" title="Mark real-world hit (auto-downloads your Ableton MIDI ZIP!)">✓ Delivered in real test (+ Auto MIDI-ZIP)</button>
+                     <button class="action-btn bad" data-action="miss" data-id="${escHtml(rd.id)}" title="Mark real-world miss (y=0)">✗ Did not deliver</button>`
+                  : ''}
+                <button class="action-btn sec" data-action="delete" data-id="${escHtml(rd.id)}">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch {
+        box.innerHTML = '<div class="hint-bar" style="margin:0;">Click <strong>Test Current Track</strong> above to start your first comparison round.</div>';
+      }
+    }
+
+    const TIER_LEVEL = { simple: 1, studio: 2, pro: 3 };
+    const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    let guestPaywallSim = isLocalHost && localStorage.getItem('trinity_sim_guest') === '1';
+    let licensedTier = localStorage.getItem('trinity_license_tier') || (isLocalHost ? 'pro' : 'simple');
+    const licenseModal = document.getElementById('licenseModal');
+    const simGuestChk = document.getElementById('simGuestChk');
+    const simGuestWrap = document.getElementById('simGuestWrap');
+    simGuestChk.checked = guestPaywallSim;
+    if (!isLocalHost && simGuestWrap) simGuestWrap.style.display = 'none';
+
+    async function loadPublicConfig() {
+      try {
+        const r = await fetch('/api/config');
+        if (!r.ok) return;
+        const cfg = await r.json();
+        if (cfg.gumroadStudioUrl) document.getElementById('tierCardStudio').href = cfg.gumroadStudioUrl;
+        if (cfg.gumroadProfiUrl) document.getElementById('tierCardPro').href = cfg.gumroadProfiUrl;
+        if (cfg.production && simGuestWrap) simGuestWrap.style.display = 'none';
+      } catch {}
+    }
+    loadPublicConfig();
+
+    document.getElementById('tierCardSimple').addEventListener('click', () => {
+      applyMode('simple');
+      licenseModal.classList.remove('open');
+      switchTab('build');
+      notify('Simple mode active — welcome to Step 1!');
+    });
+
+    function effectiveTier() {
+      if (guestPaywallSim) return localStorage.getItem('trinity_license_tier') || 'simple';
+      return licensedTier;
+    }
+
+    function refreshLicenseUi() {
+      const t = effectiveTier();
+      const labels = { simple: 'Simple (Free)', studio: 'Studio Lifetime (9 €)', pro: 'Pro Lifetime (15 € · Unlocked)' };
+      document.getElementById('licStatusTxt').textContent = labels[t] || labels.simple;
+      document.getElementById('licenseBtn').textContent = t === 'pro' ? 'Pro ✓' : (t === 'studio' ? 'Studio ✓' : 'Upgrade');
+    }
+
+    document.getElementById('licenseBtn').addEventListener('click', () => {
+      refreshLicenseUi();
+      licenseModal.classList.add('open');
+    });
+    document.getElementById('licenseCloseBtn').addEventListener('click', () => licenseModal.classList.remove('open'));
+    licenseModal.addEventListener('click', (e) => { if (e.target === licenseModal) licenseModal.classList.remove('open'); });
+    simGuestChk.addEventListener('change', () => {
+      guestPaywallSim = simGuestChk.checked;
+      localStorage.setItem('trinity_sim_guest', guestPaywallSim ? '1' : '0');
+      if (guestPaywallSim && !localStorage.getItem('trinity_license_tier')) applyMode('simple');
+      refreshLicenseUi();
+      notify(guestPaywallSim ? 'Guest paywall simulation active (Simple free, Studio/Pro require key)' : 'Local owner unlocked');
+    });
+    document.getElementById('licenseVerifyBtn').addEventListener('click', async () => {
+      const key = document.getElementById('licenseKeyIn').value.trim();
+      const fb = document.getElementById('licFeedback');
+      try {
+        const r = await fetch('/api/license/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ licenseKey: key }),
+        });
+        const data = await r.json();
+        if (!r.ok || !data.ok) {
+          fb.style.color = '#f87171';
+          fb.textContent = data.error || 'Invalid license key';
+          return;
+        }
+        licensedTier = data.tier;
+        localStorage.setItem('trinity_license_tier', data.tier);
+        fb.style.color = '#4ade80';
+        fb.textContent = `✓ Unlocked: ${data.label}`;
+        refreshLicenseUi();
+        applyMode(data.tier);
+        notify(`${data.label} activated!`);
+      } catch {
+        fb.style.color = '#f87171';
+        fb.textContent = 'License verification unavailable offline';
+      }
+    });
+
+    document.querySelector('.mode-switch').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-mode]');
+      if (!btn) return;
+      const targetMode = btn.dataset.mode;
+      if (TIER_LEVEL[targetMode] > TIER_LEVEL[effectiveTier()]) {
+        document.getElementById('licFeedback').style.color = '#fbbf24';
+        document.getElementById('licFeedback').textContent = isLocalHost
+          ? `To unlock ${targetMode === 'pro' ? 'Pro (15 €)' : 'Studio (9 €)'}, click the tier card or enter key (local: NOBIS23-STUDIO / NOBIS23-PROFI).`
+          : `To unlock ${targetMode === 'pro' ? 'Pro (15 €)' : 'Studio (9 €)'}, click the tier card above or paste your Gumroad license key.`;
+        licenseModal.classList.add('open');
+        return;
+      }
+      applyMode(targetMode);
+      if (targetMode === 'simple') switchTab('build');
+      loadArena();
+      const msgs = {
+        simple: 'Simple mode active (Build Track & Listen Live)',
+        studio: 'Studio mode active (10 instruments, Ableton MIDI ZIP & 16-bar WAV)',
+        pro: 'Pro mode active (all 15 instruments, Arena + Auto-ZIP & JSON)',
+      };
+      notify(msgs[targetMode] || 'Mode switched');
+    });
+    refreshLicenseUi();
+
+    document.getElementById('stepper').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-tab]');
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    document.getElementById('presetGrid').addEventListener('click', (e) => {
+      const card = e.target.closest('button[data-preset-id]');
+      if (card) selectPreset(card.dataset.presetId);
+    });
+
+    document.getElementById('roundsBox').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (btn.dataset.action === 'hit') settle(id, true);
+      else if (btn.dataset.action === 'miss') settle(id, false);
+      else if (btn.dataset.action === 'delete') removeRound(id);
+    });
+
+    document.getElementById('genBtn').addEventListener('click', generateNow);
+    document.getElementById('quickListenBtn').addEventListener('click', () => switchTab('listen'));
+    document.getElementById('goListenBtn').addEventListener('click', () => { syncVisualizerFrame(true); switchTab('listen'); });
+    document.getElementById('bridgeBtn').addEventListener('click', () => sendDropToArena(true));
+    document.getElementById('listenToArenaBtn').addEventListener('click', () => switchTab('arena'));
+    document.getElementById('arenaBridgeBtn').addEventListener('click', () => sendDropToArena(false));
+
+    document.getElementById('copySunoBtn').addEventListener('click', async () => {
+      const txt = document.getElementById('sunoBox').textContent;
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        notify('Suno prompt copied to clipboard');
+      } catch {
+        notify('Clipboard blocked by browser — please highlight and copy manually.');
+      }
+    });
+
+    applyMode(uiMode);
+    loadPresets();
+    loadArena();
+  </script>
+<script src="/js/utm-passthrough.js" defer></script>
+</body>
+</html>

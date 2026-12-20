@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/js/lang-router.js"></script>
 <title>Agenten-Kodex — Praxisregeln für KI-Agenten &amp; Studio-Workflows | NOBIS23</title>
 <meta name="description" content="Der NOBIS23 Agenten-Kodex: Erprobte Arbeits-, Musik-, Prüf- und Sicherheitsregeln aus der täglichen Praxis mit mehreren KI-Agenten (Claude, Antigravity, Grok).">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nobis23.com/kodex">
+<link rel="alternate" hreflang="de" href="https://nobis23.com/kodex">
+<link rel="alternate" hreflang="en" href="https://nobis23.com/en/kodex">
+<link rel="alternate" hreflang="x-default" href="https://nobis23.com/en/kodex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <meta name="theme-color" content="#0d0f0a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NOBIS23 Werkstatt">
 <meta property="og:locale" content="de_AT">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://nobis23.com/kodex">
 <meta property="og:title" content="Agenten-Kodex — Praxisregeln für KI-Agenten | NOBIS23">
 <meta property="og:description" content="Erprobte Regeln für Prompt-Cache-Hygiene, unabhängige Gegenprüfung, Audio-Produktion und Fokus im Solo-Studio.">
@@ -27,6 +32,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Se
 .topbar .nav-links{display:flex;gap:14px;flex-wrap:wrap}
 .topbar .nav-links a{color:var(--mut);font-weight:500}
 .topbar .nav-links a:hover{color:var(--ink)}
+.lang-switch{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--card);gap:2px}
+.lang-switch a{padding:3px 9px;border-radius:999px;font:700 12px ui-monospace,Consolas,monospace;color:var(--mut);text-decoration:none}
+.lang-switch a.active{background:var(--acc);color:#090b07}
+.lang-switch a:hover:not(.active){color:var(--ink);text-decoration:none}
 main{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
 h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
 h2{font-size:20px;margin:40px 0 12px}
@@ -67,6 +76,10 @@ footer a{color:var(--mut)}
       <a href="/kitchen-buecher">Kitchen-Bücher</a>
       <a href="/anomalien">Anomalien</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Sprache wechseln">
+      <a href="/en/kodex" lang="en" hreflang="en" data-set-lang="en">EN</a>
+      <a class="active" href="/kodex" lang="de" hreflang="de" data-set-lang="de" aria-current="page">DE</a>
+    </div>
   </div>
 </header>
 <main>
@@ -94,7 +107,7 @@ footer a{color:var(--mut)}
 </main>
 <footer>
   <span>NOBIS23 Werkstatt · Paul Feichtinger · Tirol, Österreich</span>
-  <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span>
+  <span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span>
 </footer>
 <script>
 const K={

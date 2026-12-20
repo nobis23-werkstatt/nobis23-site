@@ -2,11 +2,14 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "../styles/werkstatt.css";
 import { AboTilgerPage } from "../pages/AboTilgerPage";
+import { LocaleProvider } from "../i18n/locale";
 
 const el = document.getElementById("root")!;
 const app = (
   <React.StrictMode>
-    <AboTilgerPage />
+    <LocaleProvider>
+      <AboTilgerPage />
+    </LocaleProvider>
   </React.StrictMode>
 );
 

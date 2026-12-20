@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Seite nicht gefunden (404) | NOBIS23 Werkstatt</title>
+<title>404 — Page not found / Seite nicht gefunden | NOBIS23</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#050608">
 <link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,41 +13,73 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
-<nav class="w-nav" aria-label="Hauptnavigation">
+<nav class="w-nav" aria-label="Navigation">
   <div class="w-wrap w-nav-bar">
     <div class="w-nav-left">
-      <a class="w-brand" href="/" aria-label="NOBIS23 Werkstatt Startseite">
+      <a class="w-brand" id="n404-brand" href="/" aria-label="NOBIS23 Home">
         <span class="w-brand-mark" aria-hidden="true"></span>
         <span>NOBIS23</span>
-        <span class="w-brand-sub">WERKSTATT</span>
+        <span class="w-brand-sub" id="n404-brand-sub">WERKSTATT</span>
       </a>
     </div>
     <ul id="nav-menu" class="w-nav-dock">
-      <li><a class="w-nav-link" href="/#code">Portals &amp; Code</a></li>
-      <li><a class="w-nav-link" href="/ai-studio">AI-Studio</a></li>
-      <li><a class="w-nav-link" href="/abo-tilger">Rechner</a></li>
-      <li><a class="w-nav-link" href="/#android-apps">Apps</a></li>
-      <li><a class="w-nav-link" href="/#sound-lab">Musik</a></li>
-      <li><a class="w-nav-link" href="/plugins">Plugins</a></li>
-      <li><a class="w-nav-link" href="/anomalien">Anomalien</a></li>
-      <li><a class="w-nav-link" href="/#visual-lab">Bilder &amp; Labs</a></li>
+      <li><a class="w-nav-link" data-en-href="/en/#code" href="/#code">Portals &amp; Code</a></li>
+      <li><a class="w-nav-link" data-en-href="/en/ai-studio" href="/ai-studio">AI-Studio</a></li>
+      <li><a class="w-nav-link" data-en-href="/en/abo-tilger" data-en-label="Calculators" href="/abo-tilger">Rechner</a></li>
+      <li><a class="w-nav-link" data-en-href="/en/#android-apps" href="/#android-apps">Apps</a></li>
+      <li><a class="w-nav-link" data-en-href="/en/#sound-lab" data-en-label="Music" href="/#sound-lab">Musik</a></li>
+      <li><a class="w-nav-link" data-en-href="/en/plugins" href="/plugins">Plugins</a></li>
+      <li><a class="w-nav-link" data-en-href="/en/anomalien" data-en-label="Anomalies" href="/anomalien">Anomalien</a></li>
     </ul>
     <div class="w-nav-right">
-      <a class="w-nav-cta" href="/kitchen-buecher"><span>Kitchen-Bücher</span><span aria-hidden="true">→</span></a>
+      <div class="w-lang-switch" role="group" aria-label="Switch language">
+        <a class="w-lang-opt" id="n404-en" href="/en/" lang="en" hreflang="en" data-set-lang="en">EN</a>
+        <a class="w-lang-opt active" id="n404-de" href="/" lang="de" hreflang="de" data-set-lang="de">DE</a>
+      </div>
+      <a class="w-nav-cta" id="n404-cta" href="/plugins"><span>VST3 Plugins</span><span aria-hidden="true">→</span></a>
     </div>
   </div>
 </nav>
 <main class="legal-main" style="padding-top:72px">
-  <div class="mono kicker">Fehler 404 · NOBIS23 Werkstatt</div>
-  <h1>Hier ist <span class="grad">nichts</span></h1>
-  <p>Diese Adresse gibt es nicht oder nicht mehr. AI-Portals, das AI-Studio, meine GitHub-Repos, Finanz-Rechner, Android-Apps, Musik, SHIFT23-Plugins und alle 15 Kitchen-Bücher &amp; 4 Spar-Bundles erreichst du direkt über das Menü oder die Startseite.</p>
+  <div class="mono kicker" id="n404-kicker">Fehler 404 · NOBIS23 Werkstatt</div>
+  <h1 id="n404-title">Hier ist <span class="grad">nichts</span></h1>
+  <p id="n404-lead">Diese Adresse gibt es nicht oder nicht mehr. Die NOBIS23 DSP Suite &amp; SHIFT23 Plugins, AI-Portals, das AI-Studio, meine GitHub-Repos, Finanz-Rechner, Android-Apps und alle 15 Kitchen-Bücher erreichst du direkt über die Startseite.</p>
   <div class="cta">
-    <a class="btn solid" href="/">Zur Startseite →</a>
-    <a class="btn cyan" href="/ai-studio">AI-Studio öffnen →</a>
-    <a class="btn" href="/kitchen-buecher">15 Kitchen-Bücher &amp; Bundles →</a>
+    <a class="btn solid" id="n404-btn-home" href="/">Zur Startseite →</a>
+    <a class="btn cyan" id="n404-btn-plugins" href="/plugins">VST3-Plugins ansehen →</a>
+    <a class="btn" id="n404-btn-ai" href="/ai-studio">AI-Studio öffnen →</a>
   </div>
 </main>
+<footer class="legal-main" style="padding-top:0;color:var(--muted);font-size:.78rem"><p style="margin:0" id="n404-foot">NOBIS23 Werkstatt · Paul Feichtinger · Tirol, Österreich · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></p></footer>
+<script>
+(function(){
+  var p = location.pathname || "/";
+  var saved = null;
+  try { saved = sessionStorage.getItem("n23_lang"); } catch (e) {}
+  var navLang = (navigator.language || "").toLowerCase();
+  var isEn = p === "/en" || p.indexOf("/en/") === 0 || saved === "en" || (!saved && navLang && navLang.indexOf("de") !== 0);
+  if (!isEn) return;
+  document.documentElement.lang = "en";
+  document.title = "Page Not Found (404) | NOBIS23 Studio";
+  document.getElementById("n404-brand").setAttribute("href", "/en/");
+  document.getElementById("n404-brand-sub").textContent = "STUDIO";
+  document.querySelectorAll("[data-en-href]").forEach(function(a){
+    a.setAttribute("href", a.getAttribute("data-en-href"));
+    var lbl = a.getAttribute("data-en-label");
+    if (lbl) a.textContent = lbl;
+  });
+  document.getElementById("n404-en").classList.add("active");
+  document.getElementById("n404-de").classList.remove("active");
+  document.getElementById("n404-cta").setAttribute("href", "/en/plugins");
+  document.getElementById("n404-kicker").textContent = "Error 404 · NOBIS23 Studio";
+  document.getElementById("n404-title").innerHTML = 'Nothing <span class="grad">here</span>';
+  document.getElementById("n404-lead").textContent = "This URL does not exist or has moved. Jump straight to the NOBIS23 DSP Suite & SHIFT23 VST3 plugins, Singularity Trinity Studio, AI-Portals, AI-Studio, calculators, or open-source GitHub repos below.";
+  var bh = document.getElementById("n404-btn-home"); bh.setAttribute("href", "/en/"); bh.textContent = "Back to Studio Home →";
+  var bp = document.getElementById("n404-btn-plugins"); bp.setAttribute("href", "/en/plugins"); bp.textContent = "NOBIS23 DSP Suite & VST3 →";
+  var ba = document.getElementById("n404-btn-ai"); ba.setAttribute("href", "/en/ai-studio"); ba.textContent = "Open AI-Studio →";
+  document.getElementById("n404-foot").innerHTML = 'NOBIS23 Studio · Paul Feichtinger · Tyrol, Austria · <a href="/en/impressum">Imprint</a> · <a href="/en/datenschutz">Privacy Policy</a>';
+})();
+</script>
 <script src="/js/utm-passthrough.js" defer></script>
-<footer class="legal-main" style="padding-top:0;color:var(--muted);font-size:.78rem"><p style="margin:0">NOBIS23 Werkstatt · Paul Feichtinger · Tirol, Österreich · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></p></footer>
 </body>
 </html>

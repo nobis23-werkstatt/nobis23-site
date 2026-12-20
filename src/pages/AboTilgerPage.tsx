@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { WerkstattLayout } from "../components/WerkstattLayout";
 import { PartnerOfferSlot } from "../components/PartnerOfferSlot";
-import { ABO_TILGER_FAQS } from "../seo/meta";
+import { getAboTilgerFaqs } from "../seo/meta";
 import {
   FINTECH_PWA_LINKS,
   GUMROAD_LIVE,
@@ -22,14 +22,18 @@ import {
   buildMonetizedUrl,
   isPlaceholderUrl,
 } from "../config/monetization.config";
+import { localizePath, useLocale } from "../i18n/locale";
 
 interface LeakPreset {
   id: string;
   group: "Streaming" | "Mobilfunk" | "Software" | "Strom/Internet";
+  groupEn: string;
   label: string;
+  labelEn: string;
   typicalMonthlyEur: number;
   optimizedMonthlyEur: number;
   leverHint: string;
+  leverHintEn: string;
   defaultSelected: boolean;
 }
 
@@ -37,64 +41,89 @@ const ABO_PRESETS: LeakPreset[] = [
   {
     id: "streaming-video",
     group: "Streaming",
+    groupEn: "Streaming",
     label: "Parallel-Streaming (Netflix, Sport, Prime, Disney+)",
+    labelEn: "Parallel video streaming (Netflix, Sports, Prime, Disney+)",
     typicalMonthlyEur: 38,
     optimizedMonthlyEur: 13,
     leverHint: "Monats-Rotation statt 4 Dauer-Abos parallel",
+    leverHintEn: "Rotate one service per month instead of running 4 in parallel",
     defaultSelected: true,
   },
   {
     id: "streaming-audio",
     group: "Streaming",
+    groupEn: "Streaming",
     label: "Musik-, Hörbuch- & Gaming-Pässe",
+    labelEn: "Music, audiobook & gaming passes",
     typicalMonthlyEur: 24,
     optimizedMonthlyEur: 11,
     leverHint: "Duo-/Family-Bündelung & Karteileichen streichen",
+    leverHintEn: "Use Duo/Family plans & cut unused idle passes",
     defaultSelected: false,
   },
   {
     id: "mobile-contract",
     group: "Mobilfunk",
+    groupEn: "Mobile",
     label: "Mobilfunk-Altvertrag (inkl. abbezahltem Smartphone)",
+    labelEn: "Legacy mobile plan (with an already paid-off phone)",
     typicalMonthlyEur: 45,
     optimizedMonthlyEur: 12,
     leverHint: "Günstigeren Tarif im selben Netz prüfen",
+    leverHintEn: "Switch to a lean SIM-only tariff on the same network",
     defaultSelected: true,
   },
   {
     id: "software-cloud",
     group: "Software",
+    groupEn: "Software",
     label: "Software, Cloud-Speicher & KI-Abos (SaaS)",
+    labelEn: "Software, cloud storage & AI subscriptions (SaaS)",
     typicalMonthlyEur: 49,
     optimizedMonthlyEur: 19,
     leverHint: "Doppelte KI-/Design-Tools konsolidieren",
+    leverHintEn: "Consolidate overlapping AI, cloud, and design tools",
     defaultSelected: true,
   },
   {
     id: "strom-tarif",
     group: "Strom/Internet",
+    groupEn: "Power/Internet",
     label: "Strom-Grundversorgung / ungeprüfter Alt-Tarif",
+    labelEn: "Default utility power tariff / unreviewed legacy rate",
     typicalMonthlyEur: 115,
     optimizedMonthlyEur: 82,
     leverHint: "Tarife vergleichen",
+    leverHintEn: "Compare annual kWh rates & switching bonuses",
     defaultSelected: true,
   },
   {
     id: "internet-fiber",
     group: "Strom/Internet",
+    groupEn: "Power/Internet",
     label: "DSL / Kabel / Glasfaser + Miet-Router-Aufschlag",
+    labelEn: "DSL / Cable / Fiber + monthly rental router fee",
     typicalMonthlyEur: 54,
     optimizedMonthlyEur: 37,
     leverHint: "Vertrag prüfen, eigener Router",
+    leverHintEn: "Review speed tier & use your own router",
     defaultSelected: false,
   },
 ];
 
-function formatEur(val: number): string {
-  return val.toLocaleString("de-DE", { maximumFractionDigits: 0 }) + " €";
+function formatEur(val: number, locale: "de" | "en"): string {
+  return (
+    val.toLocaleString(locale === "en" ? "en-US" : "de-DE", { maximumFractionDigits: 0 }) + " €"
+  );
 }
 
 export const AboTilgerPage: React.FC = () => {
+  const locale = useLocale();
+  const isEn = locale === "en";
+  const lp = (p: string) => localizePath(p, locale);
+  const faqs = getAboTilgerFaqs(locale);
+
   const [selectedIds, setSelectedIds] = useState<string[]>(
     ABO_PRESETS.filter((p) => p.defaultSelected).map((p) => p.id)
   );
@@ -117,7 +146,6 @@ export const AboTilgerPage: React.FC = () => {
     const optimizedMonthly = activeItems.reduce((sum, item) => sum + item.optimizedMonthlyEur, 0);
     const monthlySavings = Math.max(0, currentMonthly - optimizedMonthly);
     const annualSavings = monthlySavings * 12;
-    // 5-year compounded effect at 5% p.a. (or saved loan interest)
     const fiveYearCompound = Math.round(monthlySavings * 68.0);
 
     return {
@@ -130,7 +158,6 @@ export const AboTilgerPage: React.FC = () => {
     };
   }, [selectedIds, customExtraLeakMonthly]);
 
-  // Smooth Anime.js v5 tween for Abo-Tilger savings counter & subtle pulse
   useEffect(() => {
     if (typeof window === "undefined") return;
     const target = metrics.annualSavings;
@@ -210,30 +237,51 @@ export const AboTilgerPage: React.FC = () => {
             }}
           >
             <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--dim)" }}>
-              <a href="/" style={{ color: "var(--muted)" }}>← NOBIS23 Werkstatt</a> / 02 · Browser-Tools / <span style={{ color: "var(--text)" }}>Abo-Tilger</span>
+              <a href={lp("/")} style={{ color: "var(--muted)" }}>
+                {isEn ? "← NOBIS23 Studio" : "← NOBIS23 Werkstatt"}
+              </a>{" "}
+              / {isEn ? "02 · Browser Tools" : "02 · Browser-Tools"} /{" "}
+              <span style={{ color: "var(--text)" }}>
+                {isEn ? "Subscription Calculator" : "Abo-Tilger"}
+              </span>
             </div>
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }} role="navigation" aria-label="Rechner wechseln">
-              <a href="/ai-studio" className="btn-ghost">
+            <div
+              style={{ display: "flex", gap: 6, flexWrap: "wrap" }}
+              role="navigation"
+              aria-label={isEn ? "Switch browser tool" : "Rechner wechseln"}
+            >
+              <a href={lp("/ai-studio")} className="btn-ghost">
                 AI-Studio
               </a>
-              <a href="/abo-tilger" aria-current="page" className="btn-ghost active">
-                Abo-Tilger
+              <a href={lp("/abo-tilger")} aria-current="page" className="btn-ghost active">
+                {isEn ? "Subscription Leak" : "Abo-Tilger"}
               </a>
-              <a href="/offensiv-tilger" className="btn-ghost">
-                Offensiv-Tilger
+              <a href={lp("/offensiv-tilger")} className="btn-ghost">
+                {isEn ? "Debt Payoff" : "Offensiv-Tilger"}
               </a>
             </div>
           </div>
 
           <div className="w-section-head" style={{ marginBottom: 20 }}>
             <div>
-              <h1 className="w-section-title" style={{ marginTop: 0 }}>Abo-Tilger: Was kosten laufende Verträge im Jahr?</h1>
+              <h1 className="w-section-title" style={{ marginTop: 0 }}>
+                {isEn
+                  ? "Subscription Leak Calculator: What do recurring plans really cost per year?"
+                  : "Abo-Tilger: Was kosten laufende Verträge im Jahr?"}
+              </h1>
               <p className="w-section-sub" style={{ marginTop: 6 }}>
-                Markiere deine Verträge aus Streaming, Mobilfunk, Software und Strom/Internet. Du
-                siehst sofort dein Einsparpotenzial pro Monat, Jahr und über 5 Jahre.
+                {isEn
+                  ? "Check your active recurring contracts across streaming, mobile, software, and power/internet. See your realistic monthly, annual, and 5-year savings right away."
+                  : "Markiere deine Verträge aus Streaming, Mobilfunk, Software und Strom/Internet. Du siehst sofort dein Einsparpotenzial pro Monat, Jahr und über 5 Jahre."}
               </p>
             </div>
-            <LabLink soonLabel="Financial Freedom Cockpit · kommt bald" href={pwaHref}
+            <LabLink
+              soonLabel={
+                isEn
+                  ? "Financial Freedom Cockpit · coming soon"
+                  : "Financial Freedom Cockpit · kommt bald"
+              }
+              href={pwaHref}
               className="btn-outline"
             >
               <span>Financial Freedom Cockpit</span>
@@ -241,13 +289,26 @@ export const AboTilgerPage: React.FC = () => {
             </LabLink>
           </div>
 
-          {/* Interaktiver Abo-Leck-Rechner */}
           <div className="calc-grid">
             <div className="w-card">
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-                <span className="badge-chip acid">Schritt 1 · Wähle deine Abos und Verträge</span>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 8,
+                }}
+              >
+                <span className="badge-chip acid">
+                  {isEn
+                    ? "Step 1 · Select your subscriptions & recurring plans"
+                    : "Schritt 1 · Wähle deine Abos und Verträge"}
+                </span>
                 <span className="font-mono" style={{ fontSize: "0.72rem", color: "var(--muted)" }}>
-                  {metrics.activeCount} Bereiche gewählt
+                  {isEn
+                    ? `${metrics.activeCount} categories active`
+                    : `${metrics.activeCount} Bereiche gewählt`}
                 </span>
               </div>
 
@@ -264,10 +325,26 @@ export const AboTilgerPage: React.FC = () => {
                       aria-pressed={selected}
                       onClick={() => toggleAbo(preset.id)}
                     >
-                      <div style={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
-                        <span className="font-mono" style={{ fontSize: "0.69rem", color: "var(--muted)", display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          width: "100%",
+                          alignItems: "center",
+                        }}
+                      >
+                        <span
+                          className="font-mono"
+                          style={{
+                            fontSize: "0.69rem",
+                            color: "var(--muted)",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 6,
+                          }}
+                        >
                           {groupIcon(preset.group)}
-                          {preset.group}
+                          {isEn ? preset.groupEn : preset.group}
                         </span>
                         {selected ? (
                           <CheckSquare size={16} color="var(--acid)" />
@@ -277,10 +354,12 @@ export const AboTilgerPage: React.FC = () => {
                       </div>
 
                       <div style={{ fontWeight: 700, fontSize: "0.9rem", color: "var(--text)" }}>
-                        {preset.label}
+                        {isEn ? preset.labelEn : preset.label}
                       </div>
 
-                      <div style={{ fontSize: "0.77rem", color: "var(--muted)" }}>{preset.leverHint}</div>
+                      <div style={{ fontSize: "0.77rem", color: "var(--muted)" }}>
+                        {isEn ? preset.leverHintEn : preset.leverHint}
+                      </div>
 
                       <div
                         className="font-mono"
@@ -294,9 +373,15 @@ export const AboTilgerPage: React.FC = () => {
                           fontSize: "0.72rem",
                         }}
                       >
-                        <span style={{ color: "var(--dim)" }}>Ist: ~{preset.typicalMonthlyEur} €/M</span>
-                        <span style={{ color: selected ? "var(--acid)" : "var(--muted)", fontWeight: 700 }}>
-                          Leck: −{diff} €/M
+                        <span style={{ color: "var(--dim)" }}>
+                          {isEn
+                            ? `Now: ~${preset.typicalMonthlyEur} €/mo`
+                            : `Ist: ~${preset.typicalMonthlyEur} €/M`}
+                        </span>
+                        <span
+                          style={{ color: selected ? "var(--acid)" : "var(--muted)", fontWeight: 700 }}
+                        >
+                          {isEn ? `Leak: −${diff} €/mo` : `Leck: −${diff} €/M`}
                         </span>
                       </div>
                     </button>
@@ -304,7 +389,6 @@ export const AboTilgerPage: React.FC = () => {
                 })}
               </div>
 
-              {/* Individueller Feinregler */}
               <div
                 style={{
                   marginTop: 6,
@@ -314,10 +398,21 @@ export const AboTilgerPage: React.FC = () => {
                   borderRadius: "var(--radius-sm)",
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.84rem", marginBottom: 6 }}>
-                  <span>Sonstige vergessene Klein-Abos (Fitness, Apps, Boxen, Zeitschriften)</span>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    fontSize: "0.84rem",
+                    marginBottom: 6,
+                  }}
+                >
+                  <span>
+                    {isEn
+                      ? "Other small forgotten subscriptions (gym, apps, boxes, magazines)"
+                      : "Sonstige vergessene Klein-Abos (Fitness, Apps, Boxen, Zeitschriften)"}
+                  </span>
                   <strong className="font-mono" style={{ color: "var(--acid)" }}>
-                    {customExtraLeakMonthly} € / Monat
+                    {customExtraLeakMonthly} € / {isEn ? "month" : "Monat"}
                   </strong>
                 </div>
                 <input
@@ -332,15 +427,14 @@ export const AboTilgerPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Live Ergebnis-Board + PWA CTA */}
             <aside ref={cockpitRef} className="w-card featured" aria-live="polite">
               <span className="badge-chip acid">
-                <Sparkles size={12} /> Beispielrechnung
+                <Sparkles size={12} /> {isEn ? "Sample Projection" : "Beispielrechnung"}
               </span>
 
               <div>
                 <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--muted)" }}>
-                  So viel könnte im Jahr übrig bleiben:
+                  {isEn ? "Potential annual cash freed up:" : "So viel könnte im Jahr übrig bleiben:"}
                 </div>
                 <div
                   ref={annualRef}
@@ -352,10 +446,24 @@ export const AboTilgerPage: React.FC = () => {
                     marginTop: 6,
                   }}
                 >
-                  {formatEur(displayAnnual ?? metrics.annualSavings)} / JAHR
+                  {formatEur(displayAnnual ?? metrics.annualSavings, locale)} /{" "}
+                  {isEn ? "YEAR" : "JAHR"}
                 </div>
-                <div className="font-mono" style={{ fontSize: "0.82rem", color: "var(--text)", marginTop: 6 }}>
-                  = <strong>{formatEur(metrics.monthlySavings)}</strong> im Monat, sobald die Verträge umgestellt sind
+                <div
+                  className="font-mono"
+                  style={{ fontSize: "0.82rem", color: "var(--text)", marginTop: 6 }}
+                >
+                  {isEn ? (
+                    <>
+                      = <strong>{formatEur(metrics.monthlySavings, locale)}</strong> per month once
+                      trimmed
+                    </>
+                  ) : (
+                    <>
+                      = <strong>{formatEur(metrics.monthlySavings, locale)}</strong> im Monat,
+                      sobald die Verträge umgestellt sind
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -372,43 +480,66 @@ export const AboTilgerPage: React.FC = () => {
               >
                 <div>
                   <div className="font-mono" style={{ fontSize: "0.66rem", color: "var(--dim)" }}>
-                    Kosten im Beispiel
+                    {isEn ? "Current spend" : "Kosten im Beispiel"}
                   </div>
                   <div className="font-mono" style={{ fontSize: "1rem", fontWeight: 700 }}>
-                    {formatEur(metrics.currentMonthly)} / M
+                    {formatEur(metrics.currentMonthly, locale)} / {isEn ? "mo" : "M"}
                   </div>
                 </div>
                 <div>
                   <div className="font-mono" style={{ fontSize: "0.66rem", color: "var(--dim)" }}>
-                    Das könntest du zahlen
+                    {isEn ? "Optimized spend" : "Das könntest du zahlen"}
                   </div>
-                  <div className="font-mono" style={{ fontSize: "1rem", fontWeight: 700, color: "var(--cyan)" }}>
-                    {formatEur(metrics.optimizedMonthly)} / M
+                  <div
+                    className="font-mono"
+                    style={{ fontSize: "1rem", fontWeight: 700, color: "var(--cyan)" }}
+                  >
+                    {formatEur(metrics.optimizedMonthly, locale)} / {isEn ? "mo" : "M"}
                   </div>
                 </div>
                 <div style={{ gridColumn: "1 / -1", paddingTop: 8, borderTop: "1px solid var(--line)" }}>
                   <div className="font-mono" style={{ fontSize: "0.66rem", color: "var(--dim)" }}>
-                    In fünf Jahren (mit 5 % Zinsen gerechnet)
+                    {isEn
+                      ? "Over 5 years (compounded at 5% p.a.)"
+                      : "In fünf Jahren (mit 5 % Zinsen gerechnet)"}
                   </div>
-                  <div className="font-mono" style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--acid)" }}>
-                    +{formatEur(metrics.fiveYearCompound)} mehr auf dem Konto
+                  <div
+                    className="font-mono"
+                    style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--acid)" }}
+                  >
+                    +{formatEur(metrics.fiveYearCompound, locale)}{" "}
+                    {isEn ? "kept in your pocket" : "mehr auf dem Konto"}
                   </div>
                 </div>
               </div>
 
               <div style={{ display: "grid", gap: 10 }}>
-                <LabLink soonLabel="Financial Freedom Cockpit · kommt bald" href={pwaHref}
+                <LabLink
+                  soonLabel={
+                    isEn
+                      ? "Financial Freedom Cockpit · coming soon"
+                      : "Financial Freedom Cockpit · kommt bald"
+                  }
+                  href={pwaHref}
                   className="btn-acid"
                 >
-                  <span>Financial Freedom Cockpit öffnen (eigener Rechner)</span>
+                  <span>
+                    {isEn
+                      ? "Open Financial Freedom Cockpit"
+                      : "Financial Freedom Cockpit öffnen (eigener Rechner)"}
+                  </span>
                   <ArrowUpRight size={15} />
                 </LabLink>
 
                 <a
-                  href={`/offensiv-tilger#extra=${metrics.monthlySavings}`}
+                  href={`${lp("/offensiv-tilger")}#extra=${metrics.monthlySavings}`}
                   className="btn-cyan"
                 >
-                  <span>{formatEur(metrics.monthlySavings)}/Monat in den Schulden-Rechner mitnehmen</span>
+                  <span>
+                    {isEn
+                      ? `Send ${formatEur(metrics.monthlySavings, locale)}/mo to Debt Simulator`
+                      : `${formatEur(metrics.monthlySavings, locale)}/Monat in den Schulden-Rechner mitnehmen`}
+                  </span>
                   <ArrowRight size={15} />
                 </a>
 
@@ -419,39 +550,57 @@ export const AboTilgerPage: React.FC = () => {
                       !isPlaceholderUrl(o.affiliateUrl)
                   ) && (
                     <a href="#wechsel-slots" className="btn-outline">
-                      Passende Wechsel-Boni unten abrufen ↓
+                      {isEn
+                        ? "View switching bonuses below ↓"
+                        : "Passende Wechsel-Boni unten abrufen ↓"}
                     </a>
                   )}
 
                 {GUMROAD_LIVE && !SHOWCASE_MODE && (
-                  <a href="/kitchen-buecher" className="btn-outline">
-                    <span>Werkstatt-Shop: Praxis-Bücher ohne Abo (ab 9 €) →</span>
+                  <a href={lp("/plugins")} className="btn-outline">
+                    <span>
+                      {isEn
+                        ? "Studio Store: No-subscription VST3 plugins & tools →"
+                        : "Werkstatt-Shop: Praxis-Bücher ohne Abo (ab 9 €) →"}
+                    </span>
                   </a>
                 )}
               </div>
 
               <p className="font-mono" style={{ fontSize: "0.68rem", color: "var(--dim)" }}>
-                Kein Bank-Login. Gerechnet wird nur in deinem Browser. Alle Zahlen sind Beispielwerte oder deine eigenen Eingaben. Das ist keine Finanz- oder Schuldnerberatung.
+                {isEn
+                  ? "No bank login. Everything runs locally in your browser. Numbers are illustrative benchmarks or your own inputs — not financial advice."
+                  : "Kein Bank-Login. Gerechnet wird nur in deinem Browser. Alle Zahlen sind Beispielwerte oder deine eigenen Eingaben. Das ist keine Finanz- oder Schuldnerberatung."}
               </p>
             </aside>
           </div>
 
-          {/* Konfigurierbare Wechsel- & Refinanzierungs-Slots aus monetization.config.ts */}
           <PartnerOfferSlot
             categories={["energy-internet", "mobile-stream", "cashback-account"]}
             campaign="abo_tilger_slots"
-            title="Direkte Wechsel-Slots mit Sofortbonus & Cashback"
-            subtitle="Setze die größten Hebel (Strom/Internet & Mobilfunk) in wenigen Minuten um und parke die Differenz auf einem dedizierten Rücklagen-/Tilgungskonto."
+            title={
+              isEn
+                ? "Direct Switching Slots with Welcome Bonus & Cashback"
+                : "Direkte Wechsel-Slots mit Sofortbonus & Cashback"
+            }
+            subtitle={
+              isEn
+                ? "Tackle the biggest recurring levers (power/internet & mobile) in minutes and park the monthly difference in a dedicated savings or payoff sub-account."
+                : "Setze die größten Hebel (Strom/Internet & Mobilfunk) in wenigen Minuten um und parke die Differenz auf einem dedizierten Rücklagen-/Tilgungskonto."
+            }
           />
 
-          {/* Sichtbare FAQ passend zum FAQPage JSON-LD */}
           <div className="w-card" style={{ marginTop: 28, gap: 12 }}>
-            <div className="kicker-line">Häufige Fragen zum Abo-Tilger</div>
+            <div className="kicker-line">
+              {isEn ? "Frequently Asked Questions" : "Häufige Fragen zum Abo-Tilger"}
+            </div>
             <h2 className="font-display" style={{ fontSize: "1.65rem" }}>
-              Fixkosten &amp; Abo-Lecks verstehen
+              {isEn
+                ? "Understanding Fixed Costs & Subscription Leaks"
+                : "Fixkosten & Abo-Lecks verstehen"}
             </h2>
             <div style={{ display: "grid", gap: 10 }}>
-              {ABO_TILGER_FAQS.map((faq) => (
+              {faqs.map((faq) => (
                 <details
                   key={faq.question}
                   style={{
@@ -461,10 +610,24 @@ export const AboTilgerPage: React.FC = () => {
                     padding: "12px 14px",
                   }}
                 >
-                  <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: "0.92rem", color: "var(--text)" }}>
+                  <summary
+                    style={{
+                      cursor: "pointer",
+                      fontWeight: 700,
+                      fontSize: "0.92rem",
+                      color: "var(--text)",
+                    }}
+                  >
                     {faq.question}
                   </summary>
-                  <p style={{ color: "var(--muted)", fontSize: "0.88rem", marginTop: 8, lineHeight: 1.6 }}>
+                  <p
+                    style={{
+                      color: "var(--muted)",
+                      fontSize: "0.88rem",
+                      marginTop: 8,
+                      lineHeight: 1.6,
+                    }}
+                  >
                     {faq.answer}
                   </p>
                 </details>

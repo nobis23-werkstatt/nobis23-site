@@ -3,10 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="/js/lang-router.js"></script>
   <title>Singularity Trinity Studio — Track, MIDI-ZIP &amp; Visualizer im Browser | NOBIS23</title>
   <meta name="description" content="Singularity Trinity Studio baut im Browser einen 170-BPM-Track mit Ableton-MIDI-ZIP, Suno-Prompt und 16:9-Visualizer. Gratis testen, Studio-Lifetime 9 €, Profi 15 € – einmalig, kein Abo." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://nobis23.com/trinity-studio" />
+  <link rel="alternate" hreflang="de" href="https://nobis23.com/trinity-studio" />
+  <link rel="alternate" hreflang="en" href="https://nobis23.com/en/trinity-studio" />
+  <link rel="alternate" hreflang="x-default" href="https://nobis23.com/en/trinity-studio" />
   <meta name="theme-color" content="#050608" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -14,6 +18,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="NOBIS23 Werkstatt" />
   <meta property="og:locale" content="de_AT" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://nobis23.com/trinity-studio" />
   <meta property="og:title" content="Singularity Trinity Studio — Track, MIDI-ZIP &amp; Visualizer im Browser" />
   <meta property="og:description" content="Track bauen, live anhören, im Praxistest prüfen: 6-Track-Ableton-MIDI-ZIP, Suno-Prompt und 16:9-Visualizer direkt im Browser. Gratis testen, Lifetime ab 9 €." />
@@ -65,6 +70,16 @@
     .mode-btn.active {
       background:linear-gradient(90deg,#0284c7,#7c3aed); color:#fff;
     }
+    .lang-switch {
+      display:inline-flex; background:#0b1020; border:1px solid var(--border);
+      border-radius:999px; padding:2px; gap:2px;
+    }
+    .lang-switch a {
+      color:var(--muted); text-decoration:none; border-radius:999px;
+      padding:5px 10px; font-size:.74rem; font-weight:800; letter-spacing:.04em;
+    }
+    .lang-switch a.active { background:#38bdf8; color:#050814; }
+    .lang-switch a:hover:not(.active) { color:#fff; }
 
     /* Main Layout */
     main { max-width:1160px; margin:0 auto; padding:20px 20px 44px; }
@@ -288,6 +303,10 @@
       <div class="sub" id="headerSub">1. Track bauen · 2. Live anhören · 3. Beste Idee im Praxistest abhaken</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div class="lang-switch" role="group" aria-label="Sprache wechseln">
+        <a href="/en/trinity-studio" lang="en" hreflang="en" data-set-lang="en">EN</a>
+        <a class="active" href="/trinity-studio" lang="de" hreflang="de" data-set-lang="de" aria-current="page">DE</a>
+      </div>
       <div class="mode-switch" role="group" aria-label="Ansichtsmodus">
         <button class="mode-btn" id="modeSimpleBtn" data-mode="simple" title="Ultra-simpel: Nur Vorlage, BPM, Tonart & Live anhören (Gratis)">🌱 Simpel</button>
         <button class="mode-btn active" id="modeStudioBtn" data-mode="studio" title="Studio-Modus (9 € einmalig auf nobis23.com): 10 Sounds, MIDI-ZIP, Full-WAV ohne Wasserzeichen">🎛️ Studio</button>

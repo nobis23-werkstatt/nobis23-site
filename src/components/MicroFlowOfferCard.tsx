@@ -2,16 +2,23 @@ import React, { useState } from "react";
 import { Check, ArrowUpRight, ArrowDown, Send, Copy, CheckCircle2, Tag, Cpu } from "lucide-react";
 import {
   MICROFLOW_CONTACT,
-  MICROFLOW_TIERS,
-  MICROFLOW_USE_CASE_TAGS,
   SHOWCASE_MODE,
   buildMonetizedUrl,
+  getMicroflowTiers,
+  getMicroflowUseCaseTags,
   isPlaceholderUrl,
   type MicroFlowTierConfig,
   type UseCaseTag,
 } from "../config/monetization.config";
+import { useLocale } from "../i18n/locale";
 
 export const MicroFlowOfferCard: React.FC = () => {
+  const locale = useLocale();
+  const isEn = locale === "en";
+
+  const useCaseTags = getMicroflowUseCaseTags(locale);
+  const tiers = getMicroflowTiers(locale);
+
   const [selectedTags, setSelectedTags] = useState<UseCaseTag[]>(["KI-Agenten"]);
   const [activeTierId, setActiveTierId] = useState<MicroFlowTierConfig["id"]>("microflow-setup");
   const [companyOrName, setCompanyOrName] = useState("");
@@ -24,34 +31,59 @@ export const MicroFlowOfferCard: React.FC = () => {
     );
   };
 
-  const activeTier = MICROFLOW_TIERS.find((t) => t.id === activeTierId) || MICROFLOW_TIERS[1];
-  const joinedTags = selectedTags.join(", ");
+  const tagLabel = (tag: UseCaseTag) =>
+    useCaseTags.find((t) => t.tag === tag)?.label ?? tag;
+
+  const activeTier = tiers.find((t) => t.id === activeTierId) || tiers[1];
+  const joinedTags = selectedTags.map(tagLabel).join(", ");
 
   const buildBriefText = () => {
     if (SHOWCASE_MODE) {
-      return [
-        `Architektur-Bereich: ${activeTier.name} (${activeTier.showcaseBadge})`,
-        `Themen-Tags: ${joinedTags}`,
-        companyOrName.trim() ? `Name / Kontext: ${companyOrName.trim()}` : null,
-        goalNote.trim() ? `Fachliche Frage / Thema: ${goalNote.trim()}` : null,
-      ]
-        .filter(Boolean)
-        .join("\n");
+      return isEn
+        ? [
+            `Architecture track: ${activeTier.name} (${activeTier.showcaseBadge})`,
+            `Focus tags: ${joinedTags}`,
+            companyOrName.trim() ? `Name / Context: ${companyOrName.trim()}` : null,
+            goalNote.trim() ? `Question / Topic: ${goalNote.trim()}` : null,
+          ]
+            .filter(Boolean)
+            .join("\n")
+        : [
+            `Architektur-Bereich: ${activeTier.name} (${activeTier.showcaseBadge})`,
+            `Themen-Tags: ${joinedTags}`,
+            companyOrName.trim() ? `Name / Kontext: ${companyOrName.trim()}` : null,
+            goalNote.trim() ? `Fachliche Frage / Thema: ${goalNote.trim()}` : null,
+          ]
+            .filter(Boolean)
+            .join("\n");
     }
 
-    return [
-      `Paket: ${activeTier.name} (${activeTier.priceLabel})`,
-      `Use-Case-Tags: ${joinedTags}`,
-      companyOrName.trim() ? `Kontakt / Team: ${companyOrName.trim()}` : null,
-      goalNote.trim() ? `Aktueller Engpass / Ziel: ${goalNote.trim()}` : null,
-    ]
-      .filter(Boolean)
-      .join("\n");
+    return isEn
+      ? [
+          `Package: ${activeTier.name} (${activeTier.priceLabel})`,
+          `Use-case tags: ${joinedTags}`,
+          companyOrName.trim() ? `Contact / Team: ${companyOrName.trim()}` : null,
+          goalNote.trim() ? `Current bottleneck / Goal: ${goalNote.trim()}` : null,
+        ]
+          .filter(Boolean)
+          .join("\n")
+      : [
+          `Paket: ${activeTier.name} (${activeTier.priceLabel})`,
+          `Use-Case-Tags: ${joinedTags}`,
+          companyOrName.trim() ? `Kontakt / Team: ${companyOrName.trim()}` : null,
+          goalNote.trim() ? `Aktueller Engpass / Ziel: ${goalNote.trim()}` : null,
+        ]
+          .filter(Boolean)
+          .join("\n");
   };
 
   const mailtoSubject = SHOWCASE_MODE
-    ? `[Werkstatt Austausch] ${activeTier.name} — ${joinedTags}`
-    : `[MicroFlow Anfrage] ${activeTier.name} — ${joinedTags}`;
+    ? isEn
+      ? `[NOBIS23 Studio] ${activeTier.name} — ${joinedTags}`
+      : `[Werkstatt Austausch] ${activeTier.name} — ${joinedTags}`
+    : isEn
+      ? `[MicroFlow Inquiry] ${activeTier.name} — ${joinedTags}`
+      : `[MicroFlow Anfrage] ${activeTier.name} — ${joinedTags}`;
 
   const mailtoHref = `mailto:${MICROFLOW_CONTACT.inquiryEmail}?subject=${encodeURIComponent(
     mailtoSubject
@@ -68,7 +100,7 @@ export const MicroFlowOfferCard: React.FC = () => {
 
   return (
     <div>
-      {/* 1. Vorauswählbare Architektur- / Use-Case-Tags */}
+      {/* 1. Pre-selectable use-case focus tags */}
       <div
         style={{
           background: "var(--panel)",
@@ -94,13 +126,17 @@ export const MicroFlowOfferCard: React.FC = () => {
           <Tag size={13} />
           <span>
             {SHOWCASE_MODE
-              ? "ARCHITEKTUR-SCHWERPUNKT FILTERN (MEHRFACHWAHL MÖGLICH):"
-              : "SCHRITT 1 · USE-CASE-FOKUS VORAUSWÄHLEN (MEHRFACHWAHL MÖGLICH):"}
+              ? isEn
+                ? "FILTER ARCHITECTURE FOCUS (MULTI-SELECT):"
+                : "ARCHITEKTUR-SCHWERPUNKT FILTERN (MEHRFACHWAHL MÖGLICH):"
+              : isEn
+                ? "STEP 1 · PICK YOUR USE-CASE FOCUS (MULTI-SELECT):"
+                : "SCHRITT 1 · USE-CASE-FOKUS VORAUSWÄHLEN (MEHRFACHWAHL MÖGLICH):"}
           </span>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 10 }}>
-          {MICROFLOW_USE_CASE_TAGS.map(({ tag, shortDesc }) => {
+          {useCaseTags.map(({ tag, label, shortDesc }) => {
             const isSelected = selectedTags.includes(tag);
             return (
               <button
@@ -115,11 +151,27 @@ export const MicroFlowOfferCard: React.FC = () => {
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
-                  <span className="font-mono" style={{ fontWeight: 700, fontSize: "0.84rem", color: isSelected ? "var(--acid)" : "var(--text)" }}>
-                    #{tag}
+                  <span
+                    className="font-mono"
+                    style={{
+                      fontWeight: 700,
+                      fontSize: "0.84rem",
+                      color: isSelected ? "var(--acid)" : "var(--text)",
+                    }}
+                  >
+                    #{label}
                   </span>
-                  <span className="font-mono" style={{ fontSize: "0.68rem", color: isSelected ? "var(--acid)" : "var(--dim)" }}>
-                    {isSelected ? "[AKTIV]" : "[WÄHLEN]"}
+                  <span
+                    className="font-mono"
+                    style={{ fontSize: "0.68rem", color: isSelected ? "var(--acid)" : "var(--dim)" }}
+                  >
+                    {isSelected
+                      ? isEn
+                        ? "[ACTIVE]"
+                        : "[AKTIV]"
+                      : isEn
+                        ? "[SELECT]"
+                        : "[WÄHLEN]"}
                   </span>
                 </div>
                 <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>{shortDesc}</span>
@@ -129,9 +181,9 @@ export const MicroFlowOfferCard: React.FC = () => {
         </div>
       </div>
 
-      {/* 2. Drei Stufen: Im SHOWCASE_MODE reine Architektur-Blueprints ohne Preise/Checkouts */}
+      {/* 2. Three fixed-scope tiers */}
       <div className="grid-3">
-        {MICROFLOW_TIERS.map((tier) => {
+        {tiers.map((tier) => {
           const matchesUseCase = tier.recommendedTags.some((t) => selectedTags.includes(t));
           const directUrl = buildMonetizedUrl(tier.checkoutOrBookingUrl, {
             campaign: "b2b_microflow",
@@ -157,7 +209,7 @@ export const MicroFlowOfferCard: React.FC = () => {
                   </span>
                   {matchesUseCase && (
                     <span className="font-mono" style={{ fontSize: "0.66rem", color: "var(--acid)" }}>
-                      ✓ FOKUS {selectedTags[0].toUpperCase()}
+                      ✓ {isEn ? "FIT FOR" : "FOKUS"} {tagLabel(selectedTags[0]).toUpperCase()}
                     </span>
                   )}
                 </div>
@@ -231,7 +283,13 @@ export const MicroFlowOfferCard: React.FC = () => {
                     className={tier.featured ? "btn-acid" : "btn-cyan"}
                     onClick={() => setActiveTierId(tier.id)}
                   >
-                    <span>{SHOWCASE_MODE ? "Fachlicher Austausch" : tier.ctaLabel}</span>
+                    <span>
+                      {SHOWCASE_MODE
+                        ? isEn
+                          ? "Technical exchange"
+                          : "Fachlicher Austausch"
+                        : tier.ctaLabel}
+                    </span>
                     <ArrowDown size={14} />
                   </a>
                 ) : (
@@ -251,7 +309,11 @@ export const MicroFlowOfferCard: React.FC = () => {
                       className="btn-ghost"
                       onClick={() => setActiveTierId(tier.id)}
                     >
-                      <span>Mit Use-Case ({joinedTags}) konfigurieren</span>
+                      <span>
+                        {isEn
+                          ? `Configure with use-case (${joinedTags})`
+                          : `Mit Use-Case (${joinedTags}) konfigurieren`}
+                      </span>
                       <ArrowDown size={13} />
                     </a>
                   </>
@@ -262,7 +324,7 @@ export const MicroFlowOfferCard: React.FC = () => {
         })}
       </div>
 
-      {/* 3. Unteres Panel: Fachlicher Austausch (Showcase) vs. Buchungs-Dispatch (Kommerziell) */}
+      {/* 3. Direct inquiry & brief dispatch */}
       <div
         id="microflow-direkt-anfrage"
         className="w-card"
@@ -276,17 +338,25 @@ export const MicroFlowOfferCard: React.FC = () => {
           <div>
             <div className="kicker-line">
               {SHOWCASE_MODE
-                ? "PORTFOLIO-KONTAKT // UNVERBINDLICHER FACHLICHER AUSTAUSCH"
-                : "SCHRITT 2 · DIREKTER ANFRAGE- & BRIEFING-DISPATCH"}
+                ? isEn
+                  ? "PORTFOLIO CONTACT // TECHNICAL EXCHANGE"
+                  : "PORTFOLIO-KONTAKT // UNVERBINDLICHER FACHLICHER AUSTAUSCH"
+                : isEn
+                  ? "STEP 2 · DIRECT INQUIRY & BRIEF DISPATCH"
+                  : "SCHRITT 2 · DIREKTER ANFRAGE- & BRIEFING-DISPATCH"}
             </div>
             <h3 className="font-display" style={{ fontSize: "1.55rem", marginTop: 4 }}>
               {SHOWCASE_MODE
-                ? `Architektur-Austausch zu „${activeTier.name}“ (${joinedTags})`
-                : `Kurz-Briefing für „${activeTier.name}“ (${joinedTags}) senden`}
+                ? isEn
+                  ? `Architecture note on "${activeTier.name}" (${joinedTags})`
+                  : `Architektur-Austausch zu „${activeTier.name}“ (${joinedTags})`
+                : isEn
+                  ? `Send a short brief for "${activeTier.name}" (${joinedTags})`
+                  : `Kurz-Briefing für „${activeTier.name}“ (${joinedTags}) senden`}
             </h3>
           </div>
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-            {MICROFLOW_TIERS.map((t) => (
+            {tiers.map((t) => (
               <button
                 key={t.id}
                 type="button"
@@ -301,24 +371,52 @@ export const MicroFlowOfferCard: React.FC = () => {
 
         <div className="grid-2" style={{ marginTop: 8 }}>
           <label style={{ display: "grid", gap: 6, fontSize: "0.84rem", color: "var(--muted)" }}>
-            <span>{SHOWCASE_MODE ? "Name / Hintergrund (optional)" : "Name / Unternehmen (optional)"}</span>
-            <input
-              type="text"
-              className="input-field"
-              placeholder={SHOWCASE_MODE ? "z. B. Entwickler, Produzent, Tech-Lead" : "z. B. Studio / Agentur / GmbH"}
-              value={companyOrName}
-              onChange={(e) => setCompanyOrName(e.target.value)}
-            />
-          </label>
-          <label style={{ display: "grid", gap: 6, fontSize: "0.84rem", color: "var(--muted)" }}>
-            <span>{SHOWCASE_MODE ? "Architektur-Thema oder Feedback" : "Welcher Prozess kostet aktuell am meisten Zeit?"}</span>
+            <span>
+              {SHOWCASE_MODE
+                ? isEn
+                  ? "Name / Background (optional)"
+                  : "Name / Hintergrund (optional)"
+                : isEn
+                  ? "Name / Company (optional)"
+                  : "Name / Unternehmen (optional)"}
+            </span>
             <input
               type="text"
               className="input-field"
               placeholder={
                 SHOWCASE_MODE
-                  ? "z. B. Austausch zu Agenten-Pipelines, Prompt-Caching oder DSP …"
-                  : "z. B. Manuelle Lead-Recherche, CSV-Abgleich, Support-Triage …"
+                  ? isEn
+                    ? "e.g. Developer, Producer, Tech Lead"
+                    : "z. B. Entwickler, Produzent, Tech-Lead"
+                  : isEn
+                    ? "e.g. Studio / Agency / SaaS team"
+                    : "z. B. Studio / Agentur / GmbH"
+              }
+              value={companyOrName}
+              onChange={(e) => setCompanyOrName(e.target.value)}
+            />
+          </label>
+          <label style={{ display: "grid", gap: 6, fontSize: "0.84rem", color: "var(--muted)" }}>
+            <span>
+              {SHOWCASE_MODE
+                ? isEn
+                  ? "Architecture topic or feedback"
+                  : "Architektur-Thema oder Feedback"
+                : isEn
+                  ? "Which manual workflow currently eats the most time?"
+                  : "Welcher Prozess kostet aktuell am meisten Zeit?"}
+            </span>
+            <input
+              type="text"
+              className="input-field"
+              placeholder={
+                SHOWCASE_MODE
+                  ? isEn
+                    ? "e.g. Agent pipelines, prompt caching, or DSP…"
+                    : "z. B. Austausch zu Agenten-Pipelines, Prompt-Caching oder DSP …"
+                  : isEn
+                    ? "e.g. Lead triage, CSV reconciliation, multi-agent QA…"
+                    : "z. B. Manuelle Lead-Recherche, CSV-Abgleich, Support-Triage …"
               }
               value={goalNote}
               onChange={(e) => setGoalNote(e.target.value)}
@@ -330,22 +428,46 @@ export const MicroFlowOfferCard: React.FC = () => {
           <div className="font-mono" style={{ fontSize: "0.73rem", color: "var(--muted)" }}>
             {SHOWCASE_MODE ? (
               <>
-                SCHWERPUNKT: <strong style={{ color: "var(--acid)" }}>{joinedTags}</strong> · NICHT-KOMMERZIELLER PORTFOLIO-KONTAKT
+                {isEn ? "FOCUS:" : "SCHWERPUNKT:"}{" "}
+                <strong style={{ color: "var(--acid)" }}>{joinedTags}</strong> ·{" "}
+                {isEn ? "DIRECT STUDIO CONTACT" : "NICHT-KOMMERZIELLER PORTFOLIO-KONTAKT"}
               </>
             ) : (
               <>
-                AKTIVE TAGS: <strong style={{ color: "var(--acid)" }}>{joinedTags}</strong> · ANTWORT IN &lt; 24 STD.
+                {isEn ? "ACTIVE TAGS:" : "AKTIVE TAGS:"}{" "}
+                <strong style={{ color: "var(--acid)" }}>{joinedTags}</strong> ·{" "}
+                {isEn ? "REPLY WITHIN 24H" : "ANTWORT IN < 24 STD."}
               </>
             )}
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <button type="button" className="btn-outline" onClick={handleCopyBrief}>
               {copiedBrief ? <CheckCircle2 size={14} color="var(--acid)" /> : <Copy size={14} />}
-              <span>{copiedBrief ? "Notiz kopiert!" : SHOWCASE_MODE ? "Notiz kopieren" : "Briefing kopieren"}</span>
+              <span>
+                {copiedBrief
+                  ? isEn
+                    ? "Copied"
+                    : "Notiz kopiert!"
+                  : SHOWCASE_MODE
+                    ? isEn
+                      ? "Copy note"
+                      : "Notiz kopieren"
+                    : isEn
+                      ? "Copy brief"
+                      : "Briefing kopieren"}
+              </span>
             </button>
             <a href={mailtoHref} className="btn-acid">
               <Send size={14} />
-              <span>{SHOWCASE_MODE ? "E-Mail für Austausch öffnen" : "Anfrage per Direkt-Mail öffnen"}</span>
+              <span>
+                {SHOWCASE_MODE
+                  ? isEn
+                    ? "Open email"
+                    : "E-Mail für Austausch öffnen"
+                  : isEn
+                    ? "Send inquiry via email"
+                    : "Anfrage per Direkt-Mail öffnen"}
+              </span>
             </a>
             {!SHOWCASE_MODE && !isPlaceholderUrl(MICROFLOW_CONTACT.calendarFallbackUrl) && (
               <a
@@ -358,7 +480,7 @@ export const MicroFlowOfferCard: React.FC = () => {
                 rel="noopener noreferrer"
                 className="btn-cyan"
               >
-                <span>15-Min Slot buchen</span>
+                <span>{isEn ? "Book 15-min call" : "15-Min Slot buchen"}</span>
                 <ArrowUpRight size={14} />
               </a>
             )}

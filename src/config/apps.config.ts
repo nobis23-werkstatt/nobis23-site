@@ -145,3 +145,52 @@ export const PLAY_STORE_APPS: PlayStoreAppItem[] = [
 ];
 
 export const ANY_PLAY_STORE_APP_LIVE: boolean = PLAY_STORE_APPS.some((app) => app.live);
+
+export const PLAY_STORE_APPS_EN: PlayStoreAppItem[] = [
+  {
+    ...PLAY_STORE_APPS[0],
+    category: "Knowledge & Audio Lab",
+    tagline: "Six knowledge pillars, alchemy simulator, focus compass, and psychoacoustics lab.",
+    highlights: ["Runs completely locally on device", "No account, no ads, no tracking"],
+  },
+  {
+    ...PLAY_STORE_APPS[1],
+    category: "Cymatics & Sound Art",
+    tagline: "Real 2D Chladni wave physics, cosmic Star Harp, 4K PNG & 24-bit WAV export.",
+    highlights: ["100% offline · zero permissions", "No account, no ads, no tracking"],
+  },
+  {
+    ...PLAY_STORE_APPS[2],
+    category: "Studio & Timing",
+    tagline: "Offline calculator for BPM, delay, LFO & reverb times, note frequencies, and samples.",
+    highlights: ["100% offline · zero permissions", "No account, no ads, no tracking"],
+  },
+  {
+    ...PLAY_STORE_APPS[3],
+    category: "Rhythm & MIDI",
+    tagline: "Euclidean polyrhythm generator with built-in synthesis and standard MIDI (.mid) export.",
+    highlights: ["100% offline · .mid file export", "No account, no ads, no tracking"],
+  },
+  {
+    ...PLAY_STORE_APPS[4],
+    category: "Everyday & Kitchen",
+    tagline: "Recipes, portion scaling, and grocery lists kept strictly local on your phone.",
+    highlights: ["100% offline · JSON backup & share", "No account, no ads, no tracking"],
+  },
+  {
+    ...PLAY_STORE_APPS[5],
+    category: "3D Knowledge & Scenarios",
+    tagline: "State-space & cashflow modeling, 3D reference profiles, and local SHA-256 vault.",
+    highlights: ["Offline-ready + optional research lookup", "No account, no ads, no tracking"],
+  },
+  {
+    ...PLAY_STORE_APPS[6],
+    category: "Dev & Local Bridge",
+    tagline: "Mobile console & security auditor for your self-hosted LAN / Tailscale bridge.",
+    highlights: ["Your own network only · zero vendor servers", "No account, no ads, no tracking"],
+  },
+];
+
+export function getPlayStoreApps(locale: "de" | "en"): PlayStoreAppItem[] {
+  return locale === "en" ? PLAY_STORE_APPS_EN : PLAY_STORE_APPS;
+}

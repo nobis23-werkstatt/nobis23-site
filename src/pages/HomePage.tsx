@@ -26,13 +26,14 @@ import { PlayStoreAppsSection } from "../components/PlayStoreAppsSection";
 import { AI_PORTALS_FEATURE, GITHUB_REPOS } from "../config/repos.config";
 import { PLAY_STORE_APPS } from "../config/apps.config";
 import {
-  FEATURED_KITCHEN_BOOKS,
   GUMROAD_LIVE,
   GUMROAD_SUBSCRIBE_URL,
-  KITCHEN_BOOK_BUNDLES,
   SHOWCASE_MODE,
   buildMonetizedUrl,
+  getFeaturedKitchenBooks,
+  getKitchenBookBundles,
 } from "../config/monetization.config";
+import { localizePath, useLocale } from "../i18n/locale";
 
 interface HomePageProps {
   b2bSectionSlot?: React.ReactNode;
@@ -46,16 +47,21 @@ export const HomePage: React.FC<HomePageProps> = ({
   b2bSectionSlot,
   digitalVaultSlot,
 }) => {
+  const locale = useLocale();
+  const isEn = locale === "en";
+  const lp = (p: string) => localizePath(p, locale);
+
   const [activeSector, setActiveSector] = useState<SectorFilter>("all");
   const liveAppsCount = PLAY_STORE_APPS.filter((a) => a.live).length;
+  const bundles = getKitchenBookBundles(locale);
+  const featuredBooks = getFeaturedKitchenBooks(locale);
 
-  // Sync URL hash & sticky-navbar sector clicks (#code, #fintech, #sound-lab, #visual-lab)
-  // even when a single-sector filter has hidden the target section via display:none
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     const mapHashToSector = (raw: string): SectorNavId | null => {
-      if (raw === "code" || raw === "github" || raw === "b2b-ai" || raw === "architektur-log") return "ai-code";
+      if (raw === "code" || raw === "github" || raw === "b2b-ai" || raw === "architektur-log")
+        return "ai-code";
       if (raw === "fintech" || raw === "android-apps") return "tools";
       if (raw === "sound-lab" || raw === "digital-vault") return "sound";
       if (raw === "visual-lab" || raw === "archiv") return "books";
@@ -106,7 +112,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <WerkstattLayout activeRoute="/">
-      {/* STUDIO HERO & 4-SEKTOREN-KOMMANDOZENTRALE */}
+      {/* STUDIO HERO & 4-SECTOR COMMAND HUB */}
       <section className="hub-viewport" aria-labelledby="hub-main-heading">
         <div className="w-wrap">
           <div className="hub-header">
@@ -115,36 +121,67 @@ export const HomePage: React.FC<HomePageProps> = ({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="kicker-line" style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+              <div
+                className="kicker-line"
+                style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
+              >
                 <LottiePulseBadge size={18} />
-                <span>00 // NOBIS23 Werkstatt · Paul Feichtinger · Tirol</span>
+                <span>
+                  {isEn
+                    ? "00 // NOBIS23 Studio · Paul Feichtinger · Tyrol, Austria"
+                    : "00 // NOBIS23 Werkstatt · Paul Feichtinger · Tirol"}
+                </span>
               </div>
               <h1 id="hub-main-heading" className="hub-title">
-                Software, <span className="accent-acid">KI-Werkzeuge</span> &amp; 170-BPM-Sound aus
-                einer Werkstatt.
+                {isEn ? (
+                  <>
+                    Software, <span className="accent-acid">AI Tools</span> &amp; 170 BPM Sound from
+                    One Studio.
+                  </>
+                ) : (
+                  <>
+                    Software, <span className="accent-acid">KI-Werkzeuge</span> &amp; 170-BPM-Sound
+                    aus einer Werkstatt.
+                  </>
+                )}
               </h1>
               <p className="hub-lead">
-                Kostenlose Browser-Tools ohne Tracking, spielbare 3D-Welten &amp; Open-Source-Code,
-                werbefreie Android-Apps, eigene VST3-Synthesizer und 15 kompakte Praxis-Bücher.
+                {isEn
+                  ? "Free browser tools with zero tracking, playable 3D worlds & open-source code, ad-free Android apps, custom C++20 VST3 plugins (NOBIS23 DSP Suite & SHIFT23), and 15 concise recipe books."
+                  : "Kostenlose Browser-Tools ohne Tracking, spielbare 3D-Welten & Open-Source-Code, werbefreie Android-Apps, eigene VST3-Synthesizer und 15 kompakte Praxis-Bücher."}
               </p>
               <div className="hub-cta">
                 {GUMROAD_LIVE && !SHOWCASE_MODE ? (
                   <>
                     <a href="#shop-highlights" className="btn-acid">
                       <ShoppingBag size={15} />
-                      <span>Direkt-Downloads &amp; Shop (ab 9 €)</span>
+                      <span>
+                        {isEn
+                          ? "Direct Downloads & Store (from 9 €)"
+                          : "Direkt-Downloads & Shop (ab 9 €)"}
+                      </span>
                       <ArrowRight size={14} />
                     </a>
-                    <a href="/ai-studio" className="btn-outline">
+                    <a href={lp("/plugins")} className="btn-outline">
+                      <span>
+                        {isEn ? "NOBIS23 DSP Suite & VST3s" : "NOBIS23 DSP Suite & VST3"}
+                      </span>
+                      <ArrowRight size={14} />
+                    </a>
+                    <a href={lp("/ai-studio")} className="btn-ghost">
                       <Sparkles size={14} />
-                      <span>AI-Studio gratis öffnen</span>
+                      <span>{isEn ? "Free AI-Studio" : "AI-Studio gratis öffnen"}</span>
                     </a>
                   </>
                 ) : (
                   <>
-                    <a href="/ai-studio" className="btn-acid">
+                    <a href={lp("/ai-studio")} className="btn-acid">
                       <Sparkles size={15} />
-                      <span>AI-Studio öffnen (llms.txt &amp; Agents)</span>
+                      <span>
+                        {isEn
+                          ? "Open AI-Studio (llms.txt & Agents)"
+                          : "AI-Studio öffnen (llms.txt & Agents)"}
+                      </span>
                       <ArrowRight size={14} />
                     </a>
                     <a
@@ -153,7 +190,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                       rel="noopener noreferrer"
                       className="btn-outline"
                     >
-                      <span>AI-Portals 3D spielen (471 Welten)</span>
+                      <span>
+                        {isEn
+                          ? "Play AI-Portals 3D (471 Worlds)"
+                          : "AI-Portals 3D spielen (471 Welten)"}
+                      </span>
                       <ArrowUpRight size={14} />
                     </a>
                   </>
@@ -161,75 +202,104 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </motion.div>
 
-            {/* Rechts: Teenage-Engineering-inspiriertes Sektor-Verzeichnis (klickbar, Lume 3D Depth) */}
+            {/* Right: Teenage-Engineering-inspired clickable sector index */}
             <LumeDepthStage>
-            <div className="studio-index-card" role="navigation" aria-label="Sektoren-Direktwahl">
-              <div className="studio-index-head">
-                <span>Werkstatt-Index</span>
-                <span>4 Sektoren · 0 Tracking</span>
+              <div
+                className="studio-index-card"
+                role="navigation"
+                aria-label={isEn ? "Sector quick jump" : "Sektoren-Direktwahl"}
+              >
+                <div className="studio-index-head">
+                  <span>{isEn ? "Studio Index" : "Werkstatt-Index"}</span>
+                  <span>{isEn ? "4 Sectors · 0 Tracking" : "4 Sektoren · 0 Tracking"}</span>
+                </div>
+                <button
+                  type="button"
+                  className={`studio-index-row ${activeSector === "ai-code" ? "active" : ""}`}
+                  onClick={() => selectSector("ai-code")}
+                >
+                  <span className="studio-index-num">01</span>
+                  <span className="studio-index-title">AI &amp; Open-Source Code</span>
+                  <span className="studio-index-meta">
+                    AI-Studio · {GITHUB_REPOS.length + 1} Repos
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`studio-index-row ${activeSector === "tools" ? "active" : ""}`}
+                  onClick={() => selectSector("tools")}
+                >
+                  <span className="studio-index-num">02</span>
+                  <span className="studio-index-title">
+                    {isEn ? "Browser Calculators & Apps" : "Browser-Rechner & Apps"}
+                  </span>
+                  <span className="studio-index-meta">
+                    {isEn ? `2 Tools · ${liveAppsCount}× Play` : `2 Rechner · ${liveAppsCount}× Play`}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`studio-index-row ${activeSector === "sound" ? "active" : ""}`}
+                  onClick={() => selectSector("sound")}
+                >
+                  <span className="studio-index-num">03</span>
+                  <span className="studio-index-title">170 BPM Sound &amp; VST3</span>
+                  <span className="studio-index-meta">DSP Suite · SHIFT23</span>
+                </button>
+                <button
+                  type="button"
+                  className={`studio-index-row ${activeSector === "books" ? "active" : ""}`}
+                  onClick={() => selectSector("books")}
+                >
+                  <span className="studio-index-num">04</span>
+                  <span className="studio-index-title">
+                    {isEn ? "Kitchen Books & Archive" : "Kitchen-Bücher & Archiv"}
+                  </span>
+                  <span className="studio-index-meta">15 PDFs · 4 Bundles</span>
+                </button>
               </div>
-              <button
-                type="button"
-                className={`studio-index-row ${activeSector === "ai-code" ? "active" : ""}`}
-                onClick={() => selectSector("ai-code")}
-              >
-                <span className="studio-index-num">01</span>
-                <span className="studio-index-title">AI &amp; Open-Source Code</span>
-                <span className="studio-index-meta">AI-Studio · {GITHUB_REPOS.length + 1} Repos</span>
-              </button>
-              <button
-                type="button"
-                className={`studio-index-row ${activeSector === "tools" ? "active" : ""}`}
-                onClick={() => selectSector("tools")}
-              >
-                <span className="studio-index-num">02</span>
-                <span className="studio-index-title">Browser-Rechner &amp; Apps</span>
-                <span className="studio-index-meta">2 Rechner · {liveAppsCount}× Play</span>
-              </button>
-              <button
-                type="button"
-                className={`studio-index-row ${activeSector === "sound" ? "active" : ""}`}
-                onClick={() => selectSector("sound")}
-              >
-                <span className="studio-index-num">03</span>
-                <span className="studio-index-title">170 BPM Sound &amp; VST3</span>
-                <span className="studio-index-meta">OMEGA // ALPHA · SHIFT23</span>
-              </button>
-              <button
-                type="button"
-                className={`studio-index-row ${activeSector === "books" ? "active" : ""}`}
-                onClick={() => selectSector("books")}
-              >
-                <span className="studio-index-num">04</span>
-                <span className="studio-index-title">Kitchen-Bücher &amp; Archiv</span>
-                <span className="studio-index-meta">15 PDFs · 4 Bundles</span>
-              </button>
-            </div>
             </LumeDepthStage>
           </div>
 
-          {/* DIREKT ERHÄLTLICH · ABOVE-THE-FOLD SHOP-HIGHLIGHTS (1-KLICK ZUM CHECKOUT) */}
+          {/* ABOVE-THE-FOLD SHOP HIGHLIGHTS (1-CLICK TO GUMROAD CHECKOUT) */}
           {GUMROAD_LIVE && !SHOWCASE_MODE && (
-            <div id="shop-highlights" className="shop-strip" role="region" aria-label="Direkt erhältliche Downloads & Tools">
+            <div
+              id="shop-highlights"
+              className="shop-strip"
+              role="region"
+              aria-label={
+                isEn ? "Instant downloads & studio tools" : "Direkt erhältliche Downloads & Tools"
+              }
+            >
               <div className="shop-strip-head">
                 <div className="kicker-line">
                   <ShoppingBag size={13} />
-                  <span>Sofort-Download · Einmalzahlung, kein Abo · direkt über Gumroad</span>
+                  <span>
+                    {isEn
+                      ? "Instant Download · One-time payment, no subscription · via Gumroad"
+                      : "Sofort-Download · Einmalzahlung, kein Abo · direkt über Gumroad"}
+                  </span>
                 </div>
-                <a href="/kitchen-buecher" className="font-mono shop-strip-all-link">
-                  Alle 15 Bücher &amp; 4 Bundles ansehen →
+                <a href={lp("/plugins")} className="font-mono shop-strip-all-link">
+                  {isEn
+                    ? "Explore all 6 VST3 plugins (DSP Suite & SHIFT23) →"
+                    : "Alle 6 VST3-Plugins & 15 Bücher ansehen →"}
                 </a>
               </div>
 
               <div className="shop-strip-grid">
                 <article className="shop-mini-card featured">
                   <div className="shop-mini-top">
-                    <span className="badge-chip acid">Einstieg · Browser</span>
-                    <span className="shop-mini-price">ab 9 €</span>
+                    <span className="badge-chip acid">
+                      {isEn ? "Web Suite · Browser" : "Einstieg · Browser"}
+                    </span>
+                    <span className="shop-mini-price">{isEn ? "from 9 €" : "ab 9 €"}</span>
                   </div>
                   <h2 className="shop-mini-title">Singularity Trinity Studio</h2>
                   <p className="shop-mini-desc">
-                    6-Track Ableton MIDI-ZIP, Suno-Prompt &amp; 16:9 Live-Visualizer. Erst gratis im Browser testen, dann Lifetime freischalten.
+                    {isEn
+                      ? "6-track Ableton MIDI ZIP, Suno prompt & 16:9 live visualizer. Try free right in your browser, unlock Lifetime once."
+                      : "6-Track Ableton MIDI-ZIP, Suno-Prompt & 16:9 Live-Visualizer. Erst gratis im Browser testen, dann Lifetime freischalten."}
                   </p>
                   <div className="shop-mini-actions">
                     <a
@@ -244,20 +314,26 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <span>Lifetime (9 €)</span>
                       <ArrowUpRight size={13} />
                     </a>
-                    <a href="/trinity-studio" className="btn-ghost">
-                      Gratis testen →
+                    <a href={lp("/trinity-studio")} className="btn-ghost">
+                      {isEn ? "Try free →" : "Gratis testen →"}
                     </a>
                   </div>
                 </article>
 
                 <article className="shop-mini-card">
                   <div className="shop-mini-top">
-                    <span className="badge-chip cyan">2× VST3 · Win x64</span>
-                    <span className="shop-mini-price">29 €</span>
+                    <span className="badge-chip cyan">
+                      {isEn ? "6× VST3 · Win x64" : "2× VST3 · Win x64"}
+                    </span>
+                    <span className="shop-mini-price">{isEn ? "29 € / 249 €" : "29 €"}</span>
                   </div>
-                  <h2 className="shop-mini-title">SHIFT23 + SHIFT23 FX Bundle</h2>
+                  <h2 className="shop-mini-title">
+                    {isEn ? "SHIFT23 & NOBIS23 DSP Suite" : "SHIFT23 + SHIFT23 FX Bundle"}
+                  </h2>
                   <p className="shop-mini-desc">
-                    Beide Plugins zusammen (1× zahlen, kein iLok): Acid/Tekno-Synth mit 108 Presets + Riser/Impact-Instrument.
+                    {isEn
+                      ? "SHIFT23 Synth + FX Bundle (29 €, 108 presets) & the 4-plugin NOBIS23 DSP Suite (GRAVITY, VORTEX, FRACTURE, MONOLITH · 249 €). Zero iLok."
+                      : "Beide Plugins zusammen (1× zahlen, kein iLok): Acid/Tekno-Synth mit 108 Presets + Riser/Impact-Instrument."}
                   </p>
                   <div className="shop-mini-actions">
                     <a
@@ -269,30 +345,41 @@ export const HomePage: React.FC<HomePageProps> = ({
                       rel="noopener noreferrer"
                       className="btn-outline"
                     >
-                      <span>Bundle (29 €)</span>
+                      <span>{isEn ? "SHIFT23 (29 €)" : "Bundle (29 €)"}</span>
                       <ArrowUpRight size={13} />
                     </a>
-                    <a href="/plugins" className="btn-ghost">
-                      21 Hörproben →
+                    <a href={lp("/plugins")} className="btn-ghost">
+                      {isEn ? "DSP Suite & 21 demos →" : "21 Hörproben →"}
                     </a>
                   </div>
                 </article>
 
                 <article className="shop-mini-card">
                   <div className="shop-mini-top">
-                    <span className="badge-chip acid">15 PDFs · −59 %</span>
-                    <span className="shop-mini-price">ab 9 € / 99 €</span>
+                    <span className="badge-chip acid">
+                      {isEn ? "15 PDFs (DE) · −59%" : "15 PDFs · −59 %"}
+                    </span>
+                    <span className="shop-mini-price">
+                      {isEn ? "from 9 € / 99 €" : "ab 9 € / 99 €"}
+                    </span>
                   </div>
-                  <h2 className="shop-mini-title">Kitchen-Bücher &amp; Vault</h2>
+                  <h2 className="shop-mini-title">
+                    {isEn ? "Kitchen Books & Vault" : "Kitchen-Bücher & Vault"}
+                  </h2>
                   <p className="shop-mini-desc">
-                    1 Seite pro Rezept für Mix, Mastering, Ableton &amp; KI. Einstieg ab 9 € oder alle 15 PDFs im Complete Vault (99 €).
+                    {isEn
+                      ? "1 page per recipe for Mix, Mastering, Ableton & AI (German PDF editions). Singles from 9 € or all 15 in the Complete Vault (99 €)."
+                      : "1 Seite pro Rezept für Mix, Mastering, Ableton & KI. Einstieg ab 9 € oder alle 15 PDFs im Complete Vault (99 €)."}
                   </p>
                   <div className="shop-mini-actions">
                     <a
-                      href={buildMonetizedUrl("https://nobis23.gumroad.com/l/complete-kitchen-vault", {
-                        campaign: "hero_shop_strip",
-                        content: "complete-kitchen-vault",
-                      })}
+                      href={buildMonetizedUrl(
+                        "https://nobis23.gumroad.com/l/complete-kitchen-vault",
+                        {
+                          campaign: "hero_shop_strip",
+                          content: "complete-kitchen-vault",
+                        }
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-outline"
@@ -300,36 +387,41 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <span>Vault (99 €)</span>
                       <ArrowUpRight size={13} />
                     </a>
-                    <a href="/kitchen-buecher" className="btn-ghost">
-                      Leseprobe →
+                    <a href={lp("/kitchen-buecher")} className="btn-ghost">
+                      {isEn ? "Free sample →" : "Leseprobe →"}
                     </a>
                   </div>
                 </article>
 
                 <article className="shop-mini-card">
                   <div className="shop-mini-top">
-                    <span className="badge-chip">KI-Agenten · Dev</span>
+                    <span className="badge-chip">{isEn ? "AI Agents · Dev" : "KI-Agenten · Dev"}</span>
                     <span className="shop-mini-price">39 €</span>
                   </div>
                   <h2 className="shop-mini-title">Modular Agent Blueprint</h2>
                   <p className="shop-mini-desc">
-                    Prompt-Cache-Regeln, 10 geprüfte SKILL.md-Vorlagen &amp; Qualitäts-Gates für Claude Code, Cursor &amp; Antigravity.
+                    {isEn
+                      ? "Prompt-cache hygiene rules, 10 verified SKILL.md modules & quality gates for Claude Code, Cursor & Antigravity."
+                      : "Prompt-Cache-Regeln, 10 geprüfte SKILL.md-Vorlagen & Qualitäts-Gates für Claude Code, Cursor & Antigravity."}
                   </p>
                   <div className="shop-mini-actions">
                     <a
-                      href={buildMonetizedUrl("https://nobis23.gumroad.com/l/nobis23-modular-agent-blueprint", {
-                        campaign: "hero_shop_strip",
-                        content: "modular-agent-blueprint",
-                      })}
+                      href={buildMonetizedUrl(
+                        "https://nobis23.gumroad.com/l/nobis23-modular-agent-blueprint",
+                        {
+                          campaign: "hero_shop_strip",
+                          content: "modular-agent-blueprint",
+                        }
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn-outline"
                     >
-                      <span>Sichern (39 €)</span>
+                      <span>{isEn ? "Get Blueprint (39 €)" : "Sichern (39 €)"}</span>
                       <ArrowUpRight size={13} />
                     </a>
-                    <a href="/kodex" className="btn-ghost">
-                      Kodex lesen →
+                    <a href={lp("/kodex")} className="btn-ghost">
+                      {isEn ? "Read Codex →" : "Kodex lesen →"}
                     </a>
                   </div>
                 </article>
@@ -337,16 +429,24 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           )}
 
-          {/* INTERAKTIVER 4-SEKTOREN-FILTER GEGEN DIE ENDLOS-SCROLLWAND */}
-          <div className="sector-switcher-bar" role="region" aria-label="Ansicht nach Bereich filtern">
-            <div className="sector-tabs" role="tablist" aria-label="Werkstatt-Sektoren">
+          {/* INTERACTIVE 4-SECTOR FILTER BAR */}
+          <div
+            className="sector-switcher-bar"
+            role="region"
+            aria-label={isEn ? "Filter view by sector" : "Ansicht nach Bereich filtern"}
+          >
+            <div
+              className="sector-tabs"
+              role="tablist"
+              aria-label={isEn ? "Studio sectors" : "Werkstatt-Sektoren"}
+            >
               {(
                 [
-                  ["all", "00", "Alle Highlights"],
+                  ["all", "00", isEn ? "All Highlights" : "Alle Highlights"],
                   ["ai-code", "01", "AI & Code"],
-                  ["tools", "02", "Browser-Tools & Apps"],
+                  ["tools", "02", isEn ? "Browser Tools & Apps" : "Browser-Tools & Apps"],
                   ["sound", "03", "Sound & VST3"],
-                  ["books", "04", "Bücher & Archiv"],
+                  ["books", "04", isEn ? "Books & Archive" : "Bücher & Archiv"],
                 ] as const
               ).map(([id, num, label]) => {
                 const selected = activeSector === id;
@@ -365,14 +465,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                 );
               })}
             </div>
-            <span className="font-mono" style={{ fontSize: "0.7rem", color: "var(--dim)", paddingRight: 6 }}>
+            <span
+              className="font-mono"
+              style={{ fontSize: "0.7rem", color: "var(--dim)", paddingRight: 6 }}
+            >
               {activeSector === "all"
-                ? "Übersicht aller 4 Bereiche"
-                : "Fokus-Ansicht aktiv · Klick auf 00 zeigt wieder alles"}
+                ? isEn
+                  ? "Overview of all 4 sectors"
+                  : "Übersicht aller 4 Bereiche"
+                : isEn
+                  ? "Focused sector view · click 00 to show everything"
+                  : "Fokus-Ansicht aktiv · Klick auf 00 zeigt wieder alles"}
             </span>
           </div>
 
-          {/* 4 RUHIGE, ÜBERSICHTLICHE BENTO-KARTEN (in der Gesamtübersicht sichtbar) */}
+          {/* 4 CALM BENTO CARDS */}
           <div
             className="module-matrix"
             style={{ display: activeSector === "all" ? undefined : "none" }}
@@ -385,19 +492,36 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <span className="mod-index-dot" aria-hidden="true" />
                     01 · AI &amp; CODE
                   </span>
-                  <span className="mod-status">{GITHUB_REPOS.length + 1} Open-Source-Projekte</span>
+                  <span className="mod-status">
+                    {isEn
+                      ? `${GITHUB_REPOS.length + 1} Open-Source Projects`
+                      : `${GITHUB_REPOS.length + 1} Open-Source-Projekte`}
+                  </span>
                 </div>
                 <h2 className="mod-heading">AI-Studio, AI-Portals &amp; GitHub</h2>
                 <p className="mod-desc">
-                  Generator für <code>llms.txt</code> &amp; <code>AGENTS.md</code>, 471 prozedurale
-                  3D-Welten direkt im Browser und quelloffene Agenten- &amp; Audio-Tools.
+                  {isEn ? (
+                    <>
+                      Generator for <code>llms.txt</code> &amp; <code>AGENTS.md</code>, 471
+                      procedural 3D worlds right in your browser, and open-source agent &amp; audio
+                      tools.
+                    </>
+                  ) : (
+                    <>
+                      Generator für <code>llms.txt</code> &amp; <code>AGENTS.md</code>, 471
+                      prozedurale 3D-Welten direkt im Browser und quelloffene Agenten- &amp;
+                      Audio-Tools.
+                    </>
+                  )}
                 </p>
 
                 <ul className="mod-link-list">
                   <li>
-                    <a href="/ai-studio" className="mod-link-row">
+                    <a href={lp("/ai-studio")} className="mod-link-row">
                       <span>AI-Visibility &amp; Agent-Stack Studio</span>
-                      <span className="mod-link-tag">NEU · ZIP-GENERATOR →</span>
+                      <span className="mod-link-tag">
+                        {isEn ? "NEW · ZIP GENERATOR →" : "NEU · ZIP-GENERATOR →"}
+                      </span>
                     </a>
                   </li>
                   <li>
@@ -407,13 +531,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                       rel="noopener noreferrer"
                       className="mod-link-row"
                     >
-                      <span>AI-Portals (471 3D-Welten + 2D-Modus)</span>
+                      <span>
+                        {isEn
+                          ? "AI-Portals (471 3D Worlds + 2D Mode)"
+                          : "AI-Portals (471 3D-Welten + 2D-Modus)"}
+                      </span>
                       <span className="mod-link-tag">BROWSER 3D ↗</span>
                     </a>
                   </li>
                   <li>
                     <a href="#code" className="mod-link-row">
-                      <span>5D Triad Forge, Multie CLI &amp; weitere Repos</span>
+                      <span>
+                        {isEn
+                          ? "5D Triad Forge, Multie CLI & more repos"
+                          : "5D Triad Forge, Multie CLI & weitere Repos"}
+                      </span>
                       <span className="mod-link-tag">GITHUB ↓</span>
                     </a>
                   </li>
@@ -421,8 +553,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <div className="mod-actions">
-                <a href="/ai-studio" className="btn-outline">
-                  <span>AI-Studio starten</span>
+                <a href={lp("/ai-studio")} className="btn-outline">
+                  <span>{isEn ? "Launch AI-Studio" : "AI-Studio starten"}</span>
                   <ArrowRight size={14} />
                 </a>
                 <button
@@ -430,43 +562,58 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="btn-ghost"
                   onClick={() => setActiveSector("ai-code")}
                 >
-                  Nur AI &amp; Code filtern
+                  {isEn ? "Filter AI & Code" : "Nur AI & Code filtern"}
                 </button>
               </div>
             </article>
 
-            {/* [02] BROWSER-TOOLS & APPS */}
+            {/* [02] BROWSER TOOLS & APPS */}
             <article className="w-module-card">
               <div>
                 <div className="mod-top">
                   <span className="mod-index">
                     <span className="mod-index-dot" aria-hidden="true" />
-                    02 · BROWSER-TOOLS &amp; APPS
+                    {isEn ? "02 · BROWSER TOOLS & APPS" : "02 · BROWSER-TOOLS & APPS"}
                   </span>
                   <span className="mod-status">0 € · {liveAppsCount}× Google Play</span>
                 </div>
-                <h2 className="mod-heading">Finanz-Rechner &amp; Android-Apps</h2>
+                <h2 className="mod-heading">
+                  {isEn ? "Cashflow Calculators & Android Apps" : "Finanz-Rechner & Android-Apps"}
+                </h2>
                 <p className="mod-desc">
-                  Lokale Browser-Rechner gegen stille Fixkosten und teure Kreditzinsen — plus
-                  werbefreie Offline-Apps ohne Benutzerkonto.
+                  {isEn
+                    ? "Local browser calculators to cut recurring subscription leaks and high-interest debt — plus ad-free offline Android apps with no sign-up."
+                    : "Lokale Browser-Rechner gegen stille Fixkosten und teure Kreditzinsen — plus werbefreie Offline-Apps ohne Benutzerkonto."}
                 </p>
 
                 <ul className="mod-link-list">
                   <li>
-                    <a href="/abo-tilger" className="mod-link-row">
-                      <span>Abo-Tilger: Jährliche Fixkosten-Lecks finden</span>
-                      <span className="mod-link-tag">RECHNER →</span>
+                    <a href={lp("/abo-tilger")} className="mod-link-row">
+                      <span>
+                        {isEn
+                          ? "Subscription Leak Calculator: Annual fixed costs"
+                          : "Abo-Tilger: Jährliche Fixkosten-Lecks finden"}
+                      </span>
+                      <span className="mod-link-tag">{isEn ? "CALCULATOR →" : "RECHNER →"}</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/offensiv-tilger" className="mod-link-row">
-                      <span>Offensiv-Tilger: Schneeball vs. Zins-Lawine</span>
+                    <a href={lp("/offensiv-tilger")} className="mod-link-row">
+                      <span>
+                        {isEn
+                          ? "Debt Payoff Simulator: Snowball vs. Avalanche"
+                          : "Offensiv-Tilger: Schneeball vs. Zins-Lawine"}
+                      </span>
                       <span className="mod-link-tag">SIMULATION →</span>
                     </a>
                   </li>
                   <li>
                     <a href="#android-apps" className="mod-link-row">
-                      <span>Wonder Engine &amp; AetherGlas bei Google Play</span>
+                      <span>
+                        {isEn
+                          ? "Wonder Engine & AetherGlas on Google Play"
+                          : "Wonder Engine & AetherGlas bei Google Play"}
+                      </span>
                       <span className="mod-link-tag">ANDROID ↓</span>
                     </a>
                   </li>
@@ -474,8 +621,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <div className="mod-actions">
-                <a href="/abo-tilger" className="btn-outline">
-                  <span>Zum Abo-Tilger</span>
+                <a href={lp("/abo-tilger")} className="btn-outline">
+                  <span>{isEn ? "Open Calculator" : "Zum Abo-Tilger"}</span>
                   <ArrowRight size={14} />
                 </a>
                 <button
@@ -483,7 +630,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="btn-ghost"
                   onClick={() => setActiveSector("tools")}
                 >
-                  Nur Tools &amp; Apps filtern
+                  {isEn ? "Filter Tools & Apps" : "Nur Tools & Apps filtern"}
                 </button>
               </div>
             </article>
@@ -496,39 +643,55 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <span className="mod-index-dot" aria-hidden="true" />
                     03 · SOUND &amp; VST3
                   </span>
-                  <span className="mod-status">170 BPM · 12&quot; VINYL</span>
+                  <span className="mod-status">170 BPM · 6× VST3 · 12&quot; VINYL</span>
                 </div>
-                <h2 className="mod-heading">170 BPM Acid-Tekno &amp; SHIFT23</h2>
+                <h2 className="mod-heading">
+                  {isEn
+                    ? "170 BPM Tekno, DSP Suite & SHIFT23"
+                    : "170 BPM Acid-Tekno, DSP Suite & SHIFT23"}
+                </h2>
                 <p className="mod-desc">
-                  Tracks aus dem neuen Vinyl-Album <em>OMEGA // ALPHA</em> direkt im Browser vorhören,
-                  dazu meine eigenen VST3-Plugins SHIFT23 &amp; SHIFT23 FX.
+                  {isEn ? (
+                    <>
+                      Stream tracks from the upcoming 12&quot; vinyl album{" "}
+                      <em>OMEGA // ALPHA</em>, plus 6 native Windows VST3 plugins: the{" "}
+                      <strong>NOBIS23 DSP Suite</strong> (GRAVITY, VORTEX, FRACTURE, MONOLITH) and{" "}
+                      <strong>SHIFT23 + FX</strong>.
+                    </>
+                  ) : (
+                    <>
+                      Tracks aus dem neuen Vinyl-Album <em>OMEGA // ALPHA</em> direkt im Browser
+                      vorhören, dazu 6 eigene VST3-Plugins: <strong>NOBIS23 DSP Suite</strong> und{" "}
+                      <strong>SHIFT23 + FX</strong>.
+                    </>
+                  )}
                 </p>
 
                 <ul className="mod-link-list">
                   <li>
-                    <a href="#sound-lab" className="mod-link-row">
-                      <span>NOBIS23 — OMEGA // ALPHA (4 Tracks · 12&quot;-Vinyl)</span>
-                      <span className="mod-link-tag">WEB-PLAYER ↓</span>
+                    <a href={lp("/plugins") + "#nobis23-dsp"} className="mod-link-row">
+                      <span>NOBIS23 DSP Suite (GRAVITY · VORTEX · FRACTURE · MONOLITH)</span>
+                      <span className="mod-link-tag">4× VST3 →</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/plugins" className="mod-link-row">
+                    <a href={lp("/plugins")} className="mod-link-row">
                       <span>SHIFT23 &amp; SHIFT23 FX Synthesizer (108 Presets)</span>
-                      <span className="mod-link-tag">VST3 →</span>
+                      <span className="mod-link-tag">29 € BUNDLE →</span>
                     </a>
                   </li>
                   <li>
-                    <a href="#digital-vault" className="mod-link-row">
-                      <span>Ableton Live 12 Racks &amp; 303-Hörproben</span>
-                      <span className="mod-link-tag">STUDIO ↓</span>
+                    <a href="#sound-lab" className="mod-link-row">
+                      <span>NOBIS23 — OMEGA // ALPHA (4 Tracks · 12&quot; Vinyl)</span>
+                      <span className="mod-link-tag">WEB PLAYER ↓</span>
                     </a>
                   </li>
                 </ul>
               </div>
 
               <div className="mod-actions">
-                <a href="#sound-lab" className="btn-outline">
-                  <span>Sound-Lab öffnen</span>
+                <a href={lp("/plugins")} className="btn-outline">
+                  <span>{isEn ? "Explore 6 VST3 Plugins" : "Sound & 6 VST3-Plugins"}</span>
                   <ArrowRight size={14} />
                 </a>
                 <button
@@ -536,32 +699,39 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="btn-ghost"
                   onClick={() => setActiveSector("sound")}
                 >
-                  Nur Sound &amp; VST3 filtern
+                  {isEn ? "Filter Sound & VST3" : "Nur Sound & VST3 filtern"}
                 </button>
               </div>
             </article>
 
-            {/* [04] BÜCHER & ARCHIV */}
+            {/* [04] BOOKS & ARCHIVE */}
             <article className="w-module-card">
               <div>
                 <div className="mod-top">
                   <span className="mod-index">
                     <span className="mod-index-dot" aria-hidden="true" />
-                    04 · BÜCHER &amp; ARCHIV
+                    {isEn ? "04 · BOOKS & ARCHIVE" : "04 · BÜCHER & ARCHIV"}
                   </span>
                   <span className="mod-status">15 PDFs · 4 Bundles</span>
                 </div>
-                <h2 className="mod-heading">15 Kitchen-Bücher &amp; Feldlabor</h2>
+                <h2 className="mod-heading">
+                  {isEn ? "15 Kitchen Books & Field Lab" : "15 Kitchen-Bücher & Feldlabor"}
+                </h2>
                 <p className="mod-desc">
-                  Kompakte deutschsprachige PDF-Rezeptbücher &amp; Spar-Bundles für Mix, Mastering,
-                  Ableton &amp; KI-Workflows sowie 6 Anomalien-Dossiers mit Hörlabor.
+                  {isEn
+                    ? "Concise German-language PDF recipe books & value bundles for Mix, Mastering, Ableton & AI workflows — plus 6 anomaly dossiers with an interactive WebAudio hearing lab."
+                    : "Kompakte deutschsprachige PDF-Rezeptbücher & Spar-Bundles für Mix, Mastering, Ableton & KI-Workflows sowie 6 Anomalien-Dossiers mit Hörlabor."}
                 </p>
 
                 <ul className="mod-link-list">
                   <li>
-                    <a href="/kitchen-buecher" className="mod-link-row">
-                      <span>Alle 15 Kitchen-Bücher &amp; 4 Spar-Bundles</span>
-                      <span className="mod-link-tag">BIS −59 % →</span>
+                    <a href={lp("/kitchen-buecher")} className="mod-link-row">
+                      <span>
+                        {isEn
+                          ? "All 15 Kitchen Books & 4 Value Bundles (DE PDFs)"
+                          : "Alle 15 Kitchen-Bücher & 4 Spar-Bundles"}
+                      </span>
+                      <span className="mod-link-tag">{isEn ? "UP TO −59% →" : "BIS −59 % →"}</span>
                     </a>
                   </li>
                   <li>
@@ -571,13 +741,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                       rel="noopener noreferrer"
                       className="mod-link-row"
                     >
-                      <span>Werkstatt-Updates &amp; neue Releases per E-Mail</span>
+                      <span>
+                        {isEn
+                          ? "Studio updates & new releases by email"
+                          : "Werkstatt-Updates & neue Releases per E-Mail"}
+                      </span>
                       <span className="mod-link-tag">SUBSCRIBE ↗</span>
                     </a>
                   </li>
                   <li>
-                    <a href="/anomalien" className="mod-link-row">
-                      <span>Feldlabor Anomalien (6 Akten + WebAudio)</span>
+                    <a href={lp("/anomalien")} className="mod-link-row">
+                      <span>
+                        {isEn
+                          ? "Anomalies Field Lab (6 Dossiers + WebAudio)"
+                          : "Feldlabor Anomalien (6 Akten + WebAudio)"}
+                      </span>
                       <span className="mod-link-tag">DOSSIERS →</span>
                     </a>
                   </li>
@@ -585,8 +763,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <div className="mod-actions">
-                <a href="/kitchen-buecher" className="btn-outline">
-                  <span>Bücher &amp; Bundles</span>
+                <a href={lp("/kitchen-buecher")} className="btn-outline">
+                  <span>{isEn ? "Books & Bundles" : "Bücher & Bundles"}</span>
                   <ArrowRight size={14} />
                 </a>
                 <button
@@ -594,7 +772,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="btn-ghost"
                   onClick={() => setActiveSector("books")}
                 >
-                  Nur Bücher &amp; Archiv filtern
+                  {isEn ? "Filter Books & Archive" : "Nur Bücher & Archiv filtern"}
                 </button>
               </div>
             </article>
@@ -603,7 +781,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ========================================================================
-       * SEKTOR 01: AI & OPEN-SOURCE CODE
+       * SECTOR 01: AI & OPEN-SOURCE CODE
        * ======================================================================== */}
       <div style={{ display: showAiCode ? undefined : "none" }}>
         <GitHubReposSection />
@@ -616,24 +794,42 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <Compass size={13} />
                   <span>
                     {SHOWCASE_MODE
-                      ? "01B · Experimente & KI-Werkbank"
-                      : "01B · Automation & KI-Systeme"}
+                      ? isEn
+                        ? "01B · Experiments & AI Workbench"
+                        : "01B · Experimente & KI-Werkbank"
+                      : isEn
+                        ? "01B · Automation & AI Systems"
+                        : "01B · Automation & KI-Systeme"}
                   </span>
                 </div>
                 <h2 className="w-section-title">
                   {SHOWCASE_MODE
-                    ? "HOLON, KYBALION & KI-Werkbank"
-                    : "Autonome Workflows & KI-Systeme"}
+                    ? isEn
+                      ? "HOLON, KYBALION & AI Workbench"
+                      : "HOLON, KYBALION & KI-Werkbank"
+                    : isEn
+                      ? "Autonomous Workflows & AI Agent Systems"
+                      : "Autonome Workflows & KI-Systeme"}
                 </h2>
                 <p className="w-section-sub">
                   {SHOWCASE_MODE
-                    ? "Interaktive Lern- und Klang-Experimente im Browser sowie Praxis-Notizen aus meiner Arbeit mit lokalen KI-Agenten."
-                    : "Deterministische Daten-Pipelines, Prompt-Cache-gehärtete KI-Agenten und saubere API-Brücken."}
+                    ? isEn
+                      ? "Interactive learning and audio-visual browser experiments alongside field notes from building with local AI agents."
+                      : "Interaktive Lern- und Klang-Experimente im Browser sowie Praxis-Notizen aus meiner Arbeit mit lokalen KI-Agenten."
+                    : isEn
+                      ? "Deterministic data pipelines, prompt-cache-hardened coding agents, and clean API integrations."
+                      : "Deterministische Daten-Pipelines, Prompt-Cache-gehärtete KI-Agenten und saubere API-Brücken."}
                 </p>
               </div>
               <span className="badge-chip">
                 <Layers size={12} />{" "}
-                {SHOWCASE_MODE ? "Im Browser · 0 Tracking" : "Festpreis-Stufen"}
+                {SHOWCASE_MODE
+                  ? isEn
+                    ? "In Browser · 0 Tracking"
+                    : "Im Browser · 0 Tracking"
+                  : isEn
+                    ? "Fixed-Scope Tiers"
+                    : "Festpreis-Stufen"}
               </span>
             </div>
 
@@ -643,27 +839,36 @@ export const HomePage: React.FC<HomePageProps> = ({
       </div>
 
       {/* ========================================================================
-       * SEKTOR 02: BROWSER-TOOLS & ANDROID-APPS
+       * SECTOR 02: BROWSER TOOLS & ANDROID APPS
        * ======================================================================== */}
       <div style={{ display: showTools ? undefined : "none" }}>
         <section id="fintech" className="w-section">
           <div className="w-wrap">
             <div className="w-section-head">
               <div>
-                <div className="kicker-line">02 · Kostenlose Browser-Rechner &amp; Android-Apps</div>
-                <h2 className="w-section-title">Fixkosten senken &amp; Tilgung planen</h2>
+                <div className="kicker-line">
+                  {isEn
+                    ? "02 · Free Browser Calculators & Android Apps"
+                    : "02 · Kostenlose Browser-Rechner & Android-Apps"}
+                </div>
+                <h2 className="w-section-title">
+                  {isEn
+                    ? "Trim Recurring Costs & Plan Debt Payoff"
+                    : "Fixkosten senken & Tilgung planen"}
+                </h2>
                 <p className="w-section-sub">
-                  Zwei lokale Rechner ohne Anmeldung: Im Abo-Tilger deckst du jährliche Fixkosten
-                  auf, im Offensiv-Tilger vergleichst du Schneeball- und Zins-Lawinen-Tilgung.
+                  {isEn
+                    ? "Two local browser calculators with zero sign-up: spot annual fixed-cost leaks in the Subscription Calculator and compare Snowball vs. Avalanche payoff curves."
+                    : "Zwei lokale Rechner ohne Anmeldung: Im Abo-Tilger deckst du jährliche Fixkosten auf, im Offensiv-Tilger vergleichst du Schneeball- und Zins-Lawinen-Tilgung."}
                 </p>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a href="/abo-tilger" className="btn-acid">
-                  <span>Abo-Tilger öffnen</span>
+                <a href={lp("/abo-tilger")} className="btn-acid">
+                  <span>{isEn ? "Open Subscription Calculator" : "Abo-Tilger öffnen"}</span>
                   <ArrowRight size={14} />
                 </a>
-                <a href="/offensiv-tilger" className="btn-outline">
-                  <span>Offensiv-Tilger →</span>
+                <a href={lp("/offensiv-tilger")} className="btn-outline">
+                  <span>{isEn ? "Debt Payoff Simulator →" : "Offensiv-Tilger →"}</span>
                 </a>
               </div>
             </div>
@@ -671,24 +876,50 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="grid-2">
               <div className="w-card featured">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span className="badge-chip acid">02A · Abo-Tilger</span>
+                  <span className="badge-chip acid">
+                    {isEn ? "02A · Subscription Calculator" : "02A · Abo-Tilger"}
+                  </span>
                   <ShieldCheck size={17} color="var(--acid)" />
                 </div>
                 <h3 className="font-display" style={{ fontSize: "1.35rem" }}>
-                  Abo-Tilger: Was kosten laufende Verträge auf 5 Jahre?
+                  {isEn
+                    ? "Subscription Leak Calculator: What do recurring plans cost over 5 years?"
+                    : "Abo-Tilger: Was kosten laufende Verträge auf 5 Jahre?"}
                 </h3>
                 <p style={{ color: "var(--muted)", fontSize: "0.91rem" }}>
-                  Wähle Streaming, Mobilfunk, SaaS-Abos und Strom/Internet. Der Rechner summiert das
-                  Einsparpotenzial pro Monat, Jahr und über 5 Jahre.
+                  {isEn
+                    ? "Toggle streaming, mobile plans, SaaS tools, power, and internet. See your monthly, annual, and 5-year savings potential in real time."
+                    : "Wähle Streaming, Mobilfunk, SaaS-Abos und Strom/Internet. Der Rechner summiert das Einsparpotenzial pro Monat, Jahr und über 5 Jahre."}
                 </p>
                 <ul className="check-list">
-                  <li><span className="check-bullet">+</span><span>Monats-, Jahres- und 5-Jahres-Hochrechnung in Echtzeit</span></li>
-                  <li><span className="check-bullet">+</span><span>100 % lokal im Browser ohne Konto oder Tracking</span></li>
-                  <li><span className="check-bullet">+</span><span>1-Klick-Übergabe des Sparbetrags in den Offensiv-Tilger</span></li>
+                  <li>
+                    <span className="check-bullet">+</span>
+                    <span>
+                      {isEn
+                        ? "Live monthly, annual, and 5-year compounded projection"
+                        : "Monats-, Jahres- und 5-Jahres-Hochrechnung in Echtzeit"}
+                    </span>
+                  </li>
+                  <li>
+                    <span className="check-bullet">+</span>
+                    <span>
+                      {isEn
+                        ? "100% local in your browser — no account, zero tracking"
+                        : "100 % lokal im Browser ohne Konto oder Tracking"}
+                    </span>
+                  </li>
+                  <li>
+                    <span className="check-bullet">+</span>
+                    <span>
+                      {isEn
+                        ? "1-click handoff of monthly savings straight into the Debt Simulator"
+                        : "1-Klick-Übergabe des Sparbetrags in den Offensiv-Tilger"}
+                    </span>
+                  </li>
                 </ul>
                 <div style={{ marginTop: "auto", paddingTop: 8 }}>
-                  <a href="/abo-tilger" className="btn-outline">
-                    <span>Abo-Leck berechnen</span>
+                  <a href={lp("/abo-tilger")} className="btn-outline">
+                    <span>{isEn ? "Calculate subscription leaks" : "Abo-Leck berechnen"}</span>
                     <ArrowRight size={14} />
                   </a>
                 </div>
@@ -696,24 +927,50 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="w-card">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span className="badge-chip">02B · Offensiv-Tilger</span>
+                  <span className="badge-chip">
+                    {isEn ? "02B · Debt Payoff Simulator" : "02B · Offensiv-Tilger"}
+                  </span>
                   <Zap size={17} color="var(--muted)" />
                 </div>
                 <h3 className="font-display" style={{ fontSize: "1.35rem" }}>
-                  Offensiv-Tilger: Schneeball vs. Zins-Lawine
+                  {isEn
+                    ? "Debt Payoff Simulator: Snowball vs. Interest Avalanche"
+                    : "Offensiv-Tilger: Schneeball vs. Zins-Lawine"}
                 </h3>
                 <p style={{ color: "var(--muted)", fontSize: "0.91rem" }}>
-                  Zuerst den kleinsten Kredit tilgen oder den höchsten Zinssatz? Vergleiche beide
-                  Strategien live als Restschuld-Kurve inklusive Sondertilgung.
+                  {isEn
+                    ? "Pay off the smallest balance first or knock out the highest APR? Compare both strategies live on a remaining-balance curve with extra principal."
+                    : "Zuerst den kleinsten Kredit tilgen oder den höchsten Zinssatz? Vergleiche beide Strategien live als Restschuld-Kurve inklusive Sondertilgung."}
                 </p>
                 <ul className="check-list">
-                  <li><span className="check-bullet">+</span><span>Restschuld, gesparte Zinsen und Monate als Vergleichskurve</span></li>
-                  <li><span className="check-bullet">+</span><span>Übernimmt optional direkt die Ersparnis aus dem Abo-Tilger</span></li>
-                  <li><span className="check-bullet">+</span><span>Beliebige Kredite, Zinssätze und Zusatzraten kombinierbar</span></li>
+                  <li>
+                    <span className="check-bullet">+</span>
+                    <span>
+                      {isEn
+                        ? "Remaining balance, saved interest, and saved months on one live chart"
+                        : "Restschuld, gesparte Zinsen und Monate als Vergleichskurve"}
+                    </span>
+                  </li>
+                  <li>
+                    <span className="check-bullet">+</span>
+                    <span>
+                      {isEn
+                        ? "Directly imports your monthly savings from the Subscription Calculator"
+                        : "Übernimmt optional direkt die Ersparnis aus dem Abo-Tilger"}
+                    </span>
+                  </li>
+                  <li>
+                    <span className="check-bullet">+</span>
+                    <span>
+                      {isEn
+                        ? "Customize loan balances, APRs, minimum payments, and extra monthly cash"
+                        : "Beliebige Kredite, Zinssätze und Zusatzraten kombinierbar"}
+                    </span>
+                  </li>
                 </ul>
                 <div style={{ marginTop: "auto", paddingTop: 8 }}>
-                  <a href="/offensiv-tilger" className="btn-outline">
-                    <span>Tilgungs-Simulation öffnen</span>
+                  <a href={lp("/offensiv-tilger")} className="btn-outline">
+                    <span>{isEn ? "Open payoff simulator" : "Tilgungs-Simulation öffnen"}</span>
                     <ArrowRight size={14} />
                   </a>
                 </div>
@@ -721,25 +978,50 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="w-card" style={{ marginTop: 18, padding: "18px 22px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 16,
+                }}
+              >
                 <div style={{ maxWidth: 720 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <span className="badge-chip">Offline-PWA</span>
+                    <span className="badge-chip">{isEn ? "Offline PWA" : "Offline-PWA"}</span>
                     <span className="font-display" style={{ fontSize: "1.05rem" }}>
                       Personal Cashflow Engine &amp; Financial Freedom Cockpit
                     </span>
                   </div>
                   <p style={{ color: "var(--muted)", fontSize: "0.88rem", marginTop: 6 }}>
-                    Für die laufende Monatsplanung steht meine quelloffene{" "}
-                    <a
-                      href="https://paul1064.github.io/pce-neon/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ color: "var(--text)", textDecoration: "underline" }}
-                    >
-                      Personal Cashflow Engine
-                    </a>{" "}
-                    bereit; das kombinierte Cockpit folgt auf eigener Subdomain.
+                    {isEn ? (
+                      <>
+                        For ongoing monthly budgeting, my open-source{" "}
+                        <a
+                          href="https://paul1064.github.io/pce-neon/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: "var(--text)", textDecoration: "underline" }}
+                        >
+                          Personal Cashflow Engine
+                        </a>{" "}
+                        is ready in your browser; the combined Cockpit follows on its own subdomain.
+                      </>
+                    ) : (
+                      <>
+                        Für die laufende Monatsplanung steht meine quelloffene{" "}
+                        <a
+                          href="https://paul1064.github.io/pce-neon/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: "var(--text)", textDecoration: "underline" }}
+                        >
+                          Personal Cashflow Engine
+                        </a>{" "}
+                        bereit; das kombinierte Cockpit folgt auf eigener Subdomain.
+                      </>
+                    )}
                   </p>
                 </div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -749,10 +1031,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                     rel="noopener noreferrer"
                     className="btn-outline"
                   >
-                    <span>Cashflow-PWA</span>
+                    <span>{isEn ? "Cashflow PWA" : "Cashflow-PWA"}</span>
                     <ArrowUpRight size={13} />
                   </a>
-                  <LabLink soonLabel="Cockpit · bald" href={FINANCIAL_FREEDOM_URL} className="btn-ghost">
+                  <LabLink
+                    soonLabel={isEn ? "Cockpit · soon" : "Cockpit · bald"}
+                    href={FINANCIAL_FREEDOM_URL}
+                    className="btn-ghost"
+                  >
                     Cockpit
                   </LabLink>
                 </div>
@@ -765,27 +1051,42 @@ export const HomePage: React.FC<HomePageProps> = ({
       </div>
 
       {/* ========================================================================
-       * SEKTOR 03: 170 BPM SOUND & VST3
+       * SECTOR 03: 170 BPM SOUND & VST3
        * ======================================================================== */}
       <div style={{ display: showSound ? undefined : "none" }}>
         <section id="sound-lab" className="w-section">
           <div className="w-wrap">
             <div className="w-section-head">
               <div>
-                <div className="kicker-line">03 · 170 BPM Acid-Tekno, Vinyl &amp; Ableton-Racks</div>
-                <h2 className="w-section-title">Sound-Lab &amp; SHIFT23 Synthesizer</h2>
+                <div className="kicker-line">
+                  {isEn
+                    ? "03 · 170 BPM Acid Tekno, 12\" Vinyl & 6 Custom VST3 Plugins"
+                    : "03 · 170 BPM Acid-Tekno, Vinyl, DSP Suite & Ableton-Racks"}
+                </div>
+                <h2 className="w-section-title">
+                  {isEn
+                    ? "Sound-Lab, NOBIS23 DSP Suite & SHIFT23"
+                    : "Sound-Lab, NOBIS23 DSP Suite & SHIFT23"}
+                </h2>
                 <p className="w-section-sub">
-                  Produktionen von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser
-                  vorhören — samt Live-303-Synthesizer, VST3-Plugins und Studio-Blueprints.
+                  {isEn
+                    ? "Listen to releases by NOBIS23, MentalShift23, and Widerspruch23 right in your browser — paired with a live 303 acid filter, 6 native Windows VST3 plugins, and studio tools."
+                    : "Produktionen von NOBIS23, MentalShift23 und Widerspruch23 direkt im Browser vorhören — samt Live-303-Synthesizer, 6 eigenen VST3-Plugins und Studio-Blueprints."}
                 </p>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a href="/plugins" className="btn-outline">
-                  <span>SHIFT23 &amp; SHIFT23 FX (VST3) →</span>
+                <a href={lp("/plugins")} className="btn-outline">
+                  <span>
+                    {isEn
+                      ? "NOBIS23 DSP Suite & SHIFT23 (6 VST3s) →"
+                      : "DSP Suite & SHIFT23 (6 VST3s) →"}
+                  </span>
                 </a>
                 {(GUMROAD_LIVE || !SHOWCASE_MODE) && (
-                  <a href="/kitchen-buecher" className="btn-ghost">
-                    <span>15 Kitchen-Bücher &amp; Bundles →</span>
+                  <a href={lp("/kitchen-buecher")} className="btn-ghost">
+                    <span>
+                      {isEn ? "15 Kitchen Books & Bundles →" : "15 Kitchen-Bücher & Bundles →"}
+                    </span>
                   </a>
                 )}
               </div>
@@ -799,7 +1100,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </div>
 
       {/* ========================================================================
-       * SEKTOR 04: KITCHEN-BÜCHER, ANOMALIEN & ARTWORKS
+       * SECTOR 04: KITCHEN BOOKS, ANOMALIES & ARTWORKS
        * ======================================================================== */}
       <div style={{ display: showBooks ? undefined : "none" }}>
         <section id="visual-lab" className="w-section">
@@ -809,17 +1110,28 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div>
                 <div className="kicker-line">
                   <BookOpen size={13} />
-                  <span>04 · Praxis-Bücher, Bundles, Feldlabor &amp; Visuals</span>
+                  <span>
+                    {isEn
+                      ? "04 · Recipe Books, Bundles, Anomalies Field Lab & Visuals"
+                      : "04 · Praxis-Bücher, Bundles, Feldlabor & Visuals"}
+                  </span>
                 </div>
-                <h2 className="w-section-title">15 Kitchen-Bücher, 4 Bundles &amp; Anomalien</h2>
+                <h2 className="w-section-title">
+                  {isEn
+                    ? "15 Kitchen Books, 4 Bundles & Anomalies Lab"
+                    : "15 Kitchen-Bücher, 4 Bundles & Anomalien"}
+                </h2>
                 <p className="w-section-sub">
-                  Kompakte PDF-Rezeptbücher &amp; Spar-Pakete auf Deutsch für Studio &amp; KI-Alltag,
-                  sechs interaktive Anomalien-Dossiers mit WebAudio-Hörlabor und Vektor-Studien.
+                  {isEn
+                    ? "Concise German-language PDF recipe books & value bundles for studio production and AI workflows, six anomaly dossiers with a live WebAudio hearing lab, and vector visual studies."
+                    : "Kompakte PDF-Rezeptbücher & Spar-Pakete auf Deutsch für Studio & KI-Alltag, sechs interaktive Anomalien-Dossiers mit WebAudio-Hörlabor und Vektor-Studien."}
                 </p>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a href="/kitchen-buecher" className="btn-acid">
-                  <span>15 Bücher &amp; 4 Bundles ansehen →</span>
+                <a href={lp("/kitchen-buecher")} className="btn-acid">
+                  <span>
+                    {isEn ? "Browse 15 Books & 4 Bundles →" : "15 Bücher & 4 Bundles ansehen →"}
+                  </span>
                 </a>
                 <a
                   href={GUMROAD_SUBSCRIBE_URL}
@@ -827,35 +1139,66 @@ export const HomePage: React.FC<HomePageProps> = ({
                   rel="noopener noreferrer"
                   className="btn-outline"
                 >
-                  <span>Updates abonnieren ↗</span>
+                  <span>{isEn ? "Subscribe to updates ↗" : "Updates abonnieren ↗"}</span>
                 </a>
-                <a href="/anomalien" className="btn-ghost">
-                  <span>Anomalien (6 Akten) →</span>
+                <a href={lp("/anomalien")} className="btn-ghost">
+                  <span>{isEn ? "Anomalies (6 Dossiers) →" : "Anomalien (6 Akten) →"}</span>
                 </a>
               </div>
             </div>
 
-            {/* Kompakte Buch- & Bundle-Übersicht direkt in Sektor 04 */}
+            {/* Compact Book & Bundle summary in Sector 04 */}
             <div className="w-card featured" style={{ marginBottom: 24 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 12,
+                }}
+              >
                 <div>
-                  <span className="badge-chip acid">PDF-Reihe · 4 Spar-Bundles · Kein Abo</span>
+                  <span className="badge-chip acid">
+                    {isEn
+                      ? "PDF Series (DE) · 4 Value Bundles · No Subscription"
+                      : "PDF-Reihe · 4 Spar-Bundles · Kein Abo"}
+                  </span>
                   <h3 className="font-display" style={{ fontSize: "1.3rem", marginTop: 8 }}>
-                    15 Kitchen-Rezeptbücher &amp; 4 Spar-Pakete (bis zu 59 % günstiger)
+                    {isEn
+                      ? "15 Kitchen Recipe Books & 4 Value Bundles (up to 59% off · German PDFs)"
+                      : "15 Kitchen-Rezeptbücher & 4 Spar-Pakete (bis zu 59 % günstiger)"}
                   </h3>
-                  <p style={{ color: "var(--muted)", fontSize: "0.9rem", marginTop: 4, maxWidth: 680 }}>
-                    Mix, Mastering, Ableton Live, Synthesizer, Python, Terminal und KI-Agenten — 1
-                    Seite pro Rezept, direkt im Studio oder Terminal umsetzbar.
+                  <p
+                    style={{
+                      color: "var(--muted)",
+                      fontSize: "0.9rem",
+                      marginTop: 4,
+                      maxWidth: 680,
+                    }}
+                  >
+                    {isEn
+                      ? "Mix, Mastering, Ableton Live 12, Synthesizers, Python, Terminal, and AI Agents — one page per recipe, built for immediate studio or CLI action (currently published in German, with an English sample recipe on the books page)."
+                      : "Mix, Mastering, Ableton Live, Synthesizer, Python, Terminal und KI-Agenten — 1 Seite pro Rezept, direkt im Studio oder Terminal umsetzbar."}
                   </p>
                 </div>
-                <a href="/kitchen-buecher" className="btn-outline">
-                  <span>Alle Bundles &amp; Leseprobe →</span>
+                <a href={lp("/kitchen-buecher")} className="btn-outline">
+                  <span>
+                    {isEn ? "All Bundles & Free Sample →" : "Alle Bundles & Leseprobe →"}
+                  </span>
                 </a>
               </div>
 
               {GUMROAD_LIVE && (
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 10, marginTop: 6 }}>
-                  {KITCHEN_BOOK_BUNDLES.map((bundle) => (
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+                    gap: 10,
+                    marginTop: 6,
+                  }}
+                >
+                  {bundles.map((bundle) => (
                     <a
                       key={bundle.id}
                       href={bundle.gumroadUrl}
@@ -867,12 +1210,23 @@ export const HomePage: React.FC<HomePageProps> = ({
                         justifyContent: "space-between",
                         gap: 8,
                         padding: "13px 14px",
-                        background: bundle.featured ? "rgba(204, 255, 0, 0.05)" : "rgba(255, 255, 255, 0.025)",
-                        border: bundle.featured ? "1px solid rgba(204, 255, 0, 0.35)" : "1px solid var(--line)",
+                        background: bundle.featured
+                          ? "rgba(204, 255, 0, 0.05)"
+                          : "rgba(255, 255, 255, 0.025)",
+                        border: bundle.featured
+                          ? "1px solid rgba(204, 255, 0, 0.35)"
+                          : "1px solid var(--line)",
                         borderRadius: "var(--radius-sm)",
                       }}
                     >
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: 8,
+                        }}
+                      >
                         <span className="font-mono" style={{ fontSize: "0.66rem", color: "var(--acid)" }}>
                           {bundle.booksCountLabel} · {bundle.savingsBadge}
                         </span>
@@ -884,11 +1238,20 @@ export const HomePage: React.FC<HomePageProps> = ({
                           {bundle.subtitle}
                         </div>
                       </div>
-                      <div className="font-mono" style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 2 }}>
+                      <div
+                        className="font-mono"
+                        style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 2 }}
+                      >
                         <span style={{ fontSize: "0.86rem", fontWeight: 700, color: "var(--acid)" }}>
                           {bundle.price}
                         </span>
-                        <span style={{ fontSize: "0.68rem", color: "var(--dim)", textDecoration: "line-through" }}>
+                        <span
+                          style={{
+                            fontSize: "0.68rem",
+                            color: "var(--dim)",
+                            textDecoration: "line-through",
+                          }}
+                        >
                           {bundle.listValue}
                         </span>
                       </div>
@@ -897,11 +1260,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
               )}
 
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10, marginTop: 6 }}>
-                {FEATURED_KITCHEN_BOOKS.map((book) => (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                  gap: 10,
+                  marginTop: 6,
+                }}
+              >
+                {featuredBooks.map((book) => (
                   <a
                     key={book.id}
-                    href="/kitchen-buecher"
+                    href={lp("/kitchen-buecher")}
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
@@ -915,11 +1285,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                   >
                     <div>
                       <div style={{ fontWeight: 600, fontSize: "0.86rem" }}>{book.title}</div>
-                      <div className="font-mono" style={{ fontSize: "0.66rem", color: "var(--dim)", marginTop: 2 }}>
+                      <div
+                        className="font-mono"
+                        style={{ fontSize: "0.66rem", color: "var(--dim)", marginTop: 2 }}
+                      >
                         {book.badge}
                       </div>
                     </div>
-                    <span className="font-mono" style={{ fontSize: "0.75rem", color: "var(--acid)", whiteSpace: "nowrap" }}>
+                    <span
+                      className="font-mono"
+                      style={{ fontSize: "0.75rem", color: "var(--acid)", whiteSpace: "nowrap" }}
+                    >
                       {book.price}
                     </span>
                   </a>

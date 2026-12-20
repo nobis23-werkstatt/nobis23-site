@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="/js/lang-router.js"></script>
   <title>Ideen-Arena — Singularity Trinity Studio</title>
   <meta name="description" content="Ideen-Arena: zwei Track-Varianten im Praxistest gegeneinander antreten lassen, Ergebnis abhaken und die Trefferquote verfolgen." />
   <link rel="canonical" href="https://nobis23.com/arena" />
+  <link rel="alternate" hreflang="de" href="https://nobis23.com/arena" />
+  <link rel="alternate" hreflang="en" href="https://nobis23.com/en/arena" />
+  <link rel="alternate" hreflang="x-default" href="https://nobis23.com/en/arena" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <style>
@@ -43,6 +47,9 @@
       padding:6px 12px; font-size:.78rem; font-weight:700; cursor:pointer;
     }
     .mode-btn.active { background:linear-gradient(90deg,#0284c7,#7c3aed); color:#fff; }
+    .lang-switch { display:inline-flex; background:#0b1020; border:1px solid var(--line); border-radius:999px; padding:2px; gap:2px; }
+    .lang-switch a { color:var(--muted); text-decoration:none; border-radius:999px; padding:5px 10px; font-size:.74rem; font-weight:800; }
+    .lang-switch a.active { background:var(--cyan); color:#050814; }
 
     /* 3-Step Guide Strip */
     .guide {
@@ -141,6 +148,10 @@
         <p class="sub">Vergleiche 2 Ideen → Teste den Sieger sofort im Live-Studio → Hake ab, ob er wirklich geliefert hat.</p>
       </div>
       <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Sprache wechseln">
+          <a href="/en/arena" lang="en" hreflang="en" data-set-lang="en">EN</a>
+          <a class="active" href="/arena" lang="de" hreflang="de" data-set-lang="de" aria-current="page">DE</a>
+        </div>
         <div class="mode-switch" role="group" aria-label="Ansichtsmodus">
           <button class="mode-btn active" id="modeSimple" data-mode="simple" title="Ohne Fachbegriffe, 3 klare Schritte">🌱 Einfach (DAU)</button>
           <button class="mode-btn" id="modePro" data-mode="pro" title="Alle Brier-Metriken, Impact, Risiko & Invarianten-Veto">🛠 Profi</button>

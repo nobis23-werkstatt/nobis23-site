@@ -17,11 +17,8 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { WerkstattLayout } from "../components/WerkstattLayout";
-import {
-  GUMROAD_LIVE,
-  GUMROAD_SUBSCRIBE_URL,
-} from "../config/monetization.config";
-import { AI_STUDIO_FAQS } from "../seo/meta";
+import { GUMROAD_LIVE, GUMROAD_SUBSCRIBE_URL } from "../config/monetization.config";
+import { getAiStudioFaqs } from "../seo/meta";
 import {
   AI_STUDIO_PRESETS,
   computeReadinessChecks,
@@ -35,91 +32,127 @@ import {
   type TechStackKind,
 } from "../utils/aiStudioGenerator";
 import { triggerZipDownload } from "../utils/zipBuilder";
+import { localizePath, useLocale } from "../i18n/locale";
 
 type StudioTab = "geo" | "agents" | "inspector";
 
-const AGENT_TARGET_OPTIONS: {
-  id: AgentTargetId;
-  title: string;
-  fileHint: string;
-  desc: string;
-}[] = [
-  {
-    id: "agents-md",
-    title: "AGENTS.md (Universal)",
-    fileHint: "AGENTS.md",
-    desc: "Offener Standard für Codex, Cursor, Windsurf, Aider & GitHub Agents",
-  },
-  {
-    id: "claude-code",
-    title: "Claude Code",
-    fileHint: "CLAUDE.md",
-    desc: "Projekt-Gedächtnis mit statischem Prompt-Cache-Vorspann",
-  },
-  {
-    id: "antigravity-gemini",
-    title: "Google Antigravity / Gemini",
-    fileHint: "GEMINI.md",
-    desc: "Workspace-Invarianten & Build-Gates für Antigravity und Gemini CLI",
-  },
-  {
-    id: "cursor-mdc",
-    title: "Cursor Rules (.mdc)",
-    fileHint: ".cursor/rules/project-core.mdc",
-    desc: "Always-Apply Frontmatter-Regel für Cursor IDE",
-  },
-];
-
-const CRAWLER_POLICIES: {
-  id: CrawlerPolicyMode;
-  badge: string;
-  title: string;
-  desc: string;
-}[] = [
-  {
-    id: "citation-only",
-    badge: "Empfohlen",
-    title: "KI-Suche & Zitate erlauben · Modell-Training sperren",
-    desc: "Erlaubt OAI-SearchBot, ChatGPT-User & PerplexityBot für Live-Antworten mit Link — blockt GPTBot, ClaudeBot & CCBot fürs Training.",
-  },
-  {
-    id: "open-all",
-    badge: "Open Source",
-    title: "Komplett offen für alle KI-Assistenten & Training",
-    desc: "Ideal für quelloffene Bibliotheken und Docs, die tief im Basiswissen künftiger Modelle verankert sein sollen.",
-  },
-  {
-    id: "strict-allowlist",
-    badge: "Strikt",
-    title: "Strikte Allowlist (nur ausgewählte Live-Such-Bots)",
-    desc: "Blockiert zusätzliche Scraper wie Bytespider, Google-Extended und CCBot explizit in der robots.txt.",
-  },
-];
-
 export const AiStudioPage: React.FC = () => {
-  const [activePreset, setActivePreset] = useState<"saas" | "werkstatt" | "oss">("saas");
-  const [config, setConfig] = useState<AiStudioConfig>(AI_STUDIO_PRESETS.saas.config);
+  const locale = useLocale();
+  const isEn = locale === "en";
+  const lp = (p: string) => localizePath(p, locale);
+  const faqs = getAiStudioFaqs(locale);
+
+  const defaultPresetKey: "saas" | "werkstatt" | "oss" = isEn ? "oss" : "saas";
+  const [activePreset, setActivePreset] = useState<"saas" | "werkstatt" | "oss">(defaultPresetKey);
+  const [config, setConfig] = useState<AiStudioConfig>(AI_STUDIO_PRESETS[defaultPresetKey].config);
   const [activeTab, setActiveTab] = useState<StudioTab>("geo");
   const [selectedFilePath, setSelectedFilePath] = useState<string>("public/llms.txt");
   const [copiedPath, setCopiedPath] = useState<string | null>(null);
   const [zipDownloaded, setZipDownloaded] = useState<boolean>(false);
-
-  // Schnell-Röntgen Input
   const [rawSnippet, setRawSnippet] = useState<string>("");
 
-  const files = useMemo(() => generateAiStudioBundle(config), [config]);
-  const readiness = useMemo(() => computeReadinessChecks(config), [config]);
+  const agentTargetOptions: {
+    id: AgentTargetId;
+    title: string;
+    fileHint: string;
+    desc: string;
+  }[] = [
+    {
+      id: "agents-md",
+      title: "AGENTS.md (Universal)",
+      fileHint: "AGENTS.md",
+      desc: isEn
+        ? "Open standard for Codex, Cursor, Windsurf, Aider & GitHub Agents"
+        : "Offener Standard für Codex, Cursor, Windsurf, Aider & GitHub Agents",
+    },
+    {
+      id: "claude-code",
+      title: "Claude Code",
+      fileHint: "CLAUDE.md",
+      desc: isEn
+        ? "Project memory with a byte-stable prompt-cache prefix"
+        : "Projekt-Gedächtnis mit statischem Prompt-Cache-Vorspann",
+    },
+    {
+      id: "antigravity-gemini",
+      title: "Google Antigravity / Gemini",
+      fileHint: "GEMINI.md",
+      desc: isEn
+        ? "Workspace invariants & build gates for Antigravity and Gemini CLI"
+        : "Workspace-Invarianten & Build-Gates für Antigravity und Gemini CLI",
+    },
+    {
+      id: "cursor-mdc",
+      title: "Cursor Rules (.mdc)",
+      fileHint: ".cursor/rules/project-core.mdc",
+      desc: isEn
+        ? "Always-Apply frontmatter rule for Cursor IDE"
+        : "Always-Apply Frontmatter-Regel für Cursor IDE",
+    },
+  ];
+
+  const crawlerPolicies: {
+    id: CrawlerPolicyMode;
+    badge: string;
+    title: string;
+    desc: string;
+  }[] = [
+    {
+      id: "citation-only",
+      badge: isEn ? "Recommended" : "Empfohlen",
+      title: isEn
+        ? "Allow AI Search & Citations · Block Model Training"
+        : "KI-Suche & Zitate erlauben · Modell-Training sperren",
+      desc: isEn
+        ? "Allows OAI-SearchBot, ChatGPT-User & PerplexityBot for live cited answers — blocks GPTBot, ClaudeBot & CCBot for training."
+        : "Erlaubt OAI-SearchBot, ChatGPT-User & PerplexityBot für Live-Antworten mit Link — blockt GPTBot, ClaudeBot & CCBot fürs Training.",
+    },
+    {
+      id: "open-all",
+      badge: "Open Source",
+      title: isEn
+        ? "Fully Open to All AI Assistants & Model Training"
+        : "Komplett offen für alle KI-Assistenten & Training",
+      desc: isEn
+        ? "Best for open-source libraries and docs you want anchored inside future base models."
+        : "Ideal für quelloffene Bibliotheken und Docs, die tief im Basiswissen künftiger Modelle verankert sein sollen.",
+    },
+    {
+      id: "strict-allowlist",
+      badge: isEn ? "Strict" : "Strikt",
+      title: isEn
+        ? "Strict Allowlist (Selected Live Search Bots Only)"
+        : "Strikte Allowlist (nur ausgewählte Live-Such-Bots)",
+      desc: isEn
+        ? "Explicitly blocks additional scrapers like Bytespider, Google-Extended, and CCBot in robots.txt."
+        : "Blockiert zusätzliche Scraper wie Bytespider, Google-Extended und CCBot explizit in der robots.txt.",
+    },
+  ];
+
+  const presetTitles: Record<"saas" | "werkstatt" | "oss", string> = isEn
+    ? {
+        saas: "Web App & Micro-SaaS",
+        werkstatt: "Creator Studio & Digital Store",
+        oss: "Open-Source Repo & CLI Stack",
+      }
+    : {
+        saas: AI_STUDIO_PRESETS.saas.title,
+        werkstatt: AI_STUDIO_PRESETS.werkstatt.title,
+        oss: AI_STUDIO_PRESETS.oss.title,
+      };
+
+  const files = useMemo(() => generateAiStudioBundle(config, locale), [config, locale]);
+  const readiness = useMemo(() => computeReadinessChecks(config, locale), [config, locale]);
   const inspection = useMemo(() => inspectRawSnippet(rawSnippet), [rawSnippet]);
 
-  const activeFile =
-    files.find((f) => f.path === selectedFilePath) ?? files[0];
+  const activeFile = files.find((f) => f.path === selectedFilePath) ?? files[0];
 
   const loadPreset = (key: "saas" | "werkstatt" | "oss") => {
     setActivePreset(key);
-    // Deep copy mutable arrays so edits don't mutate preset constants
     const src = AI_STUDIO_PRESETS[key].config;
     setConfig({
       ...src,
+      language: isEn ? "en" : src.language,
       keyPages: src.keyPages.map((p) => ({ ...p })),
       socialProfiles: [...src.socialProfiles],
       agentTargets: [...src.agentTargets],
@@ -154,11 +187,17 @@ export const AiStudioPage: React.FC = () => {
       ...prev,
       keyPages: [
         ...prev.keyPages,
-        {
-          title: "Neue Unterseite",
-          pathOrUrl: "/feature",
-          summary: "Kurze, faktenbasierte Beschreibung für KI-Antwortmaschinen.",
-        },
+        isEn
+          ? {
+              title: "New Subpage",
+              pathOrUrl: "/feature",
+              summary: "Short factual summary for AI answer engines.",
+            }
+          : {
+              title: "Neue Unterseite",
+              pathOrUrl: "/feature",
+              summary: "Kurze, faktenbasierte Beschreibung für KI-Antwortmaschinen.",
+            },
       ],
     }));
   };
@@ -176,9 +215,7 @@ export const AiStudioPage: React.FC = () => {
         await navigator.clipboard.writeText(content);
         setCopiedPath(path);
         setTimeout(() => setCopiedPath(null), 1800);
-      } catch {
-        // Fallback silent
-      }
+      } catch {}
     }
   };
 
@@ -207,7 +244,6 @@ export const AiStudioPage: React.FC = () => {
     <WerkstattLayout activeRoute="/ai-studio">
       <section className="w-section" style={{ borderTop: 0, paddingTop: 26 }}>
         <div className="w-wrap">
-          {/* Kompakte Breadcrumb- & Tool-Switcher-Zeile */}
           <div
             style={{
               display: "flex",
@@ -219,29 +255,28 @@ export const AiStudioPage: React.FC = () => {
             }}
           >
             <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--dim)" }}>
-              <a href="/" style={{ color: "var(--muted)" }}>
-                ← NOBIS23 Werkstatt
+              <a href={lp("/")} style={{ color: "var(--muted)" }}>
+                {isEn ? "← NOBIS23 Studio" : "← NOBIS23 Werkstatt"}
               </a>{" "}
               / 01 · AI &amp; Code / <span style={{ color: "var(--text)" }}>AI-Studio</span>
             </div>
             <div
               style={{ display: "flex", gap: 6, flexWrap: "wrap" }}
               role="navigation"
-              aria-label="Werkstatt-Tools wechseln"
+              aria-label={isEn ? "Switch studio tool" : "Werkstatt-Tools wechseln"}
             >
-              <a href="/ai-studio" aria-current="page" className="btn-ghost active">
+              <a href={lp("/ai-studio")} aria-current="page" className="btn-ghost active">
                 AI-Studio
               </a>
-              <a href="/abo-tilger" className="btn-ghost">
-                Abo-Tilger
+              <a href={lp("/abo-tilger")} className="btn-ghost">
+                {isEn ? "Subscription Leak" : "Abo-Tilger"}
               </a>
-              <a href="/offensiv-tilger" className="btn-ghost">
-                Offensiv-Tilger
+              <a href={lp("/offensiv-tilger")} className="btn-ghost">
+                {isEn ? "Debt Payoff" : "Offensiv-Tilger"}
               </a>
             </div>
           </div>
 
-          {/* Kompakte Studio-Kopfzeile + Inline-Vorlagenwahl (hebt das Tool direkt Above-the-Fold) */}
           <div
             style={{
               display: "flex",
@@ -257,9 +292,19 @@ export const AiStudioPage: React.FC = () => {
                 AI-Visibility &amp; <span style={{ color: "var(--acid)" }}>Agent-Stack</span> Studio
               </h1>
               <p className="w-section-sub" style={{ marginTop: 6, maxWidth: 680 }}>
-                Außen zitierbar für KI-Suche (<code>llms.txt</code>, Schema.org <code>@graph</code>,{" "}
-                <code>robots.txt</code>) — innen gehärtet für Coding-Agenten (<code>AGENTS.md</code>
-                , Prompt-Cache &amp; Read-Only-Allowlist).
+                {isEn ? (
+                  <>
+                    Citable externally for AI search (<code>llms.txt</code>, Schema.org{" "}
+                    <code>@graph</code>, <code>robots.txt</code>) — hardened internally for coding
+                    agents (<code>AGENTS.md</code>, prompt-cache rules &amp; read-only allowlist).
+                  </>
+                ) : (
+                  <>
+                    Außen zitierbar für KI-Suche (<code>llms.txt</code>, Schema.org{" "}
+                    <code>@graph</code>, <code>robots.txt</code>) — innen gehärtet für
+                    Coding-Agenten (<code>AGENTS.md</code>, Prompt-Cache &amp; Read-Only-Allowlist).
+                  </>
+                )}
               </p>
             </div>
 
@@ -267,28 +312,30 @@ export const AiStudioPage: React.FC = () => {
               <Download size={15} />
               <span>
                 {zipDownloaded
-                  ? "ZIP heruntergeladen!"
-                  : `Komplettpaket laden (${files.length} Dateien .zip)`}
+                  ? isEn
+                    ? "ZIP downloaded"
+                    : "ZIP heruntergeladen!"
+                  : isEn
+                    ? `Download full bundle (${files.length} files .zip)`
+                    : `Komplettpaket laden (${files.length} Dateien .zip)`}
               </span>
             </button>
           </div>
 
-          {/* Schlanke Inline-Vorlagenleiste statt hoher 3-Karten-Reihe */}
           <div
             className="sector-switcher-bar"
             style={{ marginBottom: 18 }}
             role="group"
-            aria-label="Startvorlage wählen"
+            aria-label={isEn ? "Select starter template" : "Startvorlage wählen"}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
               <span
                 className="font-mono"
                 style={{ fontSize: "0.69rem", color: "var(--dim)", padding: "0 6px" }}
               >
-                VORLAGE:
+                {isEn ? "PRESET:" : "VORLAGE:"}
               </span>
               {(["saas", "werkstatt", "oss"] as const).map((key) => {
-                const p = AI_STUDIO_PRESETS[key];
                 const isSelected = activePreset === key;
                 return (
                   <button
@@ -299,21 +346,21 @@ export const AiStudioPage: React.FC = () => {
                     onClick={() => loadPreset(key)}
                   >
                     {isSelected && <Check size={13} color="var(--acid)" />}
-                    <span>{p.title}</span>
+                    <span>{presetTitles[key]}</span>
                   </button>
                 );
               })}
             </div>
-            <span className="font-mono" style={{ fontSize: "0.7rem", color: "var(--dim)", paddingRight: 6 }}>
-              100 % lokal im Browser · 0 Tracking
+            <span
+              className="font-mono"
+              style={{ fontSize: "0.7rem", color: "var(--dim)", paddingRight: 6 }}
+            >
+              {isEn ? "100% local in browser · 0 tracking" : "100 % lokal im Browser · 0 Tracking"}
             </span>
           </div>
 
-          {/* Haupt-Grid: Links Konfigurator, Rechts Score + Live-Datei-Vorschau */}
           <div className="calc-grid">
-            {/* LINKE SPALTE: KONFIGURATOR & RÖNTGEN */}
             <div className="w-card">
-              {/* 3 Modus-Reiter */}
               <div
                 style={{
                   display: "flex",
@@ -323,7 +370,7 @@ export const AiStudioPage: React.FC = () => {
                   borderBottom: "1px solid var(--line)",
                 }}
                 role="tablist"
-                aria-label="Konfigurations-Bereiche"
+                aria-label={isEn ? "Configuration sections" : "Konfigurations-Bereiche"}
               >
                 <button
                   type="button"
@@ -338,7 +385,11 @@ export const AiStudioPage: React.FC = () => {
                   onClick={() => setActiveTab("geo")}
                 >
                   <Globe size={14} />
-                  <span>1 · KI-Sichtbarkeit (llms.txt &amp; SEO)</span>
+                  <span>
+                    {isEn
+                      ? "1 · AI Visibility (llms.txt & SEO)"
+                      : "1 · KI-Sichtbarkeit (llms.txt & SEO)"}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -368,11 +419,14 @@ export const AiStudioPage: React.FC = () => {
                   onClick={() => setActiveTab("inspector")}
                 >
                   <SearchCheck size={14} />
-                  <span>3 · Schnell-Röntgen (Paste &amp; Check)</span>
+                  <span>
+                    {isEn
+                      ? "3 · Quick X-Ray (Paste & Check)"
+                      : "3 · Schnell-Röntgen (Paste & Check)"}
+                  </span>
                 </button>
               </div>
 
-              {/* TAB 1: GEO / LLMS.TXT / SCHEMA */}
               {activeTab === "geo" && (
                 <div style={{ display: "grid", gap: 16 }}>
                   <div className="grid-2" style={{ gap: 14 }}>
@@ -380,9 +434,14 @@ export const AiStudioPage: React.FC = () => {
                       <label
                         htmlFor="ai-proj-name"
                         className="font-mono"
-                        style={{ display: "block", fontSize: "0.72rem", color: "var(--muted)", marginBottom: 5 }}
+                        style={{
+                          display: "block",
+                          fontSize: "0.72rem",
+                          color: "var(--muted)",
+                          marginBottom: 5,
+                        }}
                       >
-                        Projekt- oder Markenname
+                        {isEn ? "Project or Brand Name" : "Projekt- oder Markenname"}
                       </label>
                       <input
                         id="ai-proj-name"
@@ -390,16 +449,21 @@ export const AiStudioPage: React.FC = () => {
                         className="input-field"
                         value={config.projectName}
                         onChange={(e) => setConfig({ ...config, projectName: e.target.value })}
-                        placeholder="z. B. Meine Web-App"
+                        placeholder={isEn ? "e.g. My Web App" : "z. B. Meine Web-App"}
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="ai-domain-url"
                         className="font-mono"
-                        style={{ display: "block", fontSize: "0.72rem", color: "var(--muted)", marginBottom: 5 }}
+                        style={{
+                          display: "block",
+                          fontSize: "0.72rem",
+                          color: "var(--muted)",
+                          marginBottom: 5,
+                        }}
                       >
-                        Kanonische Haupt-Domain (HTTPS)
+                        {isEn ? "Canonical Primary Domain (HTTPS)" : "Kanonische Haupt-Domain (HTTPS)"}
                       </label>
                       <input
                         id="ai-domain-url"
@@ -407,7 +471,9 @@ export const AiStudioPage: React.FC = () => {
                         className="input-field"
                         value={config.domainUrl}
                         onChange={(e) => setConfig({ ...config, domainUrl: e.target.value })}
-                        placeholder="https://mein-projekt.at"
+                        placeholder={
+                          isEn ? "https://my-project.dev" : "https://mein-projekt.at"
+                        }
                       />
                     </div>
                   </div>
@@ -417,9 +483,14 @@ export const AiStudioPage: React.FC = () => {
                       <label
                         htmlFor="ai-org-name"
                         className="font-mono"
-                        style={{ display: "block", fontSize: "0.72rem", color: "var(--muted)", marginBottom: 5 }}
+                        style={{
+                          display: "block",
+                          fontSize: "0.72rem",
+                          color: "var(--muted)",
+                          marginBottom: 5,
+                        }}
                       >
-                        Herausgeber / Firma / Autor
+                        {isEn ? "Publisher / Company / Author" : "Herausgeber / Firma / Autor"}
                       </label>
                       <input
                         id="ai-org-name"
@@ -427,7 +498,7 @@ export const AiStudioPage: React.FC = () => {
                         className="input-field"
                         value={config.authorOrOrg}
                         onChange={(e) => setConfig({ ...config, authorOrOrg: e.target.value })}
-                        placeholder="Name oder Unternehmen"
+                        placeholder={isEn ? "Name or organization" : "Name oder Unternehmen"}
                       />
                     </div>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
@@ -435,9 +506,14 @@ export const AiStudioPage: React.FC = () => {
                         <label
                           htmlFor="ai-entity-kind"
                           className="font-mono"
-                          style={{ display: "block", fontSize: "0.72rem", color: "var(--muted)", marginBottom: 5 }}
+                          style={{
+                            display: "block",
+                            fontSize: "0.72rem",
+                            color: "var(--muted)",
+                            marginBottom: 5,
+                          }}
                         >
-                          Schema.org Typ
+                          {isEn ? "Schema.org Type" : "Schema.org Typ"}
                         </label>
                         <select
                           id="ai-entity-kind"
@@ -451,18 +527,29 @@ export const AiStudioPage: React.FC = () => {
                           }
                         >
                           <option value="SoftwareApplication">Software / App</option>
-                          <option value="Organization">Unternehmen / Marke</option>
-                          <option value="WebSite">Website / Magazin</option>
-                          <option value="ResearchOrganization">Forschung / Lab</option>
+                          <option value="Organization">
+                            {isEn ? "Company / Brand" : "Unternehmen / Marke"}
+                          </option>
+                          <option value="WebSite">
+                            {isEn ? "Website / Publication" : "Website / Magazin"}
+                          </option>
+                          <option value="ResearchOrganization">
+                            {isEn ? "Research / Lab" : "Forschung / Lab"}
+                          </option>
                         </select>
                       </div>
                       <div>
                         <label
                           htmlFor="ai-lang"
                           className="font-mono"
-                          style={{ display: "block", fontSize: "0.72rem", color: "var(--muted)", marginBottom: 5 }}
+                          style={{
+                            display: "block",
+                            fontSize: "0.72rem",
+                            color: "var(--muted)",
+                            marginBottom: 5,
+                          }}
                         >
-                          Sprache
+                          {isEn ? "Output Language" : "Sprache"}
                         </label>
                         <select
                           id="ai-lang"
@@ -475,8 +562,8 @@ export const AiStudioPage: React.FC = () => {
                             })
                           }
                         >
-                          <option value="de">Deutsch (DE)</option>
                           <option value="en">English (EN)</option>
+                          <option value="de">Deutsch (DE)</option>
                         </select>
                       </div>
                     </div>
@@ -486,9 +573,16 @@ export const AiStudioPage: React.FC = () => {
                     <label
                       htmlFor="ai-thesis"
                       className="font-mono"
-                      style={{ display: "block", fontSize: "0.72rem", color: "var(--muted)", marginBottom: 5 }}
+                      style={{
+                        display: "block",
+                        fontSize: "0.72rem",
+                        color: "var(--muted)",
+                        marginBottom: 5,
+                      }}
                     >
-                      Positionierungs-These (1–2 klare Sätze für den Blockquote in llms.txt &amp; JSON-LD)
+                      {isEn
+                        ? "Positioning Thesis (1–2 clear sentences for llms.txt blockquote & JSON-LD)"
+                        : "Positionierungs-These (1–2 klare Sätze für den Blockquote in llms.txt & JSON-LD)"}
                     </label>
                     <textarea
                       id="ai-thesis"
@@ -496,11 +590,14 @@ export const AiStudioPage: React.FC = () => {
                       rows={3}
                       value={config.thesis}
                       onChange={(e) => setConfig({ ...config, thesis: e.target.value })}
-                      placeholder="Was macht dein Projekt konkret, für wen, und was unterscheidet es?"
+                      placeholder={
+                        isEn
+                          ? "What does your project actually do, who is it for, and what makes it distinct?"
+                          : "Was macht dein Projekt konkret, für wen, und was unterscheidet es?"
+                      }
                     />
                   </div>
 
-                  {/* Wichtigste Unterseiten */}
                   <div>
                     <div
                       style={{
@@ -513,15 +610,13 @@ export const AiStudioPage: React.FC = () => {
                       }}
                     >
                       <span className="font-mono" style={{ fontSize: "0.74rem", color: "var(--acid)" }}>
-                        Wichtige Routen &amp; Einstiegspunkte ({config.keyPages.length})
+                        {isEn
+                          ? `Key Routes & Entry Points (${config.keyPages.length})`
+                          : `Wichtige Routen & Einstiegspunkte (${config.keyPages.length})`}
                       </span>
-                      <button
-                        type="button"
-                        className="btn-ghost"
-                        onClick={addKeyPage}
-                      >
+                      <button type="button" className="btn-ghost" onClick={addKeyPage}>
                         <Plus size={13} />
-                        <span>Route hinzufügen</span>
+                        <span>{isEn ? "Add route" : "Route hinzufügen"}</span>
                       </button>
                     </div>
 
@@ -542,15 +637,15 @@ export const AiStudioPage: React.FC = () => {
                             <input
                               type="text"
                               className="input-field"
-                              aria-label={`Seitentitel ${idx + 1}`}
+                              aria-label={isEn ? `Page title ${idx + 1}` : `Seitentitel ${idx + 1}`}
                               value={page.title}
                               onChange={(e) => updateKeyPage(idx, "title", e.target.value)}
-                              placeholder="Titel (z. B. Dokumentation)"
+                              placeholder={isEn ? "Title (e.g. Documentation)" : "Titel (z. B. Dokumentation)"}
                             />
                             <input
                               type="text"
                               className="input-field"
-                              aria-label={`Pfad oder URL ${idx + 1}`}
+                              aria-label={isEn ? `Path or URL ${idx + 1}` : `Pfad oder URL ${idx + 1}`}
                               value={page.pathOrUrl}
                               onChange={(e) => updateKeyPage(idx, "pathOrUrl", e.target.value)}
                               placeholder="/docs"
@@ -558,7 +653,9 @@ export const AiStudioPage: React.FC = () => {
                             <button
                               type="button"
                               className="btn-ghost"
-                              aria-label={`Route ${idx + 1} entfernen`}
+                              aria-label={
+                                isEn ? `Remove route ${idx + 1}` : `Route ${idx + 1} entfernen`
+                              }
                               onClick={() => removeKeyPage(idx)}
                               disabled={config.keyPages.length <= 1}
                             >
@@ -568,25 +665,37 @@ export const AiStudioPage: React.FC = () => {
                           <input
                             type="text"
                             className="input-field"
-                            aria-label={`Kurzbeschreibung ${idx + 1}`}
+                            aria-label={
+                              isEn ? `Short summary ${idx + 1}` : `Kurzbeschreibung ${idx + 1}`
+                            }
                             value={page.summary}
                             onChange={(e) => updateKeyPage(idx, "summary", e.target.value)}
-                            placeholder="Kurze Inhaltsangabe für KI-Antworten"
+                            placeholder={
+                              isEn
+                                ? "Short factual summary for AI search answers"
+                                : "Kurze Inhaltsangabe für KI-Antworten"
+                            }
                           />
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  {/* Social / sameAs & Kontakt */}
                   <div className="grid-2" style={{ gap: 14 }}>
                     <div>
                       <label
                         htmlFor="ai-socials"
                         className="font-mono"
-                        style={{ display: "block", fontSize: "0.72rem", color: "var(--muted)", marginBottom: 5 }}
+                        style={{
+                          display: "block",
+                          fontSize: "0.72rem",
+                          color: "var(--muted)",
+                          marginBottom: 5,
+                        }}
                       >
-                        Offizielle Profile / GitHub (1 URL pro Zeile für Schema.org sameAs)
+                        {isEn
+                          ? "Official Profiles / GitHub (1 URL per line for Schema.org sameAs)"
+                          : "Offizielle Profile / GitHub (1 URL pro Zeile für Schema.org sameAs)"}
                       </label>
                       <textarea
                         id="ai-socials"
@@ -599,16 +708,21 @@ export const AiStudioPage: React.FC = () => {
                             socialProfiles: e.target.value.split(/\r?\n/),
                           })
                         }
-                        placeholder="https://github.com/dein-profil"
+                        placeholder="https://github.com/your-org"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="ai-contact"
                         className="font-mono"
-                        style={{ display: "block", fontSize: "0.72rem", color: "var(--muted)", marginBottom: 5 }}
+                        style={{
+                          display: "block",
+                          fontSize: "0.72rem",
+                          color: "var(--muted)",
+                          marginBottom: 5,
+                        }}
                       >
-                        Kontakt-URL oder öffentliche E-Mail
+                        {isEn ? "Contact URL or Public Email" : "Kontakt-URL oder öffentliche E-Mail"}
                       </label>
                       <input
                         id="ai-contact"
@@ -618,27 +732,32 @@ export const AiStudioPage: React.FC = () => {
                         onChange={(e) =>
                           setConfig({ ...config, contactUrlOrMail: e.target.value })
                         }
-                        placeholder="https://mein-projekt.at/kontakt"
+                        placeholder={
+                          isEn ? "https://my-project.dev/contact" : "https://mein-projekt.at/kontakt"
+                        }
                       />
                       <p
                         className="font-mono"
                         style={{ fontSize: "0.68rem", color: "var(--dim)", marginTop: 6 }}
                       >
-                        Datenschutz-Hinweis: Niemals private Wohnadressen oder sensible Daten Dritter eintragen.
+                        {isEn
+                          ? "Privacy note: Never enter private home addresses or sensitive third-party data."
+                          : "Datenschutz-Hinweis: Niemals private Wohnadressen oder sensible Daten Dritter eintragen."}
                       </p>
                     </div>
                   </div>
 
-                  {/* KI-Crawler Policy */}
                   <div>
                     <div
                       className="font-mono"
                       style={{ fontSize: "0.74rem", color: "var(--cyan)", marginBottom: 8 }}
                     >
-                      KI-Crawler-Strategie (steuert robots.txt &amp; llms.txt Policy)
+                      {isEn
+                        ? "AI Crawler Policy (controls robots.txt & llms.txt policy)"
+                        : "KI-Crawler-Strategie (steuert robots.txt & llms.txt Policy)"}
                     </div>
                     <div style={{ display: "grid", gap: 8 }}>
-                      {CRAWLER_POLICIES.map((pol) => {
+                      {crawlerPolicies.map((pol) => {
                         const active = config.crawlerPolicy === pol.id;
                         return (
                           <button
@@ -677,16 +796,22 @@ export const AiStudioPage: React.FC = () => {
                 </div>
               )}
 
-              {/* TAB 2: CODING-AGENT-STACK & ALLOWLIST */}
               {activeTab === "agents" && (
                 <div style={{ display: "grid", gap: 16 }}>
                   <div>
                     <label
                       htmlFor="ai-tech-stack"
                       className="font-mono"
-                      style={{ display: "block", fontSize: "0.74rem", color: "var(--cyan)", marginBottom: 6 }}
+                      style={{
+                        display: "block",
+                        fontSize: "0.74rem",
+                        color: "var(--cyan)",
+                        marginBottom: 6,
+                      }}
                     >
-                      Primärer Tech-Stack (steuert Prüf-Befehle &amp; CLI-Allowlist)
+                      {isEn
+                        ? "Primary Tech Stack (controls verification commands & CLI allowlist)"
+                        : "Primärer Tech-Stack (steuert Prüf-Befehle & CLI-Allowlist)"}
                     </label>
                     <select
                       id="ai-tech-stack"
@@ -696,7 +821,9 @@ export const AiStudioPage: React.FC = () => {
                         setConfig({ ...config, techStack: e.target.value as TechStackKind })
                       }
                     >
-                      <option value="ts-react-vite">TypeScript · React · Vite (npm run typecheck &amp;&amp; build)</option>
+                      <option value="ts-react-vite">
+                        TypeScript · React · Vite (npm run typecheck &amp;&amp; build)
+                      </option>
                       <option value="python-uv">Python · uv · pytest &amp; ruff</option>
                       <option value="node-cli">Node.js · Zero-Dependency ESM &amp; node --test</option>
                       <option value="rust-go">Rust / Go Systems (cargo check &amp; test)</option>
@@ -708,10 +835,12 @@ export const AiStudioPage: React.FC = () => {
                       className="font-mono"
                       style={{ fontSize: "0.74rem", color: "var(--acid)", marginBottom: 8 }}
                     >
-                      Ziel-Agenten &amp; IDE-Regelwerke auswählen
+                      {isEn
+                        ? "Select Target Coding Agents & IDE Rulesets"
+                        : "Ziel-Agenten & IDE-Regelwerke auswählen"}
                     </div>
                     <div className="abo-toggle-grid">
-                      {AGENT_TARGET_OPTIONS.map((opt) => {
+                      {agentTargetOptions.map((opt) => {
                         const selected = config.agentTargets.includes(opt.id);
                         return (
                           <button
@@ -751,33 +880,49 @@ export const AiStudioPage: React.FC = () => {
                       className="font-mono"
                       style={{ fontSize: "0.74rem", color: "var(--cyan)", marginBottom: 8 }}
                     >
-                      Sicherheits-, Kosten- &amp; Qualitäts-Module
+                      {isEn
+                        ? "Safety, Cost & Quality Modules"
+                        : "Sicherheits-, Kosten- & Qualitäts-Module"}
                     </div>
                     <div style={{ display: "grid", gap: 8 }}>
                       {[
                         {
                           key: "enableCacheHygiene" as const,
-                          badge: "Token-Sparer",
-                          title: "Byte-stabile Prompt-Cache-Hygiene",
-                          desc: "Verhindert Zeitstempel, UUIDs und mutierende System-Prompts — erhöht die Cache-Hit-Rate um 40–85 %.",
+                          badge: isEn ? "Token Saver" : "Token-Sparer",
+                          title: isEn
+                            ? "Byte-Stable Prompt-Cache Hygiene"
+                            : "Byte-stabile Prompt-Cache-Hygiene",
+                          desc: isEn
+                            ? "Blocks timestamps, UUIDs, and mutating system prompts — raises cache hit rates by 40–85%."
+                            : "Verhindert Zeitstempel, UUIDs und mutierende System-Prompts — erhöht die Cache-Hit-Rate um 40–85 %.",
                         },
                         {
                           key: "enableReadOnlyAllowlist" as const,
                           badge: "Security",
                           title: "Least-Privilege Allowlist (.claude/settings.json)",
-                          desc: "Erlaubt Lese-/Testbefehle ohne Rückfrage-Spam, sperrt aber .env-Zugriffe, rm -rf und git push --force hart.",
+                          desc: isEn
+                            ? "Permits safe read/test commands without prompt fatigue while hard-blocking .env reads, rm -rf, and git push --force."
+                            : "Erlaubt Lese-/Testbefehle ohne Rückfrage-Spam, sperrt aber .env-Zugriffe, rm -rf und git push --force hart.",
                         },
                         {
                           key: "enableGoalSignalGate" as const,
-                          badge: "Qualitäts-Gate",
-                          title: "Goal-Signal-Check & Produktions-Schutz",
-                          desc: "Erzwingt Exit-Code-0-Gegenprobe vor jedem Abschluss und verbietet eigenmächtige Live-Deploys.",
+                          badge: isEn ? "Quality Gate" : "Qualitäts-Gate",
+                          title: isEn
+                            ? "Goal-Signal Check & Production Guard"
+                            : "Goal-Signal-Check & Produktions-Schutz",
+                          desc: isEn
+                            ? "Requires an exit-code-0 check before completion and forbids autonomous production deploys."
+                            : "Erzwingt Exit-Code-0-Gegenprobe vor jedem Abschluss und verbietet eigenmächtige Live-Deploys.",
                         },
                         {
                           key: "enableStarterSkill" as const,
                           badge: "SKILL.md",
-                          title: "Modularer Projekt-Verifikations-Skill",
-                          desc: "Legt einen fertigen skills/<projekt>-verify/SKILL.md Blueprint samt Invarianten-Block ins Paket.",
+                          title: isEn
+                            ? "Modular Project Verification Skill"
+                            : "Modularer Projekt-Verifikations-Skill",
+                          desc: isEn
+                            ? "Adds a ready-to-use skills/<project>-verify/SKILL.md blueprint with an invariant block."
+                            : "Legt einen fertigen skills/<projekt>-verify/SKILL.md Blueprint samt Invarianten-Block ins Paket.",
                         },
                       ].map((mod) => {
                         const active = config[mod.key];
@@ -807,7 +952,9 @@ export const AiStudioPage: React.FC = () => {
                               )}
                             </div>
                             <div style={{ fontWeight: 700, fontSize: "0.9rem" }}>{mod.title}</div>
-                            <div style={{ fontSize: "0.76rem", color: "var(--muted)" }}>{mod.desc}</div>
+                            <div style={{ fontSize: "0.76rem", color: "var(--muted)" }}>
+                              {mod.desc}
+                            </div>
                           </button>
                         );
                       })}
@@ -816,16 +963,22 @@ export const AiStudioPage: React.FC = () => {
                 </div>
               )}
 
-              {/* TAB 3: SCHNELL-RÖNTGEN (PASTE & CHECK) */}
               {activeTab === "inspector" && (
                 <div style={{ display: "grid", gap: 14 }}>
                   <div>
                     <label
                       htmlFor="ai-raw-snippet"
                       className="font-mono"
-                      style={{ display: "block", fontSize: "0.74rem", color: "var(--acid)", marginBottom: 6 }}
+                      style={{
+                        display: "block",
+                        fontSize: "0.74rem",
+                        color: "var(--acid)",
+                        marginBottom: 6,
+                      }}
                     >
-                      Bestehenden HTML-&lt;head&gt;, llms.txt, CLAUDE.md, settings.json oder package.json zum Prüfen einfügen:
+                      {isEn
+                        ? "Paste an existing HTML <head>, llms.txt, CLAUDE.md, settings.json, or package.json to inspect:"
+                        : "Bestehenden HTML-<head>, llms.txt, CLAUDE.md, settings.json oder package.json zum Prüfen einfügen:"}
                     </label>
                     <textarea
                       id="ai-raw-snippet"
@@ -834,7 +987,11 @@ export const AiStudioPage: React.FC = () => {
                       rows={8}
                       value={rawSnippet}
                       onChange={(e) => setRawSnippet(e.target.value)}
-                      placeholder={`Beispiel: Füge hier den <head>...</head>-Quelltext deiner Website oder deine bisherige CLAUDE.md / llms.txt ein...`}
+                      placeholder={
+                        isEn
+                          ? "Example: Paste your site's <head>...</head> markup or your current CLAUDE.md / llms.txt / package.json here…"
+                          : "Beispiel: Füge hier den <head>...</head>-Quelltext deiner Website oder deine bisherige CLAUDE.md / llms.txt ein..."
+                      }
                     />
                   </div>
 
@@ -859,7 +1016,9 @@ export const AiStudioPage: React.FC = () => {
                         }}
                       >
                         <span className="badge-chip cyan">
-                          Schnell-Diagnose: {inspection.scorePercent} % bestanden
+                          {isEn
+                            ? `Quick Diagnosis: ${inspection.scorePercent}% passed`
+                            : `Schnell-Diagnose: ${inspection.scorePercent} % bestanden`}
                         </span>
                         {(inspection.detectedTitle ||
                           inspection.detectedDescription ||
@@ -870,7 +1029,11 @@ export const AiStudioPage: React.FC = () => {
                             style={{ padding: "6px 12px", fontSize: "0.72rem" }}
                             onClick={applyInspectedMetadata}
                           >
-                            <span>Erkannte Daten in Generator übernehmen →</span>
+                            <span>
+                              {isEn
+                                ? "Import detected fields into generator →"
+                                : "Erkannte Daten in Generator übernehmen →"}
+                            </span>
                           </button>
                         )}
                       </div>
@@ -910,17 +1073,27 @@ export const AiStudioPage: React.FC = () => {
                         color: "var(--muted)",
                       }}
                     >
-                      Prüft 100 % offline im Browser auf: Canonical-Tag,{" "}
-                      <code>&lt;link rel=&quot;alternate&quot; href=&quot;/llms.txt&quot;&gt;</code>,
-                      verknüpften Schema.org <code>@graph</code>, volatile Prompt-Cache-Brecher und
-                      unsichere CLI-Wildcards (<code>Bash(*)</code>).
+                      {isEn ? (
+                        <>
+                          Checks 100% offline in your browser for: canonical tag,{" "}
+                          <code>&lt;link rel=&quot;alternate&quot; href=&quot;/llms.txt&quot;&gt;</code>
+                          , linked Schema.org <code>@graph</code>, volatile prompt-cache breakers,
+                          and unsafe CLI wildcards (<code>Bash(*)</code>).
+                        </>
+                      ) : (
+                        <>
+                          Prüft 100 % offline im Browser auf: Canonical-Tag,{" "}
+                          <code>&lt;link rel=&quot;alternate&quot; href=&quot;/llms.txt&quot;&gt;</code>
+                          , verknüpften Schema.org <code>@graph</code>, volatile Prompt-Cache-Brecher
+                          und unsichere CLI-Wildcards (<code>Bash(*)</code>).
+                        </>
+                      )}
                     </div>
                   )}
                 </div>
               )}
             </div>
 
-            {/* RECHTE SPALTE: READINESS-SCORE + LIVE DATEI-BAUM & ZIP-EXPORT */}
             <aside className="w-card featured" aria-live="polite">
               <div
                 style={{
@@ -935,7 +1108,7 @@ export const AiStudioPage: React.FC = () => {
                   <Sparkles size={12} /> AI-Readiness &amp; Safety Score
                 </span>
                 <span className="font-mono" style={{ fontSize: "0.72rem", color: "var(--cyan)" }}>
-                  {files.length} Dateien bereit
+                  {isEn ? `${files.length} files ready` : `${files.length} Dateien bereit`}
                 </span>
               </div>
 
@@ -964,7 +1137,6 @@ export const AiStudioPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Fortschrittsbalken */}
               <div className="progress-rail" aria-hidden="true" style={{ marginTop: 0 }}>
                 <div
                   className="progress-fill"
@@ -972,7 +1144,6 @@ export const AiStudioPage: React.FC = () => {
                 />
               </div>
 
-              {/* Kompakte Checkliste */}
               <ul className="check-list" style={{ fontSize: "0.8rem", gap: 6 }}>
                 {readiness.checks.map((chk) => (
                   <li key={chk.id}>
@@ -989,7 +1160,6 @@ export const AiStudioPage: React.FC = () => {
                 ))}
               </ul>
 
-              {/* Interaktive Datei-Auswahl */}
               <div
                 style={{
                   borderTop: "1px solid var(--line)",
@@ -1009,7 +1179,11 @@ export const AiStudioPage: React.FC = () => {
                   }}
                 >
                   <Terminal size={13} color="var(--cyan)" />
-                  <span>LIVE-PAKET-VORSCHAU (DATEI ANKLICKEN):</span>
+                  <span>
+                    {isEn
+                      ? "LIVE PACKAGE PREVIEW (CLICK ANY FILE):"
+                      : "LIVE-PAKET-VORSCHAU (DATEI ANKLICKEN):"}
+                  </span>
                 </div>
 
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -1030,7 +1204,6 @@ export const AiStudioPage: React.FC = () => {
                   })}
                 </div>
 
-                {/* Aktive Datei-Ansicht */}
                 <div
                   style={{
                     background: "#05070b",
@@ -1069,12 +1242,12 @@ export const AiStudioPage: React.FC = () => {
                       {copiedPath === activeFile.path ? (
                         <>
                           <Check size={13} color="var(--acid)" />
-                          <span>Kopiert</span>
+                          <span>{isEn ? "Copied" : "Kopiert"}</span>
                         </>
                       ) : (
                         <>
                           <Copy size={13} />
-                          <span>Kopieren</span>
+                          <span>{isEn ? "Copy" : "Kopieren"}</span>
                         </>
                       )}
                     </button>
@@ -1098,7 +1271,6 @@ export const AiStudioPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* 1-Klick ZIP Export Button */}
               <button
                 type="button"
                 className="btn-acid"
@@ -1108,8 +1280,12 @@ export const AiStudioPage: React.FC = () => {
                 <Download size={15} />
                 <span>
                   {zipDownloaded
-                    ? "ZIP-Archiv erstellt!"
-                    : `${slugifyProject(config.projectName)}-ai-stack.zip herunterladen`}
+                    ? isEn
+                      ? "ZIP archive created"
+                      : "ZIP-Archiv erstellt!"
+                    : isEn
+                      ? `Download ${slugifyProject(config.projectName)}-ai-stack.zip`
+                      : `${slugifyProject(config.projectName)}-ai-stack.zip herunterladen`}
                 </span>
               </button>
 
@@ -1125,14 +1301,14 @@ export const AiStudioPage: React.FC = () => {
               >
                 <ShieldCheck size={13} color="var(--acid)" style={{ flexShrink: 0 }} />
                 <span>
-                  100 % Client-Side: Deine Projektdaten und eingefügten Snippets verlassen niemals
-                  deinen Browser.
+                  {isEn
+                    ? "100% client-side: your project metadata and pasted snippets never leave your browser."
+                    : "100 % Client-Side: Deine Projektdaten und eingefügten Snippets verlassen niemals deinen Browser."}
                 </span>
               </p>
             </aside>
           </div>
 
-          {/* Tasteful Conversion-Brücke zum passenden AI/Script/Terminal-Bundle & Subscribe */}
           {GUMROAD_LIVE && (
             <div
               className={`w-card${zipDownloaded ? " featured" : ""}`}
@@ -1153,10 +1329,16 @@ export const AiStudioPage: React.FC = () => {
               >
                 <div className="kicker-line">
                   {zipDownloaded
-                    ? "ZIP-Stack bereit · Vertiefende Praxis-Rezepte zum Setup"
-                    : "Praxisbücher & Werkstatt-Drops zum Agent-Stack"}
+                    ? isEn
+                      ? "ZIP Stack Ready · Go Deeper with the Production Agent Blueprint"
+                      : "ZIP-Stack bereit · Vertiefende Praxis-Rezepte zum Setup"
+                    : isEn
+                      ? "Agent Blueprint & Studio Drops"
+                      : "Praxisbücher & Werkstatt-Drops zum Agent-Stack"}
                 </div>
-                <span className="badge-chip acid">−43 % Spar-Bundle · PDF Sofort-Download</span>
+                <span className="badge-chip acid">
+                  {isEn ? "Instant ZIP / PDF Download" : "−43 % Spar-Bundle · PDF Sofort-Download"}
+                </span>
               </div>
 
               <div
@@ -1167,24 +1349,58 @@ export const AiStudioPage: React.FC = () => {
                   alignItems: "center",
                 }}
               >
-                <div>
-                  <h2 className="font-display" style={{ fontSize: "1.45rem", marginBottom: 6 }}>
-                    AI, Script &amp; Terminal Bundle (4 Bücher · 39 € statt 69 €)
-                  </h2>
-                  <p style={{ color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.6, margin: 0 }}>
-                    Eine Seite pro Rezept ohne Fülltext: <strong>The Prompt Kitchen</strong>,{" "}
-                    <strong>The Script Kitchen</strong> (Python &amp; CLI),{" "}
-                    <strong>The God-Mode Kitchen</strong> (Hotkeys &amp; Power-Workflows) und{" "}
-                    <strong>The Linux Studio Kitchen</strong> — oder alle 15 Bücher im{" "}
-                    <a
-                      href="/kitchen-buecher"
-                      style={{ color: "var(--acid)", textDecoration: "underline" }}
+                {isEn ? (
+                  <div>
+                    <h2 className="font-display" style={{ fontSize: "1.45rem", marginBottom: 6 }}>
+                      Modular Agent Ruleset &amp; Skill Blueprint (39 €)
+                    </h2>
+                    <p
+                      style={{
+                        color: "var(--muted)",
+                        fontSize: "0.9rem",
+                        lineHeight: 1.6,
+                        margin: 0,
+                      }}
                     >
-                      Complete Kitchen Vault (99 € statt 242,99 €)
-                    </a>
-                    .
-                  </p>
-                </div>
+                      10 field-tested <code>SKILL.md</code> templates, byte-stable prompt-cache
+                      hygiene rules, least-privilege allowlists, and a zero-dependency verification
+                      CLI for Claude Code, Cursor, and Antigravity — or explore our{" "}
+                      <a
+                        href={lp("/kodex")}
+                        style={{ color: "var(--acid)", textDecoration: "underline" }}
+                      >
+                        32 Agent Codex Rules
+                      </a>
+                      .
+                    </p>
+                  </div>
+                ) : (
+                  <div>
+                    <h2 className="font-display" style={{ fontSize: "1.45rem", marginBottom: 6 }}>
+                      AI, Script &amp; Terminal Bundle (4 Bücher · 39 € statt 69 €)
+                    </h2>
+                    <p
+                      style={{
+                        color: "var(--muted)",
+                        fontSize: "0.9rem",
+                        lineHeight: 1.6,
+                        margin: 0,
+                      }}
+                    >
+                      Eine Seite pro Rezept ohne Fülltext: <strong>The Prompt Kitchen</strong>,{" "}
+                      <strong>The Script Kitchen</strong> (Python &amp; CLI),{" "}
+                      <strong>The God-Mode Kitchen</strong> (Hotkeys &amp; Power-Workflows) und{" "}
+                      <strong>The Linux Studio Kitchen</strong> — oder alle 15 Bücher im{" "}
+                      <a
+                        href="/kitchen-buecher"
+                        style={{ color: "var(--acid)", textDecoration: "underline" }}
+                      >
+                        Complete Kitchen Vault (99 € statt 242,99 €)
+                      </a>
+                      .
+                    </p>
+                  </div>
+                )}
 
                 <div
                   style={{
@@ -1195,12 +1411,20 @@ export const AiStudioPage: React.FC = () => {
                   }}
                 >
                   <a
-                    href="https://nobis23.gumroad.com/l/ai-script-kitchen-bundle"
+                    href={
+                      isEn
+                        ? "https://nobis23.gumroad.com/l/nobis23-modular-agent-blueprint"
+                        : "https://nobis23.gumroad.com/l/ai-script-kitchen-bundle"
+                    }
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-acid"
                   >
-                    <span>AI &amp; Terminal Bundle (39 €) ↗</span>
+                    <span>
+                      {isEn
+                        ? "Modular Agent Blueprint (39 €) ↗"
+                        : "AI & Terminal Bundle (39 €) ↗"}
+                    </span>
                   </a>
                   <a
                     href={GUMROAD_SUBSCRIBE_URL}
@@ -1208,21 +1432,28 @@ export const AiStudioPage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="btn-ghost"
                   >
-                    <span>Werkstatt-Drops per Mail (0 €) ↗</span>
+                    <span>
+                      {isEn ? "Studio drops via email (0 €) ↗" : "Werkstatt-Drops per Mail (0 €) ↗"}
+                    </span>
                   </a>
                 </div>
               </div>
             </div>
           )}
 
-          {/* Sichtbare FAQ passend zum FAQPage JSON-LD */}
           <div className="w-card" style={{ marginTop: 28, gap: 12 }}>
-            <div className="kicker-line">Häufige Fragen zu llms.txt, GEO &amp; Agent-Stacks</div>
+            <div className="kicker-line">
+              {isEn
+                ? "Frequently Asked Questions on llms.txt, GEO & Agent Stacks"
+                : "Häufige Fragen zu llms.txt, GEO & Agent-Stacks"}
+            </div>
             <h2 className="font-display" style={{ fontSize: "1.65rem" }}>
-              Warum Websites und Repos heute zwei KI-Schnittstellen brauchen
+              {isEn
+                ? "Why Modern Websites and Repos Need Two AI Interfaces"
+                : "Warum Websites und Repos heute zwei KI-Schnittstellen brauchen"}
             </h2>
             <div style={{ display: "grid", gap: 10 }}>
-              {AI_STUDIO_FAQS.map((faq) => (
+              {faqs.map((faq) => (
                 <details
                   key={faq.question}
                   style={{

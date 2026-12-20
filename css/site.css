@@ -53,8 +53,12 @@ a{color:inherit}
 .w-nav-cta:hover{background:#d9ff38;box-shadow:0 0 20px rgba(204,255,0,.35);transform:translateY(-1px)}
 .w-nav-cta.active,.w-nav-cta[aria-current="page"]{box-shadow:0 0 22px rgba(204,255,0,.45)}
 .w-nav-mobile-cta{display:none!important}
-.w-mobile-btn,.nav-toggle{display:none;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--panel);color:var(--text);font-family:"Space Mono",monospace;font-weight:700;font-size:.74rem;text-transform:uppercase;cursor:pointer;user-select:none}
+.w-mobile-btn,.nav-toggle{display:none;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--panel);color:var(--text);font-family:"Space Mono",monospace;font-weight:700;font-size:.74rem;text-transform:uppercase;cursor:pointer;user-select:none;white-space:nowrap;flex-shrink:0}
 .w-mobile-btn:hover,.nav-toggle:hover{border-color:var(--acid);color:var(--acid)}
+.w-lang-switch{display:inline-flex;align-items:center;padding:2px;border-radius:7px;background:rgba(16,21,31,.92);border:1px solid var(--line-strong);gap:2px;flex-shrink:0}
+.w-lang-opt{display:inline-flex;align-items:center;justify-content:center;min-inline-size:29px;min-block-size:26px;padding:3px 7px;border-radius:5px;font-family:"Space Mono",monospace;font-size:.69rem;font-weight:700;letter-spacing:.04em;color:var(--muted);text-decoration:none;transition:color .14s ease,background .14s ease}
+.w-lang-opt:hover{color:var(--text);background:rgba(255,255,255,.07)}
+.w-lang-opt.active,.w-lang-opt[aria-current="page"]{background:var(--acid);color:#050608}
 
 /* Unified Werkstatt Footer */
 .w-footer{border-top:1px solid var(--line);background:#040507;padding:52px 0 40px;margin-top:40px}
@@ -189,7 +193,7 @@ html:not([data-kaufen="an"]) a[data-kauf]{pointer-events:none;cursor:default}
 .legal-main a{color:var(--acid);text-decoration:underline}
 .legal-main code{font-family:"Space Mono",monospace;font-size:.86em;background:var(--panel);border:1px solid var(--line);padding:1px 6px;border-radius:4px;color:var(--text)}
 
-@media (max-width:1180px){
+@media (max-width:1260px){
   .w-nav:not(.w-nav-4sec) .w-mobile-btn,.w-nav:not(.w-nav-4sec) .nav-toggle{display:inline-flex}
   .w-nav:not(.w-nav-4sec) .w-nav-bar{display:flex;justify-content:space-between}
   .w-nav:not(.w-nav-4sec) .w-nav-desktop-cta{display:none}
@@ -199,7 +203,7 @@ html:not([data-kaufen="an"]) a[data-kauf]{pointer-events:none;cursor:default}
   .w-nav:not(.w-nav-4sec) .w-nav-dock.open{display:flex}
   .w-nav:not(.w-nav-4sec) .w-nav-dock .w-nav-link{width:100%;border-radius:var(--radius-sm);padding:10px 14px}
 }
-@media (max-width:920px){
+@media (max-width:1020px){
   .w-nav-4sec .w-mobile-btn{display:inline-flex}
   .w-nav-4sec .w-nav-bar{display:flex;justify-content:space-between}
   .w-nav-4sec .w-nav-desktop-cta{display:none}
@@ -220,5 +224,10 @@ html:not([data-kaufen="an"]) a[data-kauf]{pointer-events:none;cursor:default}
 }
 @media (max-width:560px){
   .btn{white-space:normal;text-align:center;max-width:100%}
+}
+@media (max-width:480px){
+  .w-brand-sub{display:none}
+  .w-nav-right{gap:6px}
+  .w-mobile-btn,.nav-toggle{padding:7px 10px;font-size:.7rem}
 }
 @media (prefers-reduced-motion:reduce){.hero .op{animation:none}}

@@ -672,31 +672,43 @@ function buildInstallGuide(cfg: AiStudioConfig, files: GeneratedBundleFile[], ba
   ].join("\n");
 }
 
-export function generateAiStudioBundle(cfg: AiStudioConfig): GeneratedBundleFile[] {
+export function generateAiStudioBundle(
+  cfg: AiStudioConfig,
+  uiLocale: "de" | "en" = "de"
+): GeneratedBundleFile[] {
+  const isEn = uiLocale === "en";
   const baseUrl = normalizeBaseUrl(cfg.domainUrl);
   const files: GeneratedBundleFile[] = [
     {
       path: "public/llms.txt",
       pillar: "geo",
-      label: "Kompakter KI-Wegweiser nach llmstxt.org-Standard",
+      label: isEn
+        ? "Compact AI index following the llmstxt.org standard"
+        : "Kompakter KI-Wegweiser nach llmstxt.org-Standard",
       content: buildLlmsTxt(cfg, baseUrl),
     },
     {
       path: "public/llms-full.txt",
       pillar: "geo",
-      label: "Tiefen-Kontext gegen KI-Halluzinationen (RAG / Perplexity)",
+      label: isEn
+        ? "Deep reference context against AI hallucinations (RAG / Perplexity)"
+        : "Tiefen-Kontext gegen KI-Halluzinationen (RAG / Perplexity)",
       content: buildLlmsFullTxt(cfg, baseUrl),
     },
     {
       path: "seo/ai-discovery-head.html",
       pillar: "geo",
-      label: "HTML <head>-Snippet + verknüpfter Schema.org @graph (JSON-LD)",
+      label: isEn
+        ? "HTML <head> snippet + linked Schema.org @graph (JSON-LD)"
+        : "HTML <head>-Snippet + verknüpfter Schema.org @graph (JSON-LD)",
       content: buildSchemaHeadSnippet(cfg, baseUrl),
     },
     {
       path: "public/robots.txt",
       pillar: "geo",
-      label: "KI-Crawler-Steuerung (Live-Suche vs. Modell-Training)",
+      label: isEn
+        ? "AI crawler policy (live search citations vs. model training)"
+        : "KI-Crawler-Steuerung (Live-Suche vs. Modell-Training)",
       content: buildRobotsTxt(cfg, baseUrl),
     },
   ];
@@ -705,7 +717,9 @@ export function generateAiStudioBundle(cfg: AiStudioConfig): GeneratedBundleFile
     files.push({
       path: "AGENTS.md",
       pillar: "agents",
-      label: "Universelle Agenten-Regeln (Codex, Cursor, Windsurf, Aider)",
+      label: isEn
+        ? "Universal agent rules (Codex, Cursor, Windsurf, Aider)"
+        : "Universelle Agenten-Regeln (Codex, Cursor, Windsurf, Aider)",
       content: buildAgentRulesMarkdown(cfg, baseUrl, "Agent Rules (AGENTS.md)"),
     });
   }
@@ -713,7 +727,9 @@ export function generateAiStudioBundle(cfg: AiStudioConfig): GeneratedBundleFile
     files.push({
       path: "CLAUDE.md",
       pillar: "agents",
-      label: "Claude Code Projekt-Gedächtnis & Cache-stabile Leitplanken",
+      label: isEn
+        ? "Claude Code project memory & cache-stable guardrails"
+        : "Claude Code Projekt-Gedächtnis & Cache-stabile Leitplanken",
       content: buildAgentRulesMarkdown(cfg, baseUrl, "Claude Code Guide (CLAUDE.md)"),
     });
   }
@@ -721,7 +737,9 @@ export function generateAiStudioBundle(cfg: AiStudioConfig): GeneratedBundleFile
     files.push({
       path: "GEMINI.md",
       pillar: "agents",
-      label: "Google Antigravity & Gemini CLI Workspace-Regeln",
+      label: isEn
+        ? "Google Antigravity & Gemini CLI workspace rules"
+        : "Google Antigravity & Gemini CLI Workspace-Regeln",
       content: buildAgentRulesMarkdown(cfg, baseUrl, "Antigravity & Gemini Rules (GEMINI.md)"),
     });
   }
@@ -730,7 +748,9 @@ export function generateAiStudioBundle(cfg: AiStudioConfig): GeneratedBundleFile
     files.push({
       path: ".cursor/rules/project-core.mdc",
       pillar: "agents",
-      label: "Cursor .mdc Regel mit Always-Apply Frontmatter",
+      label: isEn
+        ? "Cursor .mdc rule with Always-Apply frontmatter"
+        : "Cursor .mdc Regel mit Always-Apply Frontmatter",
       content: `---\ndescription: Core architecture, cache hygiene and verification rules\nglobs: "**/*"\nalwaysApply: true\n---\n\n${body}`,
     });
   }
@@ -739,7 +759,9 @@ export function generateAiStudioBundle(cfg: AiStudioConfig): GeneratedBundleFile
     files.push({
       path: ".claude/settings.json",
       pillar: "agents",
-      label: "Strikte Read-Only & Test-Allowlist + .env-Geheimnissperre",
+      label: isEn
+        ? "Strict read-only & test allowlist + .env secret deny list"
+        : "Strikte Read-Only & Test-Allowlist + .env-Geheimnissperre",
       content: buildClaudeSettingsJson(cfg),
     });
   }
@@ -749,7 +771,9 @@ export function generateAiStudioBundle(cfg: AiStudioConfig): GeneratedBundleFile
     files.push({
       path: `skills/${slug}-verify/SKILL.md`,
       pillar: "agents",
-      label: "Modularer Verifikations-Skill mit Invarianten-Block",
+      label: isEn
+        ? "Modular verification skill with invariant block"
+        : "Modularer Verifikations-Skill mit Invarianten-Block",
       content: buildStarterSkillMd(cfg),
     });
   }
@@ -757,97 +781,138 @@ export function generateAiStudioBundle(cfg: AiStudioConfig): GeneratedBundleFile
   files.push({
     path: "README-AI-STUDIO.md",
     pillar: "guide",
-    label: "3-Minuten-Einbauanleitung für Web-Root & Git-Repo",
+    label: isEn
+      ? "3-minute drop-in setup guide for web root & git repo"
+      : "3-Minuten-Einbauanleitung für Web-Root & Git-Repo",
     content: buildInstallGuide(cfg, files, baseUrl),
   });
 
   return files;
 }
 
-export function computeReadinessChecks(cfg: AiStudioConfig): {
+export function computeReadinessChecks(
+  cfg: AiStudioConfig,
+  uiLocale: "de" | "en" = "de"
+): {
   score: number;
   geoScore: number;
   agentScore: number;
   checks: ReadinessCheckItem[];
 } {
+  const isEn = uiLocale === "en";
   const validDomain = /^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(normalizeBaseUrl(cfg.domainUrl));
   const validThesis = cfg.thesis.trim().length >= 40;
   const validPages = cfg.keyPages.filter((p) => p.title.trim() && p.summary.trim()).length >= 3;
   const hasSocialOrEntity = cfg.socialProfiles.filter((s) => s.trim()).length >= 1;
-  const hasCrawlerSeparation = cfg.crawlerPolicy === "citation-only" || cfg.crawlerPolicy === "strict-allowlist" || cfg.crawlerPolicy === "open-all";
+  const hasCrawlerSeparation =
+    cfg.crawlerPolicy === "citation-only" ||
+    cfg.crawlerPolicy === "strict-allowlist" ||
+    cfg.crawlerPolicy === "open-all";
 
   const checks: ReadinessCheckItem[] = [
     {
       id: "geo-domain",
       pillar: "geo",
-      label: "Kanonische HTTPS-Domain für @id-Graph & Sitemap",
+      label: isEn
+        ? "Canonical HTTPS domain for @id graph & sitemap"
+        : "Kanonische HTTPS-Domain für @id-Graph & Sitemap",
       passed: validDomain,
       points: 10,
-      hint: "Gültige Domain wie https://dein-projekt.at angeben",
+      hint: isEn
+        ? "Enter a valid HTTPS domain such as https://your-project.com"
+        : "Gültige Domain wie https://dein-projekt.at angeben",
     },
     {
       id: "geo-thesis",
       pillar: "geo",
-      label: "Prägnante Positionierungs-These (> 40 Zeichen) für llms.txt",
+      label: isEn
+        ? "Concise positioning thesis (> 40 chars) for llms.txt"
+        : "Prägnante Positionierungs-These (> 40 Zeichen) für llms.txt",
       passed: validThesis,
       points: 10,
-      hint: "Klaren 1-Satz-Pitch eintragen, damit KIs nicht raten müssen",
+      hint: isEn
+        ? "Add a clear 1-sentence summary so AI search engines never guess"
+        : "Klaren 1-Satz-Pitch eintragen, damit KIs nicht raten müssen",
     },
     {
       id: "geo-pages",
       pillar: "geo",
-      label: "Mindestens 3 strukturierte Kern-Routen mit Beschreibung",
+      label: isEn
+        ? "At least 3 structured core routes with summaries"
+        : "Mindestens 3 strukturierte Kern-Routen mit Beschreibung",
       passed: validPages,
       points: 10,
-      hint: "Mindestens 3 wichtige Unterseiten für KI-Antworten benennen",
+      hint: isEn
+        ? "List at least 3 key pages with short factual descriptions"
+        : "Mindestens 3 wichtige Unterseiten für KI-Antworten benennen",
     },
     {
       id: "geo-sameas",
       pillar: "geo",
-      label: "Verknüpfte Profile (sameAs) im Schema.org JSON-LD Graph",
+      label: isEn
+        ? "Linked official profiles (sameAs) in Schema.org JSON-LD graph"
+        : "Verknüpfte Profile (sameAs) im Schema.org JSON-LD Graph",
       passed: hasSocialOrEntity,
       points: 10,
-      hint: "Mindestens 1 offizielles GitHub-/Social-Profil für Entitäts-Beweis hinterlegen",
+      hint: isEn
+        ? "Add at least 1 official GitHub or social profile URL"
+        : "Mindestens 1 offizielles GitHub-/Social-Profil für Entitäts-Beweis hinterlegen",
     },
     {
       id: "geo-robots",
       pillar: "geo",
-      label: "Explizite KI-Crawler-Regelung (robots.txt + Policy-Block)",
+      label: isEn
+        ? "Explicit AI crawler policy (robots.txt + policy block)"
+        : "Explizite KI-Crawler-Regelung (robots.txt + Policy-Block)",
       passed: hasCrawlerSeparation,
       points: 10,
-      hint: "KI-Such- und Trainings-Richtlinie gesetzt",
+      hint: isEn ? "AI search & training policy configured" : "KI-Such- und Trainings-Richtlinie gesetzt",
     },
     {
       id: "agent-targets",
       pillar: "agents",
-      label: "Mindestens ein aktives Agenten-Regelwerk (AGENTS/CLAUDE/GEMINI)",
+      label: isEn
+        ? "At least one active coding-agent ruleset (AGENTS/CLAUDE/GEMINI)"
+        : "Mindestens ein aktives Agenten-Regelwerk (AGENTS/CLAUDE/GEMINI)",
       passed: cfg.agentTargets.length >= 1,
       points: 10,
-      hint: "Mindestens eine Ziel-Umgebung auswählen",
+      hint: isEn ? "Select at least one target agent environment" : "Mindestens eine Ziel-Umgebung auswählen",
     },
     {
       id: "agent-cache",
       pillar: "agents",
-      label: "Byte-stabile Prompt-Cache-Hygiene aktiviert (40–85 % weniger Token)",
+      label: isEn
+        ? "Byte-stable prompt-cache hygiene enabled (40–85% fewer tokens)"
+        : "Byte-stabile Prompt-Cache-Hygiene aktiviert (40–85 % weniger Token)",
       passed: cfg.enableCacheHygiene,
       points: 15,
-      hint: "Cache-Hygiene-Block einschalten gegen unnötige API-Kosten",
+      hint: isEn
+        ? "Enable prompt-cache hygiene to avoid unnecessary token burn"
+        : "Cache-Hygiene-Block einschalten gegen unnötige API-Kosten",
     },
     {
       id: "agent-allowlist",
       pillar: "agents",
-      label: "Least-Privilege Allowlist & .env-Geheimnissperre (.claude/settings.json)",
+      label: isEn
+        ? "Least-privilege allowlist & .env secret lock (.claude/settings.json)"
+        : "Least-Privilege Allowlist & .env-Geheimnissperre (.claude/settings.json)",
       passed: cfg.enableReadOnlyAllowlist,
       points: 15,
-      hint: "Read-Only Allowlist einschalten zum Schutz von Secrets & Git-History",
+      hint: isEn
+        ? "Enable read-only allowlist to protect secrets & git history"
+        : "Read-Only Allowlist einschalten zum Schutz von Secrets & Git-History",
     },
     {
       id: "agent-gate",
       pillar: "agents",
-      label: "Deterministisches Verifikations- & Deploy-Gate + Starter-Skill",
+      label: isEn
+        ? "Deterministic verification & deploy gate + starter skill"
+        : "Deterministisches Verifikations- & Deploy-Gate + Starter-Skill",
       passed: cfg.enableGoalSignalGate && cfg.enableStarterSkill,
       points: 10,
-      hint: "Goal-Signal-Gate und Starter-Skill für geprüfte Builds aktivieren",
+      hint: isEn
+        ? "Enable Goal-Signal gate and starter skill for verified builds"
+        : "Goal-Signal-Gate und Starter-Skill für geprüfte Builds aktivieren",
     },
   ];
 

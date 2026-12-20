@@ -1,16 +1,25 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { LabLink } from "../components/LabLink";
-import { ArrowUpRight, Flame, Snowflake, TrendingDown, PlusCircle, RotateCcw } from "lucide-react";
+import {
+  ArrowUpRight,
+  Flame,
+  Snowflake,
+  TrendingDown,
+  PlusCircle,
+  RotateCcw,
+} from "lucide-react";
 import { WerkstattLayout } from "../components/WerkstattLayout";
 import { PartnerOfferSlot } from "../components/PartnerOfferSlot";
-import { OFFENSIV_TILGER_FAQS } from "../seo/meta";
+import { getOffensivTilgerFaqs } from "../seo/meta";
 import { FINTECH_PWA_LINKS, buildMonetizedUrl } from "../config/monetization.config";
+import { localizePath, useLocale } from "../i18n/locale";
 
 interface DebtItem {
   id: string;
   name: string;
+  nameEn: string;
   balance: number;
-  apr: number; // % p.a.
+  apr: number;
   minPayment: number;
 }
 
@@ -18,6 +27,7 @@ const DEFAULT_DEBTS: DebtItem[] = [
   {
     id: "dispo",
     name: "Giro-Dispo / Kreditkarte",
+    nameEn: "Checking Overdraft / Credit Card",
     balance: 2100,
     apr: 13.9,
     minPayment: 65,
@@ -25,6 +35,7 @@ const DEFAULT_DEBTS: DebtItem[] = [
   {
     id: "konsum",
     name: "Elektronik-Ratenkauf",
+    nameEn: "Electronics Installment Plan",
     balance: 950,
     apr: 6.5,
     minPayment: 45,
@@ -32,6 +43,7 @@ const DEFAULT_DEBTS: DebtItem[] = [
   {
     id: "ratenkredit",
     name: "Raten- / KFZ-Kredit",
+    nameEn: "Personal / Auto Loan",
     balance: 7800,
     apr: 8.4,
     minPayment: 175,
@@ -69,7 +81,6 @@ function simulatePayoff(
 
     months += 1;
 
-    // 1. Accrue monthly interest
     for (const d of active) {
       const monthlyRate = d.apr / 100 / 12;
       const interest = d.remaining * monthlyRate;
@@ -77,7 +88,6 @@ function simulatePayoff(
       totalInterest += interest;
     }
 
-    // 2. Total monthly budget = sum of ALL original minimum payments + extraMonthly (except in "minimum" mode where freed minimums aren't rolled over)
     let extraPool = strategy === "minimum" ? 0 : extraMonthly;
 
     for (const d of clones) {
@@ -94,7 +104,6 @@ function simulatePayoff(
       }
     }
 
-    // 3. Allocate extraPool according to Snowball (lowest balance first) vs Avalanche (highest APR first)
     if (extraPool > 0 && strategy !== "minimum") {
       const ordered = clones
         .filter((d) => d.remaining > 0.01)
@@ -130,16 +139,20 @@ function simulatePayoff(
   };
 }
 
-function formatEur(n: number): string {
-  return Math.round(n).toLocaleString("de-DE") + " €";
+function formatEur(n: number, locale: "de" | "en"): string {
+  return Math.round(n).toLocaleString(locale === "en" ? "en-US" : "de-DE") + " €";
 }
 
 export const OffensivTilgerPage: React.FC = () => {
+  const locale = useLocale();
+  const isEn = locale === "en";
+  const lp = (p: string) => localizePath(p, locale);
+  const faqs = getOffensivTilgerFaqs(locale);
+
   const [debts, setDebts] = useState<DebtItem[]>(DEFAULT_DEBTS);
   const [extraMonthly, setExtraMonthly] = useState<number>(150);
   const [highlightMode, setHighlightMode] = useState<"avalanche" | "snowball">("avalanche");
 
-  // Pick up `?extra=...` when user clicks over from /abo-tilger!
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
@@ -159,7 +172,8 @@ export const OffensivTilgerPage: React.FC = () => {
   }, [debts, extraMonthly]);
 
   const activeSim = highlightMode === "avalanche" ? sim.avalanche : sim.snowball;
-  const activeSimOpen = (activeSim.balancesByMonth[activeSim.balancesByMonth.length - 1] ?? 0) > 0.5;
+  const activeSimOpen =
+    (activeSim.balancesByMonth[activeSim.balancesByMonth.length - 1] ?? 0) > 0.5;
   const savedInterestVsMin = Math.max(0, sim.baseline.totalInterest - activeSim.totalInterest);
   const savedMonthsVsMin = Math.max(0, sim.baseline.months - activeSim.months);
 
@@ -169,7 +183,6 @@ export const OffensivTilgerPage: React.FC = () => {
     );
   };
 
-  // Build SVG polyline paths for the visual payoff chart
   const chartData = useMemo(() => {
     const maxLen = Math.max(
       sim.baseline.balancesByMonth.length,
@@ -222,17 +235,27 @@ export const OffensivTilgerPage: React.FC = () => {
             }}
           >
             <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--dim)" }}>
-              <a href="/" style={{ color: "var(--muted)" }}>← NOBIS23 Werkstatt</a> / 02 · Browser-Tools / <span style={{ color: "var(--text)" }}>Offensiv-Tilger</span>
+              <a href={lp("/")} style={{ color: "var(--muted)" }}>
+                {isEn ? "← NOBIS23 Studio" : "← NOBIS23 Werkstatt"}
+              </a>{" "}
+              / {isEn ? "02 · Browser Tools" : "02 · Browser-Tools"} /{" "}
+              <span style={{ color: "var(--text)" }}>
+                {isEn ? "Debt Payoff Simulator" : "Offensiv-Tilger"}
+              </span>
             </div>
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }} role="navigation" aria-label="Rechner wechseln">
-              <a href="/ai-studio" className="btn-ghost">
+            <div
+              style={{ display: "flex", gap: 6, flexWrap: "wrap" }}
+              role="navigation"
+              aria-label={isEn ? "Switch browser tool" : "Rechner wechseln"}
+            >
+              <a href={lp("/ai-studio")} className="btn-ghost">
                 AI-Studio
               </a>
-              <a href="/abo-tilger" className="btn-ghost">
-                Abo-Tilger
+              <a href={lp("/abo-tilger")} className="btn-ghost">
+                {isEn ? "Subscription Leak" : "Abo-Tilger"}
               </a>
-              <a href="/offensiv-tilger" aria-current="page" className="btn-ghost active">
-                Offensiv-Tilger
+              <a href={lp("/offensiv-tilger")} aria-current="page" className="btn-ghost active">
+                {isEn ? "Debt Payoff" : "Offensiv-Tilger"}
               </a>
             </div>
           </div>
@@ -240,14 +263,23 @@ export const OffensivTilgerPage: React.FC = () => {
           <div className="w-section-head" style={{ marginBottom: 20 }}>
             <div>
               <h1 className="w-section-title" style={{ marginTop: 0 }}>
-                Offensiv-Tilger: Schneeball vs. Zins-Lawine
+                {isEn
+                  ? "Debt Payoff Simulator: Snowball vs. Interest Avalanche"
+                  : "Offensiv-Tilger: Schneeball vs. Zins-Lawine"}
               </h1>
               <p className="w-section-sub" style={{ marginTop: 6 }}>
-                Vergleiche zwei Tilgungswege live als Restschuld-Kurve: Lawine (höchster Zinssatz
-                zuerst) oder Schneeball (kleinster Kredit zuerst).
+                {isEn
+                  ? "Compare both payoff paths live on a remaining-balance curve: Avalanche (highest APR first) vs. Snowball (smallest balance first)."
+                  : "Vergleiche zwei Tilgungswege live als Restschuld-Kurve: Lawine (höchster Zinssatz zuerst) oder Schneeball (kleinster Kredit zuerst)."}
               </p>
             </div>
-            <LabLink soonLabel="Financial Freedom Cockpit · kommt bald" href={pwaHref}
+            <LabLink
+              soonLabel={
+                isEn
+                  ? "Financial Freedom Cockpit · coming soon"
+                  : "Financial Freedom Cockpit · kommt bald"
+              }
+              href={pwaHref}
               className="btn-outline"
             >
               <span>Financial Freedom Cockpit</span>
@@ -256,10 +288,17 @@ export const OffensivTilgerPage: React.FC = () => {
           </div>
 
           <div className="calc-grid">
-            {/* Links: Visuelle Kurve + Editierbare Kredit-Positionen */}
             <div style={{ display: "grid", gap: 18 }}>
               <div className="w-card">
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: 10,
+                  }}
+                >
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     <button
                       type="button"
@@ -267,7 +306,9 @@ export const OffensivTilgerPage: React.FC = () => {
                       onClick={() => setHighlightMode("avalanche")}
                     >
                       <Flame size={14} />
-                      <span>Lawine: höchster Zins zuerst</span>
+                      <span>
+                        {isEn ? "Avalanche: highest APR first" : "Lawine: höchster Zins zuerst"}
+                      </span>
                     </button>
                     <button
                       type="button"
@@ -275,7 +316,11 @@ export const OffensivTilgerPage: React.FC = () => {
                       onClick={() => setHighlightMode("snowball")}
                     >
                       <Snowflake size={14} />
-                      <span>Schneeball: kleinster Kredit zuerst</span>
+                      <span>
+                        {isEn
+                          ? "Snowball: smallest loan first"
+                          : "Schneeball: kleinster Kredit zuerst"}
+                      </span>
                     </button>
                   </div>
 
@@ -291,7 +336,6 @@ export const OffensivTilgerPage: React.FC = () => {
                   </button>
                 </div>
 
-                {/* Sondertilgungs-Turbo Slider */}
                 <div
                   style={{
                     padding: "14px 16px",
@@ -300,12 +344,21 @@ export const OffensivTilgerPage: React.FC = () => {
                     borderRadius: "var(--radius-sm)",
                   }}
                 >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginBottom: 6,
+                    }}
+                  >
                     <span style={{ fontSize: "0.88rem" }}>
-                      Das zahle ich im Monat zusätzlich:
+                      {isEn
+                        ? "Extra monthly principal payment:"
+                        : "Das zahle ich im Monat zusätzlich:"}
                     </span>
                     <strong className="font-mono" style={{ fontSize: "1.05rem", color: "var(--acid)" }}>
-                      +{extraMonthly} € / Monat
+                      +{extraMonthly} € / {isEn ? "month" : "Monat"}
                     </strong>
                   </div>
                   <input
@@ -317,14 +370,27 @@ export const OffensivTilgerPage: React.FC = () => {
                     value={extraMonthly}
                     onChange={(e) => setExtraMonthly(Number(e.target.value))}
                   />
-                  <div className="font-mono" style={{ display: "flex", justifyContent: "space-between", fontSize: "0.68rem", color: "var(--dim)", marginTop: 4 }}>
-                    <span>25 €/M</span>
-                    <span>Tipp: Nimm das, was du im Abo-Tilger sparst.</span>
-                    <span>800 €/M</span>
+                  <div
+                    className="font-mono"
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      fontSize: "0.68rem",
+                      color: "var(--dim)",
+                      marginTop: 4,
+                    }}
+                  >
+                    <span>{isEn ? "25 €/mo" : "25 €/M"}</span>
+                    <span>
+                      {isEn
+                        ? "Tip: Feed in what you freed up in the Subscription Calculator."
+                        : "Tipp: Nimm das, was du im Abo-Tilger sparst."}
+                    </span>
+                    <span>{isEn ? "800 €/mo" : "800 €/M"}</span>
                   </div>
                 </div>
 
-                {/* Visuelle Restschuld-Kurve (SVG) */}
+                {/* Visual Remaining Balance Curve */}
                 <div
                   style={{
                     background: "#05070b",
@@ -345,12 +411,19 @@ export const OffensivTilgerPage: React.FC = () => {
                     }}
                   >
                     <span style={{ color: "var(--muted)" }}>
-                      RESTSCHULD-ABBAU ({formatEur(sim.totalDebt)} → 0 €)
+                      {isEn ? "BALANCE PAYDOWN" : "RESTSCHULD-ABBAU"} (
+                      {formatEur(sim.totalDebt, locale)} → 0 €)
                     </span>
                     <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-                      <span style={{ color: "var(--acid)" }}>━ Lawine ({sim.avalanche.months} Mon.)</span>
-                      <span style={{ color: "var(--cyan)" }}>━ Schneeball ({sim.snowball.months} Mon.)</span>
-                      <span style={{ color: "var(--dim)" }}>┄ Nur Mindestrate ({sim.baseline.months} Mon.)</span>
+                      <span style={{ color: "var(--acid)" }}>
+                        ━ {isEn ? `Avalanche (${sim.avalanche.months} mo)` : `Lawine (${sim.avalanche.months} Mon.)`}
+                      </span>
+                      <span style={{ color: "var(--cyan)" }}>
+                        ━ {isEn ? `Snowball (${sim.snowball.months} mo)` : `Schneeball (${sim.snowball.months} Mon.)`}
+                      </span>
+                      <span style={{ color: "var(--dim)" }}>
+                        ┄ {isEn ? `Minimums only (${sim.baseline.months} mo)` : `Nur Mindestrate (${sim.baseline.months} Mon.)`}
+                      </span>
                     </div>
                   </div>
 
@@ -359,13 +432,32 @@ export const OffensivTilgerPage: React.FC = () => {
                     width="100%"
                     height="220"
                     role="img"
-                    aria-label="Restschuld-Verlauf im Vergleich zwischen Mindestrate, Schneeball und Lawine"
+                    aria-label={
+                      isEn
+                        ? "Remaining balance curve comparing minimum payments, Snowball, and Avalanche"
+                        : "Restschuld-Verlauf im Vergleich zwischen Mindestrate, Schneeball und Lawine"
+                    }
                   >
                     <line x1="18" y1="212" x2="662" y2="212" stroke="#1f2633" strokeWidth="1" />
-                    <line x1="18" y1="115" x2="662" y2="115" stroke="#1f2633" strokeDasharray="4 4" strokeWidth="1" />
-                    <line x1="18" y1="18" x2="662" y2="18" stroke="#1f2633" strokeDasharray="4 4" strokeWidth="1" />
+                    <line
+                      x1="18"
+                      y1="115"
+                      x2="662"
+                      y2="115"
+                      stroke="#1f2633"
+                      strokeDasharray="4 4"
+                      strokeWidth="1"
+                    />
+                    <line
+                      x1="18"
+                      y1="18"
+                      x2="662"
+                      y2="18"
+                      stroke="#1f2633"
+                      strokeDasharray="4 4"
+                      strokeWidth="1"
+                    />
 
-                    {/* Baseline Minimum Payments */}
                     <polyline
                       fill="none"
                       stroke="#64748b"
@@ -373,7 +465,6 @@ export const OffensivTilgerPage: React.FC = () => {
                       strokeDasharray="6 5"
                       points={chartData.baselinePts}
                     />
-                    {/* Snowball */}
                     <polyline
                       fill="none"
                       stroke="#00f0ff"
@@ -381,7 +472,6 @@ export const OffensivTilgerPage: React.FC = () => {
                       opacity={highlightMode === "snowball" ? 1 : 0.65}
                       points={chartData.snowballPts}
                     />
-                    {/* Avalanche */}
                     <polyline
                       fill="none"
                       stroke="#ccff00"
@@ -392,18 +482,32 @@ export const OffensivTilgerPage: React.FC = () => {
                   </svg>
                 </div>
 
-                {/* Editierbare Schulden-Tabelle */}
+                {/* Editable Loans Table */}
                 <div>
-                  <div className="font-mono" style={{ fontSize: "0.71rem", color: "var(--muted)", marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>
+                  <div
+                    className="font-mono"
+                    style={{
+                      fontSize: "0.71rem",
+                      color: "var(--muted)",
+                      marginBottom: 8,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 6,
+                    }}
+                  >
                     <PlusCircle size={13} color="var(--acid)" />
-                    <span>Trag hier deine eigenen Kredite ein:</span>
+                    <span>
+                      {isEn ? "Enter your own loans & balances:" : "Trag hier deine eigenen Kredite ein:"}
+                    </span>
                   </div>
                   <div style={{ display: "grid", gap: 10 }}>
                     {debts.map((d) => (
                       <div key={d.id} className="debt-row-grid">
-                        <div style={{ fontSize: "0.85rem", fontWeight: 700 }}>{d.name}</div>
+                        <div style={{ fontSize: "0.85rem", fontWeight: 700 }}>
+                          {isEn ? d.nameEn : d.name}
+                        </div>
                         <label style={{ fontSize: "0.7rem", color: "var(--dim)" }}>
-                          Restschuld (€)
+                          {isEn ? "Balance (€)" : "Restschuld (€)"}
                           <input
                             type="number"
                             className="input-field"
@@ -415,7 +519,7 @@ export const OffensivTilgerPage: React.FC = () => {
                           />
                         </label>
                         <label style={{ fontSize: "0.7rem", color: "var(--dim)" }}>
-                          Zins (% p.a.)
+                          {isEn ? "APR (% p.a.)" : "Zins (% p.a.)"}
                           <input
                             type="number"
                             className="input-field"
@@ -428,7 +532,7 @@ export const OffensivTilgerPage: React.FC = () => {
                           />
                         </label>
                         <label style={{ fontSize: "0.7rem", color: "var(--dim)" }}>
-                          Mindestrate (€)
+                          {isEn ? "Min. Rate (€)" : "Mindestrate (€)"}
                           <input
                             type="number"
                             className="input-field"
@@ -436,7 +540,9 @@ export const OffensivTilgerPage: React.FC = () => {
                             value={d.minPayment}
                             min={10}
                             step={5}
-                            onChange={(e) => updateDebtField(d.id, "minPayment", Number(e.target.value))}
+                            onChange={(e) =>
+                              updateDebtField(d.id, "minPayment", Number(e.target.value))
+                            }
                           />
                         </label>
                       </div>
@@ -446,15 +552,17 @@ export const OffensivTilgerPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Rechts: Direkt-Vergleich & PWA Übergabe */}
             <aside className="w-card featured" aria-live="polite">
               <span className="badge-chip acid">
-                <TrendingDown size={13} /> ERGEBNIS · {highlightMode === "avalanche" ? "LAWINEN-PRINZIP" : "SCHNEEBALL-PRINZIP"}
+                <TrendingDown size={13} />{" "}
+                {isEn
+                  ? `RESULT · ${highlightMode === "avalanche" ? "AVALANCHE METHOD" : "SNOWBALL METHOD"}`
+                  : `ERGEBNIS · ${highlightMode === "avalanche" ? "LAWINEN-PRINZIP" : "SCHNEEBALL-PRINZIP"}`}
               </span>
 
               <div>
                 <div className="font-mono" style={{ fontSize: "0.72rem", color: "var(--muted)" }}>
-                  Schuldenfrei in:
+                  {isEn ? "Debt-free in:" : "Schuldenfrei in:"}
                 </div>
                 <div
                   className="font-display"
@@ -465,21 +573,48 @@ export const OffensivTilgerPage: React.FC = () => {
                     marginTop: 6,
                   }}
                 >
-                  {activeSimOpen ? "MEHR ALS 180 MONATEN" : `${activeSim.months} MONATEN`}
+                  {activeSimOpen
+                    ? isEn
+                      ? "OVER 180 MONTHS"
+                      : "MEHR ALS 180 MONATEN"
+                    : isEn
+                      ? `${activeSim.months} MONTHS`
+                      : `${activeSim.months} MONATEN`}
                 </div>
                 {activeSimOpen && (
-                  <div className="font-mono" style={{ fontSize: "0.8rem", color: "var(--text)", marginTop: 6 }}>
-                    Mit diesen Werten ist nach 180 Monaten noch Restschuld übrig. Die Rate reicht nicht, um den Kredit in dieser Zeit abzuzahlen.
+                  <div
+                    className="font-mono"
+                    style={{ fontSize: "0.8rem", color: "var(--text)", marginTop: 6 }}
+                  >
+                    {isEn
+                      ? "With these numbers, a balance remains after 180 months. The monthly payment does not cover accrued interest fast enough."
+                      : "Mit diesen Werten ist nach 180 Monaten noch Restschuld übrig. Die Rate reicht nicht, um den Kredit in dieser Zeit abzuzahlen."}
                   </div>
                 )}
-                <div className="font-mono" style={{ fontSize: "0.8rem", color: "var(--text)", marginTop: 6 }}>
-                  <strong>{savedMonthsVsMin} Monate schneller</strong> &amp;{" "}
-                  <strong style={{ color: "var(--acid)" }}>{formatEur(savedInterestVsMin)} Zinsen gespart</strong>{" "}
-                  ggü. Mindestraten
+                <div
+                  className="font-mono"
+                  style={{ fontSize: "0.8rem", color: "var(--text)", marginTop: 6 }}
+                >
+                  {isEn ? (
+                    <>
+                      <strong>{savedMonthsVsMin} months faster</strong> &amp;{" "}
+                      <strong style={{ color: "var(--acid)" }}>
+                        {formatEur(savedInterestVsMin, locale)} interest saved
+                      </strong>{" "}
+                      vs. minimum payments
+                    </>
+                  ) : (
+                    <>
+                      <strong>{savedMonthsVsMin} Monate schneller</strong> &amp;{" "}
+                      <strong style={{ color: "var(--acid)" }}>
+                        {formatEur(savedInterestVsMin, locale)} Zinsen gespart
+                      </strong>{" "}
+                      ggü. Mindestraten
+                    </>
+                  )}
                 </div>
               </div>
 
-              {/* Lawine vs. Schneeball Matrix */}
               <div
                 style={{
                   display: "grid",
@@ -493,58 +628,101 @@ export const OffensivTilgerPage: React.FC = () => {
               >
                 <div style={{ borderRight: "1px solid var(--line)", paddingRight: 8 }}>
                   <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--acid)" }}>
-                    Lawine (spart am meisten Zinsen)
+                    {isEn ? "Avalanche (lowest total interest)" : "Lawine (spart am meisten Zinsen)"}
                   </div>
-                  <div className="font-mono" style={{ fontSize: "0.95rem", fontWeight: 700, marginTop: 4 }}>
-                    {formatEur(sim.avalanche.totalInterest)} Zinsen
+                  <div
+                    className="font-mono"
+                    style={{ fontSize: "0.95rem", fontWeight: 700, marginTop: 4 }}
+                  >
+                    {formatEur(sim.avalanche.totalInterest, locale)} {isEn ? "interest" : "Zinsen"}
                   </div>
                   <div style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: 2 }}>
-                    1. Kredit weg: Monat {sim.avalanche.firstPayoffMonth}
+                    {isEn
+                      ? `1st loan cleared: month ${sim.avalanche.firstPayoffMonth}`
+                      : `1. Kredit weg: Monat ${sim.avalanche.firstPayoffMonth}`}
                   </div>
                 </div>
 
                 <div style={{ paddingLeft: 4 }}>
                   <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--cyan)" }}>
-                    Schneeball (erster Erfolg am schnellsten)
+                    {isEn ? "Snowball (fastest first win)" : "Schneeball (erster Erfolg am schnellsten)"}
                   </div>
-                  <div className="font-mono" style={{ fontSize: "0.95rem", fontWeight: 700, marginTop: 4 }}>
-                    {formatEur(sim.snowball.totalInterest)} Zinsen
+                  <div
+                    className="font-mono"
+                    style={{ fontSize: "0.95rem", fontWeight: 700, marginTop: 4 }}
+                  >
+                    {formatEur(sim.snowball.totalInterest, locale)} {isEn ? "interest" : "Zinsen"}
                   </div>
                   <div style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: 2 }}>
-                    1. Kredit weg: Monat {sim.snowball.firstPayoffMonth}
+                    {isEn
+                      ? `1st loan cleared: month ${sim.snowball.firstPayoffMonth}`
+                      : `1. Kredit weg: Monat ${sim.snowball.firstPayoffMonth}`}
                   </div>
                 </div>
               </div>
 
               <div style={{ fontSize: "0.86rem", color: "var(--muted)" }}>
                 {sim.avalanche.totalInterest <= sim.snowball.totalInterest ? (
-                  <span>
-                    <strong style={{ color: "var(--text)" }}>Kurz gesagt:</strong> Das{" "}
-                    <strong style={{ color: "var(--acid)" }}>Lawinen-Prinzip</strong> spart dir zusätzlich{" "}
-                    <strong>{formatEur(sim.snowball.totalInterest - sim.avalanche.totalInterest)}</strong> an
-                    Zinskosten, während der{" "}
-                    <strong style={{ color: "var(--cyan)" }}>Schneeball</strong> bereits in Monat{" "}
-                    <strong>{sim.snowball.firstPayoffMonth}</strong> den ersten Kredit abbezahlt hat.
-                  </span>
+                  isEn ? (
+                    <span>
+                      <strong style={{ color: "var(--text)" }}>Bottom line:</strong>{" "}
+                      <strong style={{ color: "var(--acid)" }}>Avalanche</strong> saves an extra{" "}
+                      <strong>
+                        {formatEur(sim.snowball.totalInterest - sim.avalanche.totalInterest, locale)}
+                      </strong>{" "}
+                      in interest, while <strong style={{ color: "var(--cyan)" }}>Snowball</strong>{" "}
+                      wipes out your first loan by month{" "}
+                      <strong>{sim.snowball.firstPayoffMonth}</strong>.
+                    </span>
+                  ) : (
+                    <span>
+                      <strong style={{ color: "var(--text)" }}>Kurz gesagt:</strong> Das{" "}
+                      <strong style={{ color: "var(--acid)" }}>Lawinen-Prinzip</strong> spart dir
+                      zusätzlich{" "}
+                      <strong>
+                        {formatEur(sim.snowball.totalInterest - sim.avalanche.totalInterest, locale)}
+                      </strong>{" "}
+                      an Zinskosten, während der{" "}
+                      <strong style={{ color: "var(--cyan)" }}>Schneeball</strong> bereits in Monat{" "}
+                      <strong>{sim.snowball.firstPayoffMonth}</strong> den ersten Kredit abbezahlt
+                      hat.
+                    </span>
+                  )
                 ) : (
-                  <span>Beide Strategien führen gleich schnell ans Ziel — rechne mit deiner Lieblingsmethode im Financial Freedom Cockpit weiter.</span>
+                  <span>
+                    {isEn
+                      ? "Both strategies reach zero in the exact same time with these balances."
+                      : "Beide Strategien führen gleich schnell ans Ziel — rechne mit deiner Lieblingsmethode im Financial Freedom Cockpit weiter."}
+                  </span>
                 )}
               </div>
 
               <div style={{ display: "grid", gap: 10 }}>
-                <LabLink soonLabel="Financial Freedom Cockpit · kommt bald" href={pwaHref}
+                <LabLink
+                  soonLabel={
+                    isEn
+                      ? "Financial Freedom Cockpit · coming soon"
+                      : "Financial Freedom Cockpit · kommt bald"
+                  }
+                  href={pwaHref}
                   className="btn-acid"
                 >
-                  <span>Financial Freedom Cockpit öffnen (eigener Rechner)</span>
+                  <span>
+                    {isEn
+                      ? "Open Financial Freedom Cockpit"
+                      : "Financial Freedom Cockpit öffnen (eigener Rechner)"}
+                  </span>
                   <ArrowUpRight size={15} />
                 </LabLink>
-                <a href="/abo-tilger" className="btn-outline">
-                  Zum Abo-Tilger →
+                <a href={lp("/abo-tilger")} className="btn-outline">
+                  {isEn ? "Back to Subscription Calculator →" : "Zum Abo-Tilger →"}
                 </a>
               </div>
 
               <p className="font-mono" style={{ fontSize: "0.68rem", color: "var(--dim)" }}>
-                Gerechnet wird nur in deinem Browser. Alle Zahlen sind Beispielwerte oder deine eigenen Eingaben. Das ist keine Finanz- oder Schuldnerberatung.
+                {isEn
+                  ? "Calculated strictly in your browser. Numbers are illustrative benchmarks or your own inputs — not financial or debt counseling."
+                  : "Gerechnet wird nur in deinem Browser. Alle Zahlen sind Beispielwerte oder deine eigenen Eingaben. Das ist keine Finanz- oder Schuldnerberatung."}
               </p>
             </aside>
           </div>
@@ -553,19 +731,30 @@ export const OffensivTilgerPage: React.FC = () => {
             <PartnerOfferSlot
               categories={["refinance-credit", "cashback-account"]}
               campaign="offensiv_tilger_slots"
-              title="Umschuldungs- & Zins-Hebel zur Beschleunigung"
-              subtitle="Senke zweistellige Dispo- oder Altkredit-Zinsen per Umschuldung und automatisiere deinen monatlichen Tilgungs-Turbo über ein separates Unterkonto."
+              title={
+                isEn
+                  ? "Refinancing & Rate Levers to Speed Up Payoff"
+                  : "Umschuldungs- & Zins-Hebel zur Beschleunigung"
+              }
+              subtitle={
+                isEn
+                  ? "Cut double-digit overdraft APRs via consolidation and automate your monthly payoff boost through a dedicated sub-account."
+                  : "Senke zweistellige Dispo- oder Altkredit-Zinsen per Umschuldung und automatisiere deinen monatlichen Tilgungs-Turbo über ein separates Unterkonto."
+              }
             />
           </div>
 
-          {/* Sichtbare FAQ passend zum FAQPage JSON-LD */}
           <div className="w-card" style={{ marginTop: 28, gap: 12 }}>
-            <div className="kicker-line">Häufige Fragen zum Offensiv-Tilger</div>
+            <div className="kicker-line">
+              {isEn ? "Frequently Asked Questions" : "Häufige Fragen zum Offensiv-Tilger"}
+            </div>
             <h2 className="font-display" style={{ fontSize: "1.65rem" }}>
-              Lawinen- vs. Schneeball-Methode kurz erklärt
+              {isEn
+                ? "Avalanche vs. Snowball Method Explained"
+                : "Lawinen- vs. Schneeball-Methode kurz erklärt"}
             </h2>
             <div style={{ display: "grid", gap: 10 }}>
-              {OFFENSIV_TILGER_FAQS.map((faq) => (
+              {faqs.map((faq) => (
                 <details
                   key={faq.question}
                   style={{
@@ -575,10 +764,24 @@ export const OffensivTilgerPage: React.FC = () => {
                     padding: "12px 14px",
                   }}
                 >
-                  <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: "0.92rem", color: "var(--text)" }}>
+                  <summary
+                    style={{
+                      cursor: "pointer",
+                      fontWeight: 700,
+                      fontSize: "0.92rem",
+                      color: "var(--text)",
+                    }}
+                  >
                     {faq.question}
                   </summary>
-                  <p style={{ color: "var(--muted)", fontSize: "0.88rem", marginTop: 8, lineHeight: 1.6 }}>
+                  <p
+                    style={{
+                      color: "var(--muted)",
+                      fontSize: "0.88rem",
+                      marginTop: 8,
+                      lineHeight: 1.6,
+                    }}
+                  >
                     {faq.answer}
                   </p>
                 </details>

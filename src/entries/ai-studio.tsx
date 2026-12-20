@@ -2,11 +2,14 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "../styles/werkstatt.css";
 import { AiStudioPage } from "../pages/AiStudioPage";
+import { LocaleProvider } from "../i18n/locale";
 
 const el = document.getElementById("root")!;
 const app = (
   <React.StrictMode>
-    <AiStudioPage />
+    <LocaleProvider>
+      <AiStudioPage />
+    </LocaleProvider>
   </React.StrictMode>
 );
 

@@ -2,13 +2,18 @@ import React, { useState } from "react";
 import { Smartphone, Check, ArrowUpRight, Clock, ChevronDown, ChevronUp } from "lucide-react";
 import {
   ANY_PLAY_STORE_APP_LIVE,
-  PLAY_STORE_APPS,
   PLAY_STORE_DEVELOPER_URL,
+  getPlayStoreApps,
 } from "../config/apps.config";
+import { useLocale } from "../i18n/locale";
 
 export const PlayStoreAppsSection: React.FC = () => {
-  const liveApps = PLAY_STORE_APPS.filter((a) => a.live);
-  const upcomingCount = PLAY_STORE_APPS.length - liveApps.length;
+  const locale = useLocale();
+  const isEn = locale === "en";
+  const apps = getPlayStoreApps(locale);
+
+  const liveApps = apps.filter((a) => a.live);
+  const upcomingCount = apps.length - liveApps.length;
   const [showUpcoming, setShowUpcoming] = useState(liveApps.length === 0);
 
   return (
@@ -26,16 +31,22 @@ export const PlayStoreAppsSection: React.FC = () => {
         <div>
           <div className="kicker-line">
             <Smartphone size={13} />
-            <span>02C · Android-Apps · Werbefrei &amp; Offline</span>
+            <span>
+              {isEn ? "02C · Android Apps · Ad-Free & Offline" : "02C · Android-Apps · Werbefrei & Offline"}
+            </span>
           </div>
           <h3 className="font-display" style={{ fontSize: "1.45rem", marginTop: 6 }}>
-            Android-Apps bei Google Play
+            {isEn ? "Android Apps on Google Play" : "Android-Apps bei Google Play"}
           </h3>
           <p style={{ color: "var(--muted)", fontSize: "0.9rem", maxWidth: 680, marginTop: 4 }}>
-            Ohne Benutzerkonto, ohne Werbung und ohne Tracking.{" "}
+            {isEn ? "No user account, no ads, and zero tracking. " : "Ohne Benutzerkonto, ohne Werbung und ohne Tracking. "}
             {ANY_PLAY_STORE_APP_LIVE
-              ? `${liveApps.length} Apps sind direkt bei Google Play live verfügbar.`
-              : "Aktuell in der Google-Play-Freigabe."}
+              ? isEn
+                ? `${liveApps.length} apps are live right now on Google Play.`
+                : `${liveApps.length} Apps sind direkt bei Google Play live verfügbar.`
+              : isEn
+                ? "Currently in Google Play review."
+                : "Aktuell in der Google-Play-Freigabe."}
           </p>
         </div>
 
@@ -49,8 +60,12 @@ export const PlayStoreAppsSection: React.FC = () => {
               {showUpcoming ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
               <span>
                 {showUpcoming
-                  ? "Geplante Apps ausblenden"
-                  : `In Prüfung (${upcomingCount}) einblenden`}
+                  ? isEn
+                    ? "Hide upcoming apps"
+                    : "Geplante Apps ausblenden"
+                  : isEn
+                    ? `Show in review (${upcomingCount})`
+                    : `In Prüfung (${upcomingCount}) einblenden`}
               </span>
             </button>
           )}
@@ -62,16 +77,16 @@ export const PlayStoreAppsSection: React.FC = () => {
               className="btn-outline"
               style={{ padding: "7px 12px", fontSize: "0.76rem" }}
             >
-              <span>Google Play Profil</span>
+              <span>{isEn ? "Google Play Profile" : "Google Play Profil"}</span>
               <ArrowUpRight size={13} />
             </a>
           )}
         </div>
       </div>
 
-      {/* Alle App-Karten bleiben für Google-Play-Privacy-Crawler im SSR-DOM */}
+      {/* Keep all app cards in SSR DOM for Google Play privacy crawlers */}
       <div className="grid-3">
-        {PLAY_STORE_APPS.map((app) => {
+        {apps.map((app) => {
           const visible = app.live || showUpcoming;
           return (
             <article
@@ -95,7 +110,7 @@ export const PlayStoreAppsSection: React.FC = () => {
                 >
                   <span className={`badge-chip ${app.live ? "acid" : ""}`}>{app.category}</span>
                   <span className="font-mono" style={{ fontSize: "0.65rem", color: "var(--dim)" }}>
-                    {app.live ? "PLAY STORE LIVE" : "IN PRÜFUNG"}
+                    {app.live ? "PLAY STORE LIVE" : isEn ? "IN REVIEW" : "IN PRÜFUNG"}
                   </span>
                 </div>
 
@@ -129,13 +144,13 @@ export const PlayStoreAppsSection: React.FC = () => {
               >
                 <div className="font-mono" style={{ fontSize: "0.68rem", color: "var(--dim)" }}>
                   <a href={app.privacyPath} style={{ color: "var(--muted)" }}>
-                    Datenschutz
+                    {isEn ? "Privacy" : "Datenschutz"}
                   </a>
                   {app.termsPath && (
                     <>
                       {" · "}
                       <a href={app.termsPath} style={{ color: "var(--muted)" }}>
-                        AGB
+                        {isEn ? "Terms" : "AGB"}
                       </a>
                     </>
                   )}
@@ -159,7 +174,7 @@ export const PlayStoreAppsSection: React.FC = () => {
                     style={{ padding: "6px 10px", fontSize: "0.72rem", cursor: "default" }}
                   >
                     <Clock size={12} />
-                    <span>Bald verfügbar</span>
+                    <span>{isEn ? "Coming soon" : "Bald verfügbar"}</span>
                   </span>
                 )}
               </div>

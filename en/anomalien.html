@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/js/lang-router.js"></script>
+<title>Anomalies Archive: Psychoacoustics, Physics &amp; AI Dossiers | NOBIS23</title>
+<meta name="description" content="6 field dossiers with interactive WebAudio listening lab: 41.2 Hz phantom bass, Hessdalen valley plasma, Shepard-Risset glissando, Float32 Far Lands &amp; 1420 MHz hydrogen maser.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://nobis23.com/en/anomalien">
+<link rel="alternate" hreflang="de" href="https://nobis23.com/anomalien">
+<link rel="alternate" hreflang="en" href="https://nobis23.com/en/anomalien">
+<link rel="alternate" hreflang="x-default" href="https://nobis23.com/en/anomalien">
+<link rel="alternate" type="application/rss+xml" title="NOBIS23 Anomalies Archive (RSS)" href="https://nobis23.com/anomalien.xml">
+<link rel="alternate" type="text/markdown" title="NOBIS23 — LLM Context (EN)" href="https://nobis23.com/llms-en.txt">
+
+<link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/SpaceMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOBIS23 Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_AT">
+<meta property="og:url" content="https://nobis23.com/en/anomalien">
+<meta property="og:title" content="Anomalies Field Lab | NOBIS23 Studio">
+<meta property="og:description" content="Field reports on phantom bass below 45 Hz, cold valley plasmas, IEEE-754 floating-point tears, and dead tokens in LLM vector space.">
+<meta property="og:image" content="https://nobis23.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NOBIS23 Studio: Anomalies Field Lab with WebAudio Listening Tests">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@nob_is23">
+<meta name="twitter:creator" content="@nob_is23">
+<meta name="twitter:title" content="Anomalies Field Lab | NOBIS23 Studio">
+<meta name="twitter:description" content="Field reports on phantom bass below 45 Hz, cold valley plasmas, IEEE-754 floating-point tears, and dead tokens in LLM vector space.">
+<meta name="twitter:image" content="https://nobis23.com/og-image.png">
+<meta name="twitter:image:alt" content="NOBIS23 Studio: Anomalies Field Lab with WebAudio Listening Tests">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nobis23.com/en/anomalien#webpage",
+      "url": "https://nobis23.com/en/anomalien",
+      "name": "Anomalies Archive: Psychoacoustics, Physics & AI Dossiers | NOBIS23 Studio",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://nobis23.com/en/#website" },
+      "breadcrumb": { "@id": "https://nobis23.com/en/anomalien#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://nobis23.com/en/anomalien#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "NOBIS23 Studio", "item": "https://nobis23.com/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Anomalies Archive", "item": "https://nobis23.com/en/anomalien" }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://nobis23.com/#person",
+      "name": "Paul Feichtinger",
+      "alternateName": ["NOBIS23", "nob_is23", "Widerspruch23", "mentalshift23"],
+      "url": "https://nobis23.com/en/",
+      "sameAs": [
+        "https://www.instagram.com/nob_is23/",
+        "https://x.com/nob_is23",
+        "https://www.youtube.com/@nobis23",
+        "https://bsky.app/profile/nobis23.bsky.social",
+        "https://github.com/paul1064",
+        "https://soundcloud.com/nobis23"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://nobis23.com/#organization",
+      "name": "NOBIS23 Werkstatt",
+      "alternateName": ["NOBIS23 Studio", "NOBIS23"],
+      "url": "https://nobis23.com/en/",
+      "logo": { "@type": "ImageObject", "url": "https://nobis23.com/apple-touch-icon.png", "width": 180, "height": 180 },
+      "sameAs": [
+        "https://www.instagram.com/nob_is23/",
+        "https://x.com/nob_is23",
+        "https://www.youtube.com/@nobis23",
+        "https://bsky.app/profile/nobis23.bsky.social",
+        "https://github.com/paul1064",
+        "https://github.com/nobis23-werkstatt",
+        "https://soundcloud.com/nobis23",
+        "https://nobis23.gumroad.com"
+      ]
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://nobis23.com/en/anomalien#blog",
+      "url": "https://nobis23.com/en/anomalien",
+      "name": "NOBIS23 Anomalies Archive",
+      "description": "Field reports and technical dossiers covering psychoacoustic illusions, AI & simulation edge cases, and documented physical anomalies.",
+      "inLanguage": "en",
+      "author": { "@id": "https://nobis23.com/#person" },
+      "publisher": { "@id": "https://nobis23.com/#organization" },
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "FILE #001 · The 41 Hz Phantom Bass That No Speaker Actually Plays",
+          "url": "https://nobis23.com/en/anomalien#akte-001",
+          "datePublished": "2026-11-28",
+          "inLanguage": "en",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "Missing fundamental & Tartini tones: why tiny phone speakers project a 41.2 Hz E1 sub wave when zero energy exists below 120 Hz."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "FILE #002 · The Floating Valley Battery of Hessdalen",
+          "url": "https://nobis23.com/en/anomalien#akte-002",
+          "datePublished": "2026-11-27",
+          "inLanguage": "en",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "Radar-tracked cold plasma spheres over a Norwegian valley formed by copper, zinc-iron flanks, and sulfuric river water."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "FILE #003 · Dead Coordinates in Vector Space (Anomaly at the Origin)",
+          "url": "https://nobis23.com/en/anomalien#akte-003",
+          "datePublished": "2026-11-26",
+          "inLanguage": "en",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "Untrained centroid glitch tokens in language models and why multi-agent loops drift into echo chambers without an adversarial Syzygos."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "FILE #004 · The Endless Climb: A Riser That Climbs for 10 Minutes Without Getting Higher",
+          "url": "https://nobis23.com/en/anomalien#akte-004",
+          "datePublished": "2026-11-24",
+          "inLanguage": "en",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "The Shepard-Risset glissando as an acoustic Penrose staircase at 164 BPM — complete with interactive WebAudio generator."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "FILE #005 · The Jitter Beyond Coordinate 16,777,216",
+          "url": "https://nobis23.com/en/anomalien#akte-005",
+          "datePublished": "2026-11-21",
+          "inLanguage": "en",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "Why 3D worlds tear apart past 2^24 units at the IEEE-754 Float32 boundary and how Floating Origin resets keep AI-Portals stable."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "FILE #006 · 6EQUJ5: 72 Seconds on the Forbidden Frequency — and the Cosmic Maser Trail",
+          "url": "https://nobis23.com/en/anomalien#akte-006",
+          "datePublished": "2026-11-18",
+          "inLanguage": "en",
+          "author": { "@id": "https://nobis23.com/#person" },
+          "description": "How archival Arecibo spectra explain the 1977 narrowband 1420 MHz signal as a rare interstellar neutral-hydrogen maser."
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+@font-face{font-family:Anton;src:url(/fonts/Anton-Regular.woff2) format("woff2"),url(/fonts/Anton-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Archivo;src:url(/fonts/Archivo-Bold.woff2) format("woff2"),url(/fonts/Archivo-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/fonts/SpaceMono-Regular.woff2) format("woff2"),url(/fonts/SpaceMono-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Space Mono";src:url(/fonts/SpaceMono-Bold.woff2) format("woff2"),url(/fonts/SpaceMono-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  --panel2:#131822;
+  --red:#ff3b30;--violet:#bf5af2;
+}
+.dot-red{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;box-shadow:0 0 10px var(--red);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero{position:relative;overflow:hidden;padding:88px 0 72px}
+.hero .op{position:absolute;right:-160px;top:-140px;width:580px;height:580px;border-radius:50%;
+  background:repeating-radial-gradient(circle,#fff 0 12px,#000 12px 24px);opacity:.12;animation:spin 70s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kicker{color:var(--dim);margin-bottom:12px}
+.hero h1{font-family:Anton;font-weight:400;font-size:clamp(3rem,9.5vw,7.6rem);line-height:.92;text-transform:uppercase;position:relative}
+.hero h1 span{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:690px;margin-top:24px;font-size:1.12rem;color:#cfcfcf;position:relative}
+.telemetry{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--panel);margin-top:40px;position:relative}
+.telemetry > div{padding:16px 18px;border-right:1px solid var(--line)}
+.telemetry > div:last-child{border-right:0}
+.telemetry .k{color:var(--dim);font-size:.68rem}
+.telemetry .v{font-family:"Space Mono",monospace;font-weight:700;font-size:1.05rem;margin-top:4px}
+.telemetry .v.red{color:var(--red)}
+.controls{padding:24px 0;border-bottom:1px solid var(--line);position:sticky;top:68px;z-index:15;background:rgba(5,6,8,.92);backdrop-filter:blur(10px)}
+.ctrl-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{padding:9px 14px;border:1px solid var(--line);background:var(--panel);color:var(--dim);cursor:pointer;font-family:"Space Mono",monospace;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;transition:.15s;user-select:none}
+.fbtn:hover{border-color:#777;color:var(--text)}
+.fbtn.on{border-color:#fff;background:#fff;color:#000}
+.search-box{display:flex;gap:10px;align-items:center;flex:1;max-width:340px}
+.search-box input{width:100%;padding:9px 12px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-family:"Space Mono",monospace;font-size:.78rem}
+.search-box input:focus{border-color:#fff}
+.feed{padding:56px 0 88px}
+.count-line{color:var(--dim);margin-bottom:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.dossier{position:relative;background:var(--panel);border:1px solid var(--line);margin-bottom:36px;scroll-margin-top:150px;transition:border-color .15s}
+.dossier:hover{border-color:#444}
+.dossier::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:var(--spectrum)}
+.d-head{padding:26px 28px 20px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.d-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.pill{padding:3px 8px;border:1px solid #444;font-family:"Space Mono",monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:#ddd}
+.pill.akustik{border-color:var(--cyan);color:var(--cyan)}
+.pill.ki{border-color:var(--violet);color:var(--violet)}
+.pill.physik{border-color:var(--amber);color:var(--amber)}
+.d-id{color:var(--dim);font-family:"Space Mono",monospace;font-size:.74rem;letter-spacing:.1em}
+.dossier h2{font-family:Anton;font-weight:400;font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.02;text-transform:uppercase}
+.d-sub{color:#bcbcbc;font-size:1.05rem;margin-top:8px;max-width:780px}
+.d-stat{text-align:right;font-family:"Space Mono",monospace;font-size:.72rem;color:var(--dim);min-width:150px}
+.d-stat b{display:block;font-size:1.25rem;color:var(--text);margin-bottom:2px}
+.d-body{padding:26px 28px;display:grid;grid-template-columns:1.65fr 1fr;gap:34px;align-items:start}
+.d-prose p{color:#d8d8d8;font-size:1.02rem;margin-bottom:16px}
+.d-prose p:last-child{margin-bottom:0}
+.d-prose strong{color:#fff}
+.d-prose code{font-family:"Space Mono",monospace;font-size:.86em;background:#000;border:1px solid var(--line);padding:1px 6px;color:#fff}
+.d-side{background:#080808;border:1px solid var(--line);padding:18px}
+.d-side .stitle{color:var(--dim);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.kv{list-style:none}
+.kv li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #191919;font-size:.86rem}
+.kv li:last-child{border-bottom:0}
+.kv span{color:var(--dim)}
+.kv b{font-family:"Space Mono",monospace;font-size:.78rem;text-align:right;color:#fff}
+.lab-box{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.lab-btn{width:100%;padding:11px 14px;border:1px solid #fff;background:transparent;color:#fff;font-family:"Space Mono",monospace;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transition:.15s;margin-top:8px;text-align:left;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.lab-btn:hover,.lab-btn.playing{background:#fff;color:#000}
+.lab-note{color:var(--dim);font-size:.78rem;margin-top:8px;line-height:1.45}
+canvas.scope{width:100%;height:54px;background:#030303;border:1px solid #1d1d1d;display:block;margin-top:10px}
+.d-foot{padding:12px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#090909}
+.tags{display:flex;gap:10px;flex-wrap:wrap}
+.tags span{font-family:"Space Mono",monospace;font-size:.68rem;color:var(--dim)}
+.share-link{font-family:"Space Mono",monospace;font-size:.72rem;color:var(--dim);text-decoration:none;cursor:pointer;background:none;border:0;text-transform:uppercase;letter-spacing:.1em;user-select:none}
+.share-link:hover{color:#fff}
+.logger-sec{padding:72px 0;border-top:1px solid var(--line);background:#080808}
+.logger-card{border:1px solid var(--line);background:var(--panel);padding:28px;margin-top:28px}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.field label{display:block;margin-bottom:6px;color:var(--dim)}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;background:#050505;border:1px solid var(--line);color:var(--text);font:inherit;font-size:.92rem}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#fff}
+.btn{display:inline-block;padding:13px 20px;border:1px solid #fff;background:transparent;color:#fff;text-decoration:none;font-family:"Space Mono",monospace;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;transition:.15s;user-select:none}
+.btn.solid{background:#fff;color:#000}
+.btn:hover{background:#fff;color:#000}
+.btn.solid:hover{background:transparent;color:#fff}
+.out-pre{margin-top:18px;padding:16px;background:#030303;border:1px solid var(--line);font-family:"Space Mono",monospace;font-size:.76rem;color:#cfcfcf;overflow-x:auto;white-space:pre-wrap;display:none}
+.draft-status{margin-top:12px;color:var(--dim);font-size:.72rem}
+@media (max-width:900px){
+  .telemetry{grid-template-columns:repeat(2,1fr)}
+  .telemetry > div:nth-child(2){border-right:0}
+  .telemetry > div:nth-child(1),.telemetry > div:nth-child(2){border-bottom:1px solid var(--line)}
+  .d-head{grid-template-columns:1fr}
+  .d-stat{text-align:left}
+  .d-body{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .search-box{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.hero .op,.dot-red{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<nav class="w-nav" aria-label="Primary">
+  <div class="w-wrap w-nav-bar">
+    <div class="w-nav-left">
+      <a class="w-brand" href="/en/" aria-label="NOBIS23 Studio Home">
+        <span class="w-brand-mark" aria-hidden="true"></span>
+        <span>NOBIS23</span>
+        <span class="w-brand-sub">STUDIO</span>
+      </a>
+    </div>
+    <ul id="nav-menu" class="w-nav-dock">
+      <li><a class="w-nav-link" href="/en/#code">Portals &amp; Code</a></li>
+      <li><a class="w-nav-link" href="/en/abo-tilger">Calculators</a></li>
+      <li><a class="w-nav-link" href="/en/#android-apps">Apps</a></li>
+      <li><a class="w-nav-link" href="/en/#sound-lab">Music</a></li>
+      <li><a class="w-nav-link" href="/en/plugins">Plugins</a></li>
+      <li><a class="w-nav-link active" href="/en/anomalien" aria-current="page"><span class="dot-red" aria-hidden="true"></span>Anomalies</a></li>
+      <li><a class="w-nav-link" href="/en/#visual-lab">Visuals &amp; Labs</a></li>
+      <li class="w-nav-mobile-cta"><a class="btn cyan" href="https://paul1064.github.io/ai-portals/" target="_blank" rel="noopener">AI-Portals (471 Worlds) ↗</a></li>
+      <li class="w-nav-mobile-cta"><a class="w-nav-cta" href="/en/plugins">NOBIS23 DSP Suite &amp; VST3 →</a></li>
+    </ul>
+    <div class="w-nav-right">
+      <div class="w-lang-switch" role="group" aria-label="Switch language">
+        <a class="w-lang-opt active" href="/en/anomalien" lang="en" hreflang="en" data-set-lang="en" aria-current="page">EN</a>
+        <a class="w-lang-opt" href="/anomalien" lang="de" hreflang="de" data-set-lang="de">DE</a>
+      </div>
+      <a class="w-nav-cta w-nav-desktop-cta" href="/en/plugins"><span>VST3 Plugins</span><span aria-hidden="true">→</span></a>
+      <button type="button" class="w-mobile-btn" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu ☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="op" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="mono kicker"><span class="dot-red"></span>Field Lab · Logbook · 35mm Optics &amp; Spectral Analysis</div>
+    <h1>Reports on<br><span>Anomalies</span></h1>
+    <p class="lead">Where physics, human hearing, and computation behave strangely: sub-basses no speaker actually reproduces that you still hear clear as day. Valleys where cold plasma hovers over pine ridges. Coordinates where 3D engines and language models fall out of step. Zero mysticism — strictly documented outliers.</p>
+
+    <div class="telemetry">
+      <div>
+        <div class="mono k">Open Files</div>
+        <div class="v" id="stat-total">06 DOSSIERS</div>
+      </div>
+      <div>
+        <div class="mono k">Reference Optics</div>
+        <div class="v red">35 MM · UDC FULLSCREEN</div>
+      </div>
+      <div>
+        <div class="mono k">Browser Listening Lab</div>
+        <div class="v">WEBAUDIO READY</div>
+      </div>
+      <div>
+        <div class="mono k">Feed Protocol</div>
+        <div class="v"><a href="/anomalien.xml" style="text-decoration:underline">RSS / XML →</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="stripes"></div>
+
+<div class="controls">
+  <div class="wrap ctrl-row">
+    <div class="filters" role="group" aria-label="Filter categories">
+      <button class="fbtn on" data-cat="all" type="button" aria-pressed="true">All (6)</button>
+      <button class="fbtn" data-cat="akustik" type="button" aria-pressed="false">Acoustics &amp; Frequency</button>
+      <button class="fbtn" data-cat="ki" type="button" aria-pressed="false">AI &amp; Dimensions</button>
+      <button class="fbtn" data-cat="physik" type="button" aria-pressed="false">Physical World</button>
+    </div>
+    <div class="search-box">
+      <input id="q" type="search" placeholder="Search: 41 Hz, Hessdalen, RV-493 …" aria-label="Search dossiers">
+    </div>
+  </div>
+</div>
+
+<main class="feed" id="main">
+  <div class="wrap">
+    <div class="mono count-line">
+      <span id="visible-count" aria-live="polite">Showing all 6 reports · reverse chronological</span>
+      <a href="#feldnotiz" style="text-decoration:underline">+ Log new 35mm field note</a>
+    </div>
+
+    <!-- FILE 001 -->
+    <article class="dossier" id="akte-001" data-cat="akustik" data-search="tartini phantom bass 41 hz missing fundamental psychoacoustics subbass kick">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">FILE #001 · 2026-11-28</span>
+            <span class="pill akustik">Acoustics &amp; Frequency</span>
+          </div>
+          <h2>The 41 Hz Phantom Bass That No Speaker Actually Plays</h2>
+          <p class="d-sub">Why you feel a low E1 Tekno sub wave on tiny smartphone speakers even when there is physically zero acoustic energy below 120 Hz.</p>
+        </div>
+        <div class="d-stat">
+          <b>41.20 Hz</b>
+          PHANTOM FUNDAMENTAL (E1)
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>Put a steep high-pass filter at <code>110 Hz</code> on a bass channel and your spectrum analyzer shows the entire low-end foundation vanish. Now drive that exact signal through controlled tube or transformer iron saturation so the third (<code>123.6 Hz</code>), fourth (<code>164.8 Hz</code>), and fifth harmonic (<code>206.0 Hz</code>) stand tall. Inside your head, something strange happens: the perceived pitch never jumps up an octave. You still hear the deep fundamental locked at <strong>41.2 Hz</strong>.</p>
+          <p>Violinist Giuseppe Tartini stumbled onto a cousin of this phenomenon back in 1714 when bowing loud double stops conjured a third, low phantom voice in the room that nobody was playing. Today we know why: both the non-linear mechanics of the inner ear’s basilar membrane and pattern-matching in the auditory cortex reconstruct the missing root backwards from the constant harmonic spacing (<code>Δf = 41.2 Hz</code>).</p>
+          <p><strong>Studio takeaway:</strong> That exact mechanism is why a properly saturated Acid bassline (or <em>GRAVITY</em>’s Iron Split upper-bass harmonic drive) hits hard even on a 6.85-inch smartphone on a night train, whereas a naked sine sub vanishes without a trace on small cones.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Measurement Log · Lab #01</div>
+          <ul class="kv">
+            <li><span>Phenomenon</span><b>Missing Fundamental</b></li>
+            <li><span>Played Frequencies</span><b>123.6 / 164.8 / 206.0 / 247.2 Hz</b></li>
+            <li><span>Energy at 41.2 Hz</span><b>0.00% (−∞ dBFS)</b></li>
+            <li><span>Perceived Root</span><b>41.2 Hz (low E1)</b></li>
+          </ul>
+          <div class="lab-box">
+            <div class="mono" style="color:#fff">Live Browser Ear Test</div>
+            <canvas class="scope" id="scope-tartini" width="320" height="54"></canvas>
+            <button class="lab-btn" type="button" data-synth="tartini" aria-pressed="false">
+              <span>▶ Start Phantom Tone Test</span><span class="mono">0 Hz Sub</span>
+            </button>
+            <p class="lab-note">Plays strictly harmonics from 123.6 Hz upward (123.6 / 164.8 / 206 / 247.2 Hz — zero energy below 120 Hz). Hold your phone to your ear: your brain synthesizes the 41 Hz bass.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#PSYCHOACOUSTICS</span><span>#TARTINI</span><span>#41HZ</span><span>#GRAVITY-DSP</span></div>
+        <button class="share-link" type="button" data-copy="#akte-001">Copy file link ↗</button>
+      </div>
+    </article>
+
+    <!-- FILE 002 -->
+    <article class="dossier" id="akte-002" data-cat="physik" data-search="hessdalen norway lights plasma valley battery radar spectrometer 35mm">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">FILE #002 · 2026-11-27</span>
+            <span class="pill physik">Physical World</span>
+          </div>
+          <h2>The Floating Valley Battery of Hessdalen</h2>
+          <p class="d-sub">In central Norway, an automated measurement station has recorded glowing plasma spheres above pine ridges for decades — producing hard radar returns with zero thermal signature.</p>
+        </div>
+        <div class="d-stat">
+          <b>62°50′ N</b>
+          HESSDALEN · NORWAY
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>Most stories about unexplained lights evaporate the moment somebody sets up a tripod, a diffraction grating, and a radar array. In the twelve-kilometer <strong>Hessdalen Valley</strong> south of Trondheim, the opposite happened: when engineers from Østfold University College deployed cameras, magnetometers, and radar in 1984 (and the automated <em>Blue Box</em> station from 1998 onward), the instruments logged the lights in sharp detail.</p>
+          <p>Some luminous bodies hover motionless above the ridge for over an hour; others accelerate past <code>8,000 m/s</code> on radar without producing a sonic boom. Geological mapping of the valley revealed an equally striking clue: one valley flank is rich in zinc and iron, the opposite flank holds copper ore, and the river Hesja running down the middle carries sulfuric acid leached from old mines.</p>
+          <p><strong>Physics hypothesis (Monari / Teodorani):</strong> The entire valley acts as a kilometer-wide galvanic cell — a natural earth battery. Under tectonic stress, ionized dust and gas pockets rise along electric field lines and ignite cold cluster plasma. Not spacecraft — geology lighting up at night.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Station Data · AMS Blue Box</div>
+          <ul class="kv">
+            <li><span>Coordinates</span><b>62.833° N, 11.200° E</b></li>
+            <li><span>Event Duration</span><b>1 sec to &gt; 90 min</b></li>
+            <li><span>Radar Cross-Section</span><b>Strongly reflective</b></li>
+            <li><span>West / East Geology</span><b>Zn-Fe / Cu + H₂SO₄</b></li>
+            <li><span>Status</span><b>Instrumentally verified</b></li>
+          </ul>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#GEOPHYSICS</span><span>#PLASMA</span><span>#HESSDALEN</span><span>#RADAR</span></div>
+        <button class="share-link" type="button" data-copy="#akte-002">Copy file link ↗</button>
+      </div>
+    </article>
+
+    <!-- FILE 003 -->
+    <article class="dossier" id="akte-003" data-cat="ki" data-search="ai latent space glitch token vector space echo chamber multie syzygos si-algo">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">FILE #003 · 2026-11-26</span>
+            <span class="pill ki">AI &amp; Dimensions</span>
+          </div>
+          <h2>Dead Coordinates in Vector Space (Anomaly at the Origin)</h2>
+          <p class="d-sub">What happens when a language model hits a token that exists in its tokenizer but was never updated during training — and why unchecked multi-agent loops hypnotize each other.</p>
+        </div>
+        <div class="d-stat">
+          <b>‖v‖ → 0</b>
+          CENTROID DRIFT
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>A language model does not reason in letters; it navigates directions inside a multi-thousand-dimensional space. Normally every vocabulary fragment is nudged millions of times during training until its embedding settles. Occasionally, however, strings enter the tokenizer vocabulary — legacy counter artifacts or orphaned log handles — that appear <strong>zero times</strong> in the cleaned training corpus.</p>
+          <p>Their vectors remain frozen near the geometric centroid of all tokens. Force a model to repeat one of those untrained glitch tokens and its attention matrix short-circuits: the model claims the string is unspeakable, hallucinates unrelated scripture, or locks into rigid syllable loops.</p>
+          <p><strong>Observation from the Multie workbench:</strong> A second vector anomaly emerges whenever two AI agents converse without friction. Within four turns, lexical diversity collapses (<em>mode collapse / echo chamber</em>) — they politely validate each other straight into nonsense. That is why our <code>si-algo</code> gate tracks Jaccard token overlap and injects an explicit adversarial skeptic (Syzygos) whenever consensus gets too cozy.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Telemetry · Vector Anomaly</div>
+          <ul class="kv">
+            <li><span>Cause 1</span><b>Tokenizer-corpus gap</b></li>
+            <li><span>Geometry</span><b>Frozen near L2 centroid</b></li>
+            <li><span>Cause 2 (Multi-Agent)</span><b>Syzygos-free consensus</b></li>
+            <li><span>Countermeasure</span><b>Jaccard guard &lt; 0.62</b></li>
+          </ul>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#EMBEDDINGS</span><span>#GLITCH-TOKENS</span><span>#MULTIE</span><span>#SI-ALGO</span></div>
+        <button class="share-link" type="button" data-copy="#akte-003">Copy file link ↗</button>
+      </div>
+    </article>
+
+    <!-- FILE 004 -->
+    <article class="dossier" id="akte-004" data-cat="akustik" data-search="shepard risset riser endless 164 bpm climb acoustic illusion octave">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">FILE #004 · 2026-11-24</span>
+            <span class="pill akustik">Acoustics &amp; Frequency</span>
+          </div>
+          <h2>The Endless Climb: A Riser That Climbs for 10 Minutes Without Getting Higher</h2>
+          <p class="d-sub">The acoustic twin of the Penrose staircase — built from six octave-spaced oscillators sliding underneath a stationary bell envelope.</p>
+        </div>
+        <div class="d-stat">
+          <b>∞ OCTAVES</b>
+          SHEPARD-RISSET GLISSANDO
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>Every standard synth riser has a built-in expiration bar: sweep its pitch up across 16 bars at <code>164 BPM</code> and it turns piercing before disappearing into ultrasound. In 1968, Jean-Claude Risset extended Roger Shepard’s discrete tone illusion into a continuous glissando that bypasses that ceiling completely.</p>
+          <p>The mechanism is disarmingly simple: stack six to eight oscillators spaced exactly one octave apart and shape their loudness with a fixed spectral bell curve. As every voice glides upward together, the highest voice fades out imperceptibly while a fresh sub-octave sneaks in at the bottom. Because human hearing weighs local pitch steps far more heavily than absolute octave register, your nervous system keeps reporting: <strong>still climbing.</strong></p>
+          <p><strong>Studio note:</strong> Tucking this endless loop quietly (<code>−18 dB</code>) underneath a real 8-bar transition from <em>SHIFT23 FX</em> builds pre-drop tension that makes a dancefloor hold its breath right before beat one.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Measurement Log · Lab #02</div>
+          <ul class="kv">
+            <li><span>Architecture</span><b>6 octave voices, log bell</b></li>
+            <li><span>Cycle Length</span><b>12.0 sec (seamless)</b></li>
+            <li><span>Actual Band</span><b>55 Hz – 3,520 Hz fixed</b></li>
+            <li><span>Perception</span><b>Unbroken upward climb</b></li>
+          </ul>
+          <div class="lab-box">
+            <div class="mono" style="color:#fff">Audition Endless Riser</div>
+            <canvas class="scope" id="scope-shepard" width="320" height="54"></canvas>
+            <button class="lab-btn" type="button" data-synth="shepard" aria-pressed="false">
+              <span>▶ Start Shepard Climb</span><span class="mono">Loop ∞</span>
+            </button>
+            <p class="lab-note">Listen for 20 seconds straight: after 12 seconds the spectrum is back at its exact starting point — yet the climb never resets.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#SHEPARD-TONE</span><span>#RISSET</span><span>#164BPM</span><span>#SHIFT23-FX</span></div>
+        <button class="share-link" type="button" data-copy="#akte-004">Copy file link ↗</button>
+      </div>
+    </article>
+
+    <!-- FILE 005 -->
+    <article class="dossier" id="akte-005" data-cat="ki" data-search="rv-493 floating point ieee 754 far lands precision 3d world ai-portals jitter">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">FILE #005 · 2026-11-21</span>
+            <span class="pill ki">AI &amp; Dimensions</span>
+          </div>
+          <h2>The Jitter Beyond Coordinate 16,777,216</h2>
+          <p class="d-sub">Why 3D worlds far from the origin suddenly snap to a grid, rip seams into walls, and collapse smooth curves into jagged cubes.</p>
+        </div>
+        <div class="d-stat">
+          <b>2²⁴ = 16.77M</b>
+          FLOAT32 BOUNDARY
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>Near the origin <code>(0, 0, 0)</code> of a 3D scene, a standard 32-bit floating-point number (IEEE 754) resolves positions down to fractions of a micron. Yet a Float32 value carries only 23 explicit mantissa bits. The larger the integer distance grows, the coarser the fractional grid becomes.</p>
+          <p>At <code>8,388,608</code> units from the origin, the smallest representable step jumps to half a meter. Past <strong>16,777,216 (2²⁴)</strong>, fractional decimals cease to exist altogether: every vertex, every camera pan, and every raycast snaps rigidly from one integer meter to the next. A calm world turns into a twitching strobe of torn polygons — famous in early sandbox engines as the <em>Far Lands</em>.</p>
+          <p><strong>How AI-Portals &amp; Triad Forge avoid it:</strong> Flying across hundreds of dimensions like <code>RV-493</code> does not actually push the camera further into deep space; every portal crossing shifts the entire universe back onto <code>(0, 0, 0)</code> (<em>Floating Origin</em>). Skip that reset, and arithmetic devours your geometry.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Precision Decay · IEEE 754</div>
+          <ul class="kv">
+            <li><span>At 100 m distance</span><b>± 0.000008 m step</b></li>
+            <li><span>At 1,048,576 m</span><b>± 0.125 m (visible jitter)</b></li>
+            <li><span>At 16,777,216 m (2²⁴)</span><b>± 1.000 m (zero decimals)</b></li>
+            <li><span>Engine Fix</span><b>Floating Origin Reset</b></li>
+          </ul>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#IEEE754</span><span>#AI-PORTALS</span><span>#RV-493</span><span>#SIMULATION</span></div>
+        <button class="share-link" type="button" data-copy="#akte-005">Copy file link ↗</button>
+      </div>
+    </article>
+
+    <!-- FILE 006 -->
+    <article class="dossier" id="akte-006" data-cat="physik" data-search="wow signal 6equj5 1420 mhz hydrogen line maser arecibo cosmos">
+      <div class="d-head">
+        <div>
+          <div class="d-meta">
+            <span class="d-id">FILE #006 · 2026-11-18</span>
+            <span class="pill physik">Physical World</span>
+          </div>
+          <h2>6EQUJ5: 72 Seconds on the Forbidden Frequency — and the Cosmic Maser Trail</h2>
+          <p class="d-sub">For four decades, the narrowband 1420 MHz burst of 1977 stood as an unexplained one-off. Archival Arecibo spectra point to a rare natural astrophysical maser.</p>
+        </div>
+        <div class="d-stat">
+          <b>1420.405 MHz</b>
+          H1 HYDROGEN LINE
+        </div>
+      </div>
+      <div class="d-body">
+        <div class="d-prose">
+          <p>On the evening of August 15, 1977, Ohio’s <em>Big Ear</em> radio telescope drifted routinely across Sagittarius. On its continuous paper printout, a single 10 kHz channel printed the alphanumeric intensity curve <code>6EQUJ5</code>: thirty times louder than deep-space background noise, lasting exactly 72 seconds — the precise window Earth’s rotation took to sweep a fixed celestial point across the receiver horn. Right on <strong>1420.4056 MHz</strong>, the neutral-hydrogen hyperfine line internationally off-limits to terrestrial transmitters.</p>
+          <p>For over forty years, follow-up observations of that patch of sky came back silent. Only when astrophysicists on the <em>Arecibo Wow! Project</em> combed through hundreds of hours of archival spectral tapes did weaker siblings of the exact same profile appear — right where cold interstellar neutral-hydrogen clouds sit.</p>
+          <p><strong>Current physical model:</strong> When a flare from a distant magnetar strikes a cold H1 cloud from behind, the cloud briefly acts as a light-year-scale natural microwave laser (<em>astrophysical maser</em>), compressing its energy into a razor-thin 1420 MHz beam. Not a broadcast — a stellar synthesizer firing across deep space.</p>
+        </div>
+        <aside class="d-side">
+          <div class="mono stitle">Signal Profile · Big Ear / Arecibo</div>
+          <ul class="kv">
+            <li><span>Intensity String</span><b>6 E Q U J 5 (30 σ peak)</b></li>
+            <li><span>Bandwidth</span><b>&lt; 10 kHz (ultra-narrow)</b></li>
+            <li><span>H1 Rest Frequency</span><b>1420.405751 MHz</b></li>
+            <li><span>Leading Mechanism</span><b>Cold H1 cloud maser flare</b></li>
+          </ul>
+        </aside>
+      </div>
+      <div class="d-foot">
+        <div class="tags"><span>#1420MHZ</span><span>#ASTROPHYSICS</span><span>#MASER</span><span>#SIGNAL-ANALYSIS</span></div>
+        <button class="share-link" type="button" data-copy="#akte-006">Copy file link ↗</button>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<section class="logger-sec" id="feldnotiz">
+  <div class="wrap">
+    <div class="mono kicker">Field Capture · Tuned for Fullscreen &amp; 35mm Field Notes</div>
+    <h2 style="font-family:Anton;font-weight:400;font-size:clamp(2rem,5vw,3.4rem);line-height:1;text-transform:uppercase">Log a New Anomaly</h2>
+    <p class="lead" style="max-width:680px;color:#cfcfcf;margin-top:12px">Quick generator for your own field logbook: type an observation, copy the formatted dossier HTML snippet, or keep a local draft in your browser — zero server, zero tracking.</p>
+
+    <div class="logger-card">
+      <div class="form-grid">
+        <div class="field">
+          <label class="mono" for="f-title">Observation Title</label>
+          <input id="f-title" type="text" placeholder="e.g. Standing wave in concrete stairwell (98 Hz)">
+        </div>
+        <div class="field">
+          <label class="mono" for="f-cat">Category</label>
+          <select id="f-cat">
+            <option value="akustik">Acoustics &amp; Frequency</option>
+            <option value="physik">Physical World &amp; Optics (35mm)</option>
+            <option value="ki">AI &amp; Dimensions</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="mono" for="f-val">Reading / Location / Optics</label>
+          <input id="f-val" type="text" placeholder="e.g. 35 mm · f/1.59 · Tyrol · 02:14">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:16px">
+        <label class="mono" for="f-body">Findings / Log Entry</label>
+        <textarea id="f-body" placeholder="What exactly was observed, measured, or recorded?"></textarea>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn solid" id="btn-gen" type="button">Generate Dossier Code →</button>
+        <button class="btn" id="btn-copy-gen" type="button" style="display:none">Copy Snippet</button>
+        <button class="btn" id="btn-clear-draft" type="button" style="display:none">Clear Draft</button>
+      </div>
+      <div class="mono" style="margin-top:10px;font-size:.78rem;opacity:.8">Generating saves your draft strictly inside local browser storage and never transmits it (<a href="/en/datenschutz">Privacy Policy</a>).</div>
+      <div class="mono draft-status" id="draft-status" aria-live="polite"></div>
+      <pre class="out-pre" id="gen-out"></pre>
+    </div>
+  </div>
+</section>
+
+<div class="spectrum"></div>
+<footer class="w-footer">
+  <div class="w-wrap">
+    <div class="w-footer-grid">
+      <div>
+        <a href="/en/" class="w-brand" style="margin-bottom:10px">
+          <span class="w-brand-mark" aria-hidden="true"></span>
+          <span>NOBIS23</span>
+          <span class="w-brand-sub">STUDIO</span>
+        </a>
+        <p style="color:var(--muted);font-size:.88rem;max-width:320px">Independent studio from Tyrol, Austria: C++20 VST3 plugins for 150–180 BPM Tekno, playable 3D worlds &amp; open-source code on GitHub, ad-free Android apps, browser calculators, and the 15 Kitchen recipe books.</p>
+        <div class="mono" style="font-size:.72rem;color:var(--dim);margin-top:14px;text-transform:none;letter-spacing:0">Paul Feichtinger · Tyrol, Austria · <a href="mailto:mintpaul93@gmail.com" style="color:var(--muted)">mintpaul93@gmail.com</a></div>
+        <div class="mono" style="font-size:.72rem;color:var(--dim);margin-top:8px;text-transform:none;letter-spacing:0"><a href="https://www.instagram.com/nob_is23/" target="_blank" rel="me noopener" style="color:var(--muted)">Instagram (@nob_is23)</a> · <a href="https://x.com/nob_is23" target="_blank" rel="me noopener" style="color:var(--muted)">X (@nob_is23)</a> · <a href="https://www.youtube.com/@nobis23" target="_blank" rel="me noopener" style="color:var(--muted)">YouTube</a> · <a href="https://bsky.app/profile/nobis23.bsky.social" target="_blank" rel="me noopener" style="color:var(--muted)">Bluesky</a></div>
+      </div>
+      <div class="w-footer-col">
+        <h3>Portals &amp; GitHub</h3>
+        <ul>
+          <li><a href="https://paul1064.github.io/ai-portals/" target="_blank" rel="noopener">AI-Portals (471 Worlds 3D)</a></li>
+          <li><a href="https://paul1064.github.io/ai-portals/?pkm=1" target="_blank" rel="noopener">AI-Portals 2D (?pkm=1)</a></li>
+          <li><a href="/en/portal-gun">AI-Portals Details &amp; Video</a></li>
+          <li><a href="/en/ai-studio">AI-Studio (llms.txt &amp; Agents)</a></li>
+          <li><a href="/en/#code">All Open-Source Repos</a></li>
+          <li><a href="https://github.com/paul1064" target="_blank" rel="noopener">GitHub (@paul1064)</a></li>
+          <li><a href="https://nobis23-werkstatt.github.io/si-algo/" target="_blank" rel="noopener">5D Triad Forge v4.0</a></li>
+        </ul>
+      </div>
+      <div class="w-footer-col">
+        <h3>Shop, Calculators &amp; Apps</h3>
+        <ul>
+          <li><a href="/en/plugins">NOBIS23 DSP Suite &amp; SHIFT23</a></li>
+          <li><a href="/en/trinity-studio">Singularity Trinity Web Studio</a></li>
+          <li><a href="/en/kitchen-buecher">15 Kitchen Books &amp; 4 Bundles</a></li>
+          <li><a href="https://nobis23.gumroad.com" target="_blank" rel="noopener">Gumroad Shop</a></li>
+          <li><a href="/en/abo-tilger">Subscription Leak Calculator</a></li>
+          <li><a href="/en/offensiv-tilger">Debt Payoff Simulator</a></li>
+          <li><a href="/en/#android-apps">Android Apps (Google Play)</a></li>
+        </ul>
+      </div>
+      <div class="w-footer-col">
+        <h3>Music, Field Lab &amp; Legal</h3>
+        <ul>
+          <li><a href="/en/#sound-lab">170 BPM Acid &amp; Sound-Lab</a></li>
+          <li><a href="/en/kodex">Agent Codex (32 Rules)</a></li>
+          <li><a href="/anomalien.xml">Anomalies RSS Feed (XML)</a></li>
+          <li><a href="https://soundcloud.com/nobis23" target="_blank" rel="noopener">SoundCloud (NOBIS23)</a></li>
+          <li><a href="https://open.spotify.com/artist/7at12xzRatvgeR29oi60it" target="_blank" rel="noopener">Spotify (Widerspruch23)</a></li>
+          <li><a href="/en/impressum">Imprint</a> · <a href="/en/datenschutz">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="w-footer-bottom">
+      <span>© 2026 NOBIS23 Werkstatt · Paul Feichtinger</span>
+      <span>ANOMALIES FIELD LAB · 6 DOSSIERS &amp; WEBAUDIO LISTENING LAB</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const navToggle = document.getElementById("nav-toggle");
+const navMenu = document.getElementById("nav-menu");
+if (navToggle && navMenu) {
+  const closeNav = () => {
+    navMenu.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.textContent = "Menu ☰";
+  };
+  navToggle.addEventListener("click", () => {
+    const open = navMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.textContent = open ? "Close ✕" : "Menu ☰";
+  });
+  navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && navMenu.classList.contains("open")) { closeNav(); navToggle.focus(); } });
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch (_) { return false; }
+}
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+const cards = [...document.querySelectorAll(".dossier")];
+const fbtns = [...document.querySelectorAll(".fbtn")];
+const qInput = document.getElementById("q");
+const visEl = document.getElementById("visible-count");
+let activeCat = "all";
+
+function applyFilter(){
+  const q = (qInput.value || "").trim().toLowerCase();
+  let shown = 0;
+  cards.forEach(c => {
+    const catOk = activeCat === "all" || c.dataset.cat === activeCat;
+    const text = (c.textContent + " " + (c.dataset.search || "")).toLowerCase();
+    const qOk = !q || text.includes(q);
+    const vis = catOk && qOk;
+    c.style.display = vis ? "" : "none";
+    if(vis) shown++;
+  });
+  visEl.textContent = shown === cards.length
+    ? `Showing all ${cards.length} reports · reverse chronological`
+    : `Filtered: ${shown} of ${cards.length} reports visible`;
+}
+
+fbtns.forEach(b => b.addEventListener("click", () => {
+  fbtns.forEach(x => {
+    const on = x === b;
+    x.classList.toggle("on", on);
+    x.setAttribute("aria-pressed", String(on));
+  });
+  activeCat = b.dataset.cat;
+  applyFilter();
+}));
+qInput.addEventListener("input", applyFilter);
+
+document.querySelectorAll("[data-copy]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const url = location.origin + location.pathname + btn.dataset.copy;
+    const ok = await copyText(url);
+    const orig = btn.textContent;
+    btn.textContent = ok ? "Link copied ✓" : "Copy failed";
+    setTimeout(() => btn.textContent = orig, 1500);
+  });
+});
+
+let actx = null;
+let running = null;
+
+function stopSynth(){
+  if(!running) return;
+  running.stop();
+  running.btn.classList.remove("playing");
+  running.btn.setAttribute("aria-pressed", "false");
+  running.btn.querySelector("span").textContent = running.origLabel;
+  running = null;
+}
+
+function drawScope(canvas, analyser, isRunningFn){
+  if(!canvas || !analyser) return;
+  const ctx = canvas.getContext("2d");
+  const buf = new Uint8Array(analyser.fftSize);
+  function frame(){
+    if(!isRunningFn()){
+      ctx.fillStyle = "#030303";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    analyser.getByteTimeDomainData(buf);
+    ctx.fillStyle = "#030303";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "#32d7c8";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    const step = canvas.width / buf.length;
+    for(let i = 0; i < buf.length; i++){
+      const y = (buf[i] / 128.0) * (canvas.height / 2);
+      if(i === 0) ctx.moveTo(0, y); else ctx.lineTo(i * step, y);
+    }
+    ctx.stroke();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+document.querySelectorAll("[data-synth]").forEach(btn => {
+  const origLabel = btn.querySelector("span").textContent;
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.synth;
+    if(running && running.btn === btn){ stopSynth(); return; }
+    stopSynth();
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx){
+      btn.querySelector("span").textContent = "WebAudio unavailable";
+      setTimeout(() => btn.querySelector("span").textContent = origLabel, 2000);
+      return;
+    }
+    if(!actx) actx = new AudioCtx();
+    if(actx.state === "suspended") actx.resume().catch(() => {});
+
+    const master = actx.createGain();
+    const analyser = actx.createAnalyser();
+    analyser.fftSize = 512;
+    master.gain.setValueAtTime(0.0001, actx.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.18, actx.currentTime + 0.08);
+    master.connect(analyser);
+    analyser.connect(actx.destination);
+
+    let alive = true;
+    let nodes = [];
+    let timer = null;
+
+    if(mode === "tartini"){
+      const freqs = [[123.61, 0.45], [164.81, 0.35], [206.02, 0.22], [247.22, 0.12]];
+      freqs.forEach(([f, amp]) => {
+        const o = actx.createOscillator();
+        const g = actx.createGain();
+        o.type = "sine";
+        o.frequency.value = f;
+        g.gain.value = amp;
+        o.connect(g); g.connect(master);
+        o.start();
+        nodes.push(o);
+      });
+      const lfo = actx.createOscillator();
+      const lfoGain = actx.createGain();
+      lfo.frequency.value = 164 / 60 / 2;
+      lfoGain.gain.value = 0.05;
+      lfo.connect(lfoGain); lfoGain.connect(master.gain);
+      lfo.start();
+      nodes.push(lfo);
+      drawScope(document.getElementById("scope-tartini"), analyser, () => alive);
+    } else if(mode === "shepard"){
+      const voices = 6;
+      const fMin = 55;
+      const cycleSec = 12.0;
+      const oscs = [];
+      for(let i = 0; i < voices; i++){
+        const o = actx.createOscillator();
+        const g = actx.createGain();
+        o.type = "sine";
+        g.gain.value = 0;
+        o.connect(g); g.connect(master);
+        o.start();
+        oscs.push({ o, g, offset: i / voices });
+        nodes.push(o);
+      }
+      const t0 = actx.currentTime;
+      timer = setInterval(() => {
+        if(!alive) return;
+        const elapsed = (actx.currentTime - t0) / cycleSec;
+        oscs.forEach(v => {
+          const pos = (v.offset + elapsed) % 1.0;
+          const freq = fMin * Math.pow(2, pos * voices);
+          const env = 0.5 * (1 - Math.cos(2 * Math.PI * pos));
+          v.o.frequency.setTargetAtTime(freq, actx.currentTime, 0.03);
+          v.g.gain.setTargetAtTime((env * env) * 0.28, actx.currentTime, 0.03);
+        });
+      }, 40);
+      drawScope(document.getElementById("scope-shepard"), analyser, () => alive);
+    }
+
+    btn.classList.add("playing");
+    btn.setAttribute("aria-pressed", "true");
+    btn.querySelector("span").textContent = "■ Stop audio test";
+    running = {
+      btn, origLabel,
+      stop(){
+        alive = false;
+        if(timer) clearInterval(timer);
+        try {
+          master.gain.setTargetAtTime(0.0001, actx.currentTime, 0.03);
+          setTimeout(() => { nodes.forEach(n => { try{n.stop();}catch(_){} }); master.disconnect(); }, 120);
+        } catch(_){}
+      }
+    };
+  });
+});
+
+const DRAFT_KEY = "nobis23_last_anomaly_draft";
+const fTitle = document.getElementById("f-title");
+const fCat = document.getElementById("f-cat");
+const fVal = document.getElementById("f-val");
+const fBody = document.getElementById("f-body");
+const genBtn = document.getElementById("btn-gen");
+const copyGenBtn = document.getElementById("btn-copy-gen");
+const clearDraftBtn = document.getElementById("btn-clear-draft");
+const draftStatus = document.getElementById("draft-status");
+const genOut = document.getElementById("gen-out");
+
+function slugify(s) {
+  return s.toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || "draft";
+}
+
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.title) fTitle.value = d.title;
+    if (d.cat) fCat.value = d.cat;
+    if (d.val) fVal.value = d.val;
+    if (d.body) fBody.value = d.body;
+    clearDraftBtn.style.display = "inline-block";
+    draftStatus.textContent = d.date ? `Local draft loaded (${d.date})` : "Local draft loaded";
+  } catch (_) {}
+}
+loadDraft();
+
+genBtn.addEventListener("click", () => {
+  const title = (fTitle.value || "Untitled Sighting").trim();
+  const cat = fCat.value;
+  const val = (fVal.value || "35 mm · Field Log").trim();
+  const body = (fBody.value || "Add observation notes here.").trim();
+  const date = new Date().toISOString().slice(0, 10);
+  const catLabel = cat === "akustik" ? "Acoustics &amp; Frequency" : cat === "physik" ? "Physical World" : "AI &amp; Dimensions";
+  const slug = "file-" + slugify(title);
+  const paras = body.split(/\n+/).map(p => `<p>${escapeHtml(p)}</p>`).join("");
+
+  const snippet = `<!-- NEW FIELD NOTE (${date}) -->
+<article class="dossier" id="${slug}" data-cat="${cat}">
+  <div class="d-head">
+    <div>
+      <div class="d-meta">
+        <span class="d-id">FIELD NOTE · ${date}</span>
+        <span class="pill ${cat}">${catLabel}</span>
+      </div>
+      <h2>${escapeHtml(title)}</h2>
+    </div>
+    <div class="d-stat"><b>${escapeHtml(val)}</b>FIELD LOG</div>
+  </div>
+  <div class="d-body">
+    <div class="d-prose">${paras}</div>
+    <aside class="d-side"><div class="mono stitle">Status</div><ul class="kv"><li><span>Source</span><b>NOBIS23 Field Lab</b></li><li><span>Date</span><b>${date}</b></li></ul></aside>
+  </div>
+</article>`;
+
+  genOut.textContent = snippet;
+  genOut.style.display = "block";
+  copyGenBtn.style.display = "inline-block";
+  clearDraftBtn.style.display = "inline-block";
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ title, cat, val, body, date }));
+    draftStatus.textContent = `Saved locally in browser (${date})`;
+  } catch (_) {}
+});
+
+clearDraftBtn.addEventListener("click", () => {
+  fTitle.value = "";
+  fVal.value = "";
+  fBody.value = "";
+  genOut.style.display = "none";
+  copyGenBtn.style.display = "none";
+  clearDraftBtn.style.display = "none";
+  draftStatus.textContent = "Local draft cleared";
+  try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+});
+
+copyGenBtn.addEventListener("click", async () => {
+  const ok = await copyText(genOut.textContent);
+  copyGenBtn.textContent = ok ? "Copied ✓" : "Copy failed";
+  setTimeout(() => copyGenBtn.textContent = "Copy Snippet", 1500);
+});
+</script>
+<script src="/js/utm-passthrough.js" defer></script>
+</body>
+</html>

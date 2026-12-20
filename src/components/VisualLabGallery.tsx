@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Sparkles, Maximize2, X } from "lucide-react";
+import { localizePath, useLocale } from "../i18n/locale";
 
 type VisualCategory = "all" | "anime" | "cover" | "world";
 
@@ -8,11 +9,13 @@ interface VisualArtwork {
   code: string;
   title: string;
   subtitle: string;
+  subtitleEn: string;
   category: Exclude<VisualCategory, "all">;
   image: string;
   palette: string[];
   specs: string;
   description: string;
+  descriptionEn: string;
 }
 
 const ARTWORKS: VisualArtwork[] = [
@@ -21,52 +24,68 @@ const ARTWORKS: VisualArtwork[] = [
     code: "VL-01",
     title: "FRACTAL REVENGE // 170",
     subtitle: "Cyber-Anime Key Visual zu „Die Rache der Fraktale“",
+    subtitleEn: "Cyber-Anime Key Visual for 'Die Rache der Fraktale'",
     category: "anime",
     image: "/img/visual-lab/anime-fractal-revenge.svg",
     palette: ["#CCFF00", "#00F0FF", "#FF2A85"],
     specs: "4:5 Vector / OLED Master · Acid Visor Rig",
     description:
       "Hochkontrast-Operator-Silhouette vor heiliger Fraktal-Geometrie: entworfen als visuelles Leitmotiv für 170-BPM-Acid-Drops und dunkle Club-Projektionen.",
+    descriptionEn:
+      "High-contrast operator silhouette in front of fractal geometry — built as the visual motif for 170 BPM acid drops and dark warehouse projections.",
   },
   {
     id: "subbass-sector",
     code: "VL-02",
     title: "SUBBASS SECTOR // 303",
     subtitle: "Mind Shift · Neo-Tirol Nightwave Artwork",
+    subtitleEn: "Mind Shift · Neo-Tyrol Nightwave Artwork",
     category: "anime",
     image: "/img/visual-lab/anime-tokyo-subbass.svg",
     palette: ["#00F0FF", "#CCFF00", "#FF2A85"],
     specs: "4:5 Cyber-Grid · Mecha Studio Cans",
     description:
       "Mecha-Kopfhörer, Oszilloskop-Atemmaske und perspektivisches Subbass-Raster — verbindet japanische 90s-Cyber-Anime-Linienführung mit alpiner Nachtschicht.",
+    descriptionEn:
+      "Mecha studio headphones, oscilloscope respirator, and a perspective sub-bass grid — blending 90s Japanese cyber-anime linework with Alpine night shifts.",
   },
   {
     id: "syzygos-agent",
     code: "VL-03",
     title: "SYZYGOS // AGENT ZERO",
     subtitle: "MicroFlow AI · Autonomous Triad Architect",
+    subtitleEn: "MicroFlow AI · Autonomous Triad Architect",
     category: "cover",
     image: "/img/visual-lab/anime-neural-operator.svg",
     palette: ["#CCFF00", "#00F0FF", "#111827"],
     specs: "Triad Node Graph · Sovereign Integral Emblem",
     description:
       "Visuelle Übersetzung des Souveränen Integrals (Entwurf × Syzygos-Gegenpol × Prüfer): neuronale Knotenpunkte verschaltet mit einem kybernetischen Kern.",
+    descriptionEn:
+      "Visual study of the triad verification loop (Draft × Syzygos Counter-Critic × Verifier): neural node graph wired around a deterministic core.",
   },
   {
     id: "shrine-170",
     code: "VL-04",
     title: "SHRINE OF 170 BPM",
     subtitle: "MentalShift23 · Amen Break & Acid Gateway",
+    subtitleEn: "MentalShift23 · Amen Break & Acid Gateway",
     category: "world",
     image: "/img/visual-lab/anime-shrine-170bpm.svg",
     palette: ["#FF2A85", "#CCFF00", "#00F0FF"],
     specs: "Neon Torii · Vertical Waveform Pillar",
     description:
       "Wo gebrochene 170-BPM-Drums auf vertikale Sägezahn-Wellenformen treffen: ein kybernetisches Torii-Portal als Cover-Studie für kommende Mental-Shift-EPs.",
+    descriptionEn:
+      "Where broken 170 BPM drums meet vertical sawtooth waveforms: a cybernetic torii gateway created as cover study for upcoming MentalShift23 EPs.",
   },
 ];
 
 export const VisualLabGallery: React.FC = () => {
+  const locale = useLocale();
+  const isEn = locale === "en";
+  const lp = (p: string) => localizePath(p, locale);
+
   const [filter, setFilter] = useState<VisualCategory>("all");
   const [selected, setSelected] = useState<VisualArtwork | null>(null);
 
@@ -85,7 +104,7 @@ export const VisualLabGallery: React.FC = () => {
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 22 }}>
         {(
           [
-            ["all", "Alle Artworks (4)"],
+            ["all", isEn ? "All Artworks (4)" : "Alle Artworks (4)"],
             ["anime", "Cyber-Anime"],
             ["cover", "AI & Release Art"],
             ["world", "170 BPM Worlds"],
@@ -103,58 +122,75 @@ export const VisualLabGallery: React.FC = () => {
       </div>
 
       <div className="visual-grid">
-        {visible.map((art) => (
-          <button
-            key={art.id}
-            type="button"
-            className="visual-card"
-            onClick={() => setSelected(art)}
-            aria-label={`Artwork ${art.title} vergrößern`}
-          >
-            <div className="visual-frame">
-              <img src={art.image} alt={`${art.title} – ${art.subtitle}`} width={400} height={500} loading="lazy" decoding="async" />
-              <span
-                className="badge-chip cyan"
-                style={{
-                  position: "absolute",
-                  top: 10,
-                  right: 10,
-                  background: "rgba(5, 6, 8, 0.82)",
-                }}
-              >
-                <Maximize2 size={11} /> {art.code}
-              </span>
-            </div>
-            <div className="visual-meta">
-              <div className="font-display" style={{ fontSize: "1.25rem", color: "var(--text)" }}>
-                {art.title}
-              </div>
-              <div style={{ fontSize: "0.82rem", color: "var(--muted)", marginTop: 3 }}>
-                {art.subtitle}
-              </div>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 12 }}>
-                <div style={{ display: "flex", gap: 5 }}>
-                  {art.palette.map((hex) => (
-                    <span
-                      key={hex}
-                      title={hex}
-                      style={{
-                        width: 12,
-                        height: 12,
-                        borderRadius: "50%",
-                        background: hex,
-                        border: "1px solid rgba(255,255,255,0.3)",
-                      }}
-                    />
-                  ))}
-                </div>
-                <span className="font-mono" style={{ fontSize: "0.68rem", color: "var(--acid)" }}>
-                  Ansehen →
+        {visible.map((art) => {
+          const sub = isEn ? art.subtitleEn : art.subtitle;
+          return (
+            <button
+              key={art.id}
+              type="button"
+              className="visual-card"
+              onClick={() => setSelected(art)}
+              aria-label={isEn ? `Enlarge artwork ${art.title}` : `Artwork ${art.title} vergrößern`}
+            >
+              <div className="visual-frame">
+                <img
+                  src={art.image}
+                  alt={`${art.title} – ${sub}`}
+                  width={400}
+                  height={500}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span
+                  className="badge-chip cyan"
+                  style={{
+                    position: "absolute",
+                    top: 10,
+                    right: 10,
+                    background: "rgba(5, 6, 8, 0.82)",
+                  }}
+                >
+                  <Maximize2 size={11} /> {art.code}
                 </span>
               </div>
-            </div>
-          </button>
-        ))}
+              <div className="visual-meta">
+                <div className="font-display" style={{ fontSize: "1.25rem", color: "var(--text)" }}>
+                  {art.title}
+                </div>
+                <div style={{ fontSize: "0.82rem", color: "var(--muted)", marginTop: 3 }}>
+                  {sub}
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginTop: 12,
+                  }}
+                >
+                  <div style={{ display: "flex", gap: 5 }}>
+                    {art.palette.map((hex) => (
+                      <span
+                        key={hex}
+                        title={hex}
+                        style={{
+                          width: 12,
+                          height: 12,
+                          borderRadius: "50%",
+                          background: hex,
+                          border: "1px solid rgba(255,255,255,0.3)",
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <span className="font-mono" style={{ fontSize: "0.68rem", color: "var(--acid)" }}>
+                    {isEn ? "Inspect →" : "Ansehen →"}
+                  </span>
+                </div>
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {selected && (
@@ -179,7 +215,7 @@ export const VisualLabGallery: React.FC = () => {
                     type="button"
                     className="btn-ghost"
                     onClick={() => setSelected(null)}
-                    aria-label="Vorschau schließen"
+                    aria-label={isEn ? "Close preview" : "Vorschau schließen"}
                   >
                     <X size={15} /> ESC
                   </button>
@@ -191,12 +227,12 @@ export const VisualLabGallery: React.FC = () => {
                   {selected.specs}
                 </div>
                 <p style={{ color: "var(--muted)", marginTop: 14, fontSize: "0.95rem" }}>
-                  {selected.description}
+                  {isEn ? selected.descriptionEn : selected.description}
                 </p>
 
                 <div style={{ marginTop: 18 }}>
                   <div className="font-mono" style={{ fontSize: "0.7rem", color: "var(--dim)", marginBottom: 6 }}>
-                    FARBSPEKTRUM / NEON-KALIBRIERUNG:
+                    {isEn ? "COLOR SPECTRUM / NEON CALIBRATION:" : "FARBSPEKTRUM / NEON-KALIBRIERUNG:"}
                   </div>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     {selected.palette.map((hex) => (
@@ -218,8 +254,8 @@ export const VisualLabGallery: React.FC = () => {
               </div>
 
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a href="/#sound-lab" className="btn-acid" onClick={() => setSelected(null)}>
-                  Passenden 170-BPM-Track hören →
+                <a href={lp("/#sound-lab")} className="btn-acid" onClick={() => setSelected(null)}>
+                  {isEn ? "Listen to matching 170 BPM track →" : "Passenden 170-BPM-Track hören →"}
                 </a>
               </div>
             </div>

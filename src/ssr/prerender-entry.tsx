@@ -5,11 +5,15 @@ import { AboTilgerPage } from "../pages/AboTilgerPage";
 import { OffensivTilgerPage } from "../pages/OffensivTilgerPage";
 import { AiStudioPage } from "../pages/AiStudioPage";
 import { renderSeoHeadHtml, type RouteKey } from "../seo/meta";
+import { LocaleProvider, type Locale } from "../i18n/locale";
 
 export const ROUTES_TO_PRERENDER: RouteKey[] = ["/", "/abo-tilger", "/offensiv-tilger", "/ai-studio"];
 
-export function renderRoute(route: RouteKey): { appHtml: string; headHtml: string } {
-  const headHtml = renderSeoHeadHtml(route);
+export function renderRoute(
+  route: RouteKey,
+  locale: Locale = "de"
+): { appHtml: string; headHtml: string } {
+  const headHtml = renderSeoHeadHtml(route, locale);
   let element: React.ReactElement;
 
   switch (route) {
@@ -29,7 +33,7 @@ export function renderRoute(route: RouteKey): { appHtml: string; headHtml: strin
   }
 
   return {
-    appHtml: renderToString(element),
+    appHtml: renderToString(<LocaleProvider locale={locale}>{element}</LocaleProvider>),
     headHtml,
   };
 }
