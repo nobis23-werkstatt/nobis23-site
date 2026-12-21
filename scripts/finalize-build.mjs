@@ -19,6 +19,7 @@ const STATIC_FILES = [
   "arena.html",
   "datenschutz.html",
   "f3b8c2a91d4e47a6b05c7e2d9a1f6b38.txt",
+  "faq.html",
   "favicon-32.png",
   "favicon.ico",
   "favicon.svg",
@@ -36,6 +37,7 @@ const STATIC_FILES = [
   "og-image.png",
   "plugins.html",
   "portal-gun.html",
+  "preise.html",
   "privacy-aetherglas.html",
   "privacy-agyhq.html",
   "privacy-kesselmass.html",
@@ -48,6 +50,7 @@ const STATIC_FILES = [
   "terms-agyhq.html",
   "terms-oracle2035.html",
   "trinity-studio.html",
+  "ueber.html",
   "visualizer.html",
 ];
 

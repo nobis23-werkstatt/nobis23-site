@@ -46,8 +46,15 @@ http://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
 /en/privacy-policy           /en/datenschutz      301
 /en/subscription-calculator  /en/abo-tilger       301
 /en/debt-payoff              /en/offensiv-tilger  301
+/en/preise                   /en/pricing          301
+/en/ueber                    /en/about            301
+/en/about-us                 /en/about            301
 
 # Kurze Adressen für die neuen Landingpages
+/pricing          /preise           301
+/prices           /preise           301
+/about            /ueber            301
+/ueber-uns        /ueber            301
 /shift23          /plugins          301
 /shift23-fx       /plugins          301
 /vst3             /plugins          301

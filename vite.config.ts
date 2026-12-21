@@ -25,7 +25,7 @@ function buildRollupInputs(): Record<string, string> {
 }
 
 const CLEAN_STATIC_SLUGS =
-  "abo-tilger|offensiv-tilger|ai-studio|plugins|kitchen-buecher|trinity-studio|portal-gun|anomalien|kodex|impressum|datenschutz|arena|visualizer";
+  "abo-tilger|offensiv-tilger|ai-studio|plugins|kitchen-buecher|trinity-studio|portal-gun|anomalien|kodex|preise|pricing|faq|ueber|about|impressum|datenschutz|arena|visualizer";
 
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [

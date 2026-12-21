@@ -34,6 +34,7 @@ import {
   getKitchenBookBundles,
 } from "../config/monetization.config";
 import { localizePath, useLocale } from "../i18n/locale";
+import { HOME_FAQS, HOME_FAQS_EN } from "../seo/meta";
 
 interface HomePageProps {
   b2bSectionSlot?: React.ReactNode;
@@ -1307,6 +1308,59 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </section>
       </div>
+
+      {/* ========================================================================
+       * BUYER QUESTIONS / FAQ, PRICING & IDENTITY (ALWAYS VISIBLE FOR AEO)
+       * ======================================================================== */}
+      <section id="faq" className="w-section" aria-labelledby="home-faq-heading">
+        <div className="w-wrap">
+          <div className="w-section-head">
+            <div>
+              <div className="kicker-line">
+                {isEn
+                  ? "05 · Clear Answers, Pricing & Studio Identity"
+                  : "05 · Klare Antworten, Preise & Werkstatt-Identität"}
+              </div>
+              <h2 id="home-faq-heading" className="w-section-title">
+                {isEn
+                  ? "Frequently Asked Questions about NOBIS23"
+                  : "Häufige Fragen zur NOBIS23 Werkstatt"}
+              </h2>
+              <p className="w-section-sub">
+                {isEn
+                  ? "Short, factual answers on how NOBIS23 works, who it is built for, what everything costs, and who stands behind it."
+                  : "Kurze, direkte Antworten dazu, wie die NOBIS23 Werkstatt funktioniert, für wen sie gedacht ist, was es kostet und wer dahintersteht."}
+              </p>
+            </div>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <a href={lp("/preise")} className="btn-acid">
+                <span>{isEn ? "Pricing & Free Tier" : "Preise & Gratis-Stufe"}</span>
+                <ArrowRight size={14} />
+              </a>
+              <a href={lp("/faq")} className="btn-outline">
+                <span>{isEn ? "Full FAQ & Comparison" : "FAQ & Vergleich"}</span>
+                <ArrowRight size={14} />
+              </a>
+              <a href={lp("/ueber")} className="btn-ghost">
+                <span>{isEn ? "About Paul Feichtinger" : "Über NOBIS23"}</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="grid-2">
+            {(isEn ? HOME_FAQS_EN : HOME_FAQS).map((item) => (
+              <article key={item.question} className="w-card">
+                <h3 className="font-display" style={{ fontSize: "1.18rem", lineHeight: 1.3 }}>
+                  {item.question}
+                </h3>
+                <p style={{ color: "var(--muted)", fontSize: "0.92rem", lineHeight: 1.65 }}>
+                  {item.answer}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
     </WerkstattLayout>
   );
 };

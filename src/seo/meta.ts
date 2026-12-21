@@ -204,6 +204,8 @@ const organizationNode = {
   },
   founder: { "@id": "https://nobis23.com/#person" },
   sameAs: [
+    "https://ai.lounge.ai/@nobis23",
+    "https://www.linkedin.com/in/paul-feichtinger/",
     "https://www.instagram.com/nob_is23/",
     "https://x.com/nob_is23",
     "https://www.youtube.com/@nobis23",
@@ -228,9 +230,11 @@ const personNode = {
   name: "Paul Feichtinger",
   alternateName: ["NOBIS23", "nob_is23", "Widerspruch23", "mentalshift23"],
   jobTitle: "Indie-Entwickler und Musikproduzent",
-  url: "https://nobis23.com/",
+  url: "https://nobis23.com/ueber",
   worksFor: { "@id": "https://nobis23.com/#organization" },
   sameAs: [
+    "https://ai.lounge.ai/@nobis23",
+    "https://www.linkedin.com/in/paul-feichtinger/",
     "https://www.instagram.com/nob_is23/",
     "https://x.com/nob_is23",
     "https://www.youtube.com/@nobis23",
@@ -247,6 +251,52 @@ const personNode = {
   ],
 };
 
+export const HOME_FAQS: FaqEntry[] = [
+  {
+    question: "Was ist NOBIS23 und wie funktioniert es?",
+    answer:
+      "NOBIS23 ist die unabhängige Software- und Sound-Werkstatt von Paul Feichtinger aus Tirol: Browser-Tools laufen direkt lokal ohne Konto oder Tracking, digitale Produkte gibt es als Einmalzahlung per Sofort-Download über Gumroad.",
+  },
+  {
+    question: "Für wen ist die NOBIS23 Werkstatt gedacht?",
+    answer:
+      "Die Werkstatt richtet sich an Musikproduzenten (160–175 BPM Acid/Tekno, Ableton Live, Windows VST3), Indie-Entwickler und KI-Power-User sowie Privatanwender, die ihre Fixkosten oder Tilgung ohne Cloud-Login berechnen wollen.",
+  },
+  {
+    question: "Was kostet NOBIS23?",
+    answer:
+      "AI-Studio, AI-Portals (471 Welten), Abo-Tilger, Offensiv-Tilger, GitHub-Repos und Google-Play-Apps sind kostenlos (0 €). Einmalzahlungen auf Gumroad starten ab 9 € (Trinity Studio Lifetime), Kitchen-Bücher ab 9 € bis 99 € (Complete Vault), SHIFT23 VST3 Bundle 29 € und die NOBIS23 DSP Suite 249 €.",
+  },
+  {
+    question: "Wie unterscheidet sich NOBIS23 von typischen Abo-Tools?",
+    answer:
+      "Alle Werkzeuge verzichten auf Pflicht-Abos, Benutzerkonten, Tracking-Cookies und iLok-Kopierschutz. Du testest kostenlos im Browser oder kaufst VST3-Plugins, PDF-Bücher und Web-Lizenzen einmalig ohne laufende Folgekosten.",
+  },
+];
+
+export const HOME_FAQS_EN: FaqEntry[] = [
+  {
+    question: "What is NOBIS23 and how does it work?",
+    answer:
+      "NOBIS23 is the independent software and sound studio of Paul Feichtinger in Tyrol, Austria: browser tools run locally with zero login or tracking, and digital downloads are sold as one-time payments via Gumroad.",
+  },
+  {
+    question: "Who is NOBIS23 Studio built for?",
+    answer:
+      "NOBIS23 is built for electronic music producers (160–175 BPM Acid/Tekno, Ableton Live, Windows VST3), indie developers working with AI coding agents, and anyone who wants offline calculators without cloud accounts.",
+  },
+  {
+    question: "How much does NOBIS23 cost?",
+    answer:
+      "AI-Studio, AI-Portals (471 worlds), the Subscription & Debt calculators, open-source repos, and Android apps are free (0 €). One-time purchases start at 9 € (Trinity Studio Lifetime), Kitchen Books 9 €–99 € (Complete Vault), SHIFT23 VST3 Bundle 29 €, and the NOBIS23 DSP Suite 249 €.",
+  },
+  {
+    question: "How does NOBIS23 compare to subscription tools?",
+    answer:
+      "Every tool avoids mandatory subscriptions, user accounts, tracking cookies, and iLok dongles. You can test directly in your browser for free or buy VST3 plugins, PDF books, and lifetime licenses once with no recurring fees.",
+  },
+];
+
 export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
   "/": {
     route: "/",
@@ -257,9 +307,9 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
       : "NOBIS23 Werkstatt | FinTech-Apps, AI-Portals, Acid & Bücher",
     description: SHOWCASE_MODE
       ? GUMROAD_LIVE
-        ? "Die Werkstatt von NOBIS23: AI-Portals (471 Welten), AI-Studio, 15 PDF-Kitchen-Bücher & Bundles, kostenlose Finanz-Rechner, Android-Apps & 170-BPM-Tekno."
-        : "Die Werkstatt von NOBIS23: AI-Portals (471 Welten im Browser), Open-Source-Tools auf GitHub, kostenlose Finanz-Rechner, Android-Apps und 170-BPM-Tekno."
-      : "NOBIS23 Werkstatt — AI-Portals & GitHub-Tools, FinTech-Rechner (Abo-Tilger & Offensiv-Tilger), 15 Kitchen-Bücher & Bundles, Android-Apps & 170 BPM Tekno.",
+        ? "NOBIS23 Werkstatt von Paul Feichtinger: Kostenlose Browser-Tools, AI-Studio, VST3-Plugins und 15 Praxis-Bücher ohne Tracking. Jetzt testen."
+        : "NOBIS23 Werkstatt von Paul Feichtinger: Kostenlose Browser-Tools, AI-Portals (471 Welten), Open-Source-Code und Tekno ohne Tracking."
+      : "NOBIS23 Werkstatt von Paul Feichtinger: Kostenlose Browser-Tools, AI-Studio, VST3-Plugins und 15 Praxis-Bücher ohne Tracking. Jetzt testen.",
     canonical: "https://nobis23.com/",
     ogTitle: "NOBIS23 Werkstatt | AI-Portals, Bücher, Rechner & Tekno",
     ogDescription:
@@ -420,6 +470,15 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
           byArtist: { "@type": "MusicGroup", name: "NOBIS23" },
           genre: "Acid Techno / 170 BPM",
           url: "https://soundcloud.com/nobis23/fraktalrache",
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://nobis23.com/#faq",
+          mainEntity: HOME_FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
         },
       ],
     },
@@ -664,7 +723,7 @@ const githubReposSchemaEn = GITHUB_REPOS_EN.map((repo) => ({
 const personNodeEn = {
   ...personNode,
   jobTitle: "Indie Software Developer & Music Producer",
-  url: "https://nobis23.com/en/",
+  url: "https://nobis23.com/en/about",
 };
 
 export const ROUTE_SEO_EN: Record<RouteKey, RouteSeoMeta> = {
@@ -672,7 +731,7 @@ export const ROUTE_SEO_EN: Record<RouteKey, RouteSeoMeta> = {
     route: "/",
     title: "NOBIS23 Studio | Tekno VST3 Plugins, AI Tools & 3D Worlds",
     description:
-      "NOBIS23 by Paul Feichtinger: NOBIS23 DSP Suite & SHIFT23 VST3 plugins, Singularity Trinity Studio, AI-Portals (471 3D worlds), AI-Studio, free tools & 170 BPM Tekno.",
+      "NOBIS23 Studio by Paul Feichtinger: Free browser tools, AI-Studio, Windows VST3 plugins, and 15 practice books with zero tracking. Try live.",
     canonical: "https://nobis23.com/en/",
     ogTitle: "NOBIS23 Studio | Tekno VST3 Plugins, AI Tools & 471 Browser Worlds",
     ogDescription:
@@ -773,6 +832,15 @@ export const ROUTE_SEO_EN: Record<RouteKey, RouteSeoMeta> = {
             "https://soundcloud.com/nobis23/silent-crying-angels",
             "https://soundcloud.com/nobis23/kleine-seele",
           ],
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://nobis23.com/en/#faq",
+          mainEntity: HOME_FAQS_EN.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: { "@type": "Answer", text: f.answer },
+          })),
         },
       ],
     },

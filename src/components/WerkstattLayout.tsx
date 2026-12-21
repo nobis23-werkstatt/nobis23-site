@@ -375,6 +375,24 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                 }}
               >
                 <a
+                  href="https://ai.lounge.ai/@nobis23"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  style={{ color: "var(--muted)" }}
+                >
+                  AI Lounge
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href="https://www.linkedin.com/in/paul-feichtinger/"
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  style={{ color: "var(--muted)" }}
+                >
+                  LinkedIn
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
                   href="https://x.com/nob_is23"
                   target="_blank"
                   rel="me noopener noreferrer"
@@ -506,6 +524,21 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                 <li>
                   <a href={lp("/anomalien")}>
                     {isEn ? "Anomalies Field Lab (6 Dossiers)" : "Feldlabor Anomalien (6 Akten)"}
+                  </a>
+                </li>
+                <li>
+                  <a href={lp("/preise")}>
+                    {isEn ? "Pricing & Free Tier" : "Preise & Gratis-Stufe"}
+                  </a>
+                </li>
+                <li>
+                  <a href={lp("/faq")}>
+                    {isEn ? "FAQ & Comparison" : "FAQ & Vergleich"}
+                  </a>
+                </li>
+                <li>
+                  <a href={lp("/ueber")}>
+                    {isEn ? "About Paul Feichtinger / NOBIS23" : "Über NOBIS23 / Paul Feichtinger"}
                   </a>
                 </li>
                 <li>

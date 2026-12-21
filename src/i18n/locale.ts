@@ -52,6 +52,8 @@ export function localizePath(path: string, locale: Locale): string {
     return path;
   }
   if (path === "/") return "/en/";
+  if (path === "/preise") return "/en/pricing";
+  if (path === "/ueber") return "/en/about";
   if (path.startsWith("/#")) return `/en/${path.slice(1)}`;
   if (path === "/en" || path.startsWith("/en/")) return path;
   return `/en${path.startsWith("/") ? path : `/${path}`}`;

@@ -2,7 +2,7 @@
 
 > Spielbare 3D- und 2D-Welten im Browser (AI-Portals & 5D Triad Forge), AI-Visibility & Agent-Stack Studio, Open-Source-Repositories auf GitHub, 15 Kitchen-Bücher & 4 Spar-Bundles auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), werbefreie Android-Apps von Paul Solutions bei Google Play sowie VST3-Plugins (SHIFT23 & SHIFT23 FX, NOBIS23 DSP Suite) und 170-BPM-Acid/Tekno-Releases.
 
-Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreich. Unter den Namen **NOBIS23**, **Widerspruch23** und **MentalShift23** produziert er Underground-, Acid-, Hybrid- und Melodic-Tekno. Die Website ist zweisprachig auf Deutsch (`https://nobis23.com/`) und Englisch (`https://nobis23.com/en/`). Englische LLM-Referenz: https://nobis23.com/llms-en.txt · Vollständige deutsche LLM-Referenz: https://nobis23.com/llms-full.txt
+Die NOBIS23 Werkstatt ist das Projekt von Paul Feichtinger aus Tirol, Österreich. Unter den Namen **NOBIS23**, **Widerspruch23** und **MentalShift23** produziert er Underground-, Acid-, Hybrid- und Melodic-Tekno. Die Website ist zweisprachig auf Deutsch (`https://nobis23.com/`) und Englisch (`https://nobis23.com/en/`). Zentrale Orientierung: [Preise & Gratis-Stufe](https://nobis23.com/preise) · [FAQ & Vergleich](https://nobis23.com/faq) · [Über Paul Feichtinger / NOBIS23](https://nobis23.com/ueber) · [AI Lounge (@nobis23)](https://ai.lounge.ai/@nobis23) · Englische LLM-Referenz: https://nobis23.com/llms-en.txt · Vollständige deutsche LLM-Referenz: https://nobis23.com/llms-full.txt
 
 ## AI-Portals & Open-Source-Projekte auf GitHub
 
