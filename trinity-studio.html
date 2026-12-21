@@ -437,7 +437,7 @@
             <div class="brand" style="margin-top:3px;"><div class="sub" id="timelineMeta">Lade Track…</div></div>
           </div>
           <div class="actions">
-            <a class="btn ok" id="listenZipLink" href="/api/midi-pack.zip?theme=jupiter" download>📦 Ableton MIDI-ZIP</a>
+            <a class="btn ok" id="listenZipLink" href="/api/midi-pack.zip?theme=jupiter" rel="nofollow" download>📦 Ableton MIDI-ZIP</a>
             <a class="btn sec" id="openVisLink" href="/visualizer?theme=jupiter" target="_blank">↗ Vollbild öffnen</a>
             <button class="action-btn arena-only" id="listenToArenaBtn">⚔️ Weiter zu Schritt 3 →</button>
           </div>
@@ -461,9 +461,9 @@
           <h2>Schritt 3 · Ideen-Arena (Praxistest-Check)</h2>
           <div class="actions">
             <button class="action-btn" id="arenaBridgeBtn">⚔️ Aktuellen Track prüfen</button>
-            <a class="btn ok" id="arenaZipLink" href="/api/midi-pack.zip?theme=jupiter" download>📦 Ableton MIDI-ZIP</a>
+            <a class="btn ok" id="arenaZipLink" href="/api/midi-pack.zip?theme=jupiter" rel="nofollow" download>📦 Ableton MIDI-ZIP</a>
             <a class="btn sec" href="/arena" target="_blank">➕ Eigene Runde / Vollbild</a>
-            <a class="btn sec" href="/api/arena/export.csv">⬇ CSV</a>
+            <a class="btn sec" href="/api/arena/export.csv" rel="nofollow">⬇ CSV</a>
           </div>
         </div>
 
@@ -718,7 +718,7 @@
         vals.map(([k, v]) => `<span class="pill ${v.valid ? 'ok' : 'bad'}">${escHtml(k.toUpperCase())}: ${v.valid ? escHtml(v.noteOns) + ' Noten' : 'FAIL'}</span>`).join('');
 
       document.getElementById('midiLinks').innerHTML =
-        `<a class="btn ok" href="${zipHref}" download>📦 Alle 6 MIDIs + Suno als Ableton-ZIP</a>` +
+        `<a class="btn ok" href="${zipHref}" rel="nofollow" download>📦 Alle 6 MIDIs + Suno als Ableton-ZIP</a>` +
         [
           ['01_kick_perc.mid', '⬇ 🥁 Kick & Perc (.mid)'],
           ['04_deep_rolling_bass.mid', '⬇ 🌊 Deep Rolling Bass (.mid)'],
@@ -726,7 +726,7 @@
           ['02_acid_303.mid', '⬇ 🎹 Lead / Acid 303 (.mid)'],
           ['03_cosmic_arp.mid', '⬇ ✨ Cosmic Arp (.mid)'],
           ['06_space_pad_chords.mid', '⬇ 🌌 Space Pad Chords (.mid)'],
-        ].map(([f, lbl]) => `<a class="btn sec" href="/api/midi/${encodeURIComponent(data.slug)}/${f}">${lbl}</a>`).join('');
+        ].map(([f, lbl]) => `<a class="btn sec" href="/api/midi/${encodeURIComponent(data.slug)}/${f}" rel="nofollow">${lbl}</a>`).join('');
 
       document.getElementById('sunoBox').textContent = data.manifest.sunoPrompt;
       document.getElementById('abletonBox').textContent = JSON.stringify(data.abletonPlan, null, 2);
