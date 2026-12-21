@@ -527,7 +527,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                   </a>
                 </li>
                 <li>
-                  <a href={lp("/preise")}>
+                  <a href={isEn ? "/en/pricing" : "/pricing"}>
                     {isEn ? "Pricing & Free Tier" : "Preise & Gratis-Stufe"}
                   </a>
                 </li>
@@ -537,8 +537,8 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                   </a>
                 </li>
                 <li>
-                  <a href={lp("/ueber")}>
-                    {isEn ? "About Paul Feichtinger / NOBIS23" : "Über NOBIS23 / Paul Feichtinger"}
+                  <a href={isEn ? "/en/about" : "/about"}>
+                    {isEn ? "About Paul Feichtinger / NOBIS23" : "Über uns / Paul Feichtinger"}
                   </a>
                 </li>
                 <li>

@@ -136,42 +136,61 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h1 id="hub-main-heading" className="hub-title">
                 {isEn ? (
                   <>
-                    Software, <span className="accent-acid">AI Tools</span> &amp; 170 BPM Sound from
-                    One Studio.
+                    Free <span className="accent-acid">AI-Studio</span> &amp; Browser Tools with
+                    Zero Tracking.
                   </>
                 ) : (
                   <>
-                    Software, <span className="accent-acid">KI-Werkzeuge</span> &amp; 170-BPM-Sound
-                    aus einer Werkstatt.
+                    Kostenloses <span className="accent-acid">AI-Studio</span> &amp; Browser-Tools
+                    ohne Tracking.
                   </>
                 )}
               </h1>
               <p className="hub-lead">
                 {isEn
-                  ? "Free browser tools with zero tracking, playable 3D worlds & open-source code, ad-free Android apps, custom C++20 VST3 plugins (NOBIS23 DSP Suite & SHIFT23), and 15 concise recipe books."
-                  : "Kostenlose Browser-Tools ohne Tracking, spielbare 3D-Welten & Open-Source-Code, werbefreie Android-Apps, eigene VST3-Synthesizer und 15 kompakte Praxis-Bücher."}
+                  ? "Generate llms.txt & AGENTS.md in 3 minutes instead of by hand — plus free calculators, 471 3D worlds, native Windows x64 VST3 plugins (no iLok), and 15 practice books. One-time payment from 9 €, no subscription."
+                  : "Erzeuge llms.txt & AGENTS.md in 3 Minuten statt von Hand — plus kostenlose Rechner, 471 3D-Welten, Windows-VST3-Plugins (ohne iLok) und 15 Praxis-Bücher. Einmalzahlung ab 9 €, kein Abo."}
+              </p>
+              <p
+                className="font-mono"
+                style={{
+                  fontSize: "0.78rem",
+                  color: "var(--muted)",
+                  margin: "10px 0 0",
+                  lineHeight: 1.55,
+                  maxWidth: 640,
+                }}
+              >
+                {isEn ? (
+                  <>
+                    <strong style={{ color: "var(--text)" }}>Who it&apos;s for:</strong> Devs using
+                    AI coding agents · 160–175 BPM producers (Windows x64 VST3 &amp; Ableton) ·
+                    Households cutting fixed costs · B2B teams (from 490 €).
+                  </>
+                ) : (
+                  <>
+                    <strong style={{ color: "var(--text)" }}>Für wen?</strong> Entwickler mit
+                    Coding-Agenten · 160–175-BPM-Producer (Windows x64 VST3 &amp; Ableton) ·
+                    Privathaushalte gegen Fixkosten · B2B-Teams (ab 490 €).
+                  </>
+                )}
               </p>
               <div className="hub-cta">
                 {GUMROAD_LIVE && !SHOWCASE_MODE ? (
                   <>
-                    <a href="#shop-highlights" className="btn-acid">
-                      <ShoppingBag size={15} />
-                      <span>
-                        {isEn
-                          ? "Direct Downloads & Store (from 9 €)"
-                          : "Direkt-Downloads & Shop (ab 9 €)"}
-                      </span>
+                    <a href={lp("/ai-studio")} className="btn-acid">
+                      <Sparkles size={15} />
+                      <span>{isEn ? "Open AI-Studio free" : "AI-Studio gratis öffnen"}</span>
                       <ArrowRight size={14} />
                     </a>
-                    <a href={lp("/plugins")} className="btn-outline">
+                    <a href="#shop-highlights" className="btn-outline">
+                      <ShoppingBag size={14} />
                       <span>
-                        {isEn ? "NOBIS23 DSP Suite & VST3s" : "NOBIS23 DSP Suite & VST3"}
+                        {isEn ? "Direct downloads (from 9 €)" : "Direkt-Downloads (ab 9 €)"}
                       </span>
-                      <ArrowRight size={14} />
                     </a>
-                    <a href={lp("/ai-studio")} className="btn-ghost">
-                      <Sparkles size={14} />
-                      <span>{isEn ? "Free AI-Studio" : "AI-Studio gratis öffnen"}</span>
+                    <a href={isEn ? "/en/pricing" : "/pricing"} className="btn-ghost">
+                      <span>{isEn ? "Pricing →" : "Preise ansehen →"}</span>
                     </a>
                   </>
                 ) : (
@@ -281,12 +300,25 @@ export const HomePage: React.FC<HomePageProps> = ({
                       : "Sofort-Download · Einmalzahlung, kein Abo · direkt über Gumroad"}
                   </span>
                 </div>
-                <a href={lp("/plugins")} className="font-mono shop-strip-all-link">
+                <a href={isEn ? "/en/pricing" : "/pricing"} className="font-mono shop-strip-all-link">
                   {isEn
-                    ? "Explore all 6 VST3 plugins (DSP Suite & SHIFT23) →"
-                    : "Alle 6 VST3-Plugins & 15 Bücher ansehen →"}
+                    ? "All prices (0 € to 249 €) →"
+                    : "Alle Preise & Gratis-Stufe (0 € – 249 €) →"}
                 </a>
               </div>
+              <p
+                className="font-mono"
+                style={{
+                  fontSize: "0.72rem",
+                  color: "var(--dim)",
+                  margin: "0 0 10px",
+                  lineHeight: 1.5,
+                }}
+              >
+                {isEn
+                  ? "System note: VST3 plugins are Windows x64 only (no macOS/Linux, zero iLok). Try browser tools free first — checkout & buyer protection via Gumroad."
+                  : "System-Hinweis: VST3-Plugins laufen nur auf Windows x64 (kein macOS/Linux, kein iLok). Browser-Tools erst gratis testen — Kaufabwicklung & Käuferschutz via Gumroad."}
+              </p>
 
               <div className="shop-strip-grid">
                 <article className="shop-mini-card featured">
@@ -818,8 +850,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                       ? "Interactive learning and audio-visual browser experiments alongside field notes from building with local AI agents."
                       : "Interaktive Lern- und Klang-Experimente im Browser sowie Praxis-Notizen aus meiner Arbeit mit lokalen KI-Agenten."
                     : isEn
-                      ? "Deterministic data pipelines, prompt-cache-hardened coding agents, and clean API integrations."
-                      : "Deterministische Daten-Pipelines, Prompt-Cache-gehärtete KI-Agenten und saubere API-Brücken."}
+                      ? "Deterministic data pipelines, prompt-cache-hardened coding agents, and clean API integrations. Fixed-scope pricing: Workflow Audit 490 € · MicroFlow Setup 1,950 € · Custom Agent System from 4,800 € (excl. VAT)."
+                      : "Deterministische Daten-Pipelines, Prompt-Cache-gehärtete KI-Agenten und saubere API-Brücken. Festpreis-Stufen: Workflow-Audit 490 € · MicroFlow Setup 1.950 € · Custom Agent-System ab 4.800 € (zzgl. USt.)."}
                 </p>
               </div>
               <span className="badge-chip">
@@ -1333,7 +1365,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <a href={lp("/preise")} className="btn-acid">
+              <a href={isEn ? "/en/pricing" : "/pricing"} className="btn-acid">
                 <span>{isEn ? "Pricing & Free Tier" : "Preise & Gratis-Stufe"}</span>
                 <ArrowRight size={14} />
               </a>
@@ -1341,8 +1373,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span>{isEn ? "Full FAQ & Comparison" : "FAQ & Vergleich"}</span>
                 <ArrowRight size={14} />
               </a>
-              <a href={lp("/ueber")} className="btn-ghost">
-                <span>{isEn ? "About Paul Feichtinger" : "Über NOBIS23"}</span>
+              <a href={isEn ? "/en/about" : "/about"} className="btn-ghost">
+                <span>{isEn ? "About Paul Feichtinger" : "Über uns / About"}</span>
               </a>
             </div>
           </div>
@@ -1358,6 +1390,97 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </p>
               </article>
             ))}
+          </div>
+
+          <div
+            className="w-card"
+            style={{
+              marginTop: 18,
+              padding: "16px 20px",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: "12px 20px",
+            }}
+          >
+            <div style={{ maxWidth: 680 }}>
+              <strong style={{ fontSize: "0.95rem" }}>
+                {isEn
+                  ? "About NOBIS23 Studio & Contact"
+                  : "Über NOBIS23 Werkstatt & Kontakt"}
+              </strong>
+              <p style={{ color: "var(--muted)", fontSize: "0.86rem", marginTop: 4 }}>
+                {isEn ? (
+                  <>
+                    Run by <strong>Paul Feichtinger</strong> · Schlinglberg 10, 6130 Schwaz, Tyrol,
+                    Austria ·{" "}
+                    <a href="mailto:mintpaul93@gmail.com" style={{ color: "var(--acid)" }}>
+                      mintpaul93@gmail.com
+                    </a>{" "}
+                    · Public proof: {GITHUB_REPOS.length + 1} open-source repos on GitHub,{" "}
+                    {liveAppsCount} live ad-free apps on Google Play, verified{" "}
+                    <a
+                      href="https://ai.lounge.ai/@nobis23"
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      style={{ color: "var(--text)", textDecoration: "underline" }}
+                    >
+                      AI Lounge
+                    </a>{" "}
+                    &amp;{" "}
+                    <a
+                      href="https://www.linkedin.com/in/paul-feichtinger/"
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      style={{ color: "var(--text)", textDecoration: "underline" }}
+                    >
+                      LinkedIn
+                    </a>
+                    .
+                  </>
+                ) : (
+                  <>
+                    Betrieben von <strong>Paul Feichtinger</strong> · Schlinglberg 10, 6130 Schwaz,
+                    Tirol, Österreich ·{" "}
+                    <a href="mailto:mintpaul93@gmail.com" style={{ color: "var(--acid)" }}>
+                      mintpaul93@gmail.com
+                    </a>{" "}
+                    · Nachweisbar: {GITHUB_REPOS.length + 1} öffentliche GitHub-Repos,{" "}
+                    {liveAppsCount} werbefreie Apps bei Google Play, verifiziert auf{" "}
+                    <a
+                      href="https://ai.lounge.ai/@nobis23"
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      style={{ color: "var(--text)", textDecoration: "underline" }}
+                    >
+                      AI Lounge
+                    </a>{" "}
+                    &amp;{" "}
+                    <a
+                      href="https://www.linkedin.com/in/paul-feichtinger/"
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      style={{ color: "var(--text)", textDecoration: "underline" }}
+                    >
+                      LinkedIn
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
+            </div>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", fontSize: "0.86rem" }}>
+              <a href={isEn ? "/en/about" : "/about"} style={{ color: "var(--text)" }}>
+                {isEn ? "About" : "Über uns"}
+              </a>
+              <a href={lp("/impressum")} style={{ color: "var(--text)" }}>
+                {isEn ? "Imprint" : "Impressum"}
+              </a>
+              <a href={lp("/datenschutz")} style={{ color: "var(--text)" }}>
+                {isEn ? "Privacy" : "Datenschutz"}
+              </a>
+            </div>
           </div>
         </div>
       </section>

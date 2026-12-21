@@ -272,6 +272,11 @@ export const HOME_FAQS: FaqEntry[] = [
     answer:
       "Alle Werkzeuge verzichten auf Pflicht-Abos, Benutzerkonten, Tracking-Cookies und iLok-Kopierschutz. Du testest kostenlos im Browser oder kaufst VST3-Plugins, PDF-Bücher und Web-Lizenzen einmalig ohne laufende Folgekosten.",
   },
+  {
+    question: "Womit soll ich starten?",
+    answer:
+      "Starte kostenlos mit dem AI-Studio (llms.txt & AGENTS.md in 3 Minuten) als Entwickler, mit dem Abo-Tilger gegen stille Fixkosten oder mit der Gratis-Browser-Vorschau von Singularity Trinity Studio (für Windows-VST3-Synthesizer: SHIFT23 Bundle um 29 €).",
+  },
 ];
 
 export const HOME_FAQS_EN: FaqEntry[] = [
@@ -294,6 +299,11 @@ export const HOME_FAQS_EN: FaqEntry[] = [
     question: "How does NOBIS23 compare to subscription tools?",
     answer:
       "Every tool avoids mandatory subscriptions, user accounts, tracking cookies, and iLok dongles. You can test directly in your browser for free or buy VST3 plugins, PDF books, and lifetime licenses once with no recurring fees.",
+  },
+  {
+    question: "Which product should I start with?",
+    answer:
+      "Start free with AI-Studio (llms.txt & AGENTS.md in 3 minutes) if you build with AI agents, the Subscription Leak Calculator for recurring costs, or the free Singularity Trinity Studio browser preview (for Windows VST3 synths: SHIFT23 Bundle at 29 €).",
   },
 ];
 
