@@ -311,13 +311,70 @@ export const HomePage: React.FC<HomePageProps> = ({
                 style={{
                   fontSize: "0.72rem",
                   color: "var(--dim)",
-                  margin: "0 0 10px",
+                  margin: "0 0 8px",
                   lineHeight: 1.5,
                 }}
               >
                 {isEn
                   ? "System note: VST3 plugins are Windows x64 only (no macOS/Linux, zero iLok). Try browser tools free first — checkout & buyer protection via Gumroad."
                   : "System-Hinweis: VST3-Plugins laufen nur auf Windows x64 (kein macOS/Linux, kein iLok). Browser-Tools erst gratis testen — Kaufabwicklung & Käuferschutz via Gumroad."}
+              </p>
+              <p
+                className="font-mono"
+                style={{
+                  fontSize: "0.72rem",
+                  color: "var(--muted)",
+                  margin: "0 0 12px",
+                  lineHeight: 1.5,
+                }}
+              >
+                {isEn ? (
+                  <>
+                    <strong>Paul Feichtinger</strong> · 6130 Schwaz, Tyrol ·{" "}
+                    <a href="mailto:mintpaul93@gmail.com" style={{ color: "var(--acid)" }}>
+                      mintpaul93@gmail.com
+                    </a>{" "}
+                    · 29 public GitHub repos (6 stars) · {liveAppsCount} Google Play apps ·{" "}
+                    <a href="/en/about" style={{ color: "var(--text)", textDecoration: "underline" }}>
+                      About
+                    </a>{" "}
+                    ·{" "}
+                    <a href="/en/faq" style={{ color: "var(--text)", textDecoration: "underline" }}>
+                      FAQ
+                    </a>{" "}
+                    ·{" "}
+                    <a href="/en/impressum" style={{ color: "var(--text)", textDecoration: "underline" }}>
+                      Imprint
+                    </a>{" "}
+                    ·{" "}
+                    <a href="/en/datenschutz" style={{ color: "var(--text)", textDecoration: "underline" }}>
+                      Privacy
+                    </a>
+                  </>
+                ) : (
+                  <>
+                    <strong>Paul Feichtinger</strong> · 6130 Schwaz, Tirol ·{" "}
+                    <a href="mailto:mintpaul93@gmail.com" style={{ color: "var(--acid)" }}>
+                      mintpaul93@gmail.com
+                    </a>{" "}
+                    · 29 öffentliche GitHub-Repos (6 Stars) · {liveAppsCount} Apps bei Google Play ·{" "}
+                    <a href="/about" style={{ color: "var(--text)", textDecoration: "underline" }}>
+                      Über uns
+                    </a>{" "}
+                    ·{" "}
+                    <a href="/faq" style={{ color: "var(--text)", textDecoration: "underline" }}>
+                      FAQ
+                    </a>{" "}
+                    ·{" "}
+                    <a href="/impressum" style={{ color: "var(--text)", textDecoration: "underline" }}>
+                      Impressum
+                    </a>{" "}
+                    ·{" "}
+                    <a href="/datenschutz" style={{ color: "var(--text)", textDecoration: "underline" }}>
+                      Datenschutz
+                    </a>
+                  </>
+                )}
               </p>
 
               <div className="shop-strip-grid">
@@ -342,7 +399,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-acid"
+                      className="btn-outline"
                     >
                       <span>Lifetime (9 €)</span>
                       <ArrowUpRight size={13} />
@@ -535,15 +592,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <p className="mod-desc">
                   {isEn ? (
                     <>
-                      Generator for <code>llms.txt</code> &amp; <code>AGENTS.md</code>, 471
-                      procedural 3D worlds right in your browser, and open-source agent &amp; audio
+                      Generator for <code>llms.txt</code> &amp; <code>AGENTS.md</code> instead of
+                      writing configs by hand — plus 471 browser 3D worlds and open-source agent
                       tools.
                     </>
                   ) : (
                     <>
-                      Generator für <code>llms.txt</code> &amp; <code>AGENTS.md</code>, 471
-                      prozedurale 3D-Welten direkt im Browser und quelloffene Agenten- &amp;
-                      Audio-Tools.
+                      Generator für <code>llms.txt</code> &amp; <code>AGENTS.md</code> statt
+                      Dateien von Hand zu pflegen — plus 471 Browser-3D-Welten und quelloffene
+                      Agenten-Tools.
                     </>
                   )}
                 </p>
@@ -615,8 +672,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </h2>
                 <p className="mod-desc">
                   {isEn
-                    ? "Local browser calculators to cut recurring subscription leaks and high-interest debt — plus ad-free offline Android apps with no sign-up."
-                    : "Lokale Browser-Rechner gegen stille Fixkosten und teure Kreditzinsen — plus werbefreie Offline-Apps ohne Benutzerkonto."}
+                    ? "Local browser calculators instead of messy spreadsheets or bank-login apps — spot subscription leaks, simulate debt payoff, plus ad-free offline Android apps."
+                    : "Lokale Browser-Rechner statt Excel-Tabellen oder Cloud-Konten mit Bank-Login — Fixkosten-Lecks aufdecken, Tilgung planen plus werbefreie Android-Apps."}
                 </p>
 
                 <ul className="mod-link-list">
@@ -686,16 +743,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <p className="mod-desc">
                   {isEn ? (
                     <>
-                      Stream tracks from the upcoming 12&quot; vinyl album{" "}
-                      <em>OMEGA // ALPHA</em>, plus 6 native Windows VST3 plugins: the{" "}
-                      <strong>NOBIS23 DSP Suite</strong> (GRAVITY, VORTEX, FRACTURE, MONOLITH) and{" "}
-                      <strong>SHIFT23 + FX</strong>.
+                      One-time Windows x64 VST3 plugins instead of monthly plugin subscriptions and
+                      iLok dongles: <strong>NOBIS23 DSP Suite</strong>, <strong>SHIFT23 + FX</strong>
+                      , and 12&quot; vinyl album <em>OMEGA // ALPHA</em>.
                     </>
                   ) : (
                     <>
-                      Tracks aus dem neuen Vinyl-Album <em>OMEGA // ALPHA</em> direkt im Browser
-                      vorhören, dazu 6 eigene VST3-Plugins: <strong>NOBIS23 DSP Suite</strong> und{" "}
-                      <strong>SHIFT23 + FX</strong>.
+                      Einmalzahlung für Windows-x64-VST3s statt monatlicher Plugin-Abos und
+                      iLok-Dongles: <strong>NOBIS23 DSP Suite</strong>, <strong>SHIFT23 + FX</strong>{" "}
+                      und das Vinyl-Album <em>OMEGA // ALPHA</em>.
                     </>
                   )}
                 </p>
@@ -752,8 +808,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </h2>
                 <p className="mod-desc">
                   {isEn
-                    ? "Concise German-language PDF recipe books & value bundles for Mix, Mastering, Ableton & AI workflows — plus 6 anomaly dossiers with an interactive WebAudio hearing lab."
-                    : "Kompakte deutschsprachige PDF-Rezeptbücher & Spar-Bundles für Mix, Mastering, Ableton & KI-Workflows sowie 6 Anomalien-Dossiers mit Hörlabor."}
+                    ? "One-page German PDF recipe books instead of 300-page theory or endless YouTube tutorials — for Mix, Mastering, Ableton & AI workflows, plus 6 anomaly dossiers."
+                    : "1-Seite-pro-Rezept statt 300-Seiten-Theorie oder endloser YouTube-Suche — 15 kompakte PDF-Praxisbücher & 4 Spar-Bundles plus 6 Anomalien-Dossiers."}
                 </p>
 
                 <ul className="mod-link-list">
@@ -1418,7 +1474,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <a href="mailto:mintpaul93@gmail.com" style={{ color: "var(--acid)" }}>
                       mintpaul93@gmail.com
                     </a>{" "}
-                    · Public proof: {GITHUB_REPOS.length + 1} open-source repos on GitHub,{" "}
+                    · Public proof: 29 public GitHub repos (6 stars, 1 fork),{" "}
                     {liveAppsCount} live ad-free apps on Google Play, verified{" "}
                     <a
                       href="https://ai.lounge.ai/@nobis23"
@@ -1446,7 +1502,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <a href="mailto:mintpaul93@gmail.com" style={{ color: "var(--acid)" }}>
                       mintpaul93@gmail.com
                     </a>{" "}
-                    · Nachweisbar: {GITHUB_REPOS.length + 1} öffentliche GitHub-Repos,{" "}
+                    · Nachweisbar: 29 öffentliche GitHub-Repos (6 Stars, 1 Fork),{" "}
                     {liveAppsCount} werbefreie Apps bei Google Play, verifiziert auf{" "}
                     <a
                       href="https://ai.lounge.ai/@nobis23"
