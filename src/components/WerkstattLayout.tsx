@@ -144,7 +144,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
       id: "books",
       num: "04",
       title: isEn ? "Books & Archive" : "Bücher & Archiv",
-      href: activeRoute === "/" ? "#visual-lab" : lp("/kitchen-buecher"),
+      href: lp("/kitchen-buecher"),
     },
   ];
 

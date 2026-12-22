@@ -49,6 +49,8 @@ export default defineConfig(({ isSsrBuild }) => ({
             req.url = req.url.replace(/^\/(?:en\/)?offensiv-tilger/, "/offensiv-tilger/index.html");
           } else if (req.url === "/ai-studio" || req.url?.startsWith("/ai-studio?") || req.url === "/en/ai-studio" || req.url?.startsWith("/en/ai-studio?")) {
             req.url = req.url.replace(/^\/(?:en\/)?ai-studio/, "/ai-studio/index.html");
+          } else if (req.url && /^\/kitchen-buecher\/[a-z0-9-]+(?:\?|$)/.test(req.url)) {
+            req.url = req.url.replace(/^\/(kitchen-buecher\/[a-z0-9-]+)/, "/$1.html");
           } else if (req.url && new RegExp(`^/en/(${CLEAN_STATIC_SLUGS})(?:\\?|$)`).test(req.url)) {
             req.url = req.url.replace(/^\/en\/([^?]+)/, "/en/$1.html");
           } else if (req.url && new RegExp(`^/(${CLEAN_STATIC_SLUGS}|(?:privacy|terms)-[a-z0-9-]+)(?:\\?|$)`).test(req.url)) {
@@ -68,6 +70,8 @@ export default defineConfig(({ isSsrBuild }) => ({
             } catch {}
           } else if (req.url === "/en" || req.url === "/en/" || req.url?.startsWith("/en/?")) {
             req.url = req.url.replace(/^\/en\/?/, "/en/index.html");
+          } else if (req.url && /^\/kitchen-buecher\/[a-z0-9-]+(?:\?|$)/.test(req.url)) {
+            req.url = req.url.replace(/^\/(kitchen-buecher\/[a-z0-9-]+)/, "/$1.html");
           } else if (req.url && new RegExp(`^/en/(${CLEAN_STATIC_SLUGS})(?:\\?|$)`).test(req.url)) {
             req.url = req.url.replace(/^\/en\/([^?]+)/, "/en/$1.html");
           } else if (

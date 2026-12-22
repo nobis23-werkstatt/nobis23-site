@@ -30,6 +30,7 @@
     if (p === "/en" || p.indexOf("/en/") === 0) return p;
     if (p === "/" || p === "/index.html") return "/en/";
     var clean = p.replace(/\/index\.html$/, "").replace(/\.html$/, "");
+    if (clean.indexOf("/kitchen-buecher/") === 0) return "/en/kitchen-buecher";
     return "/en" + (clean.charAt(0) === "/" ? clean : "/" + clean);
   }
 
