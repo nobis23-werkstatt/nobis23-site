@@ -1,7 +1,7 @@
 {
-  "name": "NOBIS23 Werkstatt",
+  "name": "NOBIS23 Werkstatt — Abo-freie Indie-Software",
   "short_name": "NOBIS23",
-  "description": "AI-Portals (471 Welten), AI-Studio & Open-Source-Repos, 15 Kitchen-Bücher & 4 Spar-Bundles auf Gumroad, kostenlose Finanz-Rechner (Abo-Tilger & Offensiv-Tilger), Google-Play-Apps, NOBIS23 DSP Suite (4 VST3-Plugins) und 170-BPM-Tekno.",
+  "description": "Abo-freie Indie-Software-Werkstatt von Paul Feichtinger aus Tirol: kostenlose lokale AI- & Browser-Tools (AI-Studio, Finanz-Rechner, 471 3D-Welten), werbefreie Android-Apps, Windows-VST3-Plugins (DSP Suite & SHIFT23) und 15 Praxis-Bücher als Einmalzahlung ab 9 € ohne Tracking.",
   "lang": "de",
   "start_url": "/",
   "scope": "/",
