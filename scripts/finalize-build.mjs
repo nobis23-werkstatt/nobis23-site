@@ -37,6 +37,7 @@ const STATIC_FILES = [
   "og-image.png",
   "og-image-en.png",
   "plugins.html",
+  "shop.html",
   "portal-gun.html",
   "preise.html",
   "privacy-aetherglas.html",

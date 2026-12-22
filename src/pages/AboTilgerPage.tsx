@@ -557,11 +557,11 @@ export const AboTilgerPage: React.FC = () => {
                   )}
 
                 {GUMROAD_LIVE && !SHOWCASE_MODE && (
-                  <a href={lp("/plugins")} className="btn-outline">
+                  <a href={isEn ? lp("/kitchen-buecher") : "/shop"} className="btn-outline">
                     <span>
                       {isEn
-                        ? "Studio Store: No-subscription VST3 plugins & tools →"
-                        : "Werkstatt-Shop: Praxis-Bücher ohne Abo (ab 9 €) →"}
+                        ? "Studio Store: books, plugins & studio tools (from 9 €) →"
+                        : "Werkstatt-Shop: Bücher, Plugins & Studio (ab 9 €) →"}
                     </span>
                   </a>
                 )}

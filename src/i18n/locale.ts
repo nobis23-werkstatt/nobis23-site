@@ -54,6 +54,8 @@ export function localizePath(path: string, locale: Locale): string {
   if (path === "/") return "/en/";
   if (path === "/preise") return "/en/pricing";
   if (path === "/ueber") return "/en/about";
+  // Es gibt keine englische /en/shop-Seite; EN-Besucher landen im Bücherkatalog.
+  if (path === "/shop") return "/en/kitchen-buecher";
   if (path.startsWith("/#")) return `/en/${path.slice(1)}`;
   if (path === "/en" || path.startsWith("/en/")) return path;
   return `/en${path.startsWith("/") ? path : `/${path}`}`;
@@ -66,6 +68,11 @@ export function getLanguagePairPaths(routePath: string): { de: string; en: strin
       : routePath.startsWith("/en/")
         ? routePath.slice(3) || "/"
         : routePath || "/";
-  const cleanEn = cleanDe === "/" ? "/en/" : `/en${cleanDe}`;
+  const cleanEn =
+    cleanDe === "/"
+      ? "/en/"
+      : cleanDe === "/shop"
+        ? "/en/kitchen-buecher"
+        : `/en${cleanDe}`;
   return { de: cleanDe, en: cleanEn };
 }

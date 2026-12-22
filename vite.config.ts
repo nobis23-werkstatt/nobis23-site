@@ -25,7 +25,7 @@ function buildRollupInputs(): Record<string, string> {
 }
 
 const CLEAN_STATIC_SLUGS =
-  "abo-tilger|offensiv-tilger|ai-studio|plugins|kitchen-buecher|trinity-studio|portal-gun|anomalien|kodex|preise|pricing|faq|ueber|about|impressum|datenschutz|arena|visualizer";
+  "abo-tilger|offensiv-tilger|ai-studio|plugins|kitchen-buecher|shop|trinity-studio|portal-gun|anomalien|kodex|preise|pricing|faq|ueber|about|impressum|datenschutz|arena|visualizer";
 
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
@@ -51,6 +51,8 @@ export default defineConfig(({ isSsrBuild }) => ({
             req.url = req.url.replace(/^\/(?:en\/)?ai-studio/, "/ai-studio/index.html");
           } else if (req.url && /^\/kitchen-buecher\/[a-z0-9-]+(?:\?|$)/.test(req.url)) {
             req.url = req.url.replace(/^\/(kitchen-buecher\/[a-z0-9-]+)/, "/$1.html");
+          } else if (req.url === "/en/shop" || req.url?.startsWith("/en/shop?")) {
+            req.url = req.url.replace(/^\/en\/shop/, "/en/kitchen-buecher.html");
           } else if (req.url && new RegExp(`^/en/(${CLEAN_STATIC_SLUGS})(?:\\?|$)`).test(req.url)) {
             req.url = req.url.replace(/^\/en\/([^?]+)/, "/en/$1.html");
           } else if (req.url && new RegExp(`^/(${CLEAN_STATIC_SLUGS}|(?:privacy|terms)-[a-z0-9-]+)(?:\\?|$)`).test(req.url)) {
@@ -72,6 +74,8 @@ export default defineConfig(({ isSsrBuild }) => ({
             req.url = req.url.replace(/^\/en\/?/, "/en/index.html");
           } else if (req.url && /^\/kitchen-buecher\/[a-z0-9-]+(?:\?|$)/.test(req.url)) {
             req.url = req.url.replace(/^\/(kitchen-buecher\/[a-z0-9-]+)/, "/$1.html");
+          } else if (req.url === "/en/shop" || req.url?.startsWith("/en/shop?")) {
+            req.url = req.url.replace(/^\/en\/shop/, "/en/kitchen-buecher.html");
           } else if (req.url && new RegExp(`^/en/(${CLEAN_STATIC_SLUGS})(?:\\?|$)`).test(req.url)) {
             req.url = req.url.replace(/^\/en\/([^?]+)/, "/en/$1.html");
           } else if (

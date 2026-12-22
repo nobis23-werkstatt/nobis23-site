@@ -339,10 +339,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                       : "Sofort-Download · Einmalzahlung, kein Abo · direkt über Gumroad"}
                   </span>
                 </div>
-                <a href={isEn ? "/en/pricing" : "/preise"} className="font-mono shop-strip-all-link">
+                <a href={isEn ? "/en/kitchen-buecher" : "/shop"} className="font-mono shop-strip-all-link">
                   {isEn
-                    ? "All prices (0 € to 249 €) →"
-                    : "Alle Preise & Gratis-Stufe (0 € – 249 €) →"}
+                    ? "All books & bundles →"
+                    : "Alle Produkte im Shop ansehen →"}
                 </a>
               </div>
               <p

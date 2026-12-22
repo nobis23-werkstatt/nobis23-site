@@ -66,8 +66,8 @@ http://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
 /kodex.html       /kodex            301
 /plugins.html     /plugins          301
 /anomalien.html   /anomalien        301
-/shop             /kitchen-buecher  301
-/vault            /kitchen-buecher  301
+/shop.html        /shop             301
+/vault            /shop             301
 /bundles          /kitchen-buecher  301
 /spiel            /portal-gun       301
 /portals          /portal-gun       301

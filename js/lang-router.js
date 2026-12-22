@@ -31,6 +31,8 @@
     if (p === "/" || p === "/index.html") return "/en/";
     var clean = p.replace(/\/index\.html$/, "").replace(/\.html$/, "");
     if (clean.indexOf("/kitchen-buecher/") === 0) return "/en/kitchen-buecher";
+    // /shop has no English counterpart; keep the German hub reachable.
+    if (clean === "/shop") return "/shop";
     return "/en" + (clean.charAt(0) === "/" ? clean : "/" + clean);
   }
 

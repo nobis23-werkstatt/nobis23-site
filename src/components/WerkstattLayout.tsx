@@ -152,9 +152,13 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
   const headerCtaHref = GUMROAD_LIVE
     ? activeRoute === "/"
       ? "#shop-highlights"
-      : lp("/kitchen-buecher")
+      : isEn
+        ? lp("/kitchen-buecher")
+        : "/shop"
     : activeRoute === "/ai-studio"
-      ? lp("/kitchen-buecher")
+      ? isEn
+        ? lp("/kitchen-buecher")
+        : "/shop"
       : lp("/ai-studio");
   const headerCtaLabel = GUMROAD_LIVE
     ? isEn
@@ -519,6 +523,11 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             <div className="w-footer-col">
               <h3>{isEn ? "04 · Books & Legal" : "04 · Bücher & Rechtliches"}</h3>
               <ul>
+                <li>
+                  <a href={isEn ? lp("/kitchen-buecher") : "/shop"}>
+                    {isEn ? "Kitchen books & bundles" : "Shop: alle Produkte"}
+                  </a>
+                </li>
                 <li>
                   <a href={lp("/kitchen-buecher")}>
                     {isEn ? "15 Kitchen Books & Bundles" : "15 Kitchen-Bücher & Bundles"}
