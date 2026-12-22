@@ -11,7 +11,6 @@ import {
   Compass,
   ShoppingBag,
 } from "lucide-react";
-import { motion } from "motion/react";
 import { WerkstattLayout, type SectorNavId } from "../components/WerkstattLayout";
 import { LottiePulseBadge } from "../components/LottiePulseBadge";
 import { LumeDepthStage } from "../components/LumeDepthStage";
@@ -23,8 +22,8 @@ import { AiLabsShowcaseGrid } from "../components/AiLabsShowcaseGrid";
 import { FINANCIAL_FREEDOM_URL } from "../config/labs.config";
 import { DigitalVaultGrid } from "../components/DigitalVaultGrid";
 import { PlayStoreAppsSection } from "../components/PlayStoreAppsSection";
-import { AI_PORTALS_FEATURE, GITHUB_REPOS } from "../config/repos.config";
-import { PLAY_STORE_APPS } from "../config/apps.config";
+import { AI_PORTALS_FEATURE, GITHUB_PROFILE_PAUL_URL, GITHUB_REPOS } from "../config/repos.config";
+import { PLAY_STORE_APPS, PLAY_STORE_DEVELOPER_URL } from "../config/apps.config";
 import {
   GUMROAD_LIVE,
   GUMROAD_SUBSCRIBE_URL,
@@ -117,11 +116,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="hub-viewport" aria-labelledby="hub-main-heading">
         <div className="w-wrap">
           <div className="hub-header">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <div className="hero-entrance">
               <div
                 className="kicker-line"
                 style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
@@ -129,27 +124,27 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <LottiePulseBadge size={18} />
                 <span>
                   {isEn
-                    ? "00 // NOBIS23 Studio · Paul Feichtinger · Tyrol, Austria"
-                    : "00 // NOBIS23 Werkstatt · Paul Feichtinger · Tirol"}
+                    ? "00 // NOBIS23 Studio · No-Subscription Indie Software · Tyrol, Austria"
+                    : "00 // NOBIS23 Werkstatt · Abo-freie Indie-Software · Tirol"}
                 </span>
               </div>
               <h1 id="hub-main-heading" className="hub-title">
                 {isEn ? (
                   <>
-                    Free <span className="accent-acid">AI-Studio</span> &amp; Browser Tools with
-                    Zero Tracking.
+                    No-Subscription <span className="accent-acid">Indie Software</span> &amp; Tools
+                    with Zero Tracking.
                   </>
                 ) : (
                   <>
-                    Kostenloses <span className="accent-acid">AI-Studio</span> &amp; Browser-Tools
+                    Abo-freie <span className="accent-acid">Indie-Software</span> &amp; Werkzeuge
                     ohne Tracking.
                   </>
                 )}
               </h1>
               <p className="hub-lead">
                 {isEn
-                  ? "Generate llms.txt & AGENTS.md in 3 minutes instead of by hand — plus free calculators, 471 3D worlds, native Windows x64 VST3 plugins (no iLok), and 15 practice books. One-time payment from 9 €, no subscription."
-                  : "Erzeuge llms.txt & AGENTS.md in 3 Minuten statt von Hand — plus kostenlose Rechner, 471 3D-Welten, Windows-VST3-Plugins (ohne iLok) und 15 Praxis-Bücher. Einmalzahlung ab 9 €, kein Abo."}
+                  ? "One independent studio, four local-first workbenches: free AI & browser tools (llms.txt, calculators, 471 3D worlds), native Windows x64 VST3 audio plugins (zero iLok), and 15 practice books — start free, one-time payment from 9 €, never a subscription."
+                  : "Eine unabhängige Werkstatt, vier lokale Werkbänke: kostenlose AI- & Browser-Tools (llms.txt, Rechner, 471 3D-Welten), native Windows-VST3-Plugins (ohne iLok) und 15 Praxis-Bücher — gratis startbar, Einmalzahlung ab 9 € statt Abo."}
               </p>
               <p
                 className="font-mono"
@@ -163,8 +158,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               >
                 {isEn ? (
                   <>
-                    <strong style={{ color: "var(--text)" }}>Who it&apos;s for:</strong> Devs using
-                    AI coding agents · 160–175 BPM producers (Windows x64 VST3 &amp; Ableton) ·
+                    <strong style={{ color: "var(--text)" }}>Built for:</strong> Devs using AI
+                    coding agents · 160–175 BPM producers (Windows x64 VST3 &amp; Ableton) ·
                     Households cutting fixed costs · B2B teams (from 490 €).
                   </>
                 ) : (
@@ -189,7 +184,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {isEn ? "Direct downloads (from 9 €)" : "Direkt-Downloads (ab 9 €)"}
                       </span>
                     </a>
-                    <a href={isEn ? "/en/pricing" : "/pricing"} className="btn-ghost">
+                    <a href={isEn ? "/en/pricing" : "/preise"} className="btn-ghost">
                       <span>{isEn ? "Pricing →" : "Preise ansehen →"}</span>
                     </a>
                   </>
@@ -220,7 +215,46 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </>
                 )}
               </div>
-            </motion.div>
+
+              {/* Verifiable Shipped Proof Strip */}
+              <div
+                className="proof-strip"
+                role="region"
+                aria-label={isEn ? "Verifiable shipped proof" : "Belegbare Referenzen"}
+              >
+                <a
+                  href={GITHUB_PROFILE_PAUL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="proof-pill"
+                >
+                  <strong>29</strong>
+                  <span>{isEn ? "GitHub Repos ↗" : "GitHub-Repos ↗"}</span>
+                </a>
+                <a
+                  href={PLAY_STORE_DEVELOPER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="proof-pill"
+                >
+                  <strong>{liveAppsCount}</strong>
+                  <span>{isEn ? "Google Play Apps ↗" : "Google-Play-Apps ↗"}</span>
+                </a>
+                <a
+                  href="https://soundcloud.com/nobis23/wir"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="proof-pill"
+                >
+                  <strong>{isEn ? "20.4k+" : "20.4k+"}</strong>
+                  <span>SoundCloud ↗</span>
+                </a>
+                <a href={isEn ? "/en/pricing" : "/preise"} className="proof-pill proof-pill-acid">
+                  <strong>0 €</strong>
+                  <span>{isEn ? "Subs · from 9 € →" : "Abo · ab 9 € →"}</span>
+                </a>
+              </div>
+            </div>
 
             {/* Right: Teenage-Engineering-inspired clickable sector index */}
             <LumeDepthStage>
@@ -277,6 +311,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </span>
                   <span className="studio-index-meta">15 PDFs · 4 Bundles</span>
                 </button>
+                <div className="studio-index-foot">
+                  {isEn
+                    ? "Local-First · No Account · No iLok · No Subscription"
+                    : "Lokal · Kein Konto · Kein iLok · Kein Abo"}
+                </div>
               </div>
             </LumeDepthStage>
           </div>
@@ -300,7 +339,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       : "Sofort-Download · Einmalzahlung, kein Abo · direkt über Gumroad"}
                   </span>
                 </div>
-                <a href={isEn ? "/en/pricing" : "/pricing"} className="font-mono shop-strip-all-link">
+                <a href={isEn ? "/en/pricing" : "/preise"} className="font-mono shop-strip-all-link">
                   {isEn
                     ? "All prices (0 € to 249 €) →"
                     : "Alle Preise & Gratis-Stufe (0 € – 249 €) →"}
@@ -334,7 +373,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <a href="mailto:mintpaul93@gmail.com" style={{ color: "var(--acid)" }}>
                       mintpaul93@gmail.com
                     </a>{" "}
-                    · 29 public GitHub repos (6 stars) · {liveAppsCount} Google Play apps ·{" "}
+                    ·{" "}
                     <a href="/en/about" style={{ color: "var(--text)", textDecoration: "underline" }}>
                       About
                     </a>{" "}
@@ -357,9 +396,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <a href="mailto:mintpaul93@gmail.com" style={{ color: "var(--acid)" }}>
                       mintpaul93@gmail.com
                     </a>{" "}
-                    · 29 öffentliche GitHub-Repos (6 Stars) · {liveAppsCount} Apps bei Google Play ·{" "}
-                    <a href="/about" style={{ color: "var(--text)", textDecoration: "underline" }}>
-                      Über uns
+                    ·{" "}
+                    <a href="/ueber" style={{ color: "var(--text)", textDecoration: "underline" }}>
+                      Über NOBIS23
                     </a>{" "}
                     ·{" "}
                     <a href="/faq" style={{ color: "var(--text)", textDecoration: "underline" }}>
@@ -412,18 +451,16 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <article className="shop-mini-card">
                   <div className="shop-mini-top">
-                    <span className="badge-chip cyan">
-                      {isEn ? "6× VST3 · Win x64" : "2× VST3 · Win x64"}
-                    </span>
-                    <span className="shop-mini-price">{isEn ? "29 € / 249 €" : "29 €"}</span>
+                    <span className="badge-chip cyan">6× VST3 · Win</span>
+                    <span className="shop-mini-price">29 € / 249 €</span>
                   </div>
                   <h2 className="shop-mini-title">
-                    {isEn ? "SHIFT23 & NOBIS23 DSP Suite" : "SHIFT23 + SHIFT23 FX Bundle"}
+                    {isEn ? "SHIFT23 & NOBIS23 DSP Suite" : "SHIFT23 & NOBIS23 DSP Suite"}
                   </h2>
                   <p className="shop-mini-desc">
                     {isEn
                       ? "SHIFT23 Synth + FX Bundle (29 €, 108 presets) & the 4-plugin NOBIS23 DSP Suite (GRAVITY, VORTEX, FRACTURE, MONOLITH · 249 €). Zero iLok."
-                      : "Beide Plugins zusammen (1× zahlen, kein iLok): Acid/Tekno-Synth mit 108 Presets + Riser/Impact-Instrument."}
+                      : "SHIFT23 Synth + FX Bundle (29 €, 108 Presets) & die 4-Plugin NOBIS23 DSP Suite (GRAVITY, VORTEX, FRACTURE, MONOLITH · 249 €). Kein iLok."}
                   </p>
                   <div className="shop-mini-actions">
                     <a
@@ -435,11 +472,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                       rel="noopener noreferrer"
                       className="btn-outline"
                     >
-                      <span>{isEn ? "SHIFT23 (29 €)" : "Bundle (29 €)"}</span>
+                      <span>{isEn ? "SHIFT23 (29 €)" : "SHIFT23 (29 €)"}</span>
                       <ArrowUpRight size={13} />
                     </a>
                     <a href={lp("/plugins")} className="btn-ghost">
-                      {isEn ? "DSP Suite & 21 demos →" : "21 Hörproben →"}
+                      {isEn ? "DSP Suite & 21 demos →" : "DSP Suite & 21 Demos →"}
                     </a>
                   </div>
                 </article>
@@ -447,10 +484,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <article className="shop-mini-card">
                   <div className="shop-mini-top">
                     <span className="badge-chip acid">
-                      {isEn ? "15 PDFs (DE) · −59%" : "15 PDFs · −59 %"}
+                      {isEn ? "15 PDFs · −59%" : "15 PDFs · −59 %"}
                     </span>
                     <span className="shop-mini-price">
-                      {isEn ? "from 9 € / 99 €" : "ab 9 € / 99 €"}
+                      {isEn ? "9 € / 99 €" : "9 € / 99 €"}
                     </span>
                   </div>
                   <h2 className="shop-mini-title">
@@ -1143,7 +1180,7 @@ export const HomePage: React.FC<HomePageProps> = ({
        * SECTOR 03: 170 BPM SOUND & VST3
        * ======================================================================== */}
       <div style={{ display: showSound ? undefined : "none" }}>
-        <section id="sound-lab" className="w-section">
+        <section id="sound-lab" className="w-section w-section-deferred">
           <div className="w-wrap">
             <div className="w-section-head">
               <div>
@@ -1192,7 +1229,7 @@ export const HomePage: React.FC<HomePageProps> = ({
        * SECTOR 04: KITCHEN BOOKS, ANOMALIES & ARTWORKS
        * ======================================================================== */}
       <div style={{ display: showBooks ? undefined : "none" }}>
-        <section id="visual-lab" className="w-section">
+        <section id="visual-lab" className="w-section w-section-deferred">
           <div id="archiv" />
           <div className="w-wrap">
             <div className="w-section-head">
@@ -1400,7 +1437,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ========================================================================
        * BUYER QUESTIONS / FAQ, PRICING & IDENTITY (ALWAYS VISIBLE FOR AEO)
        * ======================================================================== */}
-      <section id="faq" className="w-section" aria-labelledby="home-faq-heading">
+      <section id="faq" className="w-section w-section-deferred" aria-labelledby="home-faq-heading">
         <div className="w-wrap">
           <div className="w-section-head">
             <div>

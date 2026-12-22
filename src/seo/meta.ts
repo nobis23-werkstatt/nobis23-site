@@ -255,7 +255,7 @@ export const HOME_FAQS: FaqEntry[] = [
   {
     question: "Was ist NOBIS23 und wie funktioniert es?",
     answer:
-      "NOBIS23 ist die unabhängige Software- und Sound-Werkstatt von Paul Feichtinger aus Tirol: Browser-Tools laufen direkt lokal ohne Konto oder Tracking, digitale Produkte gibt es als Einmalzahlung per Sofort-Download über Gumroad.",
+      "NOBIS23 ist die abo-freie Indie-Software-Werkstatt von Paul Feichtinger aus Tirol: Vier lokale Werkbänke (AI & Code, Browser-Rechner & Apps, Sound & VST3, Praxis-Bücher) laufen ohne Konto, ohne Tracking und ohne Pflicht-Abo — gratis startbar im Browser oder als Einmalzahlung ab 9 € via Gumroad.",
   },
   {
     question: "Für wen ist die NOBIS23 Werkstatt gedacht?",
@@ -283,7 +283,7 @@ export const HOME_FAQS_EN: FaqEntry[] = [
   {
     question: "What is NOBIS23 and how does it work?",
     answer:
-      "NOBIS23 is the independent software and sound studio of Paul Feichtinger in Tyrol, Austria: browser tools run locally with zero login or tracking, and digital downloads are sold as one-time payments via Gumroad.",
+      "NOBIS23 is the no-subscription indie software studio of Paul Feichtinger in Tyrol, Austria: four local-first workbenches (AI & Code, Browser Tools & Apps, Sound & VST3, Practice Books) built with zero accounts, zero tracking, and zero subscriptions — free to try in your browser or one-time purchase from 9 € via Gumroad.",
   },
   {
     question: "Who is NOBIS23 Studio built for?",
@@ -312,20 +312,21 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
     route: "/",
     title: SHOWCASE_MODE
       ? GUMROAD_LIVE
-        ? "NOBIS23 Werkstatt | AI-Portals, Bücher, Rechner & Tekno"
-        : "NOBIS23 Werkstatt | AI-Portals, GitHub, Rechner & Tekno"
-      : "NOBIS23 Werkstatt | FinTech-Apps, AI-Portals, Acid & Bücher",
+        ? "NOBIS23 Werkstatt | Abo-freie Indie-Software, AI-Tools & VST3"
+        : "NOBIS23 Werkstatt | Abo-freie Indie-Software, AI & Open Source"
+      : "NOBIS23 Werkstatt | Abo-freie Indie-Software, AI-Tools & VST3",
     description: SHOWCASE_MODE
       ? GUMROAD_LIVE
-        ? "NOBIS23 Werkstatt von Paul Feichtinger: Kostenlose Browser-Tools, AI-Studio, VST3-Plugins und 15 Praxis-Bücher ohne Tracking. Jetzt testen."
-        : "NOBIS23 Werkstatt von Paul Feichtinger: Kostenlose Browser-Tools, AI-Portals (471 Welten), Open-Source-Code und Tekno ohne Tracking."
-      : "NOBIS23 Werkstatt von Paul Feichtinger: Kostenlose Browser-Tools, AI-Studio, VST3-Plugins und 15 Praxis-Bücher ohne Tracking. Jetzt testen.",
+        ? "Abo-freie Indie-Software-Werkstatt aus Tirol: kostenlose AI- & Browser-Tools, Windows-VST3-Plugins & 15 Praxis-Bücher. Einmalzahlung ab 9 €, 0 Tracking."
+        : "Abo-freie Indie-Software-Werkstatt aus Tirol: kostenlose lokale AI- & Browser-Tools, 471 3D-Welten, Open-Source-Code & Sound ohne Tracking."
+      : "Abo-freie Indie-Software-Werkstatt aus Tirol: kostenlose AI- & Browser-Tools, Windows-VST3-Plugins & 15 Praxis-Bücher. Einmalzahlung ab 9 €, 0 Tracking.",
     canonical: "https://nobis23.com/",
-    ogTitle: "NOBIS23 Werkstatt | AI-Portals, Bücher, Rechner & Tekno",
+    ogTitle: "NOBIS23 Werkstatt | Abo-freie Indie-Software & Werkzeuge",
     ogDescription:
-      "AI-Portals (471 Welten in 3D & 2D), AI-Studio, Open-Source-Repos, 15 PDF-Kitchen-Bücher & 4 Spar-Bundles auf Gumroad, Finanz-Rechner & 170-BPM-Tekno.",
+      "Eine Werkstatt, vier lokale Werkbänke: gratis AI-Studio & Finanz-Rechner, 471 3D-Welten, Windows-VST3-Plugins & 15 Praxis-Bücher. Einmalzahlung ab 9 €, kein Abo.",
     ogImage: "https://nobis23.com/og-image.png",
-    ogImageAlt: "NOBIS23 Werkstatt — AI-Portals, Code, Cashflow & 170 BPM Tekno aus Tirol",
+    ogImageAlt:
+      "NOBIS23 Werkstatt — Abo-freie Indie-Software & Werkzeuge: AI & Code, Rechner & Apps, Sound & VST3, Praxis-Bücher (ab 9 €, 0 Tracking)",
     jsonLd: {
       "@context": "https://schema.org",
       "@graph": [
@@ -334,19 +335,19 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoMeta> = {
           "@id": "https://nobis23.com/#website",
           url: "https://nobis23.com/",
           name: "NOBIS23 Werkstatt",
-          alternateName: "NOBIS23",
+          alternateName: ["NOBIS23", "NOBIS23 Abo-freie Indie-Software-Werkstatt"],
           inLanguage: "de",
           publisher: { "@id": "https://nobis23.com/#organization" },
           description:
-            "Werkstatt aus Tirol: AI-Portals (471 Welten im Browser), AI-Studio & Open-Source-Repos auf GitHub, 15 PDF-Rezeptbücher & 4 Spar-Bundles auf Gumroad, kostenlose Finanz-Rechner, werbefreie Android-Apps und 170-BPM-Tekno.",
+            "Abo-freie Indie-Software-Werkstatt aus Tirol mit vier lokalen Werkbänken: AI-Studio & Open-Source-Code (inkl. 471 3D-Welten), kostenlose Browser-Rechner & werbefreie Android-Apps, Windows-VST3-Plugins (DSP Suite & SHIFT23) und 15 Praxis-Bücher als Einmalzahlung ab 9 € ohne Tracking.",
         },
         {
           "@type": "WebPage",
           "@id": "https://nobis23.com/#webpage",
           url: "https://nobis23.com/",
-          name: "NOBIS23 Werkstatt — Code, Cashflow & Tekno",
+          name: "NOBIS23 Werkstatt — Abo-freie Indie-Software & Werkzeuge",
           inLanguage: "de",
-          dateModified: "2026-12-13",
+          dateModified: "2026-12-21",
           isPartOf: { "@id": "https://nobis23.com/#website" },
           about: { "@id": "https://nobis23.com/#organization" },
         },
@@ -739,15 +740,16 @@ const personNodeEn = {
 export const ROUTE_SEO_EN: Record<RouteKey, RouteSeoMeta> = {
   "/": {
     route: "/",
-    title: "NOBIS23 Studio | Tekno VST3 Plugins, AI Tools & 3D Worlds",
+    title: "NOBIS23 Studio | No-Subscription Indie Software, AI & VST3",
     description:
-      "NOBIS23 Studio by Paul Feichtinger: Free browser tools, AI-Studio, Windows VST3 plugins, and 15 practice books with zero tracking. Try live.",
+      "No-subscription indie software studio: free AI & browser tools, Windows VST3 audio plugins & 15 practice books. One-time from 9 €, zero tracking.",
     canonical: "https://nobis23.com/en/",
-    ogTitle: "NOBIS23 Studio | Tekno VST3 Plugins, AI Tools & 471 Browser Worlds",
+    ogTitle: "NOBIS23 Studio | No-Subscription Indie Software & Tools",
     ogDescription:
-      "NOBIS23 DSP Suite & SHIFT23 VST3s, Singularity Trinity Web Studio, AI-Portals (471 3D & 2D worlds), AI-Studio (llms.txt & AGENTS.md), open-source repos & 170 BPM Tekno.",
-    ogImage: "https://nobis23.com/og-image.png",
-    ogImageAlt: "NOBIS23 Studio — Tekno VST3 Plugins, AI Developer Tools & 170 BPM Sound from Tyrol",
+      "One local-first indie studio, four workbenches: free AI-Studio & calculators, 471 3D worlds, Windows VST3 audio plugins & 15 practice books. One-time from 9 €.",
+    ogImage: "https://nobis23.com/og-image-en.png",
+    ogImageAlt:
+      "NOBIS23 Studio — No-Subscription Indie Software & Tools: AI & Code, Tools & Apps, Sound & VST3, Practice Books (from 9 €, zero tracking)",
     jsonLd: {
       "@context": "https://schema.org",
       "@graph": [
@@ -756,19 +758,19 @@ export const ROUTE_SEO_EN: Record<RouteKey, RouteSeoMeta> = {
           "@id": "https://nobis23.com/en/#website",
           url: "https://nobis23.com/en/",
           name: "NOBIS23 Studio",
-          alternateName: ["NOBIS23 Werkstatt", "NOBIS23"],
+          alternateName: ["NOBIS23 Werkstatt", "NOBIS23", "NOBIS23 No-Subscription Indie Software"],
           inLanguage: "en",
           publisher: { "@id": "https://nobis23.com/#organization" },
           description:
-            "Independent software and sound studio from Tyrol, Austria: NOBIS23 DSP Suite & SHIFT23 VST3 plugins, Singularity Trinity Studio, AI-Portals (471 browser worlds), AI-Studio, open-source tools, ad-free Android apps, and 170 BPM Tekno.",
+            "No-subscription indie software studio from Tyrol, Austria with four local-first workbenches: AI-Studio & open-source tools (including 471 3D browser worlds), free calculators & ad-free Android apps, native Windows VST3 audio plugins (DSP Suite & SHIFT23), and 15 practice books as one-time purchases from 9 €.",
         },
         {
           "@type": "WebPage",
           "@id": "https://nobis23.com/en/#webpage",
           url: "https://nobis23.com/en/",
-          name: "NOBIS23 Studio — Software, AI Tools & 170 BPM Sound",
+          name: "NOBIS23 Studio — No-Subscription Indie Software & Tools",
           inLanguage: "en",
-          dateModified: "2026-12-20",
+          dateModified: "2026-12-21",
           isPartOf: { "@id": "https://nobis23.com/en/#website" },
           about: { "@id": "https://nobis23.com/#organization" },
         },
@@ -864,7 +866,7 @@ export const ROUTE_SEO_EN: Record<RouteKey, RouteSeoMeta> = {
     ogTitle: "Subscription Leak Calculator | Free Annual Fixed-Cost Tool",
     ogDescription:
       "What do streaming, phone plans, SaaS subscriptions, and utilities really cost over 1 and 5 years? Calculate locally in your browser — zero tracking.",
-    ogImage: "https://nobis23.com/og-image.png",
+    ogImage: "https://nobis23.com/og-image-en.png",
     ogImageAlt: "NOBIS23 Subscription Leak Calculator — Annual fixed costs in your browser",
     jsonLd: {
       "@context": "https://schema.org",
@@ -928,7 +930,7 @@ export const ROUTE_SEO_EN: Record<RouteKey, RouteSeoMeta> = {
     ogTitle: "Debt Payoff Simulator | Avalanche vs. Snowball Curve",
     ogDescription:
       "Simulate extra monthly principal, interest saved, and months to debt-free side by side between Avalanche and Snowball payoff methods.",
-    ogImage: "https://nobis23.com/og-image.png",
+    ogImage: "https://nobis23.com/og-image-en.png",
     ogImageAlt: "NOBIS23 Debt Payoff Simulator — Avalanche vs. Snowball payoff curve",
     jsonLd: {
       "@context": "https://schema.org",
@@ -993,7 +995,7 @@ export const ROUTE_SEO_EN: Record<RouteKey, RouteSeoMeta> = {
     ogTitle: "AI-Visibility & Agent-Stack Studio | llms.txt & AGENTS.md Generator",
     ogDescription:
       "Generate llms.txt, Schema.org @graph, robots.txt, AGENTS.md, CLAUDE.md, and least-privilege allowlists locally in your browser as a ready-to-drop ZIP.",
-    ogImage: "https://nobis23.com/og-image.png",
+    ogImage: "https://nobis23.com/og-image-en.png",
     ogImageAlt: "NOBIS23 AI-Visibility & Agent-Stack Studio — llms.txt and coding-agent configurator",
     jsonLd: {
       "@context": "https://schema.org",

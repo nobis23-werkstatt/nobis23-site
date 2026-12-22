@@ -67,41 +67,51 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
       if (mapped) setActiveNav(mapped);
     };
 
-    const onScroll = () => {
-      const triggerY = window.scrollY + 180;
-      const anchors: { id: string; sector: SectorNavId }[] = [
-        { id: "code", sector: "ai-code" },
-        { id: "fintech", sector: "tools" },
-        { id: "sound-lab", sector: "sound" },
-        { id: "visual-lab", sector: "books" },
-      ];
-      let current: SectorNavId | null = null;
+    const anchors: { id: string; sector: SectorNavId }[] = [
+      { id: "code", sector: "ai-code" },
+      { id: "fintech", sector: "tools" },
+      { id: "sound-lab", sector: "sound" },
+      { id: "visual-lab", sector: "books" },
+    ];
+    const idToSector = new Map(anchors.map((a) => [a.id, a.sector]));
+    const visibleSectors = new Set<SectorNavId>();
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const sector = idToSector.get(entry.target.id);
+            if (!sector) continue;
+            if (entry.isIntersecting) visibleSectors.add(sector);
+            else visibleSectors.delete(sector);
+          }
+          const topVisible = anchors.find((a) => visibleSectors.has(a.sector))?.sector ?? null;
+          if (topVisible) {
+            setActiveNav(topVisible);
+          } else if (window.scrollY < 160 && !window.location.hash) {
+            setActiveNav(null);
+          }
+        },
+        { rootMargin: "-140px 0px -55% 0px", threshold: 0 }
+      );
       for (const a of anchors) {
         const el = document.getElementById(a.id);
-        if (el && el.offsetParent !== null && el.offsetTop <= triggerY) {
-          current = a.sector;
-        }
+        if (el) observer.observe(el);
       }
-      if (current) {
-        setActiveNav(current);
-      } else if (window.scrollY < 160 && !window.location.hash) {
-        setActiveNav(null);
-      }
-    };
+    }
 
     syncFromHash();
-    onScroll();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
     };
 
     window.addEventListener("hashchange", syncFromHash);
-    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      observer?.disconnect();
       window.removeEventListener("hashchange", syncFromHash);
-      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [activeRoute, isToolsSubroute, isAiCodeSubroute]);
@@ -169,9 +179,16 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
             <a
               href={lp("/")}
               className="w-brand whitespace-nowrap shrink-0"
-              aria-label={isEn ? "NOBIS23 Werkstatt Home" : "NOBIS23 Werkstatt Startseite"}
+              aria-label={isEn ? "NOBIS23 Studio Home" : "NOBIS23 Werkstatt Startseite"}
             >
-              <span className="w-brand-dot shrink-0" aria-hidden="true" />
+              <img
+                src="/favicon.svg"
+                alt=""
+                width={24}
+                height={24}
+                className="w-brand-mark shrink-0"
+                aria-hidden="true"
+              />
               <span>NOBIS23</span>
               <span className="w-brand-sub">{isEn ? "STUDIO" : "WERKSTATT"}</span>
             </a>

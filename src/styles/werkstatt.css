@@ -1,11 +1,4 @@
 @font-face {
-  font-family: "Anton";
-  src: url("/fonts/Anton-Regular.woff2") format("woff2"),
-       url("/fonts/Anton-Regular.ttf") format("truetype");
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Archivo";
   src: url("/fonts/Archivo-Bold.woff2") format("woff2"),
        url("/fonts/Archivo-Bold.ttf") format("truetype");
@@ -33,6 +26,7 @@
  * PRECISION DARK STUDIO DESIGN SYSTEM (Linear × Teenage Engineering)
  * ============================================================================ */
 :root {
+  color-scheme: dark;
   --bg: #07080b;
   --bg-elev: #0b0d12;
   --panel: #0e1117;
@@ -67,9 +61,97 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background: var(--bg);
   color: var(--text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Pure-CSS Hero Pulse Badge (0 KB JS, GPU-composited) */
+.n23-pulse-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+.n23-pulse-core {
+  width: 36%;
+  height: 36%;
+  border-radius: 999px;
+  background: var(--acid);
+  box-shadow: 0 0 8px rgba(204, 255, 0, 0.55);
+}
+
+.n23-pulse-ring {
+  position: absolute;
+  inset: 12%;
+  border-radius: 999px;
+  border: 1.5px solid var(--acid);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .n23-pulse-ring {
+    animation: n23-pulse-ring 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .hero-entrance {
+    animation: hero-rise 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes n23-pulse-ring {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Defer off-screen rendering for heavy below-the-fold sections */
+.w-section-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 720px;
+}
+
+/* Smooth CSS-only <details> accordion animation (progressive enhancement) */
+details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s allow-discrete, display 0.28s allow-discrete;
+  }
 }
 
 body {
@@ -191,6 +273,15 @@ textarea {
   letter-spacing: -0.01em;
   color: var(--text);
   white-space: nowrap;
+}
+
+.w-brand-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: block;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(204, 255, 0, 0.16);
 }
 
 .w-brand-dot {
@@ -478,6 +569,53 @@ textarea {
   margin-top: 24px;
 }
 
+.proof-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.proof-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.proof-pill strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.proof-pill:hover {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.proof-pill-acid {
+  border-color: rgba(204, 255, 0, 0.28);
+  background: rgba(204, 255, 0, 0.06);
+}
+
+.proof-pill-acid strong {
+  color: var(--acid);
+}
+
+.proof-pill-acid:hover {
+  border-color: rgba(204, 255, 0, 0.55);
+  background: rgba(204, 255, 0, 0.11);
+}
+
 /* Teenage-Engineering Style Studio Directory Card on Hero Right */
 .studio-index-card {
   background: var(--panel);
@@ -549,6 +687,18 @@ textarea {
   font-family: "Space Mono", monospace;
   font-size: 0.68rem;
   color: var(--muted);
+}
+
+.studio-index-foot {
+  margin-top: 6px;
+  padding: 9px 12px 6px;
+  border-top: 1px solid var(--line);
+  font-family: "Space Mono", monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-align: center;
 }
 
 /* Above-the-Fold Shop Highlights Strip (1-Click to Revenue) */
@@ -1101,27 +1251,39 @@ textarea {
   padding: 14px;
 }
 
-/* Modal / Lightbox */
-.lightbox-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  background: rgba(4, 5, 8, 0.88);
-  backdrop-filter: blur(12px);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
-
+/* Native Modal <dialog> Lightbox */
 .lightbox-dialog {
   max-width: 900px;
-  width: 100%;
+  width: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  color: var(--text);
   background: var(--panel);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  overflow: hidden;
+  overflow: auto;
+}
+
+.lightbox-dialog[open] {
   display: grid;
   grid-template-columns: 1fr 1fr;
+}
+
+.lightbox-dialog::backdrop {
+  background: rgba(4, 5, 8, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox-dialog[open] {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
 }
 
 .lightbox-media {
@@ -1348,7 +1510,7 @@ textarea {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .lightbox-dialog {
+  .lightbox-dialog[open] {
     grid-template-columns: 1fr;
   }
 }
@@ -1381,5 +1543,15 @@ textarea {
     white-space: normal;
     max-width: 100%;
     text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

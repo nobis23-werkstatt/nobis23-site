@@ -3,6 +3,7 @@
 @font-face{font-family:"Space Mono";src:url(/fonts/SpaceMono-Regular.woff2) format("woff2"),url(/fonts/SpaceMono-Regular.ttf) format("truetype");font-display:swap}
 @font-face{font-family:"Space Mono";src:url(/fonts/SpaceMono-Bold.woff2) format("woff2"),url(/fonts/SpaceMono-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
 :root{
+  color-scheme:dark;
   --bg:#050608;--bg-elev:#0b0d12;--panel:#0f1219;--panel-hover:#141923;
   --line:#1f2633;--line-strong:#313c4f;
   --text:#f3f5f8;--muted:#9aa4b5;--dim:#8490a3;
@@ -13,7 +14,8 @@
   --radius:10px;--radius-sm:6px;--wrap:1260px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bg);color:var(--text)}
+html{background:var(--bg);color:var(--text)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}@view-transition{navigation:auto}}
 body{
   background-color:var(--bg);
   background-image:
