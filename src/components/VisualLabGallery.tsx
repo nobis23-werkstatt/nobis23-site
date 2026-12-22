@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Sparkles, Maximize2, X } from "lucide-react";
 import { localizePath, useLocale } from "../i18n/locale";
 
@@ -88,13 +88,39 @@ export const VisualLabGallery: React.FC = () => {
 
   const [filter, setFilter] = useState<VisualCategory>("all");
   const [selected, setSelected] = useState<VisualArtwork | null>(null);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelected(null);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (selected) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [selected]);
+
+  // Mandatory Safari fallback for <dialog closedby="any"> light-dismiss
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+
+    const onBackdropClick = (event: MouseEvent) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const isDialogContent =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!isDialogContent) {
+        dialog.close();
+      }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+
+    dialog.addEventListener("click", onBackdropClick);
+    return () => dialog.removeEventListener("click", onBackdropClick);
   }, []);
 
   const visible = filter === "all" ? ARTWORKS : ARTWORKS.filter((a) => a.category === filter);
@@ -193,15 +219,15 @@ export const VisualLabGallery: React.FC = () => {
         })}
       </div>
 
-      {selected && (
-        <div
-          className="lightbox-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={selected.title}
-          onClick={() => setSelected(null)}
-        >
-          <div className="lightbox-dialog" onClick={(e) => e.stopPropagation()}>
+      <dialog
+        ref={dialogRef}
+        className="lightbox-dialog"
+        {...({ closedby: "any" } as Record<string, string>)}
+        aria-labelledby="visual-lightbox-title"
+        onClose={() => setSelected(null)}
+      >
+        {selected && (
+          <>
             <div className="lightbox-media">
               <img src={selected.image} alt={selected.title} />
             </div>
@@ -214,13 +240,13 @@ export const VisualLabGallery: React.FC = () => {
                   <button
                     type="button"
                     className="btn-ghost"
-                    onClick={() => setSelected(null)}
+                    onClick={() => dialogRef.current?.close()}
                     aria-label={isEn ? "Close preview" : "Vorschau schließen"}
                   >
                     <X size={15} /> ESC
                   </button>
                 </div>
-                <h3 className="font-display" style={{ fontSize: "2.1rem", marginTop: 14 }}>
+                <h3 id="visual-lightbox-title" className="font-display" style={{ fontSize: "2.1rem", marginTop: 14 }}>
                   {selected.title}
                 </h3>
                 <div className="font-mono" style={{ fontSize: "0.75rem", color: "var(--cyan)", marginTop: 4 }}>
@@ -254,14 +280,14 @@ export const VisualLabGallery: React.FC = () => {
               </div>
 
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a href={lp("/#sound-lab")} className="btn-acid" onClick={() => setSelected(null)}>
+                <a href={lp("/#sound-lab")} className="btn-acid" onClick={() => dialogRef.current?.close()}>
                   {isEn ? "Listen to matching 170 BPM track →" : "Passenden 170-BPM-Track hören →"}
                 </a>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </dialog>
     </div>
   );
 };

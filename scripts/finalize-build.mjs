@@ -35,6 +35,7 @@ const STATIC_FILES = [
   "llms-full.txt",
   "manifest.webmanifest",
   "og-image.png",
+  "og-image-en.png",
   "plugins.html",
   "portal-gun.html",
   "preise.html",

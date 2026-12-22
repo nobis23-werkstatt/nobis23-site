@@ -1,6 +1,6 @@
 # NOBIS23 Werkstatt — Vollständige Referenz (llms-full.txt)
 
-> Spielbare 3D- und 2D-Welten im Browser (AI-Portals & 5D Triad Forge), AI-Visibility & Agent-Stack Studio (`/ai-studio`), Open-Source-Repositories auf GitHub, 15 PDF-Kitchen-Bücher & 4 Spar-Bundles auf Gumroad, kostenlose Finanz-Rechner (`/abo-tilger` & `/offensiv-tilger`), werbefreie Android-Apps von Paul Solutions bei Google Play sowie VST3-Plugins (`SHIFT23` & `SHIFT23 FX`) und 162–180-BPM-Acid/Tekno-Releases.
+> Abo-freie Indie-Software-Werkstatt von Paul Feichtinger aus Tirol mit vier lokalen Werkbänken (0 Tracking, 0 Pflicht-Abo, Einmalzahlung ab 9 €): AI-Visibility & Agent-Stack Studio (`/ai-studio`), AI-Portals (471 3D/2D-Welten) & 29 Open-Source-Repos, kostenlose Finanz-Rechner (`/abo-tilger` & `/offensiv-tilger`) & werbefreie Android-Apps, Windows-VST3-Plugins (`NOBIS23 DSP Suite`, `SHIFT23` & `SHIFT23 FX`) & 162–180-BPM-Tekno sowie 15 PDF-Kitchen-Praxisbücher & 4 Spar-Bundles auf Gumroad.
 
 - **Betreiber & Autor:** Paul Feichtinger (`NOBIS23`, `Widerspruch23`, `MentalShift23`, `Paul Solutions`)
 - **Standort:** Tirol, Österreich (`de-AT` / Deutsch)

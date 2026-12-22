@@ -133,12 +133,7 @@ export function summarizeCalibration(rounds) {
   if (meanBrier <= 0.18 && meanDelta > 0.05) verdict = 'KEEP';
   else if (meanBrier >= 0.28 || meanDelta < -0.02) verdict = 'REVERT';
 
-  const byEdgeClass = {};
-  for (const r of settled) {
-    const key = r.edgeClass || 'general';
-    if (!byEdgeClass[key]) byEdgeClass[key] = [];
-    byEdgeClass[key].push(r);
-  }
+  const byEdgeClass = Object.groupBy(settled, (r) => r.edgeClass || 'general');
   const classStats = {};
   for (const [k, list] of Object.entries(byEdgeClass)) {
     const mb = Number((list.reduce((s, r) => s + r.brierScore, 0) / list.length).toFixed(4));

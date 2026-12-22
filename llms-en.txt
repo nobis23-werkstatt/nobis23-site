@@ -1,8 +1,8 @@
-# NOBIS23 Studio (NOBIS23 Werkstatt)
+# NOBIS23 Studio — No-Subscription Indie Software & Tools
 
-> Native C++20 Windows VST3 plugins for 150–180 BPM Tekno & Hard Techno (NOBIS23 DSP Suite & SHIFT23), browser-based track & Ableton MIDI studio (Singularity Trinity Studio), playable 3D & 2D browser worlds (AI-Portals & 5D Triad Forge), AI-Visibility & Agent-Stack Studio, open-source repositories on GitHub, ad-free Android apps on Google Play, client-side finance calculators, 15 Kitchen recipe books on Gumroad, and original 162–180 BPM Acid/Mental/Underground Tekno releases.
+> No-subscription, local-first indie software studio by Paul Feichtinger in Tyrol, Austria — built across four workbenches with zero tracking and zero recurring fees: (1) AI & Open-Source Code (free AI-Studio for llms.txt & AGENTS.md, AI-Portals 471 3D/2D worlds, 29 GitHub repos), (2) Free Browser Calculators & Ad-Free Android Apps (Subscription Leak & Debt Payoff calculators, Google Play), (3) Native Windows x64 VST3 Audio Plugins & Browser Sound Studio (NOBIS23 DSP Suite, SHIFT23, Singularity Trinity Studio, 162–180 BPM Tekno), and (4) 15 Kitchen Practice Books & 4 Value Bundles on Gumroad — free to start, one-time payments from 9 €.
 
-NOBIS23 Studio (German: *NOBIS23 Werkstatt*) is the independent software and music studio of Paul Feichtinger in Tyrol, Austria. Under the artist monikers **NOBIS23**, **Widerspruch23**, and **MentalShift23**, he produces Underground, Acid, Hybrid, and Melodic Tekno from 100% original synthesis.
+NOBIS23 Studio (German: *NOBIS23 Werkstatt*) is the independent no-subscription software and sound studio of Paul Feichtinger in Tyrol, Austria. Under the artist monikers **NOBIS23**, **Widerspruch23**, and **MentalShift23**, he also produces Underground, Acid, Hybrid, and Melodic Tekno from 100% original synthesis.
 Key pages: [Pricing & Free Tier](https://nobis23.com/en/pricing) · [FAQ & Comparison](https://nobis23.com/en/faq) · [About Paul Feichtinger / NOBIS23](https://nobis23.com/en/about) · [AI Lounge (@nobis23)](https://ai.lounge.ai/@nobis23)
 English site root: https://nobis23.com/en/ · German site root: https://nobis23.com/ · German LLM context: https://nobis23.com/llms.txt & https://nobis23.com/llms-full.txt
 
