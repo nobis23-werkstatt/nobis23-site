@@ -1201,7 +1201,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </p>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a href={lp("/plugins")} className="btn-outline">
+                <a href={lp("/dsp")} className="btn-outline">
+                  <span>
+                    {isEn ? "Hear DSP Suite & free pack →" : "DSP Suite hören & Free-Pack →"}
+                  </span>
+                </a>
+                <a href={lp("/plugins")} className="btn-ghost">
                   <span>
                     {isEn
                       ? "NOBIS23 DSP Suite & SHIFT23 (6 VST3s) →"

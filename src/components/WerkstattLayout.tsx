@@ -228,6 +228,15 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                 </li>
               );
             })}
+            <li className="shrink-0">
+              <a
+                href={lp("/dsp")}
+                className="w-nav-link whitespace-nowrap shrink-0"
+                onClick={() => setMobileOpen(false)}
+              >
+                <span className="w-nav-label">{isEn ? "DSP & Free Pack" : "DSP & Free-Pack"}</span>
+              </a>
+            </li>
             <li className="w-nav-mobile-cta shrink-0">
               <a
                 href={lp("/ai-studio")}
@@ -511,6 +520,11 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                 </li>
                 <li>
                   <a href={lp("/#sound-lab")}>170 BPM Sound-Lab</a>
+                </li>
+                <li>
+                  <a href={lp("/dsp")}>
+                    {isEn ? "DSP Suite listen & free pack" : "DSP Suite hören & Free-Pack"}
+                  </a>
                 </li>
                 <li>
                   <a href={lp("/plugins")}>

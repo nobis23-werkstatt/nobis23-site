@@ -186,6 +186,34 @@ a.book:hover{border-color:var(--acid);transform:translateY(-3px);box-shadow:0 12
 .faq p{color:var(--muted);margin-top:8px;font-size:.94rem}
 .next-pages{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 
+/* DSP-Landing: A/B-Player & Free-Pack-Formular */
+.dsp-hero{padding:56px 0 28px}
+.dsp-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:22px}
+.dsp-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px}
+.dsp-card h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:6px 0 10px}
+.dsp-player{display:grid;gap:14px}
+.dsp-wave{width:100%;height:92px;display:block;background:#07090d;border:1px solid var(--line);border-radius:var(--radius-sm)}
+.dsp-meter{height:10px;border-radius:999px;background:#121722;overflow:hidden;border:1px solid var(--line)}
+.dsp-meter > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acid),var(--cyan));transition:width .08s linear}
+.dsp-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dsp-ab{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.dsp-ab button{border:0;border-radius:0;background:transparent;color:var(--text);padding:10px 14px;font-family:"Space Mono",monospace;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.dsp-ab button[aria-pressed="true"]{background:var(--acid);color:#050608}
+.dsp-status{color:var(--muted);font-size:.86rem}
+.dsp-plugins{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.dsp-plugin{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;background:rgba(255,255,255,.02)}
+.dsp-plugin strong{display:block;margin-bottom:4px}
+.dsp-plugin p{color:var(--muted);font-size:.88rem}
+.free-pack-form{display:grid;gap:12px;margin-top:14px}
+.free-pack-form label{display:grid;gap:6px;font-size:.9rem;color:var(--text)}
+.free-pack-form input[type="email"],.free-pack-form input[type="text"]{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--line-strong);background:#080b11;color:var(--text);font:inherit}
+.free-pack-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.free-pack-form label.free-pack-check{display:flex;flex-direction:row;align-items:flex-start;gap:10px;color:var(--muted);font-size:.88rem}
+.free-pack-check input{margin-top:4px;flex:0 0 auto}
+.free-pack-msg{min-height:1.3em;color:var(--acid);font-size:.9rem}
+.free-pack-msg.is-error{color:#ff8aa8}
+@media (max-width:860px){.dsp-grid{grid-template-columns:1fr}}
+
 /* Kauf-Schalter */
 html:not([data-kaufen="an"]) .nur-kaufen-an{display:none!important}
 html[data-kaufen="an"] .nur-kaufen-aus{display:none!important}
