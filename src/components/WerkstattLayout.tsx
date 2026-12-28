@@ -12,6 +12,7 @@ import {
   GITHUB_PROFILE_PAUL_URL,
 } from "../config/repos.config";
 import { getLanguagePairPaths, localizePath, useLocale } from "../i18n/locale";
+import { StartupFameBadge } from "./StartupFameBadge";
 
 interface WerkstattLayoutProps {
   activeRoute: RouteKey;
@@ -458,6 +459,7 @@ export const WerkstattLayout: React.FC<WerkstattLayoutProps> = ({ activeRoute, c
                   Bluesky
                 </a>
               </div>
+              <StartupFameBadge className="startup-fame-badge-footer" />
             </div>
 
             <div className="w-footer-col">

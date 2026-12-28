@@ -616,6 +616,48 @@ textarea {
   background: rgba(204, 255, 0, 0.11);
 }
 
+.startup-fame-badge {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: opacity 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.startup-fame-badge img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+}
+
+.startup-fame-badge:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.startup-fame-badge:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 3px;
+}
+
+.startup-fame-badge-hero {
+  margin-top: 12px;
+}
+
+.startup-fame-badge-footer {
+  margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .startup-fame-badge img {
+    height: 36px;
+  }
+}
+
 /* Teenage-Engineering Style Studio Directory Card on Hero Right */
 .studio-index-card {
   background: var(--panel);
