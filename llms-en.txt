@@ -9,6 +9,7 @@ English site root: https://nobis23.com/en/ · German site root: https://nobis23.
 ## VST3 Audio Plugins for Windows x64 (No Subscription, Zero iLok)
 
 All 6 plugins run natively on 64-bit Windows in Ableton Live, REAPER, Bitwig, FL Studio, and any VST3 host — 100% offline, statically linked UIs, zero background DRM or iLok. Product page with 21 audio demos and 4 full demo tracks: https://nobis23.com/en/plugins
+Before/after player and free-pack signup: https://nobis23.com/en/dsp · Starter Kit on Gumroad: https://nobis23.gumroad.com/l/vohtsmt
 
 ### NOBIS23 DSP Suite (4 Specialized C++20 Mixing & Mastering Processors)
 - **Complete NOBIS23 DSP Suite (All 4 Plugins)**: 249 € one-time (save 197 € / −44% vs. 446 € individual total) — https://nobis23.gumroad.com/l/nobis23-dsp-suite

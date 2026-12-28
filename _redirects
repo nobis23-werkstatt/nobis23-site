@@ -21,7 +21,6 @@ http://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
 /blog/*           /anomalien     301
 
 # Kurze Adressen für die englischen Landingpages (/en/*)
-/en/dsp                      /en/plugins          301
 /en/shift23                  /en/plugins          301
 /en/shift23-fx               /en/plugins          301
 /en/vst3                     /en/plugins          301
@@ -61,6 +60,8 @@ http://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
 /vst3             /plugins          301
 /buecher          /kitchen-buecher  301
 /dokumente        /kitchen-buecher  301
+/dokumente/       /kitchen-buecher  301
+/dokumente.html   /kitchen-buecher  301
 /kitchen          /kitchen-buecher  301
 /kitchen-buecher.html  /kitchen-buecher  301
 /kodex.html       /kodex            301
@@ -68,6 +69,26 @@ http://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
 /anomalien.html   /anomalien        301
 /shop.html        /shop             301
 /vault            /shop             301
+/dsp.html         /dsp              301
+/dsp-suite        /dsp              301
+/free-pack        /dsp              301
+/en/dsp.html      /en/dsp           301
+/en/dsp-suite     /en/dsp           301
+/en/free-pack     /en/dsp           301
+
+# Explizite 200-Rewrites, damit Clean-URLs auch ohne Pretty-URL-Fallback 200 liefern
+/shop                              /shop.html                         200
+/shop/                             /shop.html                         200
+/kitchen-buecher                   /kitchen-buecher.html              200
+/kitchen-buecher/                  /kitchen-buecher.html              200
+/dsp                               /dsp.html                          200
+/dsp/                              /dsp.html                          200
+/dsp-danke                         /dsp-danke.html                    200
+/en/dsp                            /en/dsp.html                       200
+/en/dsp/                           /en/dsp.html                       200
+/en/dsp-danke                      /en/dsp-danke.html                 200
+/kitchen-buecher/:slug             /kitchen-buecher/:slug.html        200
+/kitchen-buecher/:slug/            /kitchen-buecher/:slug.html        200
 /bundles          /kitchen-buecher  301
 /spiel            /portal-gun       301
 /portals          /portal-gun       301

@@ -33,6 +33,7 @@ function nav(activeBooks = true) {
       <li><a class="w-nav-link" href="/ai-studio">AI-Studio</a></li>
       <li><a class="w-nav-link" href="/abo-tilger">02 Tools &amp; Apps</a></li>
       <li><a class="w-nav-link" href="/#sound-lab">03 Sound &amp; VST3</a></li>
+      <li><a class="w-nav-link" href="/dsp">DSP &amp; Free-Pack</a></li>
       <li><a class="w-nav-link${activeBooks ? " active" : ""}" href="/kitchen-buecher"${activeBooks ? ' aria-current="page"' : ""}>04 Bücher &amp; Bundles</a></li>
       <li class="w-nav-mobile-cta"><a class="btn cyan" href="https://paul1064.github.io/ai-portals/" target="_blank" rel="noopener">AI-Portals (471 Welten) ↗</a></li>
       <li class="w-nav-mobile-cta"><a class="w-nav-cta" href="/kitchen-buecher">15 Kitchen-Bücher &amp; Bundles →</a></li>
@@ -68,6 +69,7 @@ function footer() {
         <ul>
           <li><a href="/kitchen-buecher">15 Kitchen-Bücher &amp; 4 Bundles</a></li>
           <li><a href="/kodex">Agenten-Kodex</a></li>
+          <li><a href="/dsp">DSP Suite &amp; Free-Pack</a></li>
           <li><a href="/plugins">VST3-Plugins</a></li>
           <li><a href="/anomalien">Anomalien</a></li>
         </ul>

@@ -38,6 +38,8 @@ const STATIC_FILES = [
   "og-image-en.png",
   "plugins.html",
   "shop.html",
+  "dsp.html",
+  "dsp-danke.html",
   "portal-gun.html",
   "preise.html",
   "privacy-aetherglas.html",

@@ -121,6 +121,8 @@ Netlify baut laut `netlify.toml`:
 - 301 von `nobis23-werkstatt.netlify.app` auf `https://nobis23.com`
 - 301 von `studio.nobis23.com` auf `/trinity-studio`
 - Kurz-URLs und Sprachaliasse (z. B. `/pricing` → `/preise`, `/about` → `/ueber`, `/en/preise` → `/en/pricing`, `/en/ueber` → `/en/about`)
+- `/dokumente` → `/kitchen-buecher`, Clean-URL-Rewrites für `/shop` und `/kitchen-buecher/<slug>`
+- Landingpage `/dsp` bzw. `/en/dsp` für DSP-A/B-Player und Free-Pack-Formular (Netlify Forms)
 - 302 auf Gumroad (`/subscribe`, `/gumroad`) und auf das Triad-Repo (`/triad`)
 
 `README.md` wird von `finalize-build.mjs` nicht nach `dist/` kopiert und erscheint damit nicht auf der Live-Site.
