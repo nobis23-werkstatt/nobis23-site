@@ -51,6 +51,8 @@ export default defineConfig(({ isSsrBuild }) => ({
             req.url = req.url.replace(/^\/(?:en\/)?ai-studio/, "/ai-studio/index.html");
           } else if (req.url && /^\/kitchen-buecher\/[a-z0-9-]+(?:\?|$)/.test(req.url)) {
             req.url = req.url.replace(/^\/(kitchen-buecher\/[a-z0-9-]+)/, "/$1.html");
+          } else if (req.url === "/root" || req.url === "/root/" || req.url?.startsWith("/root?") || req.url === "/en/root" || req.url?.startsWith("/en/root?")) {
+            req.url = "/root/index.html";
           } else if (req.url === "/en/shop" || req.url?.startsWith("/en/shop?")) {
             req.url = req.url.replace(/^\/en\/shop/, "/en/kitchen-buecher.html");
           } else if (req.url && new RegExp(`^/en/(${CLEAN_STATIC_SLUGS})(?:\\?|$)`).test(req.url)) {
@@ -74,6 +76,8 @@ export default defineConfig(({ isSsrBuild }) => ({
             req.url = req.url.replace(/^\/en\/?/, "/en/index.html");
           } else if (req.url && /^\/kitchen-buecher\/[a-z0-9-]+(?:\?|$)/.test(req.url)) {
             req.url = req.url.replace(/^\/(kitchen-buecher\/[a-z0-9-]+)/, "/$1.html");
+          } else if (req.url === "/root" || req.url === "/root/" || req.url?.startsWith("/root?") || req.url === "/en/root" || req.url?.startsWith("/en/root?")) {
+            req.url = "/root/index.html";
           } else if (req.url === "/en/shop" || req.url?.startsWith("/en/shop?")) {
             req.url = req.url.replace(/^\/en\/shop/, "/en/kitchen-buecher.html");
           } else if (req.url && new RegExp(`^/en/(${CLEAN_STATIC_SLUGS})(?:\\?|$)`).test(req.url)) {

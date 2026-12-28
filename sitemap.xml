@@ -127,6 +127,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nobis23.com/en/offensiv-tilger"/>
   </url>
   <url>
+    <loc>https://root.nobis23.com/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://nobis23.com/root</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://nobis23.com/dsp</loc>
     <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://nobis23.com/dsp"/>

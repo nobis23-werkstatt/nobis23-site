@@ -13,6 +13,16 @@ https://nobis23-werkstatt.netlify.app/*  https://nobis23.com/:splat  301!
 https://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
 http://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
 
+# ROOT-Microsite für New Renaissance 2k27
+https://root.nobis23.com/              /root/index.html  200
+https://root.nobis23.com/index.html    /root/index.html  200
+https://root.nobis23.com/root.js       /root/root.js     200
+https://root.nobis23.com/root.css      /root/root.css    200
+http://root.nobis23.com/               /root/index.html  200
+http://root.nobis23.com/index.html     /root/index.html  200
+http://root.nobis23.com/root.js        /root/root.js     200
+http://root.nobis23.com/root.css       /root/root.css    200
+
 # Bestehende Regeln (aus dem Live-Stand gemessen)
 /privacy          /datenschutz   301
 /privacy-policy   /datenschutz   301
@@ -81,6 +91,9 @@ http://studio.nobis23.com/*  https://nobis23.com/trinity-studio/:splat  301!
 /shop/                             /shop.html                         200
 /kitchen-buecher                   /kitchen-buecher.html              200
 /kitchen-buecher/                  /kitchen-buecher.html              200
+/root                              /root/index.html                   200
+/root/                             /root/index.html                   200
+/en/root                           /root/index.html                   200
 /dsp                               /dsp.html                          200
 /dsp/                              /dsp.html                          200
 /dsp-danke                         /dsp-danke.html                    200

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROOT · New Renaissance 2k27 | NOBIS23</title>
+<meta name="description" content="ROOT ist das Fundament von New Renaissance 2k27: Root-Note, 60-Hz-Druck, 162 BPM und der Einstieg in die WhatsApp-Gruppe. Ein Browser-Instrument von NOBIS23.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://root.nobis23.com/">
+<link rel="alternate" hreflang="de" href="https://root.nobis23.com/">
+<link rel="alternate" hreflang="en" href="https://root.nobis23.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://root.nobis23.com/">
+<link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Archivo-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/SpaceMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/root/root.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#050608">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOBIS23">
+<meta property="og:url" content="https://root.nobis23.com/">
+<meta property="og:title" content="ROOT · New Renaissance 2k27">
+<meta property="og:description" content="Root-Note, 60-Hz-Fundament und der Einstieg in die WhatsApp-Gruppe New Renaissance 2k27.">
+<meta property="og:image" content="https://nobis23.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ROOT · New Renaissance 2k27">
+<meta name="twitter:description" content="Root-Note, 60-Hz-Fundament und der Einstieg in die WhatsApp-Gruppe New Renaissance 2k27.">
+<meta name="twitter:image" content="https://nobis23.com/og-image.png">
+</head>
+<body class="root-body">
+<canvas id="root-canvas" class="root-canvas" aria-hidden="true"></canvas>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<header class="root-top">
+  <a class="w-brand" href="https://nobis23.com/" aria-label="NOBIS23 Werkstatt">
+    <span class="w-brand-mark" aria-hidden="true"></span>
+    <span>NOBIS23</span>
+    <span class="w-brand-sub">ROOT</span>
+  </a>
+  <div class="root-top-actions">
+    <button type="button" class="root-lang" id="root-lang" aria-label="Sprache wechseln">EN</button>
+    <a class="btn solid" id="root-join-top" href="https://chat.whatsapp.com/CbrUf4j6NDKGbxqQaQJg4D" target="_blank" rel="noopener">Gruppe öffnen ↗</a>
+  </div>
+</header>
+
+<main id="main" class="root-main">
+  <section class="root-hero">
+    <p class="mono kicker" data-de="WhatsApp-Gruppe · 2027" data-en="WhatsApp group · 2027">WhatsApp-Gruppe · 2027</p>
+    <h1>ROOT<span>New Renaissance 2k27</span></h1>
+    <p class="lead" data-de="Jede Renaissance braucht ein Fundament. Hier liegt die Root-Note: der tiefste Ton, der 60-Hz-Druck unter der Kick, der Puls vor 2027. Spiel das Instrument, hör die Tracks, dann tritt der Gruppe bei." data-en="Every renaissance needs a foundation. This is the root note: the lowest tone, the 60 Hz weight under the kick, the pulse before 2027. Play the instrument, hear the tracks, then join the group.">Jede Renaissance braucht ein Fundament. Hier liegt die Root-Note: der tiefste Ton, der 60-Hz-Druck unter der Kick, der Puls vor 2027. Spiel das Instrument, hör die Tracks, dann tritt der Gruppe bei.</p>
+    <div class="cta">
+      <button type="button" class="btn solid" id="root-arm" data-de="Instrument starten" data-en="Start instrument">Instrument starten</button>
+      <button type="button" class="btn" id="root-stop" data-de="Instrument stoppen" data-en="Stop instrument" disabled>Instrument stoppen</button>
+      <a class="btn cyan" href="https://chat.whatsapp.com/CbrUf4j6NDKGbxqQaQJg4D" target="_blank" rel="noopener" data-de="New Renaissance 2k27 beitreten ↗" data-en="Join New Renaissance 2k27 ↗">New Renaissance 2k27 beitreten ↗</a>
+    </div>
+  </section>
+
+  <section class="root-panel" id="instrument">
+    <div class="root-panel-head">
+      <p class="mono kicker" data-de="Live im Browser" data-en="Live in the browser">Live im Browser</p>
+      <h2 data-de="Root-Note Instrument" data-en="Root-note instrument">Root-Note Instrument</h2>
+      <p class="root-status" id="root-status" data-de="Noch stumm. Ein Tipp startet Audio und 162-BPM-Puls." data-en="Still muted. One tap starts audio and the 162 BPM pulse.">Noch stumm. Ein Tipp startet Audio und 162-BPM-Puls.</p>
+    </div>
+    <div class="root-readout">
+      <div><span class="mono">NOTE</span><strong id="root-note-label">H1</strong></div>
+      <div><span class="mono">HZ</span><strong id="root-hz-label">61.74</strong></div>
+      <div><span class="mono">BPM</span><strong>162</strong></div>
+    </div>
+    <div class="root-keys" id="root-keys" role="group" aria-label="Root-Noten"></div>
+    <div class="root-transport">
+      <button type="button" class="btn" id="root-stop-transport" data-de="Stopp" data-en="Stop" disabled>Stopp</button>
+      <button type="button" class="btn" id="root-pulse" aria-pressed="false" data-de="Puls aus" data-en="Pulse off">Puls aus</button>
+      <button type="button" class="btn" id="root-fifth" data-de="Quinte dazu" data-en="Add fifth">Quinte dazu</button>
+      <label class="root-gain">
+        <span class="mono" data-de="Pegel" data-en="Level">Pegel</span>
+        <input id="root-gain" type="range" min="0" max="100" value="62">
+      </label>
+    </div>
+    <div class="dsp-meter" aria-hidden="true"><span id="root-meter"></span></div>
+  </section>
+
+  <section class="root-panel">
+    <p class="mono kicker" data-de="Warum ROOT" data-en="Why ROOT">Warum ROOT</p>
+    <h2 data-de="Drei Schichten unter 2027" data-en="Three layers under 2027">Drei Schichten unter 2027</h2>
+    <div class="root-layers">
+      <article>
+        <strong>01 · Root</strong>
+        <p data-de="Die Root-Note hält die Tonart. In den NOBIS23-Tracks ist das oft h-Moll oder d-Moll: wenig Töne, jeder sitzt." data-en="The root note holds the key. NOBIS23 tracks often sit in B minor or D minor: few notes, each one placed.">Die Root-Note hält die Tonart. In den NOBIS23-Tracks ist das oft h-Moll oder d-Moll: wenig Töne, jeder sitzt.</p>
+      </article>
+      <article>
+        <strong>02 · 60 Hz</strong>
+        <p data-de="Unter der Kick liegt das Club-Fundament. GRAVITY aus der DSP Suite ist genau dafür gebaut: Sub schieben, Mulm räumen." data-en="Under the kick sits the club foundation. GRAVITY from the DSP Suite is built for that: push the sub, clear the mud.">Unter der Kick liegt das Club-Fundament. GRAVITY aus der DSP Suite ist genau dafür gebaut: Sub schieben, Mulm räumen.</p>
+      </article>
+      <article>
+        <strong>03 · 2k27</strong>
+        <p data-de="OMEGA // ALPHA erscheint digital am 07.01.2027. Die Gruppe New Renaissance 2k27 ist der Ort für den Weg dahin." data-en="OMEGA // ALPHA lands digitally on 7 Jan 2027. The New Renaissance 2k27 group is the room for the road there.">OMEGA // ALPHA erscheint digital am 07.01.2027. Die Gruppe New Renaissance 2k27 ist der Ort für den Weg dahin.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="root-panel">
+    <p class="mono kicker" data-de="Hörproben aus dem Repo" data-en="Demos from the repo">Hörproben aus dem Repo</p>
+    <h2 data-de="Vier Signale vom Fundament" data-en="Four signals from the foundation">Vier Signale vom Fundament</h2>
+    <div class="snd-list">
+      <div class="snd-item"><span>Kick · Fette Kick</span><audio controls preload="none" src="/audio/shift23/preset_Kick_FetteKick.mp3"></audio></div>
+      <div class="snd-item"><span>Acid · Morgenlicht</span><audio controls preload="none" src="/audio/shift23/preset_AcidMorgenlicht.mp3"></audio></div>
+      <div class="snd-item"><span>Fläche · Kathedrale</span><audio controls preload="none" src="/audio/shift23/preset_Flaeche_Kathedrale.mp3"></audio></div>
+      <div class="snd-item"><span>Track · Humanoids Next LvL</span><audio controls preload="none" src="/audio/songs/humanoids-next-lvl.mp3"></audio></div>
+    </div>
+  </section>
+
+  <section class="root-join">
+    <p class="mono kicker">New Renaissance 2k27</p>
+    <h2 data-de="Die Gruppe ist der nächste Raum." data-en="The group is the next room.">Die Gruppe ist der nächste Raum.</h2>
+    <p class="lead" data-de="Der öffentliche Einladungslink öffnet WhatsApp. Dort entscheidet WhatsApp über Beitritt und Sichtbarkeit. Diese Seite setzt keine Cookies und schickt nichts an einen eigenen Server." data-en="The public invite link opens WhatsApp. WhatsApp then handles joining and visibility. This page sets no cookies and sends nothing to a private server.">Der öffentliche Einladungslink öffnet WhatsApp. Dort entscheidet WhatsApp über Beitritt und Sichtbarkeit. Diese Seite setzt keine Cookies und schickt nichts an einen eigenen Server.</p>
+    <div class="cta">
+      <a class="btn solid" href="https://chat.whatsapp.com/CbrUf4j6NDKGbxqQaQJg4D" target="_blank" rel="noopener">WhatsApp-Gruppe öffnen ↗</a>
+      <a class="btn" href="https://nobis23.com/#sound-lab" data-de="Zurück zum Sound-Lab →" data-en="Back to the sound lab →">Zurück zum Sound-Lab →</a>
+      <a class="btn" href="https://nobis23.com/dsp" data-de="DSP Suite hören →" data-en="Hear the DSP Suite →">DSP Suite hören →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="root-foot">
+  <span>© 2026 NOBIS23 · Paul Feichtinger · Tirol</span>
+  <span><a href="https://nobis23.com/impressum">Impressum</a> · <a href="https://nobis23.com/datenschutz">Datenschutz</a></span>
+</footer>
+<script src="/root/root.js" defer></script>
+</body>
+</html>

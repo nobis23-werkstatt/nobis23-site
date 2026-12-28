@@ -123,6 +123,7 @@ Netlify baut laut `netlify.toml`:
 - Kurz-URLs und Sprachaliasse (z. B. `/pricing` → `/preise`, `/about` → `/ueber`, `/en/preise` → `/en/pricing`, `/en/ueber` → `/en/about`)
 - `/dokumente` → `/kitchen-buecher`, Clean-URL-Rewrites für `/shop` und `/kitchen-buecher/<slug>`
 - Landingpage `/dsp` bzw. `/en/dsp` für DSP-A/B-Player und Free-Pack-Formular (Netlify Forms)
+- ROOT-Microsite unter `/root`; Host-Rewrites für `root.nobis23.com` (Domain-Alias und TLS in Netlify nötig)
 - 302 auf Gumroad (`/subscribe`, `/gumroad`) und auf das Triad-Repo (`/triad`)
 
 `README.md` wird von `finalize-build.mjs` nicht nach `dist/` kopiert und erscheint damit nicht auf der Live-Site.
