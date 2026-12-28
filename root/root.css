@@ -20,6 +20,7 @@
 .root-key{min-height:74px;border-radius:12px;border:1px solid var(--line-strong);background:#0b0f16;color:var(--text);font-family:"Space Mono",monospace;font-weight:700;cursor:pointer}
 .root-key[aria-pressed="true"]{background:var(--acid);color:#050608;border-color:var(--acid);box-shadow:0 0 22px rgba(204,255,0,.28)}
 .root-transport{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 12px}
+.root-transport .btn:disabled,.cta .btn:disabled{opacity:.45;cursor:not-allowed}
 .root-gain{display:flex;align-items:center;gap:8px;color:var(--muted)}
 .root-gain input{width:140px}
 .root-layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}

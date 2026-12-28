@@ -7,6 +7,8 @@
   var hzLabel = document.getElementById("root-hz-label");
   var keysEl = document.getElementById("root-keys");
   var armBtn = document.getElementById("root-arm");
+  var stopBtn = document.getElementById("root-stop");
+  var stopTransportBtn = document.getElementById("root-stop-transport");
   var pulseBtn = document.getElementById("root-pulse");
   var fifthBtn = document.getElementById("root-fifth");
   var gainEl = document.getElementById("root-gain");
@@ -36,6 +38,8 @@
       live: "Instrument läuft. Tippe eine Root-Note.",
       arm: "Instrument starten",
       armed: "Instrument läuft",
+      stop: "Instrument stoppen",
+      stopped: "Gestoppt. Ton und Puls sind aus.",
       pulseOn: "Puls an",
       pulseOff: "Puls aus",
       lang: "EN"
@@ -45,6 +49,8 @@
       live: "Instrument is live. Tap a root note.",
       arm: "Start instrument",
       armed: "Instrument live",
+      stop: "Stop instrument",
+      stopped: "Stopped. Tone and pulse are off.",
       pulseOn: "Pulse on",
       pulseOff: "Pulse off",
       lang: "DE"
@@ -77,7 +83,12 @@
     if (langBtn) langBtn.textContent = t("lang");
     if (pulseBtn) pulseBtn.textContent = pulseOn ? t("pulseOn") : t("pulseOff");
     if (armBtn) armBtn.textContent = armed ? t("armed") : t("arm");
-    if (statusEl) statusEl.textContent = armed ? t("live") : t("idle");
+    if (stopBtn) {
+      stopBtn.textContent = t("stop");
+      stopBtn.disabled = !armed;
+    }
+    if (stopTransportBtn) stopTransportBtn.disabled = !armed;
+    if (statusEl) statusEl.textContent = armed ? t("live") : (statusEl.dataset.stopped === "1" ? t("stopped") : t("idle"));
   }
 
   function setNote(note) {
@@ -137,16 +148,52 @@
     master.gain.setTargetAtTime(Number(gainEl.value) / 100 * 0.7, ctx.currentTime, 0.03);
   }
 
+  function setStopEnabled(enabled) {
+    if (stopBtn) stopBtn.disabled = !enabled;
+    if (stopTransportBtn) stopTransportBtn.disabled = !enabled;
+  }
+
   function arm() {
     return ensureAudio().then(function () {
       armed = true;
+      if (statusEl) statusEl.dataset.stopped = "0";
       var now = ctx.currentTime;
       oscGain.gain.cancelScheduledValues(now);
       oscGain.gain.setTargetAtTime(0.85, now, 0.04);
+      if (fifthGain) {
+        fifthGain.gain.cancelScheduledValues(now);
+        fifthGain.gain.setTargetAtTime(fifthOn ? 0.18 : 0.0001, now, 0.04);
+      }
       if (armBtn) armBtn.textContent = t("armed");
+      setStopEnabled(true);
       if (statusEl) statusEl.textContent = t("live");
       if (!raf) draw();
     });
+  }
+
+  function stopInstrument() {
+    window.clearInterval(pulseTimer);
+    pulseTimer = 0;
+    pulseOn = false;
+    if (pulseBtn) {
+      pulseBtn.setAttribute("aria-pressed", "false");
+      pulseBtn.textContent = t("pulseOff");
+    }
+    if (ctx && oscGain && fifthGain) {
+      var now = ctx.currentTime;
+      oscGain.gain.cancelScheduledValues(now);
+      fifthGain.gain.cancelScheduledValues(now);
+      oscGain.gain.setTargetAtTime(0.0001, now, 0.04);
+      fifthGain.gain.setTargetAtTime(0.0001, now, 0.04);
+    }
+    armed = false;
+    setStopEnabled(false);
+    if (armBtn) armBtn.textContent = t("arm");
+    if (statusEl) {
+      statusEl.dataset.stopped = "1";
+      statusEl.textContent = t("stopped");
+    }
+    if (meter) meter.style.width = "0%";
   }
 
   function triggerPulse() {
@@ -168,13 +215,13 @@
     var cx = w * 0.5;
     var cy = h * 0.42;
     var time = performance.now() / 1000;
-    var peak = 0.08;
+    var peak = 0;
     if (analyser && armed) {
       var data = new Uint8Array(analyser.fftSize);
       analyser.getByteTimeDomainData(data);
       for (var i = 0; i < data.length; i++) peak = Math.max(peak, Math.abs(data[i] / 128 - 1));
     }
-    if (meter) meter.style.width = Math.min(100, Math.round(peak * 140)) + "%";
+    if (meter) meter.style.width = armed ? Math.min(100, Math.round(peak * 140)) + "%" : "0%";
 
     for (var ring = 0; ring < 7; ring++) {
       var radius = (80 + ring * 46 + peak * 90 + Math.sin(time * 1.4 + ring) * 8) * dpr;
@@ -216,6 +263,8 @@
   });
 
   if (armBtn) armBtn.addEventListener("click", function () { arm(); });
+  if (stopBtn) stopBtn.addEventListener("click", function () { stopInstrument(); });
+  if (stopTransportBtn) stopTransportBtn.addEventListener("click", function () { stopInstrument(); });
   if (gainEl) gainEl.addEventListener("input", function () { if (armed) setGain(); });
   if (pulseBtn) {
     pulseBtn.addEventListener("click", function () {
