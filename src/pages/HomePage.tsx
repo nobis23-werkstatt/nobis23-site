@@ -1206,6 +1206,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                     {isEn ? "Hear DSP Suite & free pack →" : "DSP Suite hören & Free-Pack →"}
                   </span>
                 </a>
+                <a href="/root" className="btn-ghost">
+                  <span>{isEn ? "ROOT · New Renaissance 2k27 →" : "ROOT · New Renaissance 2k27 →"}</span>
+                </a>
                 <a href={lp("/plugins")} className="btn-ghost">
                   <span>
                     {isEn

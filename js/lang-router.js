@@ -33,6 +33,7 @@
     if (clean.indexOf("/kitchen-buecher/") === 0) return "/en/kitchen-buecher";
     // /shop has no English counterpart; keep the German hub reachable.
     if (clean === "/shop") return "/shop";
+    if (clean === "/root" || clean === "/root/") return "/root";
     return "/en" + (clean.charAt(0) === "/" ? clean : "/" + clean);
   }
 
