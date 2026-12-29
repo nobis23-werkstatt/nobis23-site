@@ -12,7 +12,7 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { WerkstattLayout, type SectorNavId } from "../components/WerkstattLayout";
-import { ListingBadges } from "../components/ListingBadges";
+import { StartupFameBadge } from "../components/StartupFameBadge";
 import { LottiePulseBadge } from "../components/LottiePulseBadge";
 import { LumeDepthStage } from "../components/LumeDepthStage";
 import { GitHubReposSection } from "../components/GitHubReposSection";
@@ -255,7 +255,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <span>{isEn ? "Subs · from 9 € →" : "Abo · ab 9 € →"}</span>
                 </a>
               </div>
-              <ListingBadges className="listing-badges-hero" />
+              <StartupFameBadge className="startup-fame-badge-hero" />
             </div>
 
             {/* Right: Teenage-Engineering-inspired clickable sector index */}
